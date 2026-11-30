@@ -1,7 +1,7 @@
 {
   "id": "MAP_HELIX_OPENING_CRATER",
   "name": "HelixOpening_Crater",
-  "layout": "LAYOUT_BIRTH_ISLAND_EXTERIOR",
+  "layout": "LAYOUT_BIRTH_ISLAND_EXTERIOR_FRLG",
   "music": "MUS_RG_SEVII_CAVE",
   "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_BIRTH_ISLAND_FRLG",
@@ -21,9 +21,39 @@
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_METEORITE",
       "x": 15,
-      "y": 11,
+      "y": 10,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0",
+      "flag": "FLAG_TEMP_2"
+    },
+    {
+      "local_id": "LOCALID_OPENING_DEOXYS",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(DEOXYS)",
+      "x": 15,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_OPENING_LUGIA",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(LUGIA)",
+      "x": 15,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -44,7 +74,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0",
-      "flag": "0"
+      "flag": "FLAG_TEMP_1"
     },
     {
       "local_id": "LOCALID_OPENING_CODON",
@@ -59,7 +89,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0",
-      "flag": "0"
+      "flag": "FLAG_TEMP_1"
     },
     {
       "local_id": "LOCALID_OPENING_GENE",
@@ -74,7 +104,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0",
-      "flag": "0"
+      "flag": "FLAG_TEMP_1"
     },
     {
       "local_id": "LOCALID_OPENING_LOCUS",
@@ -89,7 +119,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0",
-      "flag": "0"
+      "flag": "FLAG_TEMP_1"
     }
   ],
   "warp_events": [],
