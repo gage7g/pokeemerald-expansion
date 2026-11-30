@@ -594,12 +594,12 @@ TestIsland_EventScript_CasinoRoulette::
 	end
 
 TestIsland_EventScript_CasinoBlackjack::
-	call EventScript_Blackjack
+	special PlayBlackjackTable
 	release
 	end
 
 TestIsland_EventScript_CasinoHoldem::
-	call EventScript_Holdem
+	special PlayHoldemTable
 	release
 	end
 

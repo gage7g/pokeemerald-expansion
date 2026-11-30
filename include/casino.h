@@ -12,4 +12,8 @@ void Holdem_StartHand(void);
 void Holdem_Step(void);
 void Holdem_PlayerAction(void);
 
+// The full-screen card table (src/casino_table.c), started with special PlayBlackjackTable / PlayHoldemTable
+void PlayBlackjackTable(void);
+void PlayHoldemTable(void);
+
 #endif // GUARD_CASINO_H

@@ -7,52 +7,16 @@
 #include "random.h"
 #include "string_util.h"
 #include "casino.h"
+#include "casino_internal.h"
 #include "constants/casino.h"
 #include "constants/characters.h"
 
-#define NUM_CARDS 52
-#define CARD_RANK(c) ((c) % 13) // 0 = 2 ... 8 = 10, 9 = J, 10 = Q, 11 = K, 12 = A
-#define CARD_SUIT(c) ((c) / 13) // 0 = spades, 1 = hearts, 2 = diamonds, 3 = clubs
-#define RANK_ACE 12
-
-#define MAX_SEATS 3 // seat 0 is the player
-#define HOLDEM_MAX_RAISES 3
-#define HOLDEM_MIN_STACK 200 // the most one hand can cost, so nobody has to go all-in
-
-enum { STREET_PREFLOP, STREET_FLOP, STREET_TURN, STREET_RIVER, STREET_SHOWDOWN };
-
-struct Blackjack
-{
-    u8 player[12];
-    u8 dealer[12];
-    u8 playerCount;
-    u8 dealerCount;
-    u16 bet;
-};
-
-struct Holdem
-{
-    u8 hole[MAX_SEATS][2];
-    u8 board[5];
-    u8 boardCount;
-    u8 numSeats;
-    bool8 seated[MAX_SEATS];
-    bool8 folded[MAX_SEATS];
-    bool8 acted[MAX_SEATS];
-    u16 stack[MAX_SEATS]; // NPC chips (the player uses coins)
-    u16 roundBet[MAX_SEATS];
-    u16 currentBet;
-    u16 pot;
-    u8 raises;
-    u8 street;
-    u8 toAct;
-    bool8 handOver;
-};
 
 static EWRAM_DATA u8 sDeck[NUM_CARDS] = {0};
 static EWRAM_DATA u8 sDeckPos = 0;
-static EWRAM_DATA struct Blackjack sBlackjack = {0};
-static EWRAM_DATA struct Holdem sHoldem = {0};
+EWRAM_DATA struct Blackjack gCasinoBlackjack = {0};
+EWRAM_DATA struct Holdem gCasinoHoldem = {0};
+EWRAM_DATA bool8 gCasinoTableMode = FALSE; // TRUE on the card table screen (cards are drawn, not written)
 static EWRAM_DATA u8 sLineCount = 0;
 
 static const u8 *const sRankNames[13] =
@@ -85,7 +49,7 @@ static const u8 *const sHandNames[9] =
     COMPOUND_STRING("a Straight Flush"),
 };
 
-static const u8 *const sSeatNames[MAX_SEATS] =
+const u8 *const gCasinoSeatNames[MAX_SEATS] =
 {
     COMPOUND_STRING("You"),
     COMPOUND_STRING("LUCKY"),
@@ -163,7 +127,7 @@ void Casino_BufferCoins(void)
 // ---------------------------------------------------------------------------
 // Blackjack: dealer stands on 17, blackjack pays 3:2, double down on the first two cards.
 
-static u32 BlackjackValue(const u8 *cards, u32 count)
+u32 Casino_BlackjackValue(const u8 *cards, u32 count)
 {
     u32 i, total = 0, aces = 0;
     for (i = 0; i < count; i++)
@@ -188,28 +152,28 @@ static void BufferBlackjackTable(bool32 showDealer)
     ClearLog();
     StartLine();
     StringAppend(gStringVar4, COMPOUND_STRING("DEALER: "));
-    for (i = 0; i < sBlackjack.dealerCount; i++)
+    for (i = 0; i < gCasinoBlackjack.dealerCount; i++)
     {
         if (i == 1 && !showDealer)
             StringAppend(gStringVar4, sText_Hidden);
         else
-            AppendCard(gStringVar4, sBlackjack.dealer[i], FALSE);
+            AppendCard(gStringVar4, gCasinoBlackjack.dealer[i], FALSE);
         StringAppend(gStringVar4, sText_Space);
     }
     if (showDealer)
     {
         StringAppend(gStringVar4, COMPOUND_STRING("= "));
-        AppendNumber(gStringVar4, BlackjackValue(sBlackjack.dealer, sBlackjack.dealerCount));
+        AppendNumber(gStringVar4, Casino_BlackjackValue(gCasinoBlackjack.dealer, gCasinoBlackjack.dealerCount));
     }
     StartLine();
     StringAppend(gStringVar4, COMPOUND_STRING("YOU: "));
-    for (i = 0; i < sBlackjack.playerCount; i++)
+    for (i = 0; i < gCasinoBlackjack.playerCount; i++)
     {
-        AppendCard(gStringVar4, sBlackjack.player[i], FALSE);
+        AppendCard(gStringVar4, gCasinoBlackjack.player[i], FALSE);
         StringAppend(gStringVar4, sText_Space);
     }
     StringAppend(gStringVar4, COMPOUND_STRING("= "));
-    AppendNumber(gStringVar4, BlackjackValue(sBlackjack.player, sBlackjack.playerCount));
+    AppendNumber(gStringVar4, Casino_BlackjackValue(gCasinoBlackjack.player, gCasinoBlackjack.playerCount));
 }
 
 static void BlackjackPay(u32 result)
@@ -217,13 +181,13 @@ static void BlackjackPay(u32 result)
     switch (result)
     {
     case BJ_PUSH:
-        AddCoins(sBlackjack.bet);
+        AddCoins(gCasinoBlackjack.bet);
         break;
     case BJ_WIN:
-        AddCoins(sBlackjack.bet * 2);
+        AddCoins(gCasinoBlackjack.bet * 2);
         break;
     case BJ_BLACKJACK:
-        AddCoins(sBlackjack.bet + (sBlackjack.bet * 3) / 2);
+        AddCoins(gCasinoBlackjack.bet + (gCasinoBlackjack.bet * 3) / 2);
         break;
     }
 }
@@ -231,7 +195,7 @@ static void BlackjackPay(u32 result)
 // Dealer plays, result is decided and paid.
 static u32 BlackjackFinish(void)
 {
-    u32 player = BlackjackValue(sBlackjack.player, sBlackjack.playerCount);
+    u32 player = Casino_BlackjackValue(gCasinoBlackjack.player, gCasinoBlackjack.playerCount);
     u32 dealer, result;
 
     if (player > 21)
@@ -240,9 +204,9 @@ static u32 BlackjackFinish(void)
     }
     else
     {
-        while (BlackjackValue(sBlackjack.dealer, sBlackjack.dealerCount) < 17 && sBlackjack.dealerCount < ARRAY_COUNT(sBlackjack.dealer))
-            sBlackjack.dealer[sBlackjack.dealerCount++] = DrawCard();
-        dealer = BlackjackValue(sBlackjack.dealer, sBlackjack.dealerCount);
+        while (Casino_BlackjackValue(gCasinoBlackjack.dealer, gCasinoBlackjack.dealerCount) < 17 && gCasinoBlackjack.dealerCount < ARRAY_COUNT(gCasinoBlackjack.dealer))
+            gCasinoBlackjack.dealer[gCasinoBlackjack.dealerCount++] = DrawCard();
+        dealer = Casino_BlackjackValue(gCasinoBlackjack.dealer, gCasinoBlackjack.dealerCount);
         if (dealer > 21 || player > dealer)
             result = BJ_WIN;
         else if (player == dealer)
@@ -262,17 +226,17 @@ void Blackjack_Deal(void)
     bool32 playerBJ, dealerBJ;
 
     ShuffleDeck();
-    sBlackjack.bet = gSpecialVar_0x8004;
-    RemoveCoins(sBlackjack.bet);
-    sBlackjack.playerCount = 0;
-    sBlackjack.dealerCount = 0;
-    sBlackjack.player[sBlackjack.playerCount++] = DrawCard();
-    sBlackjack.dealer[sBlackjack.dealerCount++] = DrawCard();
-    sBlackjack.player[sBlackjack.playerCount++] = DrawCard();
-    sBlackjack.dealer[sBlackjack.dealerCount++] = DrawCard();
+    gCasinoBlackjack.bet = gSpecialVar_0x8004;
+    RemoveCoins(gCasinoBlackjack.bet);
+    gCasinoBlackjack.playerCount = 0;
+    gCasinoBlackjack.dealerCount = 0;
+    gCasinoBlackjack.player[gCasinoBlackjack.playerCount++] = DrawCard();
+    gCasinoBlackjack.dealer[gCasinoBlackjack.dealerCount++] = DrawCard();
+    gCasinoBlackjack.player[gCasinoBlackjack.playerCount++] = DrawCard();
+    gCasinoBlackjack.dealer[gCasinoBlackjack.dealerCount++] = DrawCard();
 
-    playerBJ = (BlackjackValue(sBlackjack.player, 2) == 21);
-    dealerBJ = (BlackjackValue(sBlackjack.dealer, 2) == 21);
+    playerBJ = (Casino_BlackjackValue(gCasinoBlackjack.player, 2) == 21);
+    dealerBJ = (Casino_BlackjackValue(gCasinoBlackjack.dealer, 2) == 21);
     if (playerBJ || dealerBJ)
     {
         u32 result = (playerBJ && dealerBJ) ? BJ_PUSH : (playerBJ ? BJ_BLACKJACK : BJ_LOSE);
@@ -291,9 +255,9 @@ void Blackjack_Act(void)
     switch (gSpecialVar_0x8005)
     {
     case BJ_ACTION_HIT:
-        if (sBlackjack.playerCount < ARRAY_COUNT(sBlackjack.player))
-            sBlackjack.player[sBlackjack.playerCount++] = DrawCard();
-        if (BlackjackValue(sBlackjack.player, sBlackjack.playerCount) >= 21)
+        if (gCasinoBlackjack.playerCount < ARRAY_COUNT(gCasinoBlackjack.player))
+            gCasinoBlackjack.player[gCasinoBlackjack.playerCount++] = DrawCard();
+        if (Casino_BlackjackValue(gCasinoBlackjack.player, gCasinoBlackjack.playerCount) >= 21)
         {
             gSpecialVar_Result = BlackjackFinish();
             return;
@@ -302,11 +266,11 @@ void Blackjack_Act(void)
         gSpecialVar_Result = BJ_CONTINUE;
         return;
     case BJ_ACTION_DOUBLE:
-        if (sBlackjack.playerCount == 2 && GetCoins() >= sBlackjack.bet)
+        if (gCasinoBlackjack.playerCount == 2 && GetCoins() >= gCasinoBlackjack.bet)
         {
-            RemoveCoins(sBlackjack.bet);
-            sBlackjack.bet *= 2;
-            sBlackjack.player[sBlackjack.playerCount++] = DrawCard();
+            RemoveCoins(gCasinoBlackjack.bet);
+            gCasinoBlackjack.bet *= 2;
+            gCasinoBlackjack.player[gCasinoBlackjack.playerCount++] = DrawCard();
         }
         // fallthrough: you stand after doubling
     case BJ_ACTION_STAND:
@@ -319,7 +283,7 @@ void Blackjack_Act(void)
 // VAR_RESULT = TRUE if you can double down now
 void Blackjack_CanDouble(void)
 {
-    gSpecialVar_Result = (sBlackjack.playerCount == 2 && GetCoins() >= sBlackjack.bet);
+    gSpecialVar_Result = (gCasinoBlackjack.playerCount == 2 && GetCoins() >= gCasinoBlackjack.bet);
 }
 
 // ---------------------------------------------------------------------------
@@ -425,10 +389,10 @@ static u32 SeatHandScore(u32 seat)
     u8 cards[7];
     u32 i, n = 0;
 
-    cards[n++] = sHoldem.hole[seat][0];
-    cards[n++] = sHoldem.hole[seat][1];
-    for (i = 0; i < sHoldem.boardCount; i++)
-        cards[n++] = sHoldem.board[i];
+    cards[n++] = gCasinoHoldem.hole[seat][0];
+    cards[n++] = gCasinoHoldem.hole[seat][1];
+    for (i = 0; i < gCasinoHoldem.boardCount; i++)
+        cards[n++] = gCasinoHoldem.board[i];
     return BestHandScore(cards, n);
 }
 
@@ -437,7 +401,7 @@ static u32 SeatHandScore(u32 seat)
 
 static u32 BetSize(void)
 {
-    return (sHoldem.street <= STREET_FLOP) ? HOLDEM_SMALL_BET : HOLDEM_BIG_BET;
+    return (gCasinoHoldem.street <= STREET_FLOP) ? HOLDEM_SMALL_BET : HOLDEM_BIG_BET;
 }
 
 static void Pay(u32 seat, u32 amount)
@@ -445,17 +409,17 @@ static void Pay(u32 seat, u32 amount)
     if (seat == 0)
         RemoveCoins(amount);
     else
-        sHoldem.stack[seat] -= amount;
-    sHoldem.pot += amount;
-    sHoldem.roundBet[seat] += amount;
+        gCasinoHoldem.stack[seat] -= amount;
+    gCasinoHoldem.pot += amount;
+    gCasinoHoldem.roundBet[seat] += amount;
 }
 
 static u32 SeatsInHand(void)
 {
     u32 i, count = 0;
-    for (i = 0; i < sHoldem.numSeats; i++)
+    for (i = 0; i < gCasinoHoldem.numSeats; i++)
     {
-        if (sHoldem.seated[i] && !sHoldem.folded[i])
+        if (gCasinoHoldem.seated[i] && !gCasinoHoldem.folded[i])
             count++;
     }
     return count;
@@ -464,11 +428,11 @@ static u32 SeatsInHand(void)
 static bool32 RoundComplete(void)
 {
     u32 i;
-    for (i = 0; i < sHoldem.numSeats; i++)
+    for (i = 0; i < gCasinoHoldem.numSeats; i++)
     {
-        if (!sHoldem.seated[i] || sHoldem.folded[i])
+        if (!gCasinoHoldem.seated[i] || gCasinoHoldem.folded[i])
             continue;
-        if (!sHoldem.acted[i] || sHoldem.roundBet[i] != sHoldem.currentBet)
+        if (!gCasinoHoldem.acted[i] || gCasinoHoldem.roundBet[i] != gCasinoHoldem.currentBet)
             return FALSE;
     }
     return TRUE;
@@ -477,14 +441,14 @@ static bool32 RoundComplete(void)
 static void AppendBoard(u8 *dest)
 {
     u32 i;
-    if (sHoldem.boardCount == 0)
+    if (gCasinoHoldem.boardCount == 0)
     {
         StringAppend(dest, COMPOUND_STRING("-"));
         return;
     }
-    for (i = 0; i < sHoldem.boardCount; i++)
+    for (i = 0; i < gCasinoHoldem.boardCount; i++)
     {
-        AppendCard(dest, sHoldem.board[i], TRUE);
+        AppendCard(dest, gCasinoHoldem.board[i], TRUE);
         StringAppend(dest, sText_Space);
     }
 }
@@ -492,27 +456,27 @@ static void AppendBoard(u8 *dest)
 static void LogSeatAction(u32 seat, const u8 *action)
 {
     StartLine();
-    StringAppend(gStringVar4, sSeatNames[seat]);
+    StringAppend(gStringVar4, gCasinoSeatNames[seat]);
     StringAppend(gStringVar4, action);
 }
 
 static void DoBetOrRaise(u32 seat)
 {
-    bool32 isRaise = (sHoldem.currentBet > 0);
+    bool32 isRaise = (gCasinoHoldem.currentBet > 0);
     u32 i;
 
-    sHoldem.currentBet += BetSize();
-    Pay(seat, sHoldem.currentBet - sHoldem.roundBet[seat]);
-    sHoldem.raises++;
-    for (i = 0; i < sHoldem.numSeats; i++)
-        sHoldem.acted[i] = FALSE;
-    sHoldem.acted[seat] = TRUE;
+    gCasinoHoldem.currentBet += BetSize();
+    Pay(seat, gCasinoHoldem.currentBet - gCasinoHoldem.roundBet[seat]);
+    gCasinoHoldem.raises++;
+    for (i = 0; i < gCasinoHoldem.numSeats; i++)
+        gCasinoHoldem.acted[i] = FALSE;
+    gCasinoHoldem.acted[seat] = TRUE;
     LogSeatAction(seat, isRaise ? COMPOUND_STRING(" raised.") : COMPOUND_STRING(" bet."));
 }
 
 static void DoCheckOrCall(u32 seat)
 {
-    u32 toCall = sHoldem.currentBet - sHoldem.roundBet[seat];
+    u32 toCall = gCasinoHoldem.currentBet - gCasinoHoldem.roundBet[seat];
     if (toCall > 0)
     {
         Pay(seat, toCall);
@@ -522,29 +486,29 @@ static void DoCheckOrCall(u32 seat)
     {
         LogSeatAction(seat, COMPOUND_STRING(" checked."));
     }
-    sHoldem.acted[seat] = TRUE;
+    gCasinoHoldem.acted[seat] = TRUE;
 }
 
 static void DoFold(u32 seat)
 {
-    sHoldem.folded[seat] = TRUE;
-    sHoldem.acted[seat] = TRUE;
+    gCasinoHoldem.folded[seat] = TRUE;
+    gCasinoHoldem.acted[seat] = TRUE;
     LogSeatAction(seat, COMPOUND_STRING(" folded."));
 }
 
 // How good an NPC thinks its hand is, 0 to 100
 static u32 NpcHandStrength(u32 seat)
 {
-    u32 r1 = CARD_RANK(sHoldem.hole[seat][0]);
-    u32 r2 = CARD_RANK(sHoldem.hole[seat][1]);
+    u32 r1 = CARD_RANK(gCasinoHoldem.hole[seat][0]);
+    u32 r2 = CARD_RANK(gCasinoHoldem.hole[seat][1]);
 
-    if (sHoldem.street == STREET_PREFLOP)
+    if (gCasinoHoldem.street == STREET_PREFLOP)
     {
         u32 strength;
         if (r1 == r2)
             return 55 + r1 * 3; // pairs: 55 (twos) to 91 (aces)
         strength = (r1 + r2) * 2 + (max(r1, r2) == RANK_ACE ? 10 : 0);
-        if (CARD_SUIT(sHoldem.hole[seat][0]) == CARD_SUIT(sHoldem.hole[seat][1]))
+        if (CARD_SUIT(gCasinoHoldem.hole[seat][0]) == CARD_SUIT(gCasinoHoldem.hole[seat][1]))
             strength += 6;
         if (r1 == r2 + 1 || r2 == r1 + 1)
             strength += 4;
@@ -564,8 +528,8 @@ static void NpcAct(u32 seat)
 {
     u32 strength = NpcHandStrength(seat);
     u32 roll = Random() % 100;
-    bool32 canRaise = (sHoldem.raises < HOLDEM_MAX_RAISES);
-    u32 toCall = sHoldem.currentBet - sHoldem.roundBet[seat];
+    bool32 canRaise = (gCasinoHoldem.raises < HOLDEM_MAX_RAISES);
+    u32 toCall = gCasinoHoldem.currentBet - gCasinoHoldem.roundBet[seat];
 
     if (toCall == 0)
     {
@@ -576,7 +540,7 @@ static void NpcAct(u32 seat)
     }
     else
     {
-        u32 callLine = (sHoldem.street == STREET_PREFLOP) ? 25 : 40;
+        u32 callLine = (gCasinoHoldem.street == STREET_PREFLOP) ? 25 : 40;
         if (canRaise && strength >= 78 && roll < 70)
             DoBetOrRaise(seat);
         else if (strength >= callLine || roll < 15)
@@ -592,89 +556,95 @@ static void AwardPot(void)
     u32 scores[MAX_SEATS] = {0};
     bool32 showdown = (SeatsInHand() > 1);
 
-    for (i = 0; i < sHoldem.numSeats; i++)
+    for (i = 0; i < gCasinoHoldem.numSeats; i++)
     {
-        if (!sHoldem.seated[i] || sHoldem.folded[i])
+        if (!gCasinoHoldem.seated[i] || gCasinoHoldem.folded[i])
             continue;
         scores[i] = showdown ? SeatHandScore(i) : 1;
         if (scores[i] > best)
             best = scores[i];
     }
-    for (i = 0; i < sHoldem.numSeats; i++)
+    for (i = 0; i < gCasinoHoldem.numSeats; i++)
     {
-        if (sHoldem.seated[i] && !sHoldem.folded[i] && scores[i] == best)
+        if (gCasinoHoldem.seated[i] && !gCasinoHoldem.folded[i] && scores[i] == best)
             winners++;
     }
 
     if (showdown)
     {
-        StartLine();
-        StringAppend(gStringVar4, COMPOUND_STRING("Board: "));
-        AppendBoard(gStringVar4);
-        for (i = 0; i < sHoldem.numSeats; i++)
+        if (!gCasinoTableMode)
         {
-            if (!sHoldem.seated[i] || sHoldem.folded[i])
+            StartLine();
+            StringAppend(gStringVar4, COMPOUND_STRING("Board: "));
+            AppendBoard(gStringVar4);
+        }
+        for (i = 0; i < gCasinoHoldem.numSeats; i++)
+        {
+            if (!gCasinoHoldem.seated[i] || gCasinoHoldem.folded[i])
                 continue;
             StartLine();
-            StringAppend(gStringVar4, sSeatNames[i]);
+            StringAppend(gStringVar4, gCasinoSeatNames[i]);
             StringAppend(gStringVar4, COMPOUND_STRING(": "));
-            AppendCard(gStringVar4, sHoldem.hole[i][0], TRUE);
-            StringAppend(gStringVar4, sText_Space);
-            AppendCard(gStringVar4, sHoldem.hole[i][1], TRUE);
-            StringAppend(gStringVar4, COMPOUND_STRING(", "));
+            if (!gCasinoTableMode)
+            {
+                AppendCard(gStringVar4, gCasinoHoldem.hole[i][0], TRUE);
+                StringAppend(gStringVar4, sText_Space);
+                AppendCard(gStringVar4, gCasinoHoldem.hole[i][1], TRUE);
+                StringAppend(gStringVar4, COMPOUND_STRING(", "));
+            }
             StringAppend(gStringVar4, sHandNames[scores[i] >> 20]);
         }
     }
 
-    share = sHoldem.pot / winners;
-    leftover = sHoldem.pot - share * winners;
-    for (i = 0; i < sHoldem.numSeats; i++)
+    share = gCasinoHoldem.pot / winners;
+    leftover = gCasinoHoldem.pot - share * winners;
+    for (i = 0; i < gCasinoHoldem.numSeats; i++)
     {
-        if (!sHoldem.seated[i] || sHoldem.folded[i] || scores[i] != best)
+        if (!gCasinoHoldem.seated[i] || gCasinoHoldem.folded[i] || scores[i] != best)
             continue;
         if (i == 0)
             AddCoins(share + leftover);
         else
-            sHoldem.stack[i] += share + leftover;
+            gCasinoHoldem.stack[i] += share + leftover;
         leftover = 0;
         StartLine();
-        StringAppend(gStringVar4, sSeatNames[i]);
+        StringAppend(gStringVar4, gCasinoSeatNames[i]);
         StringAppend(gStringVar4, (winners > 1) ? COMPOUND_STRING(" split the pot: ") : COMPOUND_STRING(" won the pot: "));
         AppendNumber(gStringVar4, share);
         StringAppend(gStringVar4, COMPOUND_STRING(" coins!"));
     }
-    sHoldem.pot = 0;
-    sHoldem.handOver = TRUE;
+    gCasinoHoldem.pot = 0;
+    gCasinoHoldem.handOver = TRUE;
 }
 
 static void NextStreet(void)
 {
     u32 i;
 
-    for (i = 0; i < sHoldem.numSeats; i++)
+    for (i = 0; i < gCasinoHoldem.numSeats; i++)
     {
-        sHoldem.roundBet[i] = 0;
-        sHoldem.acted[i] = FALSE;
+        gCasinoHoldem.roundBet[i] = 0;
+        gCasinoHoldem.acted[i] = FALSE;
     }
-    sHoldem.currentBet = 0;
-    sHoldem.raises = 0;
-    sHoldem.toAct = 0;
-    sHoldem.street++;
+    gCasinoHoldem.currentBet = 0;
+    gCasinoHoldem.raises = 0;
+    gCasinoHoldem.toAct = 0;
+    gCasinoHoldem.street++;
 
-    switch (sHoldem.street)
+    switch (gCasinoHoldem.street)
     {
     case STREET_FLOP:
-        sHoldem.board[sHoldem.boardCount++] = DrawCard();
-        sHoldem.board[sHoldem.boardCount++] = DrawCard();
-        sHoldem.board[sHoldem.boardCount++] = DrawCard();
+        gCasinoHoldem.board[gCasinoHoldem.boardCount++] = DrawCard();
+        gCasinoHoldem.board[gCasinoHoldem.boardCount++] = DrawCard();
+        gCasinoHoldem.board[gCasinoHoldem.boardCount++] = DrawCard();
         StartLine();
         StringAppend(gStringVar4, COMPOUND_STRING("The flop is dealt."));
         break;
     case STREET_TURN:
     case STREET_RIVER:
-        sHoldem.board[sHoldem.boardCount++] = DrawCard();
+        gCasinoHoldem.board[gCasinoHoldem.boardCount++] = DrawCard();
         StartLine();
-        StringAppend(gStringVar4, (sHoldem.street == STREET_TURN) ? COMPOUND_STRING("The turn is dealt.") : COMPOUND_STRING("The river is dealt."));
+        StringAppend(gStringVar4, (gCasinoHoldem.street == STREET_TURN) ? COMPOUND_STRING("The turn is dealt.") : COMPOUND_STRING("The river is dealt."));
         break;
     default:
         AwardPot();
@@ -684,18 +654,21 @@ static void NextStreet(void)
 
 static void BufferPlayerTurn(void)
 {
-    u32 toCall = sHoldem.currentBet - sHoldem.roundBet[0];
+    u32 toCall = gCasinoHoldem.currentBet - gCasinoHoldem.roundBet[0];
+
+    if (gCasinoTableMode) // the table screen shows the cards and the pot itself
+        return;
 
     StartLine();
     StringAppend(gStringVar4, COMPOUND_STRING("Board: "));
     AppendBoard(gStringVar4);
     StartLine();
     StringAppend(gStringVar4, COMPOUND_STRING("You: "));
-    AppendCard(gStringVar4, sHoldem.hole[0][0], TRUE);
+    AppendCard(gStringVar4, gCasinoHoldem.hole[0][0], TRUE);
     StringAppend(gStringVar4, sText_Space);
-    AppendCard(gStringVar4, sHoldem.hole[0][1], TRUE);
+    AppendCard(gStringVar4, gCasinoHoldem.hole[0][1], TRUE);
     StringAppend(gStringVar4, COMPOUND_STRING("  Pot "));
-    AppendNumber(gStringVar4, sHoldem.pot);
+    AppendNumber(gStringVar4, gCasinoHoldem.pot);
     if (toCall > 0)
     {
         StringAppend(gStringVar4, COMPOUND_STRING("  Call "));
@@ -708,11 +681,11 @@ void Holdem_StartSession(void)
 {
     u32 i;
 
-    sHoldem.numSeats = 1 + ((gSpecialVar_0x8004 >= 2) ? 2 : 1);
+    gCasinoHoldem.numSeats = 1 + ((gSpecialVar_0x8004 >= 2) ? 2 : 1);
     for (i = 0; i < MAX_SEATS; i++)
     {
-        sHoldem.seated[i] = (i < sHoldem.numSeats);
-        sHoldem.stack[i] = HOLDEM_NPC_STACK;
+        gCasinoHoldem.seated[i] = (i < gCasinoHoldem.numSeats);
+        gCasinoHoldem.stack[i] = HOLDEM_NPC_STACK;
     }
 }
 
@@ -728,14 +701,14 @@ void Holdem_StartHand(void)
         gSpecialVar_Result = FALSE;
         return;
     }
-    for (i = 1; i < sHoldem.numSeats; i++)
+    for (i = 1; i < gCasinoHoldem.numSeats; i++)
     {
-        if (sHoldem.seated[i] && sHoldem.stack[i] < HOLDEM_MIN_STACK)
+        if (gCasinoHoldem.seated[i] && gCasinoHoldem.stack[i] < HOLDEM_MIN_STACK)
         {
-            sHoldem.seated[i] = FALSE;
+            gCasinoHoldem.seated[i] = FALSE;
             LogSeatAction(i, COMPOUND_STRING(" is out of chips and left."));
         }
-        if (sHoldem.seated[i])
+        if (gCasinoHoldem.seated[i])
             players++;
     }
     if (players < 2)
@@ -745,24 +718,24 @@ void Holdem_StartHand(void)
     }
 
     ShuffleDeck();
-    sHoldem.pot = 0;
-    sHoldem.boardCount = 0;
-    sHoldem.street = STREET_PREFLOP;
-    sHoldem.currentBet = 0;
-    sHoldem.raises = 0;
-    sHoldem.toAct = 0;
-    sHoldem.handOver = FALSE;
-    for (i = 0; i < sHoldem.numSeats; i++)
+    gCasinoHoldem.pot = 0;
+    gCasinoHoldem.boardCount = 0;
+    gCasinoHoldem.street = STREET_PREFLOP;
+    gCasinoHoldem.currentBet = 0;
+    gCasinoHoldem.raises = 0;
+    gCasinoHoldem.toAct = 0;
+    gCasinoHoldem.handOver = FALSE;
+    for (i = 0; i < gCasinoHoldem.numSeats; i++)
     {
-        sHoldem.folded[i] = !sHoldem.seated[i];
-        sHoldem.acted[i] = FALSE;
-        sHoldem.roundBet[i] = 0;
-        if (sHoldem.seated[i])
+        gCasinoHoldem.folded[i] = !gCasinoHoldem.seated[i];
+        gCasinoHoldem.acted[i] = FALSE;
+        gCasinoHoldem.roundBet[i] = 0;
+        if (gCasinoHoldem.seated[i])
         {
-            sHoldem.hole[i][0] = DrawCard();
-            sHoldem.hole[i][1] = DrawCard();
+            gCasinoHoldem.hole[i][0] = DrawCard();
+            gCasinoHoldem.hole[i][1] = DrawCard();
             Pay(i, HOLDEM_ANTE);
-            sHoldem.roundBet[i] = 0; // the ante isn't part of the betting round
+            gCasinoHoldem.roundBet[i] = 0; // the ante isn't part of the betting round
         }
     }
     StartLine();
@@ -780,7 +753,7 @@ void Holdem_Step(void)
     {
         u32 seat;
 
-        if (sHoldem.handOver)
+        if (gCasinoHoldem.handOver)
         {
             gSpecialVar_Result = HOLDEM_HAND_OVER;
             return;
@@ -796,20 +769,20 @@ void Holdem_Step(void)
             continue;
         }
 
-        seat = sHoldem.toAct;
-        sHoldem.toAct = (sHoldem.toAct + 1) % sHoldem.numSeats;
-        if (!sHoldem.seated[seat] || sHoldem.folded[seat])
+        seat = gCasinoHoldem.toAct;
+        gCasinoHoldem.toAct = (gCasinoHoldem.toAct + 1) % gCasinoHoldem.numSeats;
+        if (!gCasinoHoldem.seated[seat] || gCasinoHoldem.folded[seat])
             continue;
-        if (sHoldem.acted[seat] && sHoldem.roundBet[seat] == sHoldem.currentBet)
+        if (gCasinoHoldem.acted[seat] && gCasinoHoldem.roundBet[seat] == gCasinoHoldem.currentBet)
             continue;
 
         if (seat == 0)
         {
-            sHoldem.toAct = 0; // wait here for your choice
+            gCasinoHoldem.toAct = 0; // wait here for your choice
             BufferPlayerTurn();
-            if (sHoldem.currentBet == sHoldem.roundBet[0])
+            if (gCasinoHoldem.currentBet == gCasinoHoldem.roundBet[0])
                 gSpecialVar_Result = HOLDEM_NEED_CHECK_OR_BET;
-            else if (sHoldem.raises < HOLDEM_MAX_RAISES)
+            else if (gCasinoHoldem.raises < HOLDEM_MAX_RAISES)
                 gSpecialVar_Result = HOLDEM_NEED_CALL_OR_RAISE;
             else
                 gSpecialVar_Result = HOLDEM_NEED_CALL_ONLY;
@@ -826,7 +799,7 @@ void Holdem_PlayerAction(void)
     switch (gSpecialVar_0x8005)
     {
     case HOLDEM_ACTION_BET_RAISE:
-        if (sHoldem.raises < HOLDEM_MAX_RAISES)
+        if (gCasinoHoldem.raises < HOLDEM_MAX_RAISES)
         {
             DoBetOrRaise(0);
             break;
@@ -840,5 +813,5 @@ void Holdem_PlayerAction(void)
         DoFold(0);
         break;
     }
-    sHoldem.toAct = 1;
+    gCasinoHoldem.toAct = 1;
 }
