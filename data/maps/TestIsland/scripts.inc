@@ -550,7 +550,7 @@ TestIsland_Text_TestLook:
 @ (the same as a new game).
 TestIsland_EventScript_TestOpening::
 	setvar VAR_OPENING_STATE, 0
-	warp MAP_HELIX_OPENING_CRATER, 12, 12
+	warp MAP_HELIX_OPENING_CRATER, 15, 14
 	waitstate
 	release
 	end
