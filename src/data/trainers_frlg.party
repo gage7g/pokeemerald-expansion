@@ -13805,6 +13805,64 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fire Blast
 - Stone Edge
 
+=== TRAINER_TEST_SYNTHETIC ===
+Name: SS TEST
+Class: Team Rocket Frlg
+Pic: Rocket Grunt M Frlg
+Gender: Male
+Music: Dangerous
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+/* Test team of Helix synthetic shinies (custom wrong-color palettes). 'Shiny: Synthetic' marks them. */
+Mewtwo @ Mewtwonite Y
+Level: 50
+Shiny: Synthetic
+- Psystrike
+- Aura Sphere
+- Ice Beam
+- Recover
+
+Nidoking
+Level: 50
+Shiny: Synthetic
+- Earth Power
+- Sludge Wave
+- Ice Beam
+- Flamethrower
+
+Rotom-Wash
+Level: 50
+Shiny: Synthetic
+- Hydro Pump
+- Volt Switch
+- Will-O-Wisp
+- Protect
+
+Aegislash
+Level: 50
+Shiny: Synthetic
+- King's Shield
+- Shadow Ball
+- Flash Cannon
+- Shadow Sneak
+
+Mawile @ Mawilite
+Level: 50
+Shiny: Synthetic
+- Play Rough
+- Iron Head
+- Sucker Punch
+- Swords Dance
+
+Sandaconda
+Level: 50
+Shiny: Synthetic
+- Coil
+- Glare
+- High Horsepower
+- Stone Edge
+
 /*
 Shining Helix gym leaders (first drafts).
 Each battle starts with the gym's gimmick through "Starting Status".

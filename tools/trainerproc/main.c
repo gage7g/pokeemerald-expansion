@@ -82,6 +82,7 @@ struct Pokemon
     int nature_line;
 
     bool shiny;
+    bool synthetic; // Shining Helix: 'Shiny: Synthetic'
     int shiny_line;
 
     int dynamax_level;
@@ -1485,7 +1486,12 @@ static bool parse_trainer(struct Parser *p, const struct Parsed *parsed, struct 
                 if (pokemon->shiny_line)
                     any_error = !set_show_parse_error(p, key.location, "duplicate 'Shiny'");
                 pokemon->shiny_line = value.location.line;
-                if (!token_bool(p, &value, &pokemon->shiny))
+                if (is_literal_token(&value, "Synthetic"))
+                {
+                    pokemon->shiny = true;
+                    pokemon->synthetic = true;
+                }
+                else if (!token_bool(p, &value, &pokemon->shiny))
                     any_error = !show_parse_error(p);
             }
             else if (is_literal_token(&key, "Dynamax Level"))
@@ -2102,6 +2108,8 @@ static void fprint_trainers(const char *output_path, FILE *f, struct Parsed *par
                 fprintf(f, "            .isShiny = ");
                 fprint_bool(f, pokemon->shiny);
                 fprintf(f, ",\n");
+                if (pokemon->synthetic)
+                    fprintf(f, "            .isSynthetic = TRUE,\n");
             }
 
             if (pokemon->dynamax_level_line)

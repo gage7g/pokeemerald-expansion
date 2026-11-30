@@ -38,6 +38,7 @@
 #include "pokedex.h"
 #include "pokeblock.h"
 #include "pokemon.h"
+#include "synthetic_shiny.h"
 #include "pokemon_animation.h"
 #include "pokemon_icon.h"
 #include "pokemon_summary_screen.h"
@@ -2209,6 +2210,9 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
         case MON_DATA_POKEBALL:
             retVal = GetSubstruct0(boxMon)->pokeball;
             break;
+        case MON_DATA_IS_SYNTHETIC:
+            retVal = GetSubstruct0(boxMon)->isSynthetic;
+            break;
         case MON_DATA_OT_GENDER:
             retVal = GetSubstruct3(boxMon)->otGender;
             break;
@@ -2723,6 +2727,9 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
             break;
         case MON_DATA_POKEBALL:
             SET8(GetSubstruct0(boxMon)->pokeball);
+            break;
+        case MON_DATA_IS_SYNTHETIC:
+            SET8(GetSubstruct0(boxMon)->isSynthetic);
             break;
         case MON_DATA_OT_GENDER:
             SET8(GetSubstruct3(boxMon)->otGender);
@@ -5223,6 +5230,17 @@ const u16 *GetMonFrontSpritePal(struct Pokemon *mon)
     bool32 isShiny = GetMonData(mon, MON_DATA_IS_SHINY);
     u32 personality = GetMonData(mon, MON_DATA_PERSONALITY);
     bool32 isEgg = GetMonData(mon, MON_DATA_IS_EGG);
+    if (!isEgg && isShiny && GetMonData(mon, MON_DATA_IS_SYNTHETIC) && GetSyntheticShinyPalette(species) != NULL)
+        return GetSyntheticShinyPalette(species);
+    return GetMonSpritePalFromSpeciesAndPersonalityIsEgg(species, isShiny, personality, isEgg);
+}
+
+// Shining Helix: like GetMonSpritePalFromSpeciesAndPersonalityIsEgg, but uses the synthetic shiny
+// palette when the Pokemon is one of Helix's synthetic shinies.
+const u16 *GetMonSpritePalSynthetic(enum Species species, bool32 isShiny, u32 personality, bool32 isEgg, bool32 isSynthetic)
+{
+    if (!isEgg && isShiny && isSynthetic && GetSyntheticShinyPalette(species) != NULL)
+        return GetSyntheticShinyPalette(species);
     return GetMonSpritePalFromSpeciesAndPersonalityIsEgg(species, isShiny, personality, isEgg);
 }
 

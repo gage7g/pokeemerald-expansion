@@ -195,6 +195,8 @@ void GenerateMonFromTrainerMon(struct Pokemon *mon, const struct TrainerMon *tra
 
     data = trainerMon->isShiny;
     SetMonData(mon, MON_DATA_IS_SHINY, &data);
+    data = trainerMon->isSynthetic;
+    SetMonData(mon, MON_DATA_IS_SYNTHETIC, &data);
     if (trainerMon->shouldUseDynamax)
     {
         data = trainerMon->dynamaxLevel;

@@ -639,11 +639,14 @@
 #define TRAINER_LEADER_VENESSA                     631
 #define TRAINER_LEADER_TYLER                       632
 
+// Shining Helix test trainers
+#define TRAINER_TEST_SYNTHETIC                     633
+
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is
 //       only space for 17 additional trainers before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT_FRLG can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_FRLG                      633
+#define TRAINERS_COUNT_FRLG                      634
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

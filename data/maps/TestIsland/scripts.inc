@@ -197,10 +197,11 @@ TestIsland_EventScript_Tester::
 	special HealPlayerParty
 	message TestIsland_Text_TesterPick
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, TestIsland_Text_TestApex, TestIsland_Text_TestCancel
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, TestIsland_Text_TestApex, TestIsland_Text_TestSynthetic, TestIsland_Text_TestCancel
 	closemessage
 	switch VAR_RESULT
 	case 0, TestIsland_EventScript_TestApex
+	case 1, TestIsland_EventScript_TestSynthetic
 	release
 	end
 
@@ -247,3 +248,41 @@ TestIsland_Text_ApexGotMon:
 TestIsland_Text_ApexIntro:
 	.string "Apex Deoxys is 10 levels above your\n"
 	.string "level cap. Watch it change form!$"
+
+@ Synthetic shinies: get a synthetic shiny Mewtwo holding Mewtwonite X (navy, Mega X), then fight a
+@ trainer whose whole team is synthetic shinies (navy Mega Mewtwo Y and admin aces).
+TestIsland_EventScript_TestSynthetic::
+	checkitem ITEM_MEGA_RING
+	goto_if_eq VAR_RESULT, TRUE, TestIsland_EventScript_TestSyntheticGive
+	giveitem ITEM_MEGA_RING
+TestIsland_EventScript_TestSyntheticGive::
+	givemon SPECIES_MEWTWO, 60, item=ITEM_MEWTWONITE_X, move1=MOVE_BULK_UP, move2=MOVE_DRAIN_PUNCH, move3=MOVE_ZEN_HEADBUTT, move4=MOVE_ICE_PUNCH
+	goto_if_eq VAR_RESULT, 2, TestIsland_EventScript_NoRoom
+	goto_if_eq VAR_RESULT, 1, TestIsland_EventScript_TestSyntheticInPC
+	setvar VAR_0x8004, PARTY_SIZE
+	callnative Script_MakePartyMonSynthetic
+	msgbox TestIsland_Text_SyntheticGotMon, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_TEST_SYNTHETIC, TestIsland_Text_SyntheticDefeat
+	cleartrainerflag TRAINER_TEST_SYNTHETIC
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_EventScript_TestSyntheticInPC::
+	msgbox TestIsland_Text_SyntheticPartyFull, MSGBOX_DEFAULT
+	release
+	end
+
+TestIsland_Text_TestSynthetic:
+	.string "Synthetic shinies$"
+
+TestIsland_Text_SyntheticGotMon:
+	.string "You got a synthetic shiny Mewtwo\n"
+	.string "holding Mewtwonite X!$"
+
+TestIsland_Text_SyntheticDefeat:
+	.string "Synthetic shiny test done!$"
+
+TestIsland_Text_SyntheticPartyFull:
+	.string "Your party was full, so the Mewtwo\n"
+	.string "went to the PC as a normal Mewtwo.\p"
+	.string "Make room in your party and\n"
+	.string "try again.$"

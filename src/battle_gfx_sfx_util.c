@@ -661,8 +661,9 @@ void BattleLoadMonSpriteGfx(struct Pokemon *mon, enum BattlerId battler)
 
     if (gBattleSpritesDataPtr->battlerData[battler].transformSpecies == SPECIES_NONE)
         paletteData = GetMonFrontSpritePal(mon);
-    else
-        paletteData = GetMonSpritePalFromSpeciesAndPersonality(species, isShiny, personalityValue);
+    else // Shining Helix: synthetic shinies keep their colors through form changes (not Transform)
+        paletteData = GetMonSpritePalSynthetic(species, isShiny, personalityValue, FALSE,
+                                               !gBattleMons[battler].volatiles.transformed && GetMonData(mon, MON_DATA_IS_SYNTHETIC));
 
     LoadPalette(paletteData, paletteOffset, PLTT_SIZE_4BPP);
     LoadPalette(paletteData, BG_PLTT_ID(8) + BG_PLTT_ID(battler), PLTT_SIZE_4BPP);
@@ -949,7 +950,9 @@ void HandleSpeciesGfxDataChange(enum BattlerId battlerAtk, enum BattlerId battle
     dst = (void *)(OBJ_VRAM0 + gSprites[gBattlerSpriteIds[battlerAtk]].oam.tileNum * 32);
     DmaCopy32(3, src, dst, MON_PIC_SIZE);
     paletteOffset = OBJ_PLTT_ID(battlerAtk);
-    paletteData = GetMonSpritePalFromSpeciesAndPersonality(targetSpecies, isShiny, personalityValue);
+    // Shining Helix: synthetic shinies keep their colors when they Mega Evolve or change form
+    paletteData = GetMonSpritePalSynthetic(targetSpecies, isShiny, personalityValue, FALSE,
+                                           changeType != SPECIES_GFX_CHANGE_TRANSFORM && GetMonData(monAtk, MON_DATA_IS_SYNTHETIC));
     LoadPalette(paletteData, paletteOffset, PLTT_SIZE_4BPP);
 
     if (changeType == SPECIES_GFX_CHANGE_GHOST_UNVEIL)
