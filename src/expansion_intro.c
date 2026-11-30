@@ -278,7 +278,7 @@ void Task_HandleExpansionIntro(u8 taskId)
             DestroyTask(taskId);
             if (IS_FRLG)
             {
-                SetMainCallback2(CB2_SetUpIntroFrlg);
+                SetMainCallback2(CB2_SetUpIntroHelix); // Shining Helix: Lugia vs Deoxys (old: CB2_SetUpIntroFrlg)
             }
             else
             {
