@@ -14252,6 +14252,11 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gMonBackPic_DeoxysSpeed[] = INCGFX_U32("graphics/pokemon/deoxys/speed/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_DeoxysSpeed[] = INCGFX_U16("graphics/pokemon/deoxys/speed/shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
+    // Shining Helix: Apex Deoxys colors (obsidian body, Helix-gold arms and face, purple gem)
+    const u16 gMonPalette_DeoxysApexNormal[] = INCGFX_U16("graphics/pokemon/deoxys/apex.pal", ".gbapal");
+    const u16 gMonPalette_DeoxysApexAttack[] = INCGFX_U16("graphics/pokemon/deoxys/attack/apex.pal", ".gbapal");
+    const u16 gMonPalette_DeoxysApexDefense[] = INCGFX_U16("graphics/pokemon/deoxys/defense/apex.pal", ".gbapal");
+    const u16 gMonPalette_DeoxysApexSpeed[] = INCGFX_U16("graphics/pokemon/deoxys/speed/apex.pal", ".gbapal");
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_DeoxysNormal[] = INCGFX_U8("graphics/pokemon/deoxys/icon.png", ".4bpp");
 #else

@@ -1082,6 +1082,15 @@ static const u16 sDeoxysFormSpeciesIdTable[] = {
     SPECIES_DEOXYS_SPEED,
     FORM_SPECIES_END,
 };
+
+// Shining Helix: Apex Deoxys
+static const u16 sDeoxysApexFormSpeciesIdTable[] = {
+    SPECIES_DEOXYS_APEX,
+    SPECIES_DEOXYS_APEX_ATTACK,
+    SPECIES_DEOXYS_APEX_DEFENSE,
+    SPECIES_DEOXYS_APEX_SPEED,
+    FORM_SPECIES_END,
+};
 #endif //P_FAMILY_DEOXYS
 
 #if P_FAMILY_STARLY

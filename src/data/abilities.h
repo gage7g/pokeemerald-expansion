@@ -2556,4 +2556,19 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Aura Guard"),
         .description = COMPOUND_STRING("Unimplemented."),
     },
+
+    // Shining Helix: Apex Deoxys. Shifts form by the move it uses (attack move = Attack Forme,
+    // priority attack = Speed Forme, status move = Defense Forme) and boosts stats on each shift.
+    [ABILITY_APEX] =
+    {
+        .name = _("Apex"),
+        .description = COMPOUND_STRING("Shifts Forme and powers up."),
+        .aiRating = 10,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+        .failsOnImposter = TRUE,
+    },
 };

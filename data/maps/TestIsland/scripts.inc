@@ -188,3 +188,62 @@ TestIsland_Text_GymWin:
 TestIsland_Text_GymAgain:
 	.string "Your team is healed.\n"
 	.string "Talk to me to test another gym!$"
+
+@ Test: the scientist. Talk to him and pick a test from the list (new tests get added here).
+@ Walk 2 steps right from where you arrive, face up, and talk to him.
+TestIsland_EventScript_Tester::
+	lock
+	faceplayer
+	special HealPlayerParty
+	message TestIsland_Text_TesterPick
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, TestIsland_Text_TestApex, TestIsland_Text_TestCancel
+	closemessage
+	switch VAR_RESULT
+	case 0, TestIsland_EventScript_TestApex
+	release
+	end
+
+TestIsland_EventScript_TestDone::
+	special HealPlayerParty
+	msgbox TestIsland_Text_TesterDone, MSGBOX_DEFAULT
+	release
+	end
+
+@ Apex Deoxys: optionally get a level 60 Metagross to fight it with, then fight it.
+TestIsland_EventScript_TestApex::
+	msgbox TestIsland_Text_ApexWantMon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, TestIsland_EventScript_TestApexFight
+	givemon SPECIES_METAGROSS, 60, nature=NATURE_JOLLY, hpIv=31, atkIv=31, defIv=31, speedIv=31, spAtkIv=31, spDefIv=31, move1=MOVE_METEOR_MASH, move2=MOVE_EARTHQUAKE, move3=MOVE_BULLET_PUNCH, move4=MOVE_ICE_PUNCH
+	goto_if_eq VAR_RESULT, 2, TestIsland_EventScript_NoRoom
+	msgbox TestIsland_Text_ApexGotMon, MSGBOX_DEFAULT
+TestIsland_EventScript_TestApexFight::
+	msgbox TestIsland_Text_ApexIntro, MSGBOX_DEFAULT
+	closemessage
+	call EventScript_ApexDeoxysBattle
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_Text_TesterPick:
+	.string "Your team is healed.\n"
+	.string "What do you want to test?$"
+
+TestIsland_Text_TestApex:
+	.string "Apex Deoxys$"
+
+TestIsland_Text_TestCancel:
+	.string "Cancel$"
+
+TestIsland_Text_TesterDone:
+	.string "Test done! Your team is healed.\n"
+	.string "Talk to me to test again.$"
+
+TestIsland_Text_ApexWantMon:
+	.string "Want a level 60 Metagross to\n"
+	.string "fight it with?$"
+
+TestIsland_Text_ApexGotMon:
+	.string "You got a Metagross!$"
+
+TestIsland_Text_ApexIntro:
+	.string "Apex Deoxys is 10 levels above your\n"
+	.string "level cap. Watch it change form!$"

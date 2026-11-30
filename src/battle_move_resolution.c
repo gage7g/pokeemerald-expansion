@@ -62,6 +62,14 @@ static bool32 TryFormChangeBeforeMove(void)
 {
     enum Ability ability = GetBattlerAbility(gBattlerAttacker);
 
+    // Shining Helix: Apex Deoxys shifts form by the move it uses, then powers up
+    if (ability == ABILITY_APEX && TryBattleFormChange(gBattlerAttacker, FORM_CHANGE_BATTLE_APEX, ability))
+    {
+        gBattleScripting.battler = gBattlerAttacker;
+        BattleScriptCall(BattleScript_ApexFormChange);
+        return TRUE;
+    }
+
     if (TryBattleFormChange(gBattlerAttacker, FORM_CHANGE_BATTLE_BEFORE_MOVE, ability)
         || TryBattleFormChange(gBattlerAttacker, FORM_CHANGE_BATTLE_BEFORE_MOVE_CATEGORY, ability))
     {

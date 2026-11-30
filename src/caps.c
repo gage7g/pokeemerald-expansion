@@ -117,3 +117,18 @@ u32 GetCurrentEVCap(void)
 
     return MAX_TOTAL_EVS;
 }
+
+// Shining Helix: Apex Deoxys is 10 levels above the player's level cap.
+// VAR_0x8000 = Apex Deoxys's level, VAR_0x8001 = the level of the shiny Deoxys you get after (the cap).
+void Script_SetApexDeoxysLevels(void)
+{
+    u32 cap = GetCurrentLevelCap();
+    u32 apex = cap + 10;
+
+    if (cap > MAX_LEVEL)
+        cap = MAX_LEVEL;
+    if (apex > MAX_LEVEL)
+        apex = MAX_LEVEL;
+    gSpecialVar_0x8000 = apex;
+    gSpecialVar_0x8001 = cap;
+}

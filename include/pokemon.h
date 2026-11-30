@@ -761,6 +761,9 @@ extern const u8 gStatStageRatios[MAX_STAT_STAGE + 1][2];
 extern const u16 gUnionRoomFacilityClasses[];
 extern const struct SpriteTemplate gBattlerSpriteTemplates[];
 extern const u32 sExpCandyExperienceTable[];
+// Shining Helix: Apex Deoxys boss forms
+#define IS_APEX_DEOXYS(species) ((species) >= SPECIES_DEOXYS_APEX && (species) <= SPECIES_DEOXYS_APEX_SPEED)
+
 extern const struct AbilityInfo gAbilitiesInfo[];
 extern const struct NatureInfo gNaturesInfo[];
 extern const struct BehaviorOWE gOWESpeciesBehavior[OWE_SPECIES_BEHAVIOR_COUNT];

@@ -6151,6 +6151,21 @@ enum Species GetFormChangeTargetSpecies_Internal(struct FormChangeContext ctx)
                 && (formChanges[i].param2 == ABILITY_NONE || formChanges[i].param2 == ctx.ability))
                 targetSpecies = formChanges[i].targetSpecies;
             break;
+        case FORM_CHANGE_BATTLE_APEX:
+        {
+            // Shining Helix: Apex Deoxys picks its form by the move it is about to use.
+            u32 shift;
+            if (GetBattleMoveCategory(gCurrentMove) == DAMAGE_CATEGORY_STATUS)
+                shift = APEX_SHIFT_DEFENSE;
+            else if (GetMovePriority(gCurrentMove) > 0)
+                shift = APEX_SHIFT_SPEED;
+            else
+                shift = APEX_SHIFT_ATTACK;
+            if (formChanges[i].param1 == shift
+                && (formChanges[i].param2 == ABILITY_NONE || formChanges[i].param2 == ctx.ability))
+                targetSpecies = formChanges[i].targetSpecies;
+            break;
+        }
         case FORM_CHANGE_OVERWORLD_WEATHER:
         case FORM_CHANGE_TERMINATOR:
             break;

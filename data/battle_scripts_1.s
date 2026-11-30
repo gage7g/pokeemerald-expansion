@@ -3973,6 +3973,22 @@ BattleScript_BattlerFormChangeFromAfterAnimation::
 	jumpifability BS_SCRIPTING, ABILITY_DISGUISE, BattleScript_ApplyDisguiseFormChangeHPLoss
 	return
 
+@ Shining Helix: Apex Deoxys shifts form before its move, then absorbs energy and powers up.
+BattleScript_ApexFormChange::
+	pause 5
+	call BattleScript_AbilityPopUpScripting
+	flushtextbox
+	handleformchange BS_SCRIPTING, 0
+	playanimation BS_SCRIPTING, B_ANIM_FORM_CHANGE
+	waitanimation
+	handleformchange BS_SCRIPTING, 1
+	callnative BS_TryApexBoost
+	return
+
+BattleScript_ApexBoost::
+	trystatchanges BS_EFFECT_BATTLER, STAT_CHANGE_IGNORE_SELF
+	return
+
 BattleScript_ZenMode::
 	flushtextbox
 	call BattleScript_AbilityPopUpScripting

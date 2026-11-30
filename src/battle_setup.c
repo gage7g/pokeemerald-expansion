@@ -611,6 +611,10 @@ void BattleSetup_StartLegendaryBattle(void)
     case SPECIES_DEOXYS_ATTACK:
     case SPECIES_DEOXYS_DEFENSE:
     case SPECIES_DEOXYS_SPEED:
+    case SPECIES_DEOXYS_APEX:
+    case SPECIES_DEOXYS_APEX_ATTACK:
+    case SPECIES_DEOXYS_APEX_DEFENSE:
+    case SPECIES_DEOXYS_APEX_SPEED:
         CreateBattleStartTask(B_TRANSITION_BLUR, MUS_RG_VS_DEOXYS);
         break;
     case SPECIES_LUGIA:

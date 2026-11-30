@@ -5815,6 +5815,10 @@ void ScriptSetTotemBoost(struct ScriptContext *ctx)
 
 bool32 IsWildMonSmart(void)
 {
+    // Shining Helix: the Apex Deoxys boss always battles with full AI
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+     && IS_APEX_DEOXYS(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES)))
+        return TRUE;
     return (FlagGet(WE_SMART_WILD_AI_FLAG));
 }
 

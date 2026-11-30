@@ -159,6 +159,9 @@ enum FormChanges
     // param1: move category to check
     // param2: ability to check, optional
     FORM_CHANGE_BATTLE_BEFORE_MOVE_CATEGORY,
+    // Shining Helix: Apex Deoxys. Activates before using a move, by the kind of move.
+    // param1: APEX_SHIFT_ATTACK (damaging move), APEX_SHIFT_SPEED (damaging move with priority), APEX_SHIFT_DEFENSE (status move)
+    FORM_CHANGE_BATTLE_APEX,
     // Form change that activates when overworld weather changes.
     // param1: weather to check.
     FORM_CHANGE_OVERWORLD_WEATHER,
@@ -167,5 +170,10 @@ enum FormChanges
     // Form change for Minior, which appears unchanged when encountered in the wild
     FORM_CHANGE_BEGIN_WILD_ENCOUNTER,
 };
+
+// FORM_CHANGE_BATTLE_APEX param1 arguments
+#define APEX_SHIFT_ATTACK  0
+#define APEX_SHIFT_DEFENSE 1
+#define APEX_SHIFT_SPEED   2
 
 #endif // GUARD_CONSTANTS_FORM_CHANGE_TYPES_H

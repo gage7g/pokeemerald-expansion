@@ -1692,6 +1692,11 @@ enum __attribute__((packed)) Species
 
     SPECIES_CUSTOM_START = SPECIES_GLIMMORA_MEGA,
     // Add any custom species between here and SPECIES_CUSTOM_END
+    // Shining Helix: Apex Deoxys (boss forms, obsidian/gold apex.pal)
+    SPECIES_DEOXYS_APEX,
+    SPECIES_DEOXYS_APEX_ATTACK,
+    SPECIES_DEOXYS_APEX_DEFENSE,
+    SPECIES_DEOXYS_APEX_SPEED,
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

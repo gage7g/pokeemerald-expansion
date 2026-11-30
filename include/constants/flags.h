@@ -2449,4 +2449,12 @@
 #endif // TESTING
 
 
+// Shining Helix flags that only exist in the FireRed build
+#ifndef FLAG_NO_CATCHING
+#define FLAG_NO_CATCHING 0
+#endif
+#ifndef FLAG_NO_RUNNING
+#define FLAG_NO_RUNNING 0
+#endif
+
 #endif // GUARD_CONSTANTS_FLAGS_H

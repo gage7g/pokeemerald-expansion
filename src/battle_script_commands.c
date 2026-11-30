@@ -10815,6 +10815,44 @@ void BS_SwitchinAbilities(void)
         return;
 }
 
+// Shining Helix: after Apex Deoxys shifts form it gains +1 to the stats of that form
+void BS_TryApexBoost(void)
+{
+    NATIVE_ARGS();
+    enum BattlerId battler = gBattleScripting.battler;
+    enum Stat stats[2] = {0};
+    u32 count = 0, i;
+
+    gBattlescriptCurrInstr = cmd->nextInstr;
+
+    switch (gBattleMons[battler].species)
+    {
+    case SPECIES_DEOXYS_APEX_ATTACK:
+        stats[count++] = STAT_ATK;
+        stats[count++] = STAT_SPATK;
+        break;
+    case SPECIES_DEOXYS_APEX_DEFENSE:
+        stats[count++] = STAT_DEF;
+        stats[count++] = STAT_SPDEF;
+        break;
+    case SPECIES_DEOXYS_APEX_SPEED:
+        stats[count++] = STAT_SPEED;
+        break;
+    default:
+        return;
+    }
+
+    gEffectBattler = gBattlerAbility = battler;
+    for (i = 0; i < count; i++)
+    {
+        if (CompareStat(battler, stats[i], MAX_STAT_STAGE, CMP_LESS_THAN, ABILITY_NONE))
+            SetStatChange(battler, stats[i], 1);
+    }
+
+    if (gSpecialStatuses[battler].statStageAmount > 0)
+        BattleScriptCall(BattleScript_ApexBoost);
+}
+
 void BS_EffectsAfterFormChange(void)
 {
     NATIVE_ARGS();
