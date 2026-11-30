@@ -32,6 +32,7 @@
 #include "constants/field_poison.h"
 #include "constants/field_specials.h"
 #include "constants/quests.h"
+#include "constants/casino.h"
 #include "constants/field_tasks.h"
 #include "constants/field_weather.h"
 #include "constants/flags.h"
@@ -1745,3 +1746,4 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/apex_deoxys.inc"
 	.include "data/scripts/quest_book.inc"
 	.include "data/scripts/player_appearance.inc"
+	.include "data/scripts/casino.inc"

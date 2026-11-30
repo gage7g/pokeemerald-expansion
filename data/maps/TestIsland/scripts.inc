@@ -197,7 +197,7 @@ TestIsland_EventScript_Tester::
 	special HealPlayerParty
 	message TestIsland_Text_TesterPick
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, TestIsland_Text_TestApex, TestIsland_Text_TestSynthetic, TestIsland_Text_TestTeams, TestIsland_Text_TestQuestBook, TestIsland_Text_TestLook, TestIsland_Text_TestOpening, TestIsland_Text_TestCancel
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, TestIsland_Text_TestApex, TestIsland_Text_TestSynthetic, TestIsland_Text_TestTeams, TestIsland_Text_TestQuestBook, TestIsland_Text_TestLook, TestIsland_Text_TestOpening, TestIsland_Text_TestCasino, TestIsland_Text_TestCancel
 	closemessage
 	switch VAR_RESULT
 	case 0, TestIsland_EventScript_TestApex
@@ -206,6 +206,7 @@ TestIsland_EventScript_Tester::
 	case 3, TestIsland_EventScript_TestQuestBook
 	case 4, TestIsland_EventScript_TestLook
 	case 5, TestIsland_EventScript_TestOpening
+	case 6, TestIsland_EventScript_TestCasino
 	release
 	end
 
@@ -556,3 +557,67 @@ TestIsland_EventScript_TestOpening::
 
 TestIsland_Text_TestOpening:
 	.string "Opening cutscene$"
+
+@ Casino: gives the Coin Case and tops you up to 1000 coins, then pick a game.
+TestIsland_EventScript_TestCasino::
+	checkitem ITEM_COIN_CASE
+	goto_if_eq VAR_RESULT, TRUE, TestIsland_EventScript_TestCasinoCoins
+	giveitem ITEM_COIN_CASE
+	setflag FLAG_GOT_COIN_CASE
+TestIsland_EventScript_TestCasinoCoins::
+	checkcoins VAR_TEMP_1
+	goto_if_ge VAR_TEMP_1, 1000, TestIsland_EventScript_TestCasinoPick
+	addcoins 1000
+TestIsland_EventScript_TestCasinoPick::
+	message TestIsland_Text_CasinoPick
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, TestIsland_Text_CasinoSlots, TestIsland_Text_CasinoRoulette, TestIsland_Text_CasinoBlackjack, TestIsland_Text_CasinoHoldem, TestIsland_Text_TestCancel
+	closemessage
+	switch VAR_RESULT
+	case 0, TestIsland_EventScript_CasinoSlots
+	case 1, TestIsland_EventScript_CasinoRoulette
+	case 2, TestIsland_EventScript_CasinoBlackjack
+	case 3, TestIsland_EventScript_CasinoHoldem
+	release
+	end
+
+TestIsland_EventScript_CasinoSlots::
+	setvar VAR_TEMP_1, 0
+	playslotmachine VAR_TEMP_1
+	release
+	end
+
+TestIsland_EventScript_CasinoRoulette::
+	setvar VAR_0x8004, 0
+	special PlayRoulette
+	release
+	end
+
+TestIsland_EventScript_CasinoBlackjack::
+	call EventScript_Blackjack
+	release
+	end
+
+TestIsland_EventScript_CasinoHoldem::
+	call EventScript_Holdem
+	release
+	end
+
+TestIsland_Text_TestCasino:
+	.string "Casino games$"
+
+TestIsland_Text_CasinoPick:
+	.string "You have the Coin Case and at\n"
+	.string "least 1000 coins. Pick a game!$"
+
+TestIsland_Text_CasinoSlots:
+	.string "Slots$"
+
+TestIsland_Text_CasinoRoulette:
+	.string "Roulette$"
+
+TestIsland_Text_CasinoBlackjack:
+	.string "Blackjack$"
+
+TestIsland_Text_CasinoHoldem:
+	.string "Texas Hold'em$"
