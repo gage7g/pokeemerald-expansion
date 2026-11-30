@@ -414,6 +414,11 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_RUIN_MANIAC_FRLG] =     { _("RUIN MANIAC"), 12 },
     [TRAINER_CLASS_LADY_FRLG] =            { _("LADY"), 50 },
     [TRAINER_CLASS_PAINTER_FRLG] =         { _("PAINTER"), 4 },
+    // Shining Helix
+    [TRAINER_CLASS_HELIX_GRUNT] =          { _("HELIX GRUNT"), 8 },
+    [TRAINER_CLASS_HELIX_ADMIN] =          { _("HELIX ADMIN"), 15, BALL_ULTRA },
+    [TRAINER_CLASS_HELIX_BOSS] =           { _("HELIX BOSS"), 25, BALL_ULTRA },
+    [TRAINER_CLASS_EX_CHAMPION] =          { _("EX-CHAMPION"), 30, BALL_LUXURY },
 };
 
 static void (*const sTurnActionsFuncsTable[])(void) =

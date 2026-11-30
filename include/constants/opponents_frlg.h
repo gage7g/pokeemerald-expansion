@@ -642,11 +642,33 @@
 // Shining Helix test trainers
 #define TRAINER_TEST_SYNTHETIC                     633
 
+// Shining Helix Elite Four, champion, ex-champion, Helix Boss and admins
+#define TRAINER_ELITE_FOUR_HANK                    634
+#define TRAINER_ELITE_FOUR_KAITO                   635
+#define TRAINER_ELITE_FOUR_MIRA                    636
+#define TRAINER_ELITE_FOUR_LUCIEN                  637
+#define TRAINER_CHAMPION_KAIRI                     638
+#define TRAINER_EX_CHAMPION_OSCAR                  639
+#define TRAINER_HELIX_BOSS_OCTAVIAN                640
+#define TRAINER_HELIX_BOSS_OCTAVIAN_POSTGAME       641
+#define TRAINER_HELIX_ADMIN_GENE_1                 642
+#define TRAINER_HELIX_ADMIN_GENE_2                 643
+#define TRAINER_HELIX_ADMIN_GENE_3                 644
+#define TRAINER_HELIX_ADMIN_LOCUS_1                645
+#define TRAINER_HELIX_ADMIN_LOCUS_2                646
+#define TRAINER_HELIX_ADMIN_LOCUS_3                647
+#define TRAINER_HELIX_ADMIN_VECTOR_1               648
+#define TRAINER_HELIX_ADMIN_VECTOR_2               649
+#define TRAINER_HELIX_ADMIN_VECTOR_3               650
+#define TRAINER_HELIX_ADMIN_CODON_1                651
+#define TRAINER_HELIX_ADMIN_CODON_2                652
+#define TRAINER_HELIX_ADMIN_CODON_3                653
+
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is
 //       only space for 17 additional trainers before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT_FRLG can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_FRLG                      634
+#define TRAINERS_COUNT_FRLG                      654
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

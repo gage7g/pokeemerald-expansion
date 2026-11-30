@@ -14141,3 +14141,1469 @@ Ability: Protean
 - Dark Pulse
 - Ice Beam
 - Gunk Shot
+
+/*
+Shining Helix: Elite Four, champion, ex-champion, Helix Boss and admins (from the design doc).
+Perfect IVs, EV spreads and natures by role (hard mode). Battle pics are placeholders until each
+character's 64x64 battle picture is made. 'Shiny: Synthetic' = Helix synthetic shiny.
+*/
+
+/* Shining Helix Elite Four A: Hank Granger (Ground/Steel sandstorm). Placeholder battle pic. */
+=== TRAINER_ELITE_FOUR_HANK ===
+Name: HANK
+Class: Elite Four Frlg
+Pic: Hiker Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Hippowdon
+Level: 66
+Ability: Sand Stream
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Impish
+- Stealth Rock
+- Slack Off
+- Earthquake
+- Whirlwind
+
+Excadrill
+Level: 67
+Ability: Sand Rush
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Swords Dance
+- Earthquake
+- Iron Head
+- Rapid Spin
+
+Corviknight
+Level: 67
+Ability: Mirror Armor
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Impish
+- Bulk Up
+- Body Press
+- Brave Bird
+- Roost
+
+Gholdengo
+Level: 67
+Ability: Good as Gold
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Modest
+- Nasty Plot
+- Make It Rain
+- Shadow Ball
+- Recover
+
+Tinkaton
+Level: 68
+Ability: Mold Breaker
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Gigaton Hammer
+- Play Rough
+- Knock Off
+- Thunder Wave
+
+Steelix @ Steelixite
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Adamant
+- Earthquake
+- Iron Head
+- Stone Edge
+- Curse
+
+/* Shining Helix Elite Four B: Kaito Tatsumaki (Flying). Placeholder battle pic. */
+=== TRAINER_ELITE_FOUR_KAITO ===
+Name: KAITO
+Class: Elite Four Frlg
+Pic: Black Belt Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Skarmory
+Level: 66
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Impish
+- Spikes
+- Roost
+- Brave Bird
+- Whirlwind
+
+Talonflame
+Level: 67
+Ability: Gale Wings
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Brave Bird
+- Flare Blitz
+- Swords Dance
+- U-turn
+
+Gliscor
+Level: 67
+Ability: Poison Heal
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Swords Dance
+- Earthquake
+- Knock Off
+- Roost
+
+Togekiss
+Level: 67
+Ability: Serene Grace
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Air Slash
+- Dazzling Gleam
+- Nasty Plot
+- Roost
+
+Flamigo
+Level: 68
+Ability: Scrappy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Close Combat
+- Brave Bird
+- Throat Chop
+- U-turn
+
+Hawlucha @ Hawluchanite
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Swords Dance
+- High Jump Kick
+- Brave Bird
+- Stone Edge
+
+/* Shining Helix Elite Four C: Mira Hemlock (Poison). Placeholder battle pic. */
+=== TRAINER_ELITE_FOUR_MIRA ===
+Name: MIRA
+Class: Elite Four Frlg
+Pic: Psychic F Frlg
+Gender: Female
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Clodsire
+Level: 66
+Ability: Unaware
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Nature: Careful
+- Toxic Spikes
+- Earthquake
+- Recover
+- Haze
+
+Weezing-Galar
+Level: 67
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+- Strange Steam
+- Will-O-Wisp
+- Pain Split
+- Defog
+
+Salazzle
+Level: 67
+Ability: Corrosion
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Nasty Plot
+- Toxic
+- Sludge Wave
+- Flamethrower
+
+Toxapex
+Level: 67
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+- Baneful Bunker
+- Toxic
+- Recover
+- Scald
+
+Overqwil
+Level: 68
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Swords Dance
+- Crunch
+- Gunk Shot
+- Aqua Jet
+
+Glimmora @ Glimmoranite
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Modest
+- Power Gem
+- Sludge Wave
+- Earth Power
+- Mortal Spin
+
+/* Shining Helix Elite Four D: Lucien Hollow (Ghost). Placeholder battle pic. */
+=== TRAINER_ELITE_FOUR_LUCIEN ===
+Name: LUCIEN
+Class: Elite Four Frlg
+Pic: Psychic M Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Spiritomb
+Level: 66
+Ability: Infiltrator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Nature: Careful
+- Will-O-Wisp
+- Pain Split
+- Foul Play
+- Sucker Punch
+
+Dusknoir
+Level: 67
+Ability: Frisk
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Adamant
+- Poltergeist
+- Shadow Sneak
+- Ice Punch
+- Pain Split
+
+Polteageist
+Level: 67
+Ability: Cursed Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Modest
+- Shell Smash
+- Shadow Ball
+- Giga Drain
+- Stored Power
+
+Mimikyu
+Level: 67
+Ability: Disguise
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Swords Dance
+- Play Rough
+- Shadow Claw
+- Shadow Sneak
+
+Houndstone
+Level: 68
+Ability: Fluffy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Adamant
+- Last Respects
+- Play Rough
+- Body Press
+- Shadow Sneak
+
+Absol @ Absolite Z
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Swords Dance
+- Night Slash
+- Shadow Claw
+- Sucker Punch
+
+/* Shining Helix Champion: Kairi Marlowe (flashy mixed team). Placeholder battle pic. */
+=== TRAINER_CHAMPION_KAIRI ===
+Name: KAIRI
+Class: Champion Frlg
+Pic: Lady Frlg
+Gender: Female
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Ninetales-Alola
+Level: 72
+Ability: Snow Warning
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Aurora Veil
+- Moonblast
+- Freeze-Dry
+- Encore
+
+Milotic
+Level: 73
+Ability: Competitive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+- Scald
+- Ice Beam
+- Recover
+- Flip Turn
+
+Lilligant-Hisui
+Level: 73
+Ability: Hustle
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Victory Dance
+- Close Combat
+- Leaf Blade
+- Ice Spinner
+
+Volcarona
+Level: 73
+Ability: Flame Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Quiver Dance
+- Fiery Dance
+- Bug Buzz
+- Giga Drain
+
+Scizor
+Level: 74
+Ability: Technician
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Adamant
+- Swords Dance
+- Bullet Punch
+- U-turn
+- Knock Off
+
+Diancie @ Diancite
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 128 Atk / 128 SpA / 252 Spe
+Nature: Hasty
+- Moonblast
+- Diamond Storm
+- Earth Power
+- Calm Mind
+
+/* Shining Helix ex-champion: Oscar Keef, optional post-game battle at his Cloud Ridge cabin. Placeholder battle pic. */
+=== TRAINER_EX_CHAMPION_OSCAR ===
+Name: OSCAR
+Class: Ex Champion
+Pic: Gentleman Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Aerodactyl
+Level: 78
+Ability: Unnerve
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Stealth Rock
+- Taunt
+- Stone Edge
+- Dual Wingbeat
+
+Snorlax
+Level: 79
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Nature: Careful
+- Curse
+- Body Slam
+- Rest
+- Sleep Talk
+
+Lapras
+Level: 79
+Ability: Water Absorb
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Modest
+- Freeze-Dry
+- Hydro Pump
+- Thunderbolt
+- Ice Beam
+
+Arcanine
+Level: 79
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
+- Morning Sun
+
+Ursaluna @ Flame Orb
+Level: 80
+Ability: Guts
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Adamant
+- Swords Dance
+- Headlong Rush
+- Facade
+- Fire Punch
+
+Slowbro @ Slowbronite
+Level: 82
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+- Calm Mind
+- Scald
+- Psyshock
+- Slack Off
+
+/* Shining Helix: Boss Octavian Vireo in the Magmaw raid (solo). All synthetic shinies; navy Mega Mewtwo Y ace. Placeholder battle pic. */
+=== TRAINER_HELIX_BOSS_OCTAVIAN ===
+Name: OCTAVIAN
+Class: Helix Boss
+Pic: Cooltrainer M Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Metagross
+Level: 64
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Adamant
+Shiny: Synthetic
+- Stealth Rock
+- Meteor Mash
+- Earthquake
+- Bullet Punch
+
+Minior
+Level: 65
+Ability: Shields Down
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 128 Atk / 128 SpA / 252 Spe
+Nature: Naive
+Shiny: Synthetic
+- Shell Smash
+- Acrobatics
+- Power Gem
+- Earthquake
+
+Starmie
+Level: 65
+Ability: Analytic
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+Shiny: Synthetic
+- Hydro Pump
+- Psyshock
+- Ice Beam
+- Recover
+
+Porygon-Z
+Level: 65
+Ability: Adaptability
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+Shiny: Synthetic
+- Nasty Plot
+- Tri Attack
+- Shadow Ball
+- Thunderbolt
+
+Silvally-Fairy @ Fairy Memory
+Level: 66
+Ability: RKS System
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+Shiny: Synthetic
+- Swords Dance
+- Multi-Attack
+- Iron Head
+- Parting Shot
+
+Mewtwo @ Mewtwonite Y
+Level: 67
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+Shiny: Synthetic
+- Psystrike
+- Aura Sphere
+- Ice Beam
+- Recover
+
+/* Shining Helix: Octavian post-game rematch at the old Victory Road (doubles, solo). Second navy clone, Mega Mewtwo X, replaces Starmie. Only one of the two Mewtwo can Mega Evolve in a battle. */
+=== TRAINER_HELIX_BOSS_OCTAVIAN_POSTGAME ===
+Name: OCTAVIAN
+Class: Helix Boss
+Pic: Cooltrainer M Frlg
+Gender: Male
+Music: Serious
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Metagross
+Level: 76
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Adamant
+Shiny: Synthetic
+- Stealth Rock
+- Meteor Mash
+- Earthquake
+- Bullet Punch
+
+Minior
+Level: 77
+Ability: Shields Down
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 128 Atk / 128 SpA / 252 Spe
+Nature: Naive
+Shiny: Synthetic
+- Shell Smash
+- Acrobatics
+- Power Gem
+- Earthquake
+
+Porygon-Z
+Level: 77
+Ability: Adaptability
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+Shiny: Synthetic
+- Nasty Plot
+- Tri Attack
+- Shadow Ball
+- Thunderbolt
+
+Silvally-Fairy @ Fairy Memory
+Level: 77
+Ability: RKS System
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+Shiny: Synthetic
+- Swords Dance
+- Multi-Attack
+- Iron Head
+- Parting Shot
+
+Mewtwo @ Mewtwonite Y
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+Shiny: Synthetic
+- Psystrike
+- Aura Sphere
+- Ice Beam
+- Recover
+
+Mewtwo @ Mewtwonite X
+Level: 78
+Ability: Steadfast
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+Shiny: Synthetic
+- Bulk Up
+- Drain Punch
+- Zen Headbutt
+- Ice Punch
+
+/* Shining Helix: Admin Gene, fight 1 at the Hollowed Canyon base. Placeholder battle pic. */
+=== TRAINER_HELIX_ADMIN_GENE_1 ===
+Name: GENE
+Class: Helix Admin
+Pic: Rocket Grunt F Frlg
+Gender: Female
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Whirlipede
+Level: 26
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Impish
+- Poison Tail
+- Bug Bite
+- Protect
+- Toxic
+
+Croagunk
+Level: 27
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Fake Out
+- Poison Jab
+- Brick Break
+- Sucker Punch
+
+Golbat
+Level: 27
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+Shiny: Synthetic
+- Wing Attack
+- Poison Fang
+- Bite
+- Confuse Ray
+
+Nidorino
+Level: 28
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+Shiny: Synthetic
+- Poison Jab
+- Double Kick
+- Horn Attack
+- Toxic Spikes
+
+/* Shining Helix: Gene in the Magmaw raid (double battle beside a partner). */
+=== TRAINER_HELIX_ADMIN_GENE_2 ===
+Name: GENE
+Class: Helix Admin
+Pic: Rocket Grunt F Frlg
+Gender: Female
+Music: Serious
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Crobat
+Level: 63
+Ability: Infiltrator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+Shiny: Synthetic
+- Tailwind
+- Brave Bird
+- Super Fang
+- Taunt
+
+Amoonguss
+Level: 63
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+- Spore
+- Rage Powder
+- Pollen Puff
+- Clear Smog
+
+Toxicroak
+Level: 64
+Ability: Dry Skin
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Fake Out
+- Gunk Shot
+- Drain Punch
+- Sucker Punch
+
+Drapion
+Level: 64
+Ability: Sniper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Knock Off
+- Poison Jab
+- Earthquake
+- Taunt
+
+Scolipede
+Level: 64
+Ability: Speed Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Swords Dance
+- Megahorn
+- Poison Jab
+- Protect
+
+Nidoking @ Life Orb
+Level: 65
+Ability: Sheer Force
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+Shiny: Synthetic
+- Earth Power
+- Sludge Wave
+- Ice Beam
+- Flamethrower
+
+/* Shining Helix: Gene post-game rematch (doubles, solo). Mega Beedrill replaces Drapion as the ace. */
+=== TRAINER_HELIX_ADMIN_GENE_3 ===
+Name: GENE
+Class: Helix Admin
+Pic: Rocket Grunt F Frlg
+Gender: Female
+Music: Serious
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Crobat
+Level: 76
+Ability: Infiltrator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+Shiny: Synthetic
+- Tailwind
+- Brave Bird
+- Super Fang
+- Taunt
+
+Amoonguss
+Level: 76
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+- Spore
+- Rage Powder
+- Pollen Puff
+- Clear Smog
+
+Toxicroak
+Level: 77
+Ability: Dry Skin
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Fake Out
+- Gunk Shot
+- Drain Punch
+- Sucker Punch
+
+Scolipede
+Level: 77
+Ability: Speed Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Swords Dance
+- Megahorn
+- Poison Jab
+- Protect
+
+Nidoking @ Life Orb
+Level: 77
+Ability: Sheer Force
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+Shiny: Synthetic
+- Earth Power
+- Sludge Wave
+- Ice Beam
+- Flamethrower
+
+Beedrill @ Beedrillite
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+Shiny: Synthetic
+- U-turn
+- Poison Jab
+- Drill Run
+- Protect
+
+/* Shining Helix: Admin Locus, fight 1 at the Friskhold base. Placeholder battle pic. */
+=== TRAINER_HELIX_ADMIN_LOCUS_1 ===
+Name: LOCUS
+Class: Helix Admin
+Pic: Rocket Grunt M Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Dugtrio
+Level: 32
+Ability: Arena Trap
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Earthquake
+- Sucker Punch
+- Rock Slide
+- Dig
+
+Donphan
+Level: 33
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Adamant
+- Rapid Spin
+- Earthquake
+- Ice Shard
+- Knock Off
+
+Claydol
+Level: 33
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+Shiny: Synthetic
+- Confusion
+- Earth Power
+- Reflect
+- Rapid Spin
+
+Sandaconda
+Level: 34
+Ability: Shed Skin
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Impish
+Shiny: Synthetic
+- Coil
+- Glare
+- High Horsepower
+- Rock Slide
+
+/* Shining Helix: Locus in the Magmaw raid (double battle beside a partner). */
+=== TRAINER_HELIX_ADMIN_LOCUS_2 ===
+Name: LOCUS
+Class: Helix Admin
+Pic: Rocket Grunt M Frlg
+Gender: Male
+Music: Serious
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Claydol
+Level: 63
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Nature: Sassy
+- Trick Room
+- Earth Power
+- Psychic
+- Light Screen
+
+Gastrodon
+Level: 63
+Ability: Storm Drain
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Nature: Calm
+- Earth Power
+- Scald
+- Recover
+- Yawn
+
+Flygon
+Level: 64
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+Shiny: Synthetic
+- Earthquake
+- Dragon Claw
+- U-turn
+- Tailwind
+
+Donphan
+Level: 64
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Adamant
+- Stealth Rock
+- High Horsepower
+- Ice Shard
+- Knock Off
+
+Mudsdale
+Level: 64
+Ability: Stamina
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Brave
+- High Horsepower
+- Heavy Slam
+- Rock Slide
+- Close Combat
+
+Sandaconda
+Level: 65
+Ability: Shed Skin
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Impish
+Shiny: Synthetic
+- Coil
+- Glare
+- High Horsepower
+- Stone Edge
+
+/* Shining Helix: Locus post-game rematch (doubles, solo). Mega Golurk (Unseen Fist) replaces Mudsdale as the ace. */
+=== TRAINER_HELIX_ADMIN_LOCUS_3 ===
+Name: LOCUS
+Class: Helix Admin
+Pic: Rocket Grunt M Frlg
+Gender: Male
+Music: Serious
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Claydol
+Level: 76
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Nature: Sassy
+- Trick Room
+- Earth Power
+- Psychic
+- Light Screen
+
+Gastrodon
+Level: 76
+Ability: Storm Drain
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Nature: Calm
+- Earth Power
+- Scald
+- Recover
+- Yawn
+
+Flygon
+Level: 77
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+Shiny: Synthetic
+- Earthquake
+- Dragon Claw
+- U-turn
+- Tailwind
+
+Donphan
+Level: 77
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Adamant
+- Stealth Rock
+- High Horsepower
+- Ice Shard
+- Knock Off
+
+Sandaconda
+Level: 77
+Ability: Shed Skin
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Impish
+Shiny: Synthetic
+- Coil
+- Glare
+- High Horsepower
+- Stone Edge
+
+Golurk @ Golurkite
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Adamant
+Shiny: Synthetic
+- Drain Punch
+- Earthquake
+- Poltergeist
+- Ice Punch
+
+/* Shining Helix: Admin Vector, fight 1 at the Dune Scar base. Placeholder battle pic. */
+=== TRAINER_HELIX_ADMIN_VECTOR_1 ===
+Name: VECTOR
+Class: Helix Admin
+Pic: Engineer Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Magneton
+Level: 36
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Modest
+- Thunderbolt
+- Flash Cannon
+- Thunder Wave
+- Magnet Bomb
+
+Klang
+Level: 37
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Gear Grind
+- Shift Gear
+- Charge Beam
+- Metal Sound
+
+Charjabug
+Level: 37
+Ability: Battery
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Quiet
+Shiny: Synthetic
+- Bug Bite
+- Discharge
+- String Shot
+- Crunch
+
+Rotom
+Level: 38
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+Shiny: Synthetic
+- Thunderbolt
+- Shadow Ball
+- Will-O-Wisp
+- Hex
+
+/* Shining Helix: Vector in the Magmaw raid (double battle beside a partner). */
+=== TRAINER_HELIX_ADMIN_VECTOR_2 ===
+Name: VECTOR
+Class: Helix Admin
+Pic: Engineer Frlg
+Gender: Male
+Music: Serious
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Rotom-Wash
+Level: 63
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+Shiny: Synthetic
+- Hydro Pump
+- Volt Switch
+- Will-O-Wisp
+- Protect
+
+Vikavolt
+Level: 63
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Modest
+- Thunderbolt
+- Bug Buzz
+- Energy Ball
+- Sticky Web
+
+Klinklang
+Level: 64
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Shift Gear
+- Gear Grind
+- Wild Charge
+
+Galvantula
+Level: 64
+Ability: Compound Eyes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Electroweb
+- Thunder
+- Bug Buzz
+- Sticky Web
+
+Electivire
+Level: 64
+Ability: Motor Drive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Wild Charge
+- Ice Punch
+- Cross Chop
+- Earthquake
+
+Magnezone
+Level: 65
+Ability: Analytic
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Modest
+Shiny: Synthetic
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Body Press
+
+/* Shining Helix: Vector post-game rematch (doubles, solo). Mega Ampharos (Mold Breaker) replaces Electivire as the ace. */
+=== TRAINER_HELIX_ADMIN_VECTOR_3 ===
+Name: VECTOR
+Class: Helix Admin
+Pic: Engineer Frlg
+Gender: Male
+Music: Serious
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Rotom-Wash
+Level: 76
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+Shiny: Synthetic
+- Hydro Pump
+- Volt Switch
+- Will-O-Wisp
+- Protect
+
+Vikavolt
+Level: 76
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Modest
+- Thunderbolt
+- Bug Buzz
+- Energy Ball
+- Sticky Web
+
+Klinklang
+Level: 77
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Shift Gear
+- Gear Grind
+- Wild Charge
+
+Galvantula
+Level: 77
+Ability: Compound Eyes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Electroweb
+- Thunder
+- Bug Buzz
+- Sticky Web
+
+Magnezone
+Level: 77
+Ability: Analytic
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Modest
+Shiny: Synthetic
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Body Press
+
+Ampharos @ Ampharosite
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Modest
+Shiny: Synthetic
+- Thunderbolt
+- Dragon Pulse
+- Focus Blast
+- Volt Switch
+
+/* Shining Helix: Admin Codon (vice), fight 1 in the Lumara tower right before the trap. Slow Trick Room team. Placeholder battle pic. */
+=== TRAINER_HELIX_ADMIN_CODON_1 ===
+Name: CODON
+Class: Helix Admin
+Pic: Scientist Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Bronzong
+Level: 46
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Relaxed
+- Trick Room
+- Gyro Ball
+- Hypnosis
+- Stealth Rock
+
+Ferrothorn
+Level: 47
+Ability: Iron Barbs
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Relaxed
+- Leech Seed
+- Spikes
+- Power Whip
+- Gyro Ball
+
+Doublade
+Level: 47
+Ability: No Guard
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Brave
+Shiny: Synthetic
+- Swords Dance
+- Iron Head
+- Shadow Claw
+- Shadow Sneak
+
+Copperajah
+Level: 47
+Ability: Sheer Force
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Brave
+- Heavy Slam
+- High Horsepower
+- Play Rough
+- Rock Slide
+
+Mawile @ Mawilite
+Level: 48
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Brave
+Shiny: Synthetic
+- Play Rough
+- Iron Head
+- Sucker Punch
+- Swords Dance
+
+/* Shining Helix: Codon in the Magmaw raid (double battle beside a partner). */
+=== TRAINER_HELIX_ADMIN_CODON_2 ===
+Name: CODON
+Class: Helix Admin
+Pic: Scientist Frlg
+Gender: Male
+Music: Serious
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Bronzong
+Level: 63
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Relaxed
+- Trick Room
+- Gyro Ball
+- Earthquake
+- Reflect
+
+Ferrothorn
+Level: 63
+Ability: Iron Barbs
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Relaxed
+- Leech Seed
+- Power Whip
+- Gyro Ball
+- Protect
+
+Aegislash
+Level: 64
+Ability: Stance Change
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Quiet
+Shiny: Synthetic
+- King's Shield
+- Shadow Ball
+- Flash Cannon
+- Shadow Sneak
+
+Copperajah
+Level: 64
+Ability: Sheer Force
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Brave
+- Heavy Slam
+- High Horsepower
+- Play Rough
+- Superpower
+
+Orthworm
+Level: 64
+Ability: Earth Eater
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Relaxed
+- Shed Tail
+- Body Press
+- Iron Defense
+- Heavy Slam
+
+Mawile @ Mawilite
+Level: 65
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Brave
+Shiny: Synthetic
+- Play Rough
+- Iron Head
+- Sucker Punch
+- Protect
+
+/* Shining Helix: Codon post-game rematch (doubles, solo). Keeps his raid team with Mega Mawile as the ace. */
+=== TRAINER_HELIX_ADMIN_CODON_3 ===
+Name: CODON
+Class: Helix Admin
+Pic: Scientist Frlg
+Gender: Male
+Music: Serious
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Bronzong
+Level: 76
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Relaxed
+- Trick Room
+- Gyro Ball
+- Earthquake
+- Reflect
+
+Ferrothorn
+Level: 76
+Ability: Iron Barbs
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Relaxed
+- Leech Seed
+- Power Whip
+- Gyro Ball
+- Protect
+
+Aegislash
+Level: 77
+Ability: Stance Change
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Quiet
+Shiny: Synthetic
+- King's Shield
+- Shadow Ball
+- Flash Cannon
+- Shadow Sneak
+
+Copperajah
+Level: 77
+Ability: Sheer Force
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Brave
+- Heavy Slam
+- High Horsepower
+- Play Rough
+- Superpower
+
+Orthworm
+Level: 77
+Ability: Earth Eater
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Relaxed
+- Shed Tail
+- Body Press
+- Iron Defense
+- Heavy Slam
+
+Mawile @ Mawilite
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Brave
+Shiny: Synthetic
+- Play Rough
+- Iron Head
+- Sucker Punch
+- Protect
+

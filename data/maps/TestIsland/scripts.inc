@@ -197,11 +197,12 @@ TestIsland_EventScript_Tester::
 	special HealPlayerParty
 	message TestIsland_Text_TesterPick
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, TestIsland_Text_TestApex, TestIsland_Text_TestSynthetic, TestIsland_Text_TestCancel
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, TestIsland_Text_TestApex, TestIsland_Text_TestSynthetic, TestIsland_Text_TestTeams, TestIsland_Text_TestCancel
 	closemessage
 	switch VAR_RESULT
 	case 0, TestIsland_EventScript_TestApex
 	case 1, TestIsland_EventScript_TestSynthetic
+	case 2, TestIsland_EventScript_TestTeams
 	release
 	end
 
@@ -286,3 +287,204 @@ TestIsland_Text_SyntheticPartyFull:
 	.string "went to the PC as a normal Mewtwo.\p"
 	.string "Make room in your party and\n"
 	.string "try again.$"
+
+@ Trainer teams: fight any of the new Elite Four / champion / Oscar / Helix teams. Raid and
+@ post-game fights are double battles (you need 2 Pokemon). Your team is healed before and after.
+TestIsland_EventScript_TestTeams::
+	message TestIsland_Text_TeamPick
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, TestIsland_Text_Team_EliteFourHank, TestIsland_Text_Team_EliteFourKaito, TestIsland_Text_Team_EliteFourMira, TestIsland_Text_Team_EliteFourLucien, TestIsland_Text_Team_ChampionKairi, TestIsland_Text_Team_ExChampionOscar, TestIsland_Text_Team_HelixBossOctavian, TestIsland_Text_Team_HelixBossOctavianPostgame, TestIsland_Text_Team_HelixAdminGene1, TestIsland_Text_Team_HelixAdminGene2, TestIsland_Text_Team_HelixAdminGene3, TestIsland_Text_Team_HelixAdminLocus1, TestIsland_Text_Team_HelixAdminLocus2, TestIsland_Text_Team_HelixAdminLocus3, TestIsland_Text_Team_HelixAdminVector1, TestIsland_Text_Team_HelixAdminVector2, TestIsland_Text_Team_HelixAdminVector3, TestIsland_Text_Team_HelixAdminCodon1, TestIsland_Text_Team_HelixAdminCodon2, TestIsland_Text_Team_HelixAdminCodon3, TestIsland_Text_TestCancel
+	closemessage
+	switch VAR_RESULT
+	case 0, TestIsland_EventScript_Team_EliteFourHank
+	case 1, TestIsland_EventScript_Team_EliteFourKaito
+	case 2, TestIsland_EventScript_Team_EliteFourMira
+	case 3, TestIsland_EventScript_Team_EliteFourLucien
+	case 4, TestIsland_EventScript_Team_ChampionKairi
+	case 5, TestIsland_EventScript_Team_ExChampionOscar
+	case 6, TestIsland_EventScript_Team_HelixBossOctavian
+	case 7, TestIsland_EventScript_Team_HelixBossOctavianPostgame
+	case 8, TestIsland_EventScript_Team_HelixAdminGene1
+	case 9, TestIsland_EventScript_Team_HelixAdminGene2
+	case 10, TestIsland_EventScript_Team_HelixAdminGene3
+	case 11, TestIsland_EventScript_Team_HelixAdminLocus1
+	case 12, TestIsland_EventScript_Team_HelixAdminLocus2
+	case 13, TestIsland_EventScript_Team_HelixAdminLocus3
+	case 14, TestIsland_EventScript_Team_HelixAdminVector1
+	case 15, TestIsland_EventScript_Team_HelixAdminVector2
+	case 16, TestIsland_EventScript_Team_HelixAdminVector3
+	case 17, TestIsland_EventScript_Team_HelixAdminCodon1
+	case 18, TestIsland_EventScript_Team_HelixAdminCodon2
+	case 19, TestIsland_EventScript_Team_HelixAdminCodon3
+	release
+	end
+
+TestIsland_EventScript_Team_EliteFourHank::
+	trainerbattle_no_intro TRAINER_ELITE_FOUR_HANK, TestIsland_Text_TeamWin
+	cleartrainerflag TRAINER_ELITE_FOUR_HANK
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_EventScript_Team_EliteFourKaito::
+	trainerbattle_no_intro TRAINER_ELITE_FOUR_KAITO, TestIsland_Text_TeamWin
+	cleartrainerflag TRAINER_ELITE_FOUR_KAITO
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_EventScript_Team_EliteFourMira::
+	trainerbattle_no_intro TRAINER_ELITE_FOUR_MIRA, TestIsland_Text_TeamWin
+	cleartrainerflag TRAINER_ELITE_FOUR_MIRA
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_EventScript_Team_EliteFourLucien::
+	trainerbattle_no_intro TRAINER_ELITE_FOUR_LUCIEN, TestIsland_Text_TeamWin
+	cleartrainerflag TRAINER_ELITE_FOUR_LUCIEN
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_EventScript_Team_ChampionKairi::
+	trainerbattle_no_intro TRAINER_CHAMPION_KAIRI, TestIsland_Text_TeamWin
+	cleartrainerflag TRAINER_CHAMPION_KAIRI
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_EventScript_Team_ExChampionOscar::
+	trainerbattle_no_intro TRAINER_EX_CHAMPION_OSCAR, TestIsland_Text_TeamWin
+	cleartrainerflag TRAINER_EX_CHAMPION_OSCAR
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_EventScript_Team_HelixBossOctavian::
+	trainerbattle_no_intro TRAINER_HELIX_BOSS_OCTAVIAN, TestIsland_Text_TeamWin
+	cleartrainerflag TRAINER_HELIX_BOSS_OCTAVIAN
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_EventScript_Team_HelixBossOctavianPostgame::
+	trainerbattle_no_intro TRAINER_HELIX_BOSS_OCTAVIAN_POSTGAME, TestIsland_Text_TeamWin
+	cleartrainerflag TRAINER_HELIX_BOSS_OCTAVIAN_POSTGAME
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_EventScript_Team_HelixAdminGene1::
+	trainerbattle_no_intro TRAINER_HELIX_ADMIN_GENE_1, TestIsland_Text_TeamWin
+	cleartrainerflag TRAINER_HELIX_ADMIN_GENE_1
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_EventScript_Team_HelixAdminGene2::
+	trainerbattle_no_intro TRAINER_HELIX_ADMIN_GENE_2, TestIsland_Text_TeamWin
+	cleartrainerflag TRAINER_HELIX_ADMIN_GENE_2
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_EventScript_Team_HelixAdminGene3::
+	trainerbattle_no_intro TRAINER_HELIX_ADMIN_GENE_3, TestIsland_Text_TeamWin
+	cleartrainerflag TRAINER_HELIX_ADMIN_GENE_3
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_EventScript_Team_HelixAdminLocus1::
+	trainerbattle_no_intro TRAINER_HELIX_ADMIN_LOCUS_1, TestIsland_Text_TeamWin
+	cleartrainerflag TRAINER_HELIX_ADMIN_LOCUS_1
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_EventScript_Team_HelixAdminLocus2::
+	trainerbattle_no_intro TRAINER_HELIX_ADMIN_LOCUS_2, TestIsland_Text_TeamWin
+	cleartrainerflag TRAINER_HELIX_ADMIN_LOCUS_2
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_EventScript_Team_HelixAdminLocus3::
+	trainerbattle_no_intro TRAINER_HELIX_ADMIN_LOCUS_3, TestIsland_Text_TeamWin
+	cleartrainerflag TRAINER_HELIX_ADMIN_LOCUS_3
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_EventScript_Team_HelixAdminVector1::
+	trainerbattle_no_intro TRAINER_HELIX_ADMIN_VECTOR_1, TestIsland_Text_TeamWin
+	cleartrainerflag TRAINER_HELIX_ADMIN_VECTOR_1
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_EventScript_Team_HelixAdminVector2::
+	trainerbattle_no_intro TRAINER_HELIX_ADMIN_VECTOR_2, TestIsland_Text_TeamWin
+	cleartrainerflag TRAINER_HELIX_ADMIN_VECTOR_2
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_EventScript_Team_HelixAdminVector3::
+	trainerbattle_no_intro TRAINER_HELIX_ADMIN_VECTOR_3, TestIsland_Text_TeamWin
+	cleartrainerflag TRAINER_HELIX_ADMIN_VECTOR_3
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_EventScript_Team_HelixAdminCodon1::
+	trainerbattle_no_intro TRAINER_HELIX_ADMIN_CODON_1, TestIsland_Text_TeamWin
+	cleartrainerflag TRAINER_HELIX_ADMIN_CODON_1
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_EventScript_Team_HelixAdminCodon2::
+	trainerbattle_no_intro TRAINER_HELIX_ADMIN_CODON_2, TestIsland_Text_TeamWin
+	cleartrainerflag TRAINER_HELIX_ADMIN_CODON_2
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_EventScript_Team_HelixAdminCodon3::
+	trainerbattle_no_intro TRAINER_HELIX_ADMIN_CODON_3, TestIsland_Text_TeamWin
+	cleartrainerflag TRAINER_HELIX_ADMIN_CODON_3
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_Text_TestTeams:
+	.string "Trainer teams$"
+
+TestIsland_Text_TeamPick:
+	.string "Which team do you want to fight?$"
+
+TestIsland_Text_TeamWin:
+	.string "Team test done!$"
+
+TestIsland_Text_Team_EliteFourHank:
+	.string "E4 Hank$"
+
+TestIsland_Text_Team_EliteFourKaito:
+	.string "E4 Kaito$"
+
+TestIsland_Text_Team_EliteFourMira:
+	.string "E4 Mira$"
+
+TestIsland_Text_Team_EliteFourLucien:
+	.string "E4 Lucien$"
+
+TestIsland_Text_Team_ChampionKairi:
+	.string "Champion Kairi$"
+
+TestIsland_Text_Team_ExChampionOscar:
+	.string "Oscar$"
+
+TestIsland_Text_Team_HelixBossOctavian:
+	.string "Octavian raid$"
+
+TestIsland_Text_Team_HelixBossOctavianPostgame:
+	.string "Octavian post$"
+
+TestIsland_Text_Team_HelixAdminGene1:
+	.string "Gene 1$"
+
+TestIsland_Text_Team_HelixAdminGene2:
+	.string "Gene raid$"
+
+TestIsland_Text_Team_HelixAdminGene3:
+	.string "Gene post$"
+
+TestIsland_Text_Team_HelixAdminLocus1:
+	.string "Locus 1$"
+
+TestIsland_Text_Team_HelixAdminLocus2:
+	.string "Locus raid$"
+
+TestIsland_Text_Team_HelixAdminLocus3:
+	.string "Locus post$"
+
+TestIsland_Text_Team_HelixAdminVector1:
+	.string "Vector 1$"
+
+TestIsland_Text_Team_HelixAdminVector2:
+	.string "Vector raid$"
+
+TestIsland_Text_Team_HelixAdminVector3:
+	.string "Vector post$"
+
+TestIsland_Text_Team_HelixAdminCodon1:
+	.string "Codon 1$"
+
+TestIsland_Text_Team_HelixAdminCodon2:
+	.string "Codon raid$"
+
+TestIsland_Text_Team_HelixAdminCodon3:
+	.string "Codon post$"
+
