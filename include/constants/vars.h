@@ -338,4 +338,11 @@
 #define TESTING_VAR_UNUSED_7                (TESTING_VARS_START + 0x7)
 #endif // TESTING
 
+// Shining Helix quest book vars only exist in the FireRed build
+#ifndef VAR_MAIN_QUEST
+#define VAR_QUEST_STATES_0 0
+#define VAR_MAIN_QUEST     0
+#define VAR_QUEST_LORE     0
+#endif
+
 #endif // GUARD_CONSTANTS_VARS_H

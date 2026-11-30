@@ -14176,6 +14176,23 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_BerryPouch,
     },
 
+    // Shining Helix: the quest book from Professor Almond
+    [ITEM_QUEST_BOOK] =
+    {
+        .name = ITEM_NAME("Quest Book"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Tracks your main\n"
+            "quest, side quests\n"
+            "and lore."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_QuestBook,
+        .iconPic = gItemIcon_QuestBook,
+        .iconPalette = gItemIconPalette_QuestBook,
+    },
+
     [ITEM_POKEMON_BOX_LINK] =
     {
         .name = ITEM_NAME("{PKMN} Box Link"),

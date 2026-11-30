@@ -3002,3 +3002,43 @@
 	getbraillestringwidth \text
 	call EventScript_BrailleCursorWaitButton
 	.endm
+
+@ Shining Helix quest book (see include/constants/quests.h)
+	@ Sets a side quest's state: QUEST_STATE_HIDDEN, QUEST_STATE_ACTIVE, QUEST_STATE_READY or QUEST_STATE_DONE.
+	.macro setqueststate quest:req, state:req
+	setvar VAR_0x8004, \quest
+	setvar VAR_0x8005, \state
+	callnative Quest_SetState
+	.endm
+
+	@ Starts a side quest (it shows up in the quest book).
+	.macro startquest quest:req
+	setqueststate \quest, QUEST_STATE_ACTIVE
+	.endm
+
+	@ Marks a side quest's objective done (go back for the reward).
+	.macro questready quest:req
+	setqueststate \quest, QUEST_STATE_READY
+	.endm
+
+	@ Finishes a side quest.
+	.macro completequest quest:req
+	setqueststate \quest, QUEST_STATE_DONE
+	.endm
+
+	@ Puts a side quest's state in VAR_RESULT.
+	.macro getqueststate quest:req
+	setvar VAR_0x8004, \quest
+	callnative Quest_GetState
+	.endm
+
+	@ Sets the main quest step shown in the book (MAIN_QUEST_*).
+	.macro setmainquest step:req
+	setvar VAR_MAIN_QUEST, \step
+	.endm
+
+	@ Unlocks a lore entry in the book (LORE_*).
+	.macro unlocklore lore:req
+	setvar VAR_0x8004, \lore
+	callnative Quest_UnlockLore
+	.endm

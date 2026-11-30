@@ -746,6 +746,20 @@ static void Task_AccessPokemonBoxLink(u8 taskId)
     DestroyTask(taskId);
 }
 
+// Shining Helix: open the quest book
+static void Task_OpenQuestBook(u8 taskId)
+{
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(EventScript_QuestBook);
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_QuestBook(u8 taskId)
+{
+    sItemUseOnFieldCB = Task_OpenQuestBook;
+    SetUpItemUseOnFieldCallback(taskId);
+}
+
 void ItemUseOutOfBattle_CoinCase(u8 taskId)
 {
     ConvertIntToDecimalStringN(gStringVar1, GetCoins(), STR_CONV_MODE_LEFT_ALIGN, 4);

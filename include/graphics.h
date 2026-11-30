@@ -1603,6 +1603,8 @@ extern const u16 gItemIconPalette_SootSack[];
 extern const u32 gItemIcon_PokeFlute[];
 extern const u16 gItemIconPalette_PokeFlute[];
 extern const u32 gItemIcon_FameChecker[];
+extern const u32 gItemIcon_QuestBook[];
+extern const u16 gItemIconPalette_QuestBook[];
 extern const u16 gItemIconPalette_FameChecker[];
 extern const u32 gItemIcon_TeachyTV[];
 extern const u16 gItemIconPalette_TeachyTV[];

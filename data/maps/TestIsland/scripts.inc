@@ -197,12 +197,13 @@ TestIsland_EventScript_Tester::
 	special HealPlayerParty
 	message TestIsland_Text_TesterPick
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, TestIsland_Text_TestApex, TestIsland_Text_TestSynthetic, TestIsland_Text_TestTeams, TestIsland_Text_TestCancel
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, TestIsland_Text_TestApex, TestIsland_Text_TestSynthetic, TestIsland_Text_TestTeams, TestIsland_Text_TestQuestBook, TestIsland_Text_TestCancel
 	closemessage
 	switch VAR_RESULT
 	case 0, TestIsland_EventScript_TestApex
 	case 1, TestIsland_EventScript_TestSynthetic
 	case 2, TestIsland_EventScript_TestTeams
+	case 3, TestIsland_EventScript_TestQuestBook
 	release
 	end
 
@@ -502,3 +503,33 @@ TestIsland_EventScript_ShadowLugiaStatue::
 TestIsland_Text_ShadowLugiaStatue:
 	.string "Shadow Lugia's overworld sprite.\n"
 	.string "Its party icon is new too!$"
+
+@ Quest book: gives the book and fills it with test data (all 8 Tidemark Isle quests: 5 in progress,
+@ Mom's Pantry ready to claim, First Entries and the Lighthouse Keeper done, the lore entry, and main
+@ quest step 2). Open it from the Key Items pocket in your bag.
+TestIsland_EventScript_TestQuestBook::
+	checkitem ITEM_QUEST_BOOK
+	goto_if_eq VAR_RESULT, TRUE, TestIsland_EventScript_TestQuestBookFill
+	giveitem ITEM_QUEST_BOOK
+TestIsland_EventScript_TestQuestBookFill::
+	startquest QUEST_PYUKUMUKU_RESCUE
+	startquest QUEST_SHELL_COLLECTOR
+	startquest QUEST_TIDE_POOL_FISHING
+	startquest QUEST_LOST_LETTER
+	startquest QUEST_LIFEGUARD_DRILL
+	questready QUEST_MOMS_PANTRY
+	completequest QUEST_FIRST_ENTRIES
+	completequest QUEST_LIGHTHOUSE_KEEPER
+	unlocklore LORE_SEA_GUARDIAN
+	setmainquest MAIN_QUEST_GYM_1
+	msgbox TestIsland_Text_QuestBookReady, MSGBOX_DEFAULT
+	release
+	end
+
+TestIsland_Text_TestQuestBook:
+	.string "Quest book$"
+
+TestIsland_Text_QuestBookReady:
+	.string "The quest book is filled with test\n"
+	.string "quests. Open it from the Key Items\l"
+	.string "pocket in your bag!$"

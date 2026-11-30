@@ -1878,6 +1878,8 @@ const u32 gItemIcon_PokeFlute[] = INCGFX_U32("graphics/items/icons/poke_flute.pn
 const u16 gItemIconPalette_PokeFlute[] = INCGFX_U16("graphics/items/icon_palettes/poke_flute.pal", ".gbapal");
 
 const u32 gItemIcon_FameChecker[] = INCGFX_U32("graphics/items/icons/fame_checker.png", ".4bpp.smol");
+const u32 gItemIcon_QuestBook[] = INCGFX_U32("graphics/items/icons/quest_book.png", ".4bpp.smol");
+const u16 gItemIconPalette_QuestBook[] = INCGFX_U16("graphics/items/icon_palettes/quest_book.pal", ".gbapal");
 const u16 gItemIconPalette_FameChecker[] = INCGFX_U16("graphics/items/icon_palettes/fame_checker.pal", ".gbapal");
 
 const u32 gItemIcon_TeachyTV[] = INCGFX_U32("graphics/items/icons/teachy_tv.png", ".4bpp.smol");

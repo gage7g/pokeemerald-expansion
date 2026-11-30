@@ -31,6 +31,7 @@
 #include "constants/field_move.h"
 #include "constants/field_poison.h"
 #include "constants/field_specials.h"
+#include "constants/quests.h"
 #include "constants/field_tasks.h"
 #include "constants/field_weather.h"
 #include "constants/flags.h"
@@ -1740,3 +1741,4 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/apricorn_tree.inc"
 	.include "data/scripts/wild_encounter.inc"
 	.include "data/scripts/apex_deoxys.inc"
+	.include "data/scripts/quest_book.inc"
