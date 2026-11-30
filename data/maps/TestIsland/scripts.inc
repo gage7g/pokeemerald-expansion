@@ -488,3 +488,17 @@ TestIsland_Text_Team_HelixAdminCodon2:
 TestIsland_Text_Team_HelixAdminCodon3:
 	.string "Codon post$"
 
+
+@ Shadow Lugia's overworld sprite, standing on the right side of the island so you can see it.
+TestIsland_EventScript_ShadowLugiaStatue::
+	lock
+	faceplayer
+	playmoncry SPECIES_LUGIA_SHADOW, CRY_MODE_NORMAL
+	msgbox TestIsland_Text_ShadowLugiaStatue, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+TestIsland_Text_ShadowLugiaStatue:
+	.string "Shadow Lugia's overworld sprite.\n"
+	.string "Its party icon is new too!$"

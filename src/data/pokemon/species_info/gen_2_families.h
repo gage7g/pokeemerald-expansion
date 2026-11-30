@@ -8684,8 +8684,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .backAnimId = BACK_ANIM_SHAKE_GLOW_BLUE,
         .palette = gMonPalette_LugiaShadow,
         .shinyPalette = gMonPalette_LugiaShadow,
-        .iconSprite = gMonIcon_Lugia,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_LugiaShadow,
+        .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(2, 17, SHADOW_SIZE_L)
         FOOTPRINT(Lugia)
@@ -8695,8 +8695,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
             SHADOW_SIZE_M,
             TRACKS_NONE,
             sAnimTable_Following,
-            gOverworldPalette_Lugia,
-            gShinyOverworldPalette_Lugia
+            gOverworldPalette_LugiaShadow,
+            gOverworldPalette_LugiaShadow
         )
         .isRestrictedLegendary = TRUE,
         .isFrontierBanned = TRUE,

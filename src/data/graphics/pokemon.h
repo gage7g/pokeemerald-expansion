@@ -9668,6 +9668,8 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #else
     const u8 gMonIcon_Lugia[] = INCGFX_U8("graphics/pokemon/lugia/icon_gba.png", ".4bpp");
 #endif //P_GBA_STYLE_SPECIES_ICONS
+    // Shining Helix: Shadow Lugia's own party icon (dark indigo body, pale plates; icon palette 2)
+    const u8 gMonIcon_LugiaShadow[] = INCGFX_U8("graphics/pokemon/lugia/icon_shadow.png", ".4bpp");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Lugia[] = INCGFX_U8("graphics/pokemon/lugia/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
@@ -9676,6 +9678,8 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     const u16 gOverworldPalette_Lugia[] = INCGFX_U16("graphics/pokemon/lugia/overworld_normal.pal", ".gbapal");
     const u16 gShinyOverworldPalette_Lugia[] = INCGFX_U16("graphics/pokemon/lugia/overworld_shiny.pal", ".gbapal");
+    // Shining Helix: Shadow Lugia's overworld colors (same sprite as Lugia, recolored)
+    const u16 gOverworldPalette_LugiaShadow[] = INCGFX_U16("graphics/pokemon/lugia/overworld_shadow.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_FAMILY_LUGIA
