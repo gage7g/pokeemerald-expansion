@@ -9,15 +9,16 @@ u32 GetCurrentLevelCap(void)
 {
     static const u32 sLevelCapFlagMap[][2] =
     {
-        {FLAG_BADGE01_GET, 15},
-        {FLAG_BADGE02_GET, 19},
-        {FLAG_BADGE03_GET, 24},
-        {FLAG_BADGE04_GET, 29},
-        {FLAG_BADGE05_GET, 31},
-        {FLAG_BADGE06_GET, 33},
-        {FLAG_BADGE07_GET, 42},
-        {FLAG_BADGE08_GET, 46},
-        {FLAG_IS_CHAMPION, 58},
+        // Shining Helix: the cap is 1 below the next gym leader's ace
+        {FLAG_BADGE01_GET, 21}, // Brooks, ace 22
+        {FLAG_BADGE02_GET, 27}, // Marley, ace 28
+        {FLAG_BADGE03_GET, 33}, // Gideon, ace 34
+        {FLAG_BADGE04_GET, 37}, // Apollo, ace 38
+        {FLAG_BADGE05_GET, 46}, // Royce, ace 47
+        {FLAG_BADGE06_GET, 53}, // Tobias, ace 54
+        {FLAG_BADGE07_GET, 58}, // Venessa, ace 59
+        {FLAG_BADGE08_GET, 62}, // Tyler, ace 63
+        {FLAG_IS_CHAMPION, 74}, // Elite Four aces 70, Kairi ace 75
     };
 
     u32 i;
