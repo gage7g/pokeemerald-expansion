@@ -5684,6 +5684,9 @@ enum TrainerPicID FacilityClassToPicIndex(u16 facilityClass)
 
 enum TrainerPicID PlayerGenderToFrontTrainerPicId(enum Gender playerGender)
 {
+    // Shining Helix: outfit 2 uses the Brendan/May pictures
+    if (IS_FRLG && gSaveBlock2Ptr->playerOutfit == 1)
+        return FacilityClassToPicIndex(playerGender != MALE ? FACILITY_CLASS_MAY : FACILITY_CLASS_BRENDAN);
     if (playerGender != MALE)
         return FacilityClassToPicIndex(IS_FRLG ? FACILITY_CLASS_LEAF : FACILITY_CLASS_MAY);
     else

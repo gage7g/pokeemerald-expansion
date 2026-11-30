@@ -12,6 +12,9 @@ static enum TrainerPicID GetRSTrainerPic(enum Gender gender)
 
 static enum TrainerPicID GetKantoTrainerPic(enum Gender gender)
 {
+    // Shining Helix: outfit 2 uses the Brendan/May pictures
+    if (gSaveBlock2Ptr->playerOutfit == 1)
+        return GetEmeraldTrainerPic(gender);
     return gender == MALE ? TRAINER_PIC_RED : TRAINER_PIC_LEAF;
 }
 

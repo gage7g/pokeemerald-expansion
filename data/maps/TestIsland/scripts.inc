@@ -197,13 +197,14 @@ TestIsland_EventScript_Tester::
 	special HealPlayerParty
 	message TestIsland_Text_TesterPick
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, TestIsland_Text_TestApex, TestIsland_Text_TestSynthetic, TestIsland_Text_TestTeams, TestIsland_Text_TestQuestBook, TestIsland_Text_TestCancel
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, TestIsland_Text_TestApex, TestIsland_Text_TestSynthetic, TestIsland_Text_TestTeams, TestIsland_Text_TestQuestBook, TestIsland_Text_TestLook, TestIsland_Text_TestCancel
 	closemessage
 	switch VAR_RESULT
 	case 0, TestIsland_EventScript_TestApex
 	case 1, TestIsland_EventScript_TestSynthetic
 	case 2, TestIsland_EventScript_TestTeams
 	case 3, TestIsland_EventScript_TestQuestBook
+	case 4, TestIsland_EventScript_TestLook
 	release
 	end
 
@@ -533,3 +534,12 @@ TestIsland_Text_QuestBookReady:
 	.string "The quest book is filled with test\n"
 	.string "quests. Open it from the Key Items\l"
 	.string "pocket in your bag!$"
+
+@ Character customization: change your outfit, skin tone and clothing colors (watch your character).
+TestIsland_EventScript_TestLook::
+	call EventScript_CharacterCustomization
+	release
+	end
+
+TestIsland_Text_TestLook:
+	.string "Customize look$"
