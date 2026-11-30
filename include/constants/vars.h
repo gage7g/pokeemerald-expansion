@@ -344,5 +344,8 @@
 #define VAR_MAIN_QUEST     0
 #define VAR_QUEST_LORE     0
 #endif
+#ifndef VAR_OPENING_STATE
+#define VAR_OPENING_STATE  0
+#endif
 
 #endif // GUARD_CONSTANTS_VARS_H

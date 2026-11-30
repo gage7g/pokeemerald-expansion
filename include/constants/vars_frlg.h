@@ -163,7 +163,7 @@
 #define VAR_QUEST_STATES_7         0x4093 // Shining Helix quest book
 #define VAR_MAIN_QUEST             0x4094 // Shining Helix quest book
 #define VAR_QUEST_LORE             0x4095 // Shining Helix quest book
-#define VAR_0x4096                 0x4096
+#define VAR_OPENING_STATE          0x4096 // Shining Helix: 0 = opening cutscene not seen, 1 = lab clip, 2 = pick your look, 3 = done
 #define VAR_0x4097                 0x4097
 #define VAR_0x4098                 0x4098
 #define VAR_0x4099                 0x4099

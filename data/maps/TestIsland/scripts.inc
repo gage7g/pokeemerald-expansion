@@ -197,7 +197,7 @@ TestIsland_EventScript_Tester::
 	special HealPlayerParty
 	message TestIsland_Text_TesterPick
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, TestIsland_Text_TestApex, TestIsland_Text_TestSynthetic, TestIsland_Text_TestTeams, TestIsland_Text_TestQuestBook, TestIsland_Text_TestLook, TestIsland_Text_TestCancel
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, TestIsland_Text_TestApex, TestIsland_Text_TestSynthetic, TestIsland_Text_TestTeams, TestIsland_Text_TestQuestBook, TestIsland_Text_TestLook, TestIsland_Text_TestOpening, TestIsland_Text_TestCancel
 	closemessage
 	switch VAR_RESULT
 	case 0, TestIsland_EventScript_TestApex
@@ -205,6 +205,7 @@ TestIsland_EventScript_Tester::
 	case 2, TestIsland_EventScript_TestTeams
 	case 3, TestIsland_EventScript_TestQuestBook
 	case 4, TestIsland_EventScript_TestLook
+	case 5, TestIsland_EventScript_TestOpening
 	release
 	end
 
@@ -543,3 +544,15 @@ TestIsland_EventScript_TestLook::
 
 TestIsland_Text_TestLook:
 	.string "Customize look$"
+
+@ Opening cutscene: plays both clips, then puts you in the player's room in Pallet Town to pick your look
+@ (the same as a new game).
+TestIsland_EventScript_TestOpening::
+	setvar VAR_OPENING_STATE, 0
+	warp MAP_HELIX_OPENING_CRATER, 12, 12
+	waitstate
+	release
+	end
+
+TestIsland_Text_TestOpening:
+	.string "Opening cutscene$"
