@@ -906,7 +906,7 @@ static void CB2_WaitFadeBeforeSetUpIntro(void)
         SetMainCallback2(CB2_ExpansionIntro);
         CreateTask(Task_HandleExpansionIntro, 0);
 #else
-        SetMainCallback2(CB2_SetUpIntroFrlg);
+        SetMainCallback2(CB2_SetUpIntroHelix); // Shining Helix: Lugia vs Deoxys (old: CB2_SetUpIntroFrlg)
 #endif
     }
 }

@@ -3,5 +3,6 @@
 
 bool8 SetUpCopyrightScreenFrlg(void);
 void CB2_SetUpIntroFrlg(void);
+void CB2_SetUpIntroHelix(void); // Shining Helix: Lugia vs Deoxys intro (src/intro_helix.c)
 
 #endif //GUARD_INTRO_H
