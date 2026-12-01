@@ -1168,6 +1168,14 @@ static const struct SpriteFrameImage sPicTable_LeaderBrooks[] = {
     overworld_frame(gObjectEventPic_LeaderBrooks, 4, 4, 8),
 };
 
+static const struct SpriteFrameImage sPicTable_LighthouseTop[] = {
+    obj_frame_tiles(gObjectEventPic_LighthouseTop),
+};
+
+static const struct SpriteFrameImage sPicTable_LighthouseBottom[] = {
+    obj_frame_tiles(gObjectEventPic_LighthouseBottom),
+};
+
 static const struct SpriteFrameImage sPicTable_DeoxysChamber[] = {
     obj_frame_tiles(gObjectEventPic_DeoxysChamber),
 };

@@ -7,7 +7,8 @@ from make_tidemark_maps import obj, warp, sign, header  # noqa: E402  (re-runnin
 
 m = header('MAP_TIDEMARK_ROUTE1', 'TidemarkRoute1', 'LAYOUT_TIDEMARK_ROUTE1', 'MUS_RG_ROUTE1', 'MAP_TYPE_ROUTE', True, weather='WEATHER_SUNNY')
 m['region_map_section'] = 'MAPSEC_ROUTE_1'
-m['connections'] = [{'map': 'MAP_TIDEMARK_TOWN', 'offset': 0, 'direction': 'down'}]
+m['connections'] = [{'map': 'MAP_TIDEMARK_TOWN', 'offset': 0, 'direction': 'down'},
+                    {'map': 'MAP_TIDEMARK_WOODS', 'offset': -12, 'direction': 'left'}]
 m['object_events'] = [
     obj('OBJ_EVENT_GFX_ITEM_BALL', 8, 31, 'TidemarkRoute1_EventScript_ItemPotion', flag='FLAG_ITEM_TIDEMARK_ROUTE1_POTION'),
     obj('OBJ_EVENT_GFX_ITEM_BALL', 12, 4, 'TidemarkRoute1_EventScript_ItemPokeBall', flag='FLAG_ITEM_TIDEMARK_ROUTE1_POKE_BALL'),
@@ -95,13 +96,6 @@ os.makedirs(d, exist_ok=True)
 json.dump(m, open(d + '/map.json', 'w'), indent=2)
 open(d + '/map.json', 'a').write('\n')
 open(d + '/scripts.inc', 'w').write(script)
-
-# Tidemark Town connects up to the route
-p = 'data/maps/TidemarkTown/map.json'
-town = json.load(open(p))
-town['connections'] = [{'map': 'MAP_TIDEMARK_ROUTE1', 'offset': 0, 'direction': 'up'}]
-json.dump(town, open(p, 'w'), indent=2)
-open(p, 'a').write('\n')
 
 g = json.load(open('data/maps/map_groups.json'))
 if 'TidemarkRoute1' not in g['gMapGroup_TownsAndRoutes_Frlg']:

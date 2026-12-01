@@ -1242,6 +1242,8 @@
 #define FLAG_GOT_TM_FROM_BROOKS FLAG_UNUSED_0x4A4 // Shining Helix
 #define FLAG_ITEM_TIDEMARK_WOODS_ANTIDOTE FLAG_UNUSED_0x4A5 // Shining Helix
 #define FLAG_ITEM_TIDEMARK_WOODS_POKE_BALL FLAG_UNUSED_0x4A6 // Shining Helix
+#define FLAG_ITEM_TIDEMARK_POINT_POTION FLAG_UNUSED_0x4A9 // Shining Helix
+#define FLAG_ITEM_TIDEMARK_WOODS_CAVE_HARD_STONE FLAG_UNUSED_0x4AA // Shining Helix
 #define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
 #define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
 #define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag

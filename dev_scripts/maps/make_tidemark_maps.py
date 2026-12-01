@@ -27,7 +27,7 @@ MAPS = {}
 
 # ---------------------------------------------------------------- the town
 m = header('MAP_TIDEMARK_TOWN', 'TidemarkTown', 'LAYOUT_TIDEMARK_TOWN', 'MUS_RG_SEVII_123', 'MAP_TYPE_TOWN', True, weather='WEATHER_SUNNY')
-m['connections'] = []
+m['connections'] = [{'map': 'MAP_TIDEMARK_ROUTE1', 'offset': 0, 'direction': 'up'}]
 m['object_events'] = [
     obj('OBJ_EVENT_GFX_OLD_MAN_1', 26, 25, 'TidemarkTown_EventScript_LighthouseKeeper', 'MOVEMENT_TYPE_FACE_DOWN'),
     obj('OBJ_EVENT_GFX_SPECIES(PYUKUMUKU)', 8, 27, 'TidemarkTown_EventScript_Pyukumuku', 'MOVEMENT_TYPE_LOOK_AROUND'),

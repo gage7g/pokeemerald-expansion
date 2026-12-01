@@ -19,6 +19,11 @@
       "map": "MAP_TIDEMARK_ROUTE1",
       "offset": 12,
       "direction": "right"
+    },
+    {
+      "map": "MAP_TIDEMARK_POINT",
+      "offset": 0,
+      "direction": "down"
     }
   ],
   "object_events": [
@@ -93,7 +98,15 @@
       "flag": "0"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 13,
+      "elevation": 3,
+      "dest_map": "MAP_TIDEMARK_WOODS_CAVE",
+      "dest_warp_id": "0"
+    }
+  ],
   "coord_events": [],
   "bg_events": []
 }

@@ -925,7 +925,8 @@
     "HelixOpening_Lab",
     "TidemarkTown",
     "TidemarkRoute1",
-    "TidemarkWoods"
+    "TidemarkWoods",
+    "TidemarkPoint"
   ],
   "gMapGroup_IndoorPallet_Frlg": [
     "PalletTown_PlayersHouse_1F_Frlg",
@@ -1173,6 +1174,7 @@
     "TidemarkTown_Mart",
     "TidemarkTown_Gym",
     "TidemarkTown_House",
-    "TidemarkTown_Harbor"
+    "TidemarkTown_Harbor",
+    "TidemarkWoods_Cave"
   ]
 }

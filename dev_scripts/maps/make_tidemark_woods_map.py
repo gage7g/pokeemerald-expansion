@@ -7,7 +7,8 @@ from make_tidemark_maps import obj, warp, sign, header  # noqa: E402
 
 m = header('MAP_TIDEMARK_WOODS', 'TidemarkWoods', 'LAYOUT_TIDEMARK_WOODS', 'MUS_RG_VIRIDIAN_FOREST', 'MAP_TYPE_ROUTE', True)
 m['region_map_section'] = 'MAPSEC_VIRIDIAN_FOREST'
-m['connections'] = [{'map': 'MAP_TIDEMARK_ROUTE1', 'offset': 12, 'direction': 'right'}]
+m['connections'] = [{'map': 'MAP_TIDEMARK_ROUTE1', 'offset': 12, 'direction': 'right'},
+                    {'map': 'MAP_TIDEMARK_POINT', 'offset': 0, 'direction': 'down'}]
 bug = dict(obj('OBJ_EVENT_GFX_BUG_CATCHER_FRLG', 0, 0, ''), trainer_type='TRAINER_TYPE_NORMAL')
 m['object_events'] = [
     dict(bug, x=16, y=8, movement_type='MOVEMENT_TYPE_FACE_LEFT', trainer_sight_or_berry_tree_id='4', script='TidemarkWoods_EventScript_Rick'),
@@ -16,7 +17,7 @@ m['object_events'] = [
     obj('OBJ_EVENT_GFX_ITEM_BALL', 3, 26, 'TidemarkWoods_EventScript_ItemPokeBall', flag='FLAG_ITEM_TIDEMARK_WOODS_POKE_BALL'),
     obj('OBJ_EVENT_GFX_LASS', 22, 27, 'TidemarkWoods_EventScript_Lass', 'MOVEMENT_TYPE_WANDER_AROUND', rx=1, ry=1),
 ]
-m['warp_events'] = []
+m['warp_events'] = [warp(6, 13, 'MAP_TIDEMARK_WOODS_CAVE', 0, 3)]
 m['coord_events'] = []
 m['bg_events'] = []
 script = '''TidemarkWoods_MapScripts::
@@ -83,14 +84,6 @@ os.makedirs(d, exist_ok=True)
 json.dump(m, open(d + '/map.json', 'w'), indent=2)
 open(d + '/map.json', 'a').write('\n')
 open(d + '/scripts.inc', 'w').write(script)
-
-# Route 1 connects west to the woods
-p = 'data/maps/TidemarkRoute1/map.json'
-r = json.load(open(p))
-r['connections'] = [c for c in r['connections'] if c['map'] != 'MAP_TIDEMARK_WOODS'] + \
-                   [{'map': 'MAP_TIDEMARK_WOODS', 'offset': -12, 'direction': 'left'}]
-json.dump(r, open(p, 'w'), indent=2)
-open(p, 'a').write('\n')
 
 g = json.load(open('data/maps/map_groups.json'))
 if 'TidemarkWoods' not in g['gMapGroup_TownsAndRoutes_Frlg']:

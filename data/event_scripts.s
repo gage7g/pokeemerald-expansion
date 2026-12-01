@@ -800,6 +800,8 @@ gStdScripts_End::
 	.include "data/maps/TidemarkTown/scripts.inc"
 	.include "data/maps/TidemarkRoute1/scripts.inc"
 	.include "data/maps/TidemarkWoods/scripts.inc"
+	.include "data/maps/TidemarkPoint/scripts.inc"
+	.include "data/maps/TidemarkWoods_Cave/scripts.inc"
 	.include "data/maps/TidemarkTown_PokemonCenter_1F/scripts.inc"
 	.include "data/maps/TidemarkTown_Mart/scripts.inc"
 	.include "data/maps/TidemarkTown_Gym/scripts.inc"

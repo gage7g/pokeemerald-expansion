@@ -9375,6 +9375,19 @@
       "border_filepath": "data/layouts/TidemarkWoods/border.bin",
       "blockdata_filepath": "data/layouts/TidemarkWoods/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_TIDEMARK_POINT",
+      "name": "TidemarkPoint_Layout",
+      "width": 32,
+      "height": 30,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_SeviiIslands123",
+      "border_filepath": "data/layouts/TidemarkPoint/border.bin",
+      "blockdata_filepath": "data/layouts/TidemarkPoint/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }
