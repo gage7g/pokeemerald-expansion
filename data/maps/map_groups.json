@@ -74,7 +74,8 @@
     "gMapGroup_IndoorFiveIslandRoute_Frlg",
     "gMapGroup_IndoorTwoIslandRoute_Frlg",
     "gMapGroup_IndoorSixIslandRoute_Frlg",
-    "gMapGroup_IndoorSevenIslandRoute_Frlg"
+    "gMapGroup_IndoorSevenIslandRoute_Frlg",
+    "gMapGroup_IndoorTidemark"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -921,7 +922,8 @@
     "SevenIsland_TanobyRuins_Frlg",
     "TestIsland",
     "HelixOpening_Crater",
-    "HelixOpening_Lab"
+    "HelixOpening_Lab",
+    "TidemarkTown"
   ],
   "gMapGroup_IndoorPallet_Frlg": [
     "PalletTown_PlayersHouse_1F_Frlg",
@@ -1163,5 +1165,12 @@
   ],
   "gMapGroup_IndoorSevenIslandRoute_Frlg": [
     "SevenIsland_SevaultCanyon_House_Frlg"
+  ],
+  "gMapGroup_IndoorTidemark": [
+    "TidemarkTown_PokemonCenter_1F",
+    "TidemarkTown_Mart",
+    "TidemarkTown_Gym",
+    "TidemarkTown_House",
+    "TidemarkTown_Harbor"
   ]
 }

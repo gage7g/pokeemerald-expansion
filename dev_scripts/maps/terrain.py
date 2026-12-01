@@ -1,0 +1,79 @@
+"""Shining Helix: corner (vertex) based terrain painter for FRLG General tileset maps.
+A map is painted from a vertex grid of terrain letters: G grass, S beach sand, W sea.
+A second vertex mask paints sand paths on grass. Then chunks (buildings) are stamped on top."""
+import maptool as m
+
+# corner order: TL, TR, BL, BR (1 = the "inside" terrain)
+SAND_WATER = {(0,0,0,1):0x10c,(0,0,1,0):0x10e,(0,0,1,1):0x10d,(0,1,0,0):0x11c,(0,1,0,1):0x114,(0,1,1,1):0x125,
+              (1,0,0,0):0x11e,(1,0,1,0):0x116,(1,0,1,1):0x126,(1,1,0,0):0x11d,(1,1,0,1):0x12d,(1,1,1,0):0x12e,
+              (1,1,1,1):0x115,(0,0,0,0):0x12b}
+GRASS_SAND = {(0,0,0,1):0x1d5,(0,0,1,1):0x1d6,(0,0,1,0):0x1d7,(0,1,0,1):0x1dd,(1,0,1,0):0x1df,(0,1,0,0):0x1e5,
+              (1,1,0,0):0x1e6,(1,0,0,0):0x1e7,(0,1,1,1):0x1e8,(1,0,1,1):0x1e9,(1,1,0,1):0x1ea,(1,1,1,0):0x1eb,
+              (1,1,1,1):0x115}
+PATH = {(0,0,0,1):0xd3,(0,0,1,1):0xd4,(0,0,1,0):0xd5,(0,1,0,1):0xdb,(1,0,1,0):0xdd,(0,1,0,0):0xe3,(1,1,0,0):0xe4,
+        (1,0,0,0):0xe5,(0,1,1,1):0x102,(1,0,1,1):0x103,(1,1,0,1):0x104,(1,1,1,0):0x105,(1,1,1,1):0xdc}
+GRASS = [[0x8, 0x9], [0x10, 0x11]]
+TREE = [[0x14, 0x15], [0x1c, 0x1d]]
+WATER_MTS = {0x273, 0x26f, 0x274, 0x276, 0x278, 0x26b, 0x26c, 0x12b}
+
+def walk(mt):
+    return 0x3000 | mt
+def wall(mt):
+    return 0x3400 | mt
+def sea(mt):
+    return 0x1000 | mt
+
+class Map:
+    def __init__(self, w, h):
+        self.w, self.h = w, h
+        self.V = [['G'] * (w + 1) for _ in range(h + 1)]
+        self.P = [[0] * (w + 1) for _ in range(h + 1)]
+        self.cells = [[None] * w for _ in range(h)]
+
+    def vrect(self, x0, y0, x1, y1, t):   # vertex rectangle (inclusive)
+        for y in range(max(0, y0), min(self.h, y1) + 1):
+            for x in range(max(0, x0), min(self.w, x1) + 1):
+                self.V[y][x] = t
+
+    def path(self, x0, y0, x1, y1):       # path over cells x0..x1, y0..y1
+        for y in range(y0, y1 + 2):
+            for x in range(x0, x1 + 2):
+                self.P[y][x] = 1
+
+    def build(self):
+        out = [[0] * self.w for _ in range(self.h)]
+        for y in range(self.h):
+            for x in range(self.w):
+                c = (self.V[y][x], self.V[y][x+1], self.V[y+1][x], self.V[y+1][x+1])
+                s = set(c)
+                if s == {'G'}:
+                    p = (self.P[y][x], self.P[y][x+1], self.P[y+1][x], self.P[y+1][x+1])
+                    out[y][x] = walk(PATH.get(p, 0xdc)) if any(p) else walk(GRASS[y % 2][x % 2])
+                elif s == {'W'}:
+                    out[y][x] = sea(0x12b)
+                elif 'W' in s:
+                    k = tuple(0 if v == 'W' else 1 for v in c)
+                    mt = SAND_WATER.get(k, 0x115)
+                    out[y][x] = walk(mt) if mt != 0x12b else sea(mt)
+                else:
+                    k = tuple(1 if v == 'S' else 0 for v in c)
+                    out[y][x] = walk(GRASS_SAND.get(k, 0x115))
+                if self.cells[y][x] is not None:
+                    out[y][x] = self.cells[y][x]
+        return out
+
+    def forest(self, x0, y0, x1, y1):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                if 0 <= x < self.w and 0 <= y < self.h:
+                    self.cells[y][x] = wall(TREE[y % 2][x % 2])
+
+    def stamp(self, ch, x0, y0, water_to_sea=False):
+        for dy, row in enumerate(ch):
+            for dx, b in enumerate(row):
+                if water_to_sea and (b & 0x3FF) in WATER_MTS:
+                    b = sea(0x12b)
+                self.cells[y0 + dy][x0 + dx] = b
+
+    def cell(self, x, y, b):
+        self.cells[y][x] = b

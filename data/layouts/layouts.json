@@ -9336,6 +9336,19 @@
       "border_filepath": "data/layouts/TestIsland/border.bin",
       "blockdata_filepath": "data/layouts/TestIsland/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_TIDEMARK_TOWN",
+      "name": "TidemarkTown_Layout",
+      "width": 34,
+      "height": 38,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_SeviiIslands123",
+      "border_filepath": "data/layouts/TidemarkTown/border.bin",
+      "blockdata_filepath": "data/layouts/TidemarkTown/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }
