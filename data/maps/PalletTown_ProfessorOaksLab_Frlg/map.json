@@ -61,7 +61,7 @@
     {
       "local_id": "LOCALID_OAKS_LAB_PROF_OAK",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_PROF_OAK",
+      "graphics_id": "OBJ_EVENT_GFX_PROF_ALMOND",
       "x": 6,
       "y": 3,
       "elevation": 3,
@@ -121,7 +121,7 @@
     {
       "local_id": "LOCALID_OAKS_LAB_RIVAL",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BLUE",
+      "graphics_id": "OBJ_EVENT_GFX_RIVAL_TYLER",
       "x": 5,
       "y": 4,
       "elevation": 3,

@@ -10,6 +10,8 @@ CHARS = {
     'helix_codon': '20_Admin_Codon',
     'helix_gene': '21_Admin_Gene',
     'helix_locus': '22_Admin_Locus',
+    'prof_almond': '17_Professor_Almond',
+    'rival_tyler': '08_Gym_8_Tyler',
 }
 # GBA frame order: face S, N, W, walk S1, S2, N1, N2, W1, W2  (sheet row, col, mirrored)
 FRAMES = [(0, 0, 0), (3, 0, 0), (1, 0, 0), (0, 1, 0), (0, 3, 0), (3, 1, 0), (3, 3, 0), (1, 1, 0), (1, 3, 0)]

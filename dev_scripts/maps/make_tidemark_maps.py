@@ -47,7 +47,8 @@ m['warp_events'] = [
     warp(24, 18, 'MAP_TIDEMARK_TOWN_GYM', 0),
     warp(18, 31, 'MAP_TIDEMARK_TOWN_HARBOR', 0),
 ]
-m['coord_events'] = []
+m['coord_events'] = [{'type': 'trigger', 'x': x, 'y': 3, 'elevation': 3, 'var': 'VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB',
+                      'var_value': '1', 'script': 'TidemarkTown_EventScript_NeedStarter'} for x in (13, 14)]
 m['bg_events'] = [sign(12, 10, 'TidemarkTown_EventScript_TownSign'), sign(23, 10, 'TidemarkTown_EventScript_LabSign'),
                   sign(19, 22, 'TidemarkTown_EventScript_BeachSign')]
 MAPS['TidemarkTown'] = (m, '''TidemarkTown_MapScripts::
@@ -56,6 +57,25 @@ MAPS['TidemarkTown'] = (m, '''TidemarkTown_MapScripts::
 
 TidemarkTown_OnTransition:
 	setworldmapflag FLAG_WORLD_MAP_PALLET_TOWN
+	call_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 0, TidemarkTown_EventScript_ReadyStarterScene
+	end
+
+@ First time outside: the lab is ready to give you your first Pokemon (the old Pallet Town lead-in is skipped).
+TidemarkTown_EventScript_ReadyStarterScene:
+	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 1
+	clearflag FLAG_HIDE_OAK_IN_HIS_LAB
+	setvar VAR_MAP_SCENE_PALLET_TOWN_OAK, 1
+	setflag FLAG_HIDE_OAK_IN_PALLET_TOWN
+	return
+
+@ No Pokemon yet: you can't leave town.
+TidemarkTown_EventScript_NeedStarter::
+	lockall
+	msgbox TidemarkTown_Text_NeedStarter, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+	waitmovement 0
+	releaseall
 	end
 
 TidemarkTown_EventScript_TownSign::
@@ -97,6 +117,12 @@ TidemarkTown_EventScript_Woman::
 TidemarkTown_EventScript_Sailor::
 	msgbox TidemarkTown_Text_Sailor, MSGBOX_NPC
 	end
+
+TidemarkTown_Text_NeedStarter:
+	.string "Wild POKéMON live in the tall grass\\n"
+	.string "up ahead. It's not safe without one!\\p"
+	.string "PROFESSOR ALMOND's lab is the big\\n"
+	.string "building in town. Go see him first!$"
 
 TidemarkTown_Text_TownSign:
 	.string "TIDEMARK TOWN\\n"
