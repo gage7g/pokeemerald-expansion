@@ -1,5 +1,6 @@
 @ Shining Helix opening cutscene, clip 2: Helix's scientists find that micro-doses of Deoxys's DNA plus
 @ radiation rewrite a Pokemon's colors: the first synthetic shiny. Then you start the game in your room.
+@ The red-haired scientist (left) is a young Apollo, the future gym 4 leader. He stays unnamed here (a secret for later).
 HelixOpening_Lab_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, HelixOpening_Lab_OnTransition
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, HelixOpening_Lab_OnWarp
@@ -65,7 +66,7 @@ HelixOpening_Movement_CodonWalk:
 	step_end
 
 HelixOpening_Text_Scientist1:
-	.string "DR. APOLLO: The micro-dose is ready.\n"
+	.string "SCIENTIST: The micro-dose is ready.\n"
 	.string "Deoxys DNA, with the radiation pulse.$"
 
 HelixOpening_Text_LabGene1:
