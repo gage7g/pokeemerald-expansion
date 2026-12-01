@@ -357,7 +357,7 @@ bug = dict(obj('OBJ_EVENT_GFX_BUG_CATCHER_FRLG', 0, 0, ''), trainer_type='TRAINE
 m['object_events'] = [
     dict(bug, x=21, y=26, movement_type='MOVEMENT_TYPE_FACE_RIGHT', trainer_sight_or_berry_tree_id='3', script='DuskmurkMarsh_EventScript_Sammy'),
     dict(bug, x=10, y=18, movement_type='MOVEMENT_TYPE_FACE_DOWN', trainer_sight_or_berry_tree_id='3', script='DuskmurkMarsh_EventScript_Anthony'),
-    obj('OBJ_EVENT_GFX_ITEM_BALL', 28, 3, 'DuskmurkMarsh_EventScript_ItemGreatBall', flag='FLAG_ITEM_DUSKMURK_MARSH_GREAT_BALL'),
+    obj('OBJ_EVENT_GFX_ITEM_BALL', 28, 6, 'DuskmurkMarsh_EventScript_ItemGreatBall', flag='FLAG_ITEM_DUSKMURK_MARSH_GREAT_BALL'),
     obj('OBJ_EVENT_GFX_ITEM_BALL', 5, 15, 'DuskmurkMarsh_EventScript_ItemSuperPotion', flag='FLAG_ITEM_DUSKMURK_MARSH_SUPER_POTION'),
 ]
 m['warp_events'] = []

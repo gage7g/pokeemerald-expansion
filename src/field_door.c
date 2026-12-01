@@ -1229,7 +1229,9 @@ static const struct DoorGraphics *GetDoorGraphics(const struct DoorGraphics *gfx
 {
     while (gfx->tiles != NULL)
     {
-        if (gfx->metatileNum == metatileNum && (gfx->tileset == gMapHeader.mapLayout->primaryTileset || gfx->tileset == gMapHeader.mapLayout->secondaryTileset))
+        // Shining Helix: recolored copies of a tile set (same tiles, own palettes) share its doors.
+        if (gfx->metatileNum == metatileNum && (gfx->tileset == gMapHeader.mapLayout->primaryTileset || gfx->tileset == gMapHeader.mapLayout->secondaryTileset
+         || gfx->tileset->tiles == gMapHeader.mapLayout->primaryTileset->tiles || gfx->tileset->tiles == gMapHeader.mapLayout->secondaryTileset->tiles))
             return gfx;
         gfx++;
     }

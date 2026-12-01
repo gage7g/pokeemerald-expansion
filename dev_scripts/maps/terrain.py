@@ -229,3 +229,15 @@ class Map:
                 self.cells[y][x] = 0x0400 | 0xb0
             else:
                 self.cells[y][x] = 0x0400 | 0x87
+
+
+def mound(t, x0, y0, w, cave=None):
+    """A rock mound (FRLG's own mound tiles), w wide (5 or more) and 4 tall, top-left at (x0, y0).
+    cave: x of a cave mouth in the bottom row (the warp goes there)."""
+    rows = [(0x68, 0x69, 0x6a), (0x70, 0x71, 0x72), (0x7b, 0x7c, 0x7d), (0x78, 0x79, 0x7a)]
+    for dy, (l, mid, r) in enumerate(rows):
+        for dx in range(w):
+            mt = l if dx == 0 else r if dx == w - 1 else mid
+            if dy == 3 and cave is not None and x0 + dx == cave:
+                mt = 0xa9
+            t.cell(x0 + dx, y0 + dy, m.full_block(mt))

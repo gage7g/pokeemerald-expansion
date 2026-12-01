@@ -5,7 +5,7 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import maptool as m, validate as v
 
-MAPS = ['TidemarkTown', 'TidemarkRoute1', 'TidemarkWoods', 'TidemarkPoint', 'DuskmurkTown', 'DuskmurkMarsh']
+MAPS = ['TidemarkTown', 'TidemarkRoute1', 'TidemarkWoods', 'TidemarkPoint', 'DuskmurkTown', 'DuskmurkMarsh', 'HollowedCanyon']
 V, H = v.pairs()
 L = m.layouts()
 ok = True
@@ -39,7 +39,7 @@ for name in MAPS:
         print('   join %s/%s: %s' % (oname, name, 'ok' if not j else j))
         ok &= not j
 
-ROOMS = ['DuskmurkTown_Gym', 'TidemarkWoods_Cave', 'TidemarkTown_Gym']
+ROOMS = ['DuskmurkTown_Gym', 'TidemarkWoods_Cave', 'TidemarkTown_Gym', 'GloamreachTunnel', 'HollowedCanyon_DigSite']
 
 
 def unreachable(name):

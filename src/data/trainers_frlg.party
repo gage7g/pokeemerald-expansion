@@ -1584,17 +1584,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Geodude
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Roggenrola
+Level: 21
 
-Geodude
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Onix
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Rhyhorn
+Level: 22
 
 === TRAINER_HIKER_FRANKLIN ===
 Name: FRANKLIN
@@ -5060,58 +5054,51 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Rattata
-Level: 13
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 Zubat
-Level: 13
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Level: 23
+
+Drilbur
+Level: 24
 
 === TRAINER_TEAM_ROCKET_GRUNT_2 ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Sandshrew
-Level: 11
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Koffing
+Level: 23
 
-Rattata
-Level: 11
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Zubat
-Level: 11
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Sandile
+Level: 24
 
 === TRAINER_TEAM_ROCKET_GRUNT_3 ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Zubat
-Level: 11
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Grimer
+Level: 24
 
-Ekans
-Level: 11
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Golbat
+Level: 24
+
+Onix
+Level: 25
 
 === TRAINER_TEAM_ROCKET_GRUNT_4 ===
 Name: GRUNT
@@ -8194,17 +8181,11 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move
 
-Goldeen
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Sandshrew
+Level: 21
 
-Poliwag
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Horsea
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Cubone
+Level: 21
 
 === TRAINER_PICNICKER_SUSIE ===
 Name: SUSIE
@@ -8319,13 +8300,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Rattata
-Level: 14
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Numel
+Level: 21
 
-Ekans
-Level: 14
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Trapinch
+Level: 22
 
 === TRAINER_PICNICKER_MISSY ===
 Name: MISSY

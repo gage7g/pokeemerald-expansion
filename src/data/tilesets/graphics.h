@@ -3038,3 +3038,63 @@ const u16 ALIGNED(4) gTilesetPalettes_General_Frlg[][16] =
 const u32 gTilesetTiles_General_Frlg[] = INCGFX_U32("data/tilesets/primary/general_frlg/tiles.png", ".4bpp.smol");
 
 #endif // IS_FRLG
+
+const u16 ALIGNED(4) gTilesetPalettes_GeneralSnow[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/15.pal", ".gbapal"),
+};
+
+const u16 ALIGNED(4) gTilesetPalettes_GeneralCanyon[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/general_canyon/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_canyon/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_canyon/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_canyon/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_canyon/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_canyon/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_canyon/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_canyon/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_canyon/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_canyon/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_canyon/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_canyon/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_canyon/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_canyon/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_canyon/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_canyon/palettes/15.pal", ".gbapal"),
+};
+
+const u16 ALIGNED(4) gTilesetPalettes_GeneralDesert[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/general_desert/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_desert/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_desert/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_desert/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_desert/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_desert/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_desert/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_desert/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_desert/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_desert/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_desert/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_desert/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_desert/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_desert/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_desert/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_desert/palettes/15.pal", ".gbapal"),
+};

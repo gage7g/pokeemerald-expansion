@@ -9453,6 +9453,45 @@
       "border_filepath": "data/layouts/TidemarkTown_Gym/border.bin",
       "blockdata_filepath": "data/layouts/TidemarkTown_Gym/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_GLOAMREACH_TUNNEL",
+      "name": "GloamreachTunnel_Layout",
+      "width": 27,
+      "height": 16,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_RockTunnel",
+      "border_filepath": "data/layouts/GloamreachTunnel/border.bin",
+      "blockdata_filepath": "data/layouts/GloamreachTunnel/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_HOLLOWED_CANYON",
+      "name": "HollowedCanyon_Layout",
+      "width": 44,
+      "height": 42,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_GeneralCanyon",
+      "secondary_tileset": "gTileset_SeviiIslands123",
+      "border_filepath": "data/layouts/HollowedCanyon/border.bin",
+      "blockdata_filepath": "data/layouts/HollowedCanyon/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_HOLLOWED_CANYON_DIG_SITE",
+      "name": "HollowedCanyon_DigSite_Layout",
+      "width": 30,
+      "height": 22,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_RockTunnel",
+      "border_filepath": "data/layouts/HollowedCanyon_DigSite/border.bin",
+      "blockdata_filepath": "data/layouts/HollowedCanyon_DigSite/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }

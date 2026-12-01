@@ -1247,6 +1247,13 @@
 #define FLAG_GOT_TM_FROM_MARLEY FLAG_UNUSED_0x4AB // Shining Helix
 #define FLAG_ITEM_DUSKMURK_MARSH_GREAT_BALL FLAG_UNUSED_0x4AC // Shining Helix
 #define FLAG_ITEM_DUSKMURK_MARSH_SUPER_POTION FLAG_UNUSED_0x4AD // Shining Helix
+#define FLAG_ITEM_GLOAMREACH_TUNNEL_ESCAPE_ROPE FLAG_UNUSED_0x4AE // Shining Helix
+#define FLAG_ITEM_HOLLOWED_CANYON_SUPER_POTION FLAG_UNUSED_0x4AF // Shining Helix
+#define FLAG_ITEM_HOLLOWED_CANYON_HYPER_POTION FLAG_UNUSED_0x4B0 // Shining Helix
+#define FLAG_HIDE_HOLLOWED_CANYON_GUARD FLAG_UNUSED_0x4B1 // Shining Helix
+#define FLAG_HIDE_DIG_SITE_GENE FLAG_UNUSED_0x4B2 // Shining Helix
+#define FLAG_ITEM_DIG_SITE_REVIVE FLAG_UNUSED_0x4B3 // Shining Helix
+#define FLAG_ITEM_DIG_SITE_NUGGET FLAG_UNUSED_0x4B4 // Shining Helix
 #define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
 #define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
 #define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag

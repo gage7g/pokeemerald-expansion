@@ -4,7 +4,7 @@ Clearings with marsh pools and tall grass, cut out of a full forest. Run from th
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import maptool as m
-from terrain import Map, walk
+from terrain import Map, walk, mound
 
 W, H = 36, 44
 t = Map(W, H)
@@ -15,7 +15,7 @@ for r in [(16, 38, 19, 43),   # south gap to Duskmurk Town
           (14, 8, 31, 17),    # northern clearing
           (4, 14, 11, 27),    # western pocket
           (12, 20, 19, 25),   # corridor to the western pocket
-          (24, 2, 29, 7)]:    # far north nook
+          (23, 0, 29, 7)]:    # far north nook: the tunnel to Hollowed Canyon
     t.clear_forest(*r)
 
 t.path(17, 30, 18, 43)
@@ -24,6 +24,7 @@ t.path(22, 16, 22, 30)
 t.path(16, 12, 28, 12)
 t.path(22, 12, 22, 16)
 t.path(26, 4, 26, 12)
+t.tall_grass(27, 4, 29, 6)
 t.path(8, 22, 21, 22)
 t.path(8, 16, 8, 22)
 
@@ -37,7 +38,8 @@ t.tall_grass(24, 19, 25, 27)
 t.tall_grass(25, 14, 30, 17)
 t.tall_grass(14, 8, 21, 10)
 t.tall_grass(4, 14, 7, 20)
-t.tall_grass(27, 2, 29, 6)
+
+mound(t, 24, 0, 5, cave=26)          # cave mouth (26, 3)
 
 blocks = t.build()
 os.makedirs('data/layouts/DuskmurkMarsh', exist_ok=True)

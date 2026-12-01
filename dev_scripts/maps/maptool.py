@@ -17,7 +17,8 @@ def _scan_tilesets():
         pm = re.search(r'\.palettes\s*=\s*(\w+)', body).group(1)
         tp = re.search(t + r'\[\]\s*=\s*INC\w*\("([^"]+)"', gfx)
         mp = re.search(mt + r'\[\]\s*=\s*INC\w*\("([^"]+)"', gfx)
-        TILESET_DIRS[name] = (tp.group(1) if tp else None, mp.group(1) if mp else None, pm)
+        pp = re.search(pm + r'\[\]\[16\]\s*=\s*\{\s*INCGFX_U16\("([^"]+)/palettes/00\.pal"', gfx)
+        TILESET_DIRS[name] = (tp.group(1) if tp else None, mp.group(1) if mp else None, pp.group(1) if pp else None)
     return TILESET_DIRS
 
 def layouts():
@@ -31,8 +32,9 @@ class Tileset:
     def __init__(self, name):
         if not TILESET_DIRS:
             _scan_tilesets()
-        tiles_path, mt_path, _ = TILESET_DIRS[name]
+        tiles_path, mt_path, pal_dir = TILESET_DIRS[name]
         d = os.path.dirname(mt_path)
+        pal_dir = pal_dir or d
         self.dir = d
         self.tiles = Image.open(os.path.join(d, 'tiles.png'))
         self.ntiles = self.tiles.width // 8 * (self.tiles.height // 8)
@@ -42,7 +44,7 @@ class Tileset:
         self.attrs = [struct.unpack_from('<I', araw, i * 4)[0] for i in range(len(araw) // 4)]
         self.pals = []
         for i in range(16):
-            p = os.path.join(d, 'palettes', '%02d.pal' % i)
+            p = os.path.join(pal_dir, 'palettes', '%02d.pal' % i)
             self.pals.append(read_pal(p) if os.path.exists(p) else [(0, 0, 0)] * 16)
 
 class Renderer:

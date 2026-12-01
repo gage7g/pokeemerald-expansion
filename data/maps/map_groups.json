@@ -928,7 +928,9 @@
     "TidemarkWoods",
     "TidemarkPoint",
     "DuskmurkTown",
-    "DuskmurkMarsh"
+    "DuskmurkMarsh",
+    "GloamreachTunnel",
+    "HollowedCanyon"
   ],
   "gMapGroup_IndoorPallet_Frlg": [
     "PalletTown_PlayersHouse_1F_Frlg",
@@ -1183,6 +1185,7 @@
     "DuskmurkTown_House1",
     "DuskmurkTown_House2",
     "DuskmurkTown_Gym",
-    "DuskmurkTown_Harbor"
+    "DuskmurkTown_Harbor",
+    "HollowedCanyon_DigSite"
   ]
 }
