@@ -56,7 +56,7 @@ HelixOpening_Crater_EventScript_Scene::
 	msgbox HelixOpening_Text_Later, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_OPENING_STATE, 1
-	warpsilent MAP_HELIX_OPENING_LAB, 7, 8
+	warpsilent MAP_HELIX_OPENING_LAB, 7, 6
 	waitstate
 	releaseall
 	end
