@@ -29,6 +29,7 @@ class Map:
         self.V = [['G'] * (w + 1) for _ in range(h + 1)]
         self.P = [[0] * (w + 1) for _ in range(h + 1)]
         self.cells = [[None] * w for _ in range(h)]
+        self.trees = [[False] * w for _ in range(h)]
 
     def vrect(self, x0, y0, x1, y1, t):   # vertex rectangle (inclusive)
         for y in range(max(0, y0), min(self.h, y1) + 1):
@@ -58,15 +59,44 @@ class Map:
                 else:
                     k = tuple(1 if v == 'S' else 0 for v in c)
                     out[y][x] = walk(GRASS_SAND.get(k, 0x115))
+                if self.trees[y][x]:
+                    out[y][x] = self._tree_tile(x, y)
                 if self.cells[y][x] is not None:
                     out[y][x] = self.cells[y][x]
         return out
 
     def forest(self, x0, y0, x1, y1):
+        """Trees are 2x2 metatiles on an even grid, so forests should start on even
+        x/y and end on odd x/y, or the edge trees get cut in half."""
         for y in range(y0, y1 + 1):
             for x in range(x0, x1 + 1):
                 if 0 <= x < self.w and 0 <= y < self.h:
-                    self.cells[y][x] = wall(TREE[y % 2][x % 2])
+                    self.trees[y][x] = True
+
+    def clear_forest(self, x0, y0, x1, y1):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                self.trees[y][x] = False
+
+    def _is_tree(self, x, y):
+        if not (0 <= x < self.w and 0 <= y < self.h):
+            return True       # the map edge counts as more forest
+        return self.trees[y][x]
+
+    def _tree_tile(self, x, y):
+        px, py = x % 2, y % 2
+        left, right, below = self._is_tree(x - 1, y), self._is_tree(x + 1, y), self._is_tree(x, y + 1)
+        if not below:
+            if not left and px == 0:
+                return wall(0x26)              # bottom-left corner
+            if not right and px == 1:
+                return wall(0x27)              # bottom-right corner
+            return wall(0x24 + px)             # trunks over the grass
+        if not left and px == 0:
+            return wall(0x16 if py == 0 else 0x1e)
+        if not right and px == 1:
+            return wall(0x17 if py == 0 else 0x1f)
+        return wall(TREE[py][px])
 
     def stamp(self, ch, x0, y0, water_to_sea=False):
         for dy, row in enumerate(ch):

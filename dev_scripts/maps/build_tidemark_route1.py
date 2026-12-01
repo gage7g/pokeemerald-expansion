@@ -30,16 +30,14 @@ for x in range(W + 1):
 t.forest(0, 4, 3, H - 1)
 t.forest(0, 0, 3, 3)
 t.forest(4, 40, W - 1, H - 1)
-for y in range(40, H):
-    for x in (13, 14):
-        t.cells[y][x] = None
+t.clear_forest(12, 40, 13, H - 1)
 t.forest(4, 14, 7, 27)
-t.forest(14, 31, 17, 35)
+t.forest(14, 30, 17, 35)
 t.forest(10, 8, 13, 11)
 
 # path: up from town, east, north, west, north to the cove
-t.path(13, 36, 13, 43)
-t.path(13, 36, 19, 36)
+t.path(12, 36, 12, 43)
+t.path(12, 36, 19, 36)
 t.path(19, 17, 19, 36)
 t.path(9, 17, 19, 17)
 t.path(9, 6, 9, 17)

@@ -165,7 +165,7 @@
       "dest_warp_id": "0"
     },
     {
-      "x": 14,
+      "x": 17,
       "y": 18,
       "elevation": 0,
       "dest_map": "MAP_TIDEMARK_TOWN_MART",
@@ -189,7 +189,7 @@
   "coord_events": [
     {
       "type": "trigger",
-      "x": 13,
+      "x": 12,
       "y": 3,
       "elevation": 3,
       "var": "VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB",
@@ -198,7 +198,7 @@
     },
     {
       "type": "trigger",
-      "x": 14,
+      "x": 13,
       "y": 3,
       "elevation": 3,
       "var": "VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB",
@@ -209,7 +209,7 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 12,
+      "x": 11,
       "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
