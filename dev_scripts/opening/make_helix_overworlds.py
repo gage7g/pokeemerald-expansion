@@ -23,13 +23,46 @@ FRAMES_GYM = [(1, 0, 0), (0, 0, 0), (2, 0, 0), (1, 1, 0), (1, 1, 1), (0, 1, 0), 
 CHARS_GYM3 = {'leader_brooks_ow': '01_Gym_1_Brooks_Reyes'}
 FRAMES_GYM3 = [(1, 0, 0), (0, 0, 0), (2, 0, 0), (1, 1, 0), (1, 2, 0), (0, 1, 0), (0, 2, 0), (2, 1, 0), (2, 2, 0)]
 
+# loose sheets (sprites not on a fixed grid): rows down/left/right/up, found by their transparent gaps
+CHARS_LOOSE = {'leader_marley_ow': '02_Gym_2_Marley_Thorne'}
+
+def _runs(proj):
+    out, start = [], None
+    for i, v in enumerate(list(proj) + [0]):
+        if v and start is None:
+            start = i
+        if not v and start is not None:
+            out.append((start, i - 1))
+            start = None
+    return out
+
+def loose_cells(sheet):
+    im = Image.open('docs/character_designs/%s.png' % sheet).convert('RGBA')
+    a = im.split()[3].load()
+    W, H = im.size
+    cols = _runs([any(a[x, y] for y in range(H)) for x in range(W)])
+    rows = _runs([any(a[x, y] for x in range(W)) for y in range(H)])
+    cells = {}
+    for r, (y0, y1) in enumerate(rows):
+        for c, (x0, x1) in enumerate(cols):
+            spr = im.crop((x0, y0, x1 + 1, y1 + 1))
+            cell = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+            cell.paste(spr, ((32 - spr.width) // 2, 32 - spr.height))
+            cells[(r, c)] = cell
+    return cells
+
 jobs = [(n, s, 64, FRAMES) for n, s in CHARS.items()] + [(n, s, 32, FRAMES_GYM) for n, s in CHARS_GYM.items()] + \
        [(n, s, 32, FRAMES_GYM3) for n, s in CHARS_GYM3.items()]
+jobs += [(n, s, 0, FRAMES) for n, s in CHARS_LOOSE.items()]
 for name, sheet, size, frames in jobs:
     im = Image.open('docs/character_designs/%s.png' % sheet).convert('RGBA')
     strip = Image.new('RGBA', (32 * len(frames), 32), (0, 0, 0, 0))
+    loose = loose_cells(sheet) if size == 0 else None
     for i, (r, c, flip) in enumerate(frames):
-        cell = im.crop((c * size, r * size, c * size + size, r * size + size)).resize((32, 32), Image.NEAREST)
+        if loose:
+            cell = loose[(r, c)]
+        else:
+            cell = im.crop((c * size, r * size, c * size + size, r * size + size)).resize((32, 32), Image.NEAREST)
         if flip:
             cell = cell.transpose(Image.FLIP_LEFT_RIGHT)
         strip.paste(cell, (i * 32, 0))

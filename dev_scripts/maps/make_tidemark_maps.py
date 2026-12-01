@@ -392,8 +392,28 @@ m['bg_events'] = []
 MAPS['TidemarkTown_Harbor'] = (m, '''TidemarkTown_Harbor_MapScripts::
 	.byte 0
 
+@ Once you have Brooks's badge, the sailor takes you to Gloamreach (island 2).
 TidemarkTown_Harbor_EventScript_Sailor::
-	msgbox TidemarkTown_Harbor_Text_Sailor, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_set FLAG_BADGE01_GET, TidemarkTown_Harbor_EventScript_Ferry
+	msgbox TidemarkTown_Harbor_Text_Sailor
+	release
+	end
+
+TidemarkTown_Harbor_EventScript_Ferry::
+	msgbox TidemarkTown_Harbor_Text_SailToGloamreach, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, TidemarkTown_Harbor_EventScript_Stay
+	msgbox TidemarkTown_Harbor_Text_AllAboard
+	closemessage
+	warp MAP_DUSKMURK_TOWN_HARBOR, 8, 5
+	waitstate
+	release
+	end
+
+TidemarkTown_Harbor_EventScript_Stay::
+	msgbox TidemarkTown_Harbor_Text_Stay
+	release
 	end
 
 TidemarkTown_Harbor_Text_Sailor:
@@ -402,6 +422,16 @@ TidemarkTown_Harbor_Text_Sailor:
 	.string "The islands out there are rough,\\n"
 	.string "though. Come back once you've\\l"
 	.string "earned BROOKS's badge!$"
+
+TidemarkTown_Harbor_Text_SailToGloamreach:
+	.string "That's BROOKS's badge! Want to sail\\n"
+	.string "to GLOAMREACH?$"
+
+TidemarkTown_Harbor_Text_AllAboard:
+	.string "All aboard! Next stop, GLOAMREACH!$"
+
+TidemarkTown_Harbor_Text_Stay:
+	.string "Come back when you're ready.$"
 ''')
 
 # ---------------------------------------------------------------- write maps
@@ -422,7 +452,10 @@ if 'TidemarkTown' not in g['gMapGroup_TownsAndRoutes_Frlg']:
     g['gMapGroup_TownsAndRoutes_Frlg'].append('TidemarkTown')
 if 'gMapGroup_IndoorTidemark' not in g:
     g['group_order'].append('gMapGroup_IndoorTidemark')
-g['gMapGroup_IndoorTidemark'] = [n for n in MAPS if n != 'TidemarkTown']
+g.setdefault('gMapGroup_IndoorTidemark', [])
+for n in MAPS:
+    if n != 'TidemarkTown' and n not in g['gMapGroup_IndoorTidemark']:
+        g['gMapGroup_IndoorTidemark'].append(n)
 json.dump(g, open('data/maps/map_groups.json', 'w'), indent=2)
 open('data/maps/map_groups.json', 'a').write('\n')
 

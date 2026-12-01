@@ -9388,6 +9388,32 @@
       "border_filepath": "data/layouts/TidemarkPoint/border.bin",
       "blockdata_filepath": "data/layouts/TidemarkPoint/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_DUSKMURK_TOWN",
+      "name": "DuskmurkTown_Layout",
+      "width": 36,
+      "height": 42,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_SeviiIslands123",
+      "border_filepath": "data/layouts/DuskmurkTown/border.bin",
+      "blockdata_filepath": "data/layouts/DuskmurkTown/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_DUSKMURK_MARSH",
+      "name": "DuskmurkMarsh_Layout",
+      "width": 36,
+      "height": 44,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_SeviiIslands123",
+      "border_filepath": "data/layouts/DuskmurkMarsh/border.bin",
+      "blockdata_filepath": "data/layouts/DuskmurkMarsh/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }

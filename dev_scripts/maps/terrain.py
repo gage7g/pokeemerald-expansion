@@ -12,6 +12,10 @@ GRASS_SAND = {(0,0,0,1):0x1d5,(0,0,1,1):0x1d6,(0,0,1,0):0x1d7,(0,1,0,1):0x1dd,(1
               (1,1,1,1):0x115}
 PATH = {(0,0,0,1):0xd3,(0,0,1,1):0xd4,(0,0,1,0):0xd5,(0,1,0,1):0xdb,(1,0,1,0):0xdd,(0,1,0,0):0xe3,(1,1,0,0):0xe4,
         (1,0,0,0):0xe5,(0,1,1,1):0x102,(1,0,1,1):0x103,(1,1,0,1):0x104,(1,1,1,0):0x105,(1,1,1,1):0xdc}
+# grass (1) next to water (0), as FRLG's own ponds and coasts do it (full block values).
+# Inside corners where grass pokes into the water, (0,1,1,1) and (1,0,1,1), don't exist: keep ponds rectangular.
+GRASS_WATER = {(0,0,0,1):0x1128,(0,0,1,0):0x1129,(0,0,1,1):0x3133,(0,1,0,0):0x1130,(0,1,0,1):0x112c,(1,0,0,0):0x1131,
+               (1,0,1,0):0x112a,(1,1,0,0):0x1123,(1,1,0,1):0x1124,(1,1,1,0):0x1122}
 GRASS = [[0x8, 0x9], [0x10, 0x11]]
 TREE = [[0x14, 0x15], [0x1c, 0x1d]]
 WATER_MTS = {0x273, 0x26f, 0x274, 0x276, 0x278, 0x26b, 0x26c, 0x12b}
@@ -115,6 +119,9 @@ class Map:
                         out[y][x] = walk(GRASS[y % 2][x % 2])
                 elif s == {'W'}:
                     out[y][x] = sea(0x12b)
+                elif s == {'G', 'W'}:
+                    k = tuple(1 if v == 'G' else 0 for v in c)
+                    out[y][x] = GRASS_WATER.get(k, sea(0x12b))
                 elif 'W' in s:
                     k = tuple(0 if v == 'W' else 1 for v in c)
                     mt = SAND_WATER.get(k, 0x115)
@@ -197,6 +204,15 @@ class Map:
 
     def cell(self, x, y, b):
         self.cells[y][x] = b
+
+    def pond(self, x0, y0, x1, y1):
+        """A small pond with a grass rim (FRLG's 3x3 pond set 1a0-1b2), cells x0..x1, y0..y1.
+        It is an obstacle (marsh pool), not surfable water."""
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                r = 0 if y == y0 else 2 if y == y1 else 1
+                c = 0 if x == x0 else 2 if x == x1 else 1
+                self.cells[y][x] = 0x3400 | (0x1a0 + r * 8 + c)
 
     def ledge(self, x0, x1, y, gaps=(), stairs=()):
         """A one-way ledge (jump down south) across cells x0..x1 on row y. Gaps are open grass,

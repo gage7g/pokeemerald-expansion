@@ -926,7 +926,9 @@
     "TidemarkTown",
     "TidemarkRoute1",
     "TidemarkWoods",
-    "TidemarkPoint"
+    "TidemarkPoint",
+    "DuskmurkTown",
+    "DuskmurkMarsh"
   ],
   "gMapGroup_IndoorPallet_Frlg": [
     "PalletTown_PlayersHouse_1F_Frlg",
@@ -1175,6 +1177,12 @@
     "TidemarkTown_Gym",
     "TidemarkTown_House",
     "TidemarkTown_Harbor",
-    "TidemarkWoods_Cave"
+    "TidemarkWoods_Cave",
+    "DuskmurkTown_PokemonCenter_1F",
+    "DuskmurkTown_Mart",
+    "DuskmurkTown_House1",
+    "DuskmurkTown_House2",
+    "DuskmurkTown_Gym",
+    "DuskmurkTown_Harbor"
   ]
 }
