@@ -17,7 +17,7 @@
   "connections": [
     {
       "map": "MAP_DUSKMURK_TOWN",
-      "offset": 0,
+      "offset": -2,
       "direction": "down"
     }
   ],

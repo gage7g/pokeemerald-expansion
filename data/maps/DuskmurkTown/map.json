@@ -6,7 +6,7 @@
   "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_VIRIDIAN_CITY",
   "requires_flash": false,
-  "weather": "WEATHER_SHADE",
+  "weather": "WEATHER_FOG_HORIZONTAL",
   "map_type": "MAP_TYPE_TOWN",
   "allow_cycling": true,
   "allow_escaping": false,
@@ -17,7 +17,7 @@
   "connections": [
     {
       "map": "MAP_DUSKMURK_MARSH",
-      "offset": 0,
+      "offset": 2,
       "direction": "up"
     }
   ],
@@ -26,7 +26,7 @@
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
       "x": 20,
-      "y": 21,
+      "y": 27,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -39,8 +39,8 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BOY",
-      "x": 10,
-      "y": 12,
+      "x": 17,
+      "y": 23,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
       "movement_range_x": 2,
@@ -53,8 +53,8 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SAILOR_FRLG",
-      "x": 16,
-      "y": 33,
+      "x": 9,
+      "y": 38,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -67,10 +67,10 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_FISHER",
-      "x": 24,
-      "y": 30,
+      "x": 34,
+      "y": 28,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -81,43 +81,43 @@
   ],
   "warp_events": [
     {
-      "x": 8,
-      "y": 10,
+      "x": 13,
+      "y": 22,
       "elevation": 0,
       "dest_map": "MAP_DUSKMURK_TOWN_POKEMON_CENTER_1F",
       "dest_warp_id": "0"
     },
     {
-      "x": 13,
-      "y": 10,
+      "x": 26,
+      "y": 22,
       "elevation": 0,
       "dest_map": "MAP_DUSKMURK_TOWN_MART",
       "dest_warp_id": "0"
     },
     {
-      "x": 7,
-      "y": 17,
+      "x": 15,
+      "y": 28,
       "elevation": 0,
       "dest_map": "MAP_DUSKMURK_TOWN_HOUSE1",
       "dest_warp_id": "0"
     },
     {
-      "x": 13,
-      "y": 17,
+      "x": 26,
+      "y": 38,
       "elevation": 0,
       "dest_map": "MAP_DUSKMURK_TOWN_HOUSE2",
       "dest_warp_id": "0"
     },
     {
-      "x": 24,
-      "y": 17,
+      "x": 20,
+      "y": 8,
       "elevation": 0,
       "dest_map": "MAP_DUSKMURK_TOWN_GYM",
       "dest_warp_id": "0"
     },
     {
-      "x": 17,
-      "y": 35,
+      "x": 7,
+      "y": 43,
       "elevation": 0,
       "dest_map": "MAP_DUSKMURK_TOWN_HARBOR",
       "dest_warp_id": "0"
@@ -127,8 +127,8 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 19,
-      "y": 12,
+      "x": 22,
+      "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "DuskmurkTown_EventScript_TownSign"

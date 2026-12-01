@@ -201,8 +201,8 @@
     {
       "id": "HEAL_LOCATION_VIRIDIAN_CITY",
       "map": "MAP_DUSKMURK_TOWN",
-      "x": 8,
-      "y": 11,
+      "x": 13,
+      "y": 23,
       "respawn_map": "MAP_DUSKMURK_TOWN_POKEMON_CENTER_1F",
       "respawn_npc": "0"
     },

@@ -13,24 +13,24 @@ def town_header(mid, name, layout, music, mtype, **kw):
     return h
 
 # ---------------------------------------------------------------- Duskmurk Town
-m = town_header('MAP_DUSKMURK_TOWN', 'DuskmurkTown', 'LAYOUT_DUSKMURK_TOWN', 'MUS_RG_VIRIDIAN', 'MAP_TYPE_TOWN', show=True, weather='WEATHER_SHADE')
-m['connections'] = [{'map': 'MAP_DUSKMURK_MARSH', 'offset': 0, 'direction': 'up'}]
+m = town_header('MAP_DUSKMURK_TOWN', 'DuskmurkTown', 'LAYOUT_DUSKMURK_TOWN', 'MUS_RG_VIRIDIAN', 'MAP_TYPE_TOWN', show=True, weather='WEATHER_FOG_HORIZONTAL')
+m['connections'] = [{'map': 'MAP_DUSKMURK_MARSH', 'offset': 2, 'direction': 'up'}]
 m['object_events'] = [
-    obj('OBJ_EVENT_GFX_OLD_WOMAN', 20, 21, 'DuskmurkTown_EventScript_OldWoman', 'MOVEMENT_TYPE_FACE_DOWN'),
-    obj('OBJ_EVENT_GFX_BOY', 10, 12, 'DuskmurkTown_EventScript_Boy', 'MOVEMENT_TYPE_WANDER_AROUND', rx=2, ry=0),
-    obj('OBJ_EVENT_GFX_SAILOR_FRLG', 16, 33, 'DuskmurkTown_EventScript_Sailor', 'MOVEMENT_TYPE_FACE_DOWN'),
-    obj('OBJ_EVENT_GFX_FISHER', 24, 30, 'DuskmurkTown_EventScript_Fisher', 'MOVEMENT_TYPE_FACE_DOWN'),
+    obj('OBJ_EVENT_GFX_OLD_WOMAN', 20, 27, 'DuskmurkTown_EventScript_OldWoman', 'MOVEMENT_TYPE_FACE_DOWN'),
+    obj('OBJ_EVENT_GFX_BOY', 17, 23, 'DuskmurkTown_EventScript_Boy', 'MOVEMENT_TYPE_WANDER_AROUND', rx=2, ry=0),
+    obj('OBJ_EVENT_GFX_SAILOR_FRLG', 9, 38, 'DuskmurkTown_EventScript_Sailor', 'MOVEMENT_TYPE_FACE_DOWN'),
+    obj('OBJ_EVENT_GFX_FISHER', 34, 28, 'DuskmurkTown_EventScript_Fisher', 'MOVEMENT_TYPE_FACE_RIGHT'),
 ]
 m['warp_events'] = [
-    warp(8, 10, 'MAP_DUSKMURK_TOWN_POKEMON_CENTER_1F', 0),
-    warp(13, 10, 'MAP_DUSKMURK_TOWN_MART', 0),
-    warp(7, 17, 'MAP_DUSKMURK_TOWN_HOUSE1', 0),
-    warp(13, 17, 'MAP_DUSKMURK_TOWN_HOUSE2', 0),
-    warp(24, 17, 'MAP_DUSKMURK_TOWN_GYM', 0),
-    warp(17, 35, 'MAP_DUSKMURK_TOWN_HARBOR', 0),
+    warp(13, 22, 'MAP_DUSKMURK_TOWN_POKEMON_CENTER_1F', 0),
+    warp(26, 22, 'MAP_DUSKMURK_TOWN_MART', 0),
+    warp(15, 28, 'MAP_DUSKMURK_TOWN_HOUSE1', 0),
+    warp(26, 38, 'MAP_DUSKMURK_TOWN_HOUSE2', 0),
+    warp(20, 8, 'MAP_DUSKMURK_TOWN_GYM', 0),
+    warp(7, 43, 'MAP_DUSKMURK_TOWN_HARBOR', 0),
 ]
 m['coord_events'] = []
-m['bg_events'] = [sign(19, 12, 'DuskmurkTown_EventScript_TownSign')]
+m['bg_events'] = [sign(22, 10, 'DuskmurkTown_EventScript_TownSign')]
 save_map('DuskmurkTown', m, '''DuskmurkTown_MapScripts::
 	.byte 0
 
@@ -74,7 +74,7 @@ DuskmurkTown_Text_Fisher:
 	.string "Strange folks in fancy coats keep\\n"
 	.string "heading toward the canyon lately...$"
 ''')
-add_layout('LAYOUT_DUSKMURK_TOWN', 'DuskmurkTown_Layout', 36, 42, 'DuskmurkTown')
+add_layout('LAYOUT_DUSKMURK_TOWN', 'DuskmurkTown_Layout', 40, 49, 'DuskmurkTown')
 add_to_group('DuskmurkTown')
 add_script_include('DuskmurkTown', 'TidemarkWoods_Cave')
 
@@ -297,7 +297,7 @@ for n in ('DuskmurkTown_PokemonCenter_1F', 'DuskmurkTown_Mart', 'DuskmurkTown_Ho
 # ---------------------------------------------------------------- Duskmurk Marsh
 m = header('MAP_DUSKMURK_MARSH', 'DuskmurkMarsh', 'LAYOUT_DUSKMURK_MARSH', 'MUS_RG_VIRIDIAN_FOREST', 'MAP_TYPE_ROUTE', True, weather='WEATHER_SHADE')
 m['region_map_section'] = 'MAPSEC_ROUTE_3'
-m['connections'] = [{'map': 'MAP_DUSKMURK_TOWN', 'offset': 0, 'direction': 'down'}]
+m['connections'] = [{'map': 'MAP_DUSKMURK_TOWN', 'offset': -2, 'direction': 'down'}]
 bug = dict(obj('OBJ_EVENT_GFX_BUG_CATCHER_FRLG', 0, 0, ''), trainer_type='TRAINER_TYPE_NORMAL')
 m['object_events'] = [
     dict(bug, x=21, y=26, movement_type='MOVEMENT_TYPE_FACE_RIGHT', trainer_sight_or_berry_tree_id='3', script='DuskmurkMarsh_EventScript_Sammy'),
@@ -376,8 +376,8 @@ hl = hl.replace('''      "id": "HEAL_LOCATION_VIRIDIAN_CITY",
       "respawn_map": "MAP_VIRIDIAN_CITY_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_VIRIDIAN_NURSE"''', '''      "id": "HEAL_LOCATION_VIRIDIAN_CITY",
       "map": "MAP_DUSKMURK_TOWN",
-      "x": 8,
-      "y": 11,
+      "x": 13,
+      "y": 23,
       "respawn_map": "MAP_DUSKMURK_TOWN_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_DUSKMURK_NURSE"''')
 open('src/data/heal_locations.json', 'w').write(hl)

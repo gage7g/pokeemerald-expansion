@@ -9392,8 +9392,8 @@
     {
       "id": "LAYOUT_DUSKMURK_TOWN",
       "name": "DuskmurkTown_Layout",
-      "width": 36,
-      "height": 42,
+      "width": 40,
+      "height": 49,
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General_Frlg",
