@@ -923,7 +923,8 @@
     "TestIsland",
     "HelixOpening_Crater",
     "HelixOpening_Lab",
-    "TidemarkTown"
+    "TidemarkTown",
+    "TidemarkRoute1"
   ],
   "gMapGroup_IndoorPallet_Frlg": [
     "PalletTown_PlayersHouse_1F_Frlg",

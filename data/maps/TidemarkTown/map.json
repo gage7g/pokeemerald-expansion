@@ -14,7 +14,13 @@
   "show_map_name": true,
   "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": [],
+  "connections": [
+    {
+      "map": "MAP_TIDEMARK_ROUTE1",
+      "offset": 0,
+      "direction": "up"
+    }
+  ],
   "object_events": [
     {
       "type": "object",

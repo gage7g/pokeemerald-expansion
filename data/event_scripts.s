@@ -798,6 +798,7 @@ gStdScripts_End::
 	.include "data/maps/HelixOpening_Crater/scripts.inc"
 	.include "data/maps/HelixOpening_Lab/scripts.inc"
 	.include "data/maps/TidemarkTown/scripts.inc"
+	.include "data/maps/TidemarkRoute1/scripts.inc"
 	.include "data/maps/TidemarkTown_PokemonCenter_1F/scripts.inc"
 	.include "data/maps/TidemarkTown_Mart/scripts.inc"
 	.include "data/maps/TidemarkTown_Gym/scripts.inc"
