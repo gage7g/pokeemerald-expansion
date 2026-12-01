@@ -1630,9 +1630,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Onix
-Level: 17
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Rhyhorn
+Level: 34
+
+Numel
+Level: 34
 
 === TRAINER_HIKER_ALAN ===
 Name: ALAN
@@ -1643,21 +1645,14 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Geodude
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Magnitude
-- Rock Throw
-- Mud Sport
-- Defense Curl
+Hippopotas
+Level: 32
+
+Larvitar
+Level: 32
 
 Onix
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Harden
-- Rock Throw
-- Bind
-- Screech
+Level: 33
 
 === TRAINER_HIKER_BRICE ===
 Name: BRICE
@@ -2292,16 +2287,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Growlithe
-Level: 36
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Level: 35
 
-Vulpix
-Level: 36
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Ninetales
-Level: 36
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Sandslash
+Level: 35
 
 === TRAINER_BURGLAR_RAMON ===
 Name: RAMON
@@ -2389,13 +2378,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Voltorb
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 Magnemite
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Level: 34
+
+Slugma
+Level: 35
 
 === TRAINER_ENGINEER_BRAXTON ===
 Name: BRAXTON
@@ -3283,13 +3270,11 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move
 
-Clefairy
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Cacnea
+Level: 32
 
-Meowth
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Maractus
+Level: 33
 
 === TRAINER_SWIMMER_FEMALE_TIFFANY ===
 Name: TIFFANY
@@ -3519,13 +3504,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Mr Mime
-Level: 34
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Baltoy
+Level: 33
 
-Kadabra
-Level: 34
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Sigilyph
+Level: 33
 
 === TRAINER_PSYCHIC_CAMERON ===
 Name: CAMERON
@@ -5130,54 +5113,48 @@ Level: 31
 
 === TRAINER_TEAM_ROCKET_GRUNT_7 ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Raticate
-Level: 20
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Sandile
+Level: 34
 
-Zubat
-Level: 20
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Koffing
+Level: 34
 
 === TRAINER_TEAM_ROCKET_GRUNT_8 ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Drowzee
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Golbat
+Level: 34
 
-Machop
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Krokorok
+Level: 35
 
 === TRAINER_TEAM_ROCKET_GRUNT_9 ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Raticate
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Magneton
+Level: 35
 
-Raticate
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Claydol
+Level: 35
 
 === TRAINER_TEAM_ROCKET_GRUNT_10 ===
 Name: GRUNT

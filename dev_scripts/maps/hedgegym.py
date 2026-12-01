@@ -18,6 +18,7 @@ def build(plan):
     for y in range(H):
         for x in range(W):
             if g[y][x] == 'b':
+                assert g[y - 1][x] != 'f', ('flowers would hide the top of the bush below', x, y)
                 # only places the real gym shows a bush
                 assert x > 1 and y > 2 and g[y - 1][x] not in SANDISH and not (x == W - 2 and y == 3), (x, y)
 

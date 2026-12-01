@@ -133,7 +133,7 @@ add_flag('FLAG_GOT_TM_FROM_GIDEON', 'FLAG_UNUSED_0x4B5')
 g = header('MAP_GLACIA_CITY_GYM', 'GlaciaCity_Gym', 'LAYOUT_GLACIA_CITY_GYM', 'MUS_RG_GYM', 'MAP_TYPE_INDOOR',
            scene='MAP_BATTLE_SCENE_GYM', mapsec=SEC_CITY)
 g['object_events'] = [
-    obj('OBJ_EVENT_GFX_COOLTRAINER_M', 8, 5, 'GlaciaCity_Gym_EventScript_Gideon'),
+    obj('OBJ_EVENT_GFX_COOLTRAINER_M', 8, 6, 'GlaciaCity_Gym_EventScript_Gideon'),
     obj('OBJ_EVENT_GFX_GYM_GUY', 6, 18, 'GlaciaCity_Gym_EventScript_GymGuy'),
     trainer('OBJ_EVENT_GFX_BEAUTY_FRLG', 3, 6, 'GlaciaCity_Gym_EventScript_Tamia', 'MOVEMENT_TYPE_FACE_DOWN', 3),
     trainer('OBJ_EVENT_GFX_HIKER', 13, 11, 'GlaciaCity_Gym_EventScript_Franklin', 'MOVEMENT_TYPE_FACE_LEFT', 3),

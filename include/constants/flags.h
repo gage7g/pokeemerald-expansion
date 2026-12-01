@@ -1260,6 +1260,13 @@
 #define FLAG_HIDE_FROSTBITE_LOCUS FLAG_UNUSED_0x4B8 // Shining Helix
 #define FLAG_ITEM_FROSTBITE_CAVERN_ULTRA_BALL FLAG_UNUSED_0x4B9 // Shining Helix
 #define FLAG_ITEM_FROSTBITE_CAVERN_MAX_REVIVE FLAG_UNUSED_0x4BA // Shining Helix
+#define FLAG_GOT_TM_FROM_APOLLO FLAG_UNUSED_0x4BB // Shining Helix
+#define FLAG_HIDE_AEGIS_GUARD FLAG_UNUSED_0x4BC // Shining Helix
+#define FLAG_ITEM_DUNE_SCAR_DESERT_SOFT_SAND FLAG_UNUSED_0x4BD // Shining Helix
+#define FLAG_ITEM_DUNE_SCAR_DESERT_FULL_HEAL FLAG_UNUSED_0x4BE // Shining Helix
+#define FLAG_HIDE_AEGIS_VECTOR FLAG_UNUSED_0x4BF // Shining Helix
+#define FLAG_ITEM_AEGIS_RUINS_RARE_CANDY FLAG_UNUSED_0x4C0 // Shining Helix
+#define FLAG_ITEM_AEGIS_RUINS_STAR_PIECE FLAG_UNUSED_0x4C1 // Shining Helix
 #define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
 #define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
 #define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag

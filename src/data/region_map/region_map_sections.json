@@ -717,7 +717,7 @@
     },
     {
       "id": "MAPSEC_CERULEAN_CITY",
-      "name": "CERULEAN CITY",
+      "name": "DUNE SCAR",
       "x": 14,
       "y": 3,
       "width": 1,
@@ -839,7 +839,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_6",
-      "name": "ROUTE 6",
+      "name": "DUNE SCAR DESERT",
       "x": 14,
       "y": 7,
       "width": 1,
@@ -1112,7 +1112,7 @@
     },
     {
       "id": "MAPSEC_POKEMON_TOWER",
-      "name": "POK\u00e9MON TOWER",
+      "name": "AEGIS RUINS",
       "x": 18,
       "y": 6,
       "width": 1,

@@ -9544,6 +9544,58 @@
       "border_filepath": "data/layouts/FrostbiteCavern/border.bin",
       "blockdata_filepath": "data/layouts/FrostbiteCavern/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_DUNE_SCAR",
+      "name": "DuneScar_Layout",
+      "width": 42,
+      "height": 36,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_GeneralDesert",
+      "secondary_tileset": "gTileset_SeviiIslands67",
+      "border_filepath": "data/layouts/DuneScar/border.bin",
+      "blockdata_filepath": "data/layouts/DuneScar/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_DUNE_SCAR_GYM",
+      "name": "DuneScar_Gym_Layout",
+      "width": 17,
+      "height": 22,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_CeladonGymDesert",
+      "border_filepath": "data/layouts/DuneScar_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/DuneScar_Gym/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_DUNE_SCAR_DESERT",
+      "name": "DuneScarDesert_Layout",
+      "width": 50,
+      "height": 36,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_GeneralDesert",
+      "secondary_tileset": "gTileset_SeviiIslands123",
+      "border_filepath": "data/layouts/DuneScarDesert/border.bin",
+      "blockdata_filepath": "data/layouts/DuneScarDesert/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_AEGIS_RUINS",
+      "name": "AegisRuins_Layout",
+      "width": 31,
+      "height": 26,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_RockTunnelDesert",
+      "border_filepath": "data/layouts/AegisRuins/border.bin",
+      "blockdata_filepath": "data/layouts/AegisRuins/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }

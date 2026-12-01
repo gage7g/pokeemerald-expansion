@@ -27,13 +27,25 @@ SH_EventScript_FerryAsk2::
 	end
 
 SH_EventScript_FerryAsk3::
-	goto_if_eq VAR_0x8004, 3, SH_EventScript_FerryNone
-	goto_if_unset FLAG_BADGE02_GET, SH_EventScript_FerryNone
+	goto_if_eq VAR_0x8004, 3, SH_EventScript_FerryAsk4
+	goto_if_unset FLAG_BADGE02_GET, SH_EventScript_FerryAsk4
 	msgbox SH_Text_FerrySail3, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SH_EventScript_FerryNone
+	goto_if_eq VAR_RESULT, NO, SH_EventScript_FerryAsk4
 	msgbox SH_Text_FerryAllAboard
 	closemessage
 	warp MAP_GLACIA_CITY_HARBOR, 8, 5
+	waitstate
+	release
+	end
+
+SH_EventScript_FerryAsk4::
+	goto_if_eq VAR_0x8004, 4, SH_EventScript_FerryNone
+	goto_if_unset FLAG_BADGE03_GET, SH_EventScript_FerryNone
+	msgbox SH_Text_FerrySail4, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SH_EventScript_FerryNone
+	msgbox SH_Text_FerryAllAboard
+	closemessage
+	warp MAP_DUNE_SCAR_HARBOR, 8, 5
 	waitstate
 	release
 	end
@@ -61,3 +73,6 @@ SH_Text_FerrySail2:
 
 SH_Text_FerrySail3:
 	.string "Sail to FRISKHOLD?$"
+
+SH_Text_FerrySail4:
+	.string "Sail to DUNE SCAR?$"

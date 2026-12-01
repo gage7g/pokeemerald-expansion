@@ -5,7 +5,7 @@ STOPS = [  # (island number, name shown, harbor map, badge needed)
     (1, 'TIDEMARK ISLE', 'MAP_TIDEMARK_TOWN_HARBOR', None),
     (2, 'GLOAMREACH', 'MAP_DUSKMURK_TOWN_HARBOR', 'FLAG_BADGE01_GET'),
     (3, 'FRISKHOLD', 'MAP_GLACIA_CITY_HARBOR', 'FLAG_BADGE02_GET'),
-    # (4, 'DUNE SCAR', 'MAP_DUNE_SCAR_HARBOR', 'FLAG_BADGE03_GET'),
+    (4, 'DUNE SCAR', 'MAP_DUNE_SCAR_HARBOR', 'FLAG_BADGE03_GET'),
 ]
 
 

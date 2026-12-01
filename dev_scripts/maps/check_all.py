@@ -5,7 +5,7 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import maptool as m, validate as v
 
-MAPS = ['TidemarkTown', 'TidemarkRoute1', 'TidemarkWoods', 'TidemarkPoint', 'DuskmurkTown', 'DuskmurkMarsh', 'HollowedCanyon', 'GlaciaCity', 'FrostbiteRoute']
+MAPS = ['TidemarkTown', 'TidemarkRoute1', 'TidemarkWoods', 'TidemarkPoint', 'DuskmurkTown', 'DuskmurkMarsh', 'HollowedCanyon', 'GlaciaCity', 'FrostbiteRoute', 'DuneScar', 'DuneScarDesert']
 V, H = v.pairs()
 L = m.layouts()
 ok = True
@@ -39,7 +39,7 @@ for name in MAPS:
         print('   join %s/%s: %s' % (oname, name, 'ok' if not j else j))
         ok &= not j
 
-ROOMS = ['DuskmurkTown_Gym', 'TidemarkWoods_Cave', 'TidemarkTown_Gym', 'GloamreachTunnel', 'HollowedCanyon_DigSite', 'GlaciaCity_Gym', 'FrostbiteCavern']
+ROOMS = ['DuskmurkTown_Gym', 'TidemarkWoods_Cave', 'TidemarkTown_Gym', 'GloamreachTunnel', 'HollowedCanyon_DigSite', 'GlaciaCity_Gym', 'FrostbiteCavern', 'DuneScar_Gym', 'AegisRuins']
 
 
 def unreachable(name):
@@ -60,6 +60,15 @@ def unreachable(name):
                 todo.append((nx, ny))
     return [p for p in people if not any(q in seen for q in ((p[0] + 1, p[1]), (p[0] - 1, p[1]), (p[0], p[1] + 1), (p[0], p[1] - 1)))]
 
+
+for name in ROOMS:
+    mj = json.load(open('data/maps/%s/map.json' % name))
+    blocks = m.read_blocks(L[mj['layout']])
+    blocked = [(o['x'], o['y'], o['graphics_id']) for o in mj['object_events'] if blocks[o['y']][o['x']] & 0xC00
+               and 'SWIMMER' not in o['graphics_id']]
+    if blocked:
+        print('%-16s people/items on blocked tiles' % name, blocked)
+        ok = False
 
 for name in MAPS + ROOMS:
     u = unreachable(name)

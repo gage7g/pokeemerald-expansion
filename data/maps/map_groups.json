@@ -932,7 +932,9 @@
     "GloamreachTunnel",
     "HollowedCanyon",
     "GlaciaCity",
-    "FrostbiteRoute"
+    "FrostbiteRoute",
+    "DuneScar",
+    "DuneScarDesert"
   ],
   "gMapGroup_IndoorPallet_Frlg": [
     "PalletTown_PlayersHouse_1F_Frlg",
@@ -1195,6 +1197,13 @@
     "GlaciaCity_House1",
     "GlaciaCity_House2",
     "GlaciaCity_Gym",
-    "FrostbiteCavern"
+    "FrostbiteCavern",
+    "DuneScar_PokemonCenter_1F",
+    "DuneScar_Mart",
+    "DuneScar_Harbor",
+    "DuneScar_House1",
+    "DuneScar_House2",
+    "DuneScar_Gym",
+    "AegisRuins"
   ]
 }
