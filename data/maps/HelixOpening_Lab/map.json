@@ -94,7 +94,7 @@
     {
       "local_id": "LOCALID_OPENING_LAB_GENE",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ROCKET_F",
+      "graphics_id": "OBJ_EVENT_GFX_HELIX_GENE",
       "x": 5,
       "y": 8,
       "elevation": 3,
@@ -109,7 +109,7 @@
     {
       "local_id": "LOCALID_OPENING_LAB_CODON",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "graphics_id": "OBJ_EVENT_GFX_HELIX_CODON",
       "x": 9,
       "y": 7,
       "elevation": 3,

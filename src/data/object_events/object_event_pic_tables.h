@@ -1072,6 +1072,54 @@ static const struct SpriteFrameImage sPicTable_RayquazaCutscene[] = {
     overworld_ascending_frames(gObjectEventPic_RayquazaCutscene, 8, 8),
 };
 
+static const struct SpriteFrameImage sPicTable_HelixOctavian[] = {
+    overworld_frame(gObjectEventPic_HelixOctavian, 4, 4, 0),
+    overworld_frame(gObjectEventPic_HelixOctavian, 4, 4, 1),
+    overworld_frame(gObjectEventPic_HelixOctavian, 4, 4, 2),
+    overworld_frame(gObjectEventPic_HelixOctavian, 4, 4, 3),
+    overworld_frame(gObjectEventPic_HelixOctavian, 4, 4, 4),
+    overworld_frame(gObjectEventPic_HelixOctavian, 4, 4, 5),
+    overworld_frame(gObjectEventPic_HelixOctavian, 4, 4, 6),
+    overworld_frame(gObjectEventPic_HelixOctavian, 4, 4, 7),
+    overworld_frame(gObjectEventPic_HelixOctavian, 4, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_HelixCodon[] = {
+    overworld_frame(gObjectEventPic_HelixCodon, 4, 4, 0),
+    overworld_frame(gObjectEventPic_HelixCodon, 4, 4, 1),
+    overworld_frame(gObjectEventPic_HelixCodon, 4, 4, 2),
+    overworld_frame(gObjectEventPic_HelixCodon, 4, 4, 3),
+    overworld_frame(gObjectEventPic_HelixCodon, 4, 4, 4),
+    overworld_frame(gObjectEventPic_HelixCodon, 4, 4, 5),
+    overworld_frame(gObjectEventPic_HelixCodon, 4, 4, 6),
+    overworld_frame(gObjectEventPic_HelixCodon, 4, 4, 7),
+    overworld_frame(gObjectEventPic_HelixCodon, 4, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_HelixGene[] = {
+    overworld_frame(gObjectEventPic_HelixGene, 4, 4, 0),
+    overworld_frame(gObjectEventPic_HelixGene, 4, 4, 1),
+    overworld_frame(gObjectEventPic_HelixGene, 4, 4, 2),
+    overworld_frame(gObjectEventPic_HelixGene, 4, 4, 3),
+    overworld_frame(gObjectEventPic_HelixGene, 4, 4, 4),
+    overworld_frame(gObjectEventPic_HelixGene, 4, 4, 5),
+    overworld_frame(gObjectEventPic_HelixGene, 4, 4, 6),
+    overworld_frame(gObjectEventPic_HelixGene, 4, 4, 7),
+    overworld_frame(gObjectEventPic_HelixGene, 4, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_HelixLocus[] = {
+    overworld_frame(gObjectEventPic_HelixLocus, 4, 4, 0),
+    overworld_frame(gObjectEventPic_HelixLocus, 4, 4, 1),
+    overworld_frame(gObjectEventPic_HelixLocus, 4, 4, 2),
+    overworld_frame(gObjectEventPic_HelixLocus, 4, 4, 3),
+    overworld_frame(gObjectEventPic_HelixLocus, 4, 4, 4),
+    overworld_frame(gObjectEventPic_HelixLocus, 4, 4, 5),
+    overworld_frame(gObjectEventPic_HelixLocus, 4, 4, 6),
+    overworld_frame(gObjectEventPic_HelixLocus, 4, 4, 7),
+    overworld_frame(gObjectEventPic_HelixLocus, 4, 4, 8),
+};
+
 static const struct SpriteFrameImage sPicTable_DeoxysChamber[] = {
     obj_frame_tiles(gObjectEventPic_DeoxysChamber),
 };

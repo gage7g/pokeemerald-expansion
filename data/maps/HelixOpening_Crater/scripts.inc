@@ -1,5 +1,5 @@
 @ Shining Helix opening cutscene, clip 1: years before the story, Helix's founders find the meteorite
-@ with Deoxys's core. The player is hidden (the camera sits on an invisible player). Placeholder sprites.
+@ with Deoxys's core. The player is hidden (the camera sits on an invisible player)..
 HelixOpening_Crater_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, HelixOpening_Crater_OnTransition
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, HelixOpening_Crater_OnWarp
