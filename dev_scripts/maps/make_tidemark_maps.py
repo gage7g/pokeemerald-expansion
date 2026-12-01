@@ -40,16 +40,16 @@ m['object_events'] = [
 ]
 m['warp_events'] = [
     warp(6, 9, 'MAP_PALLET_TOWN_PLAYERS_HOUSE_1F', 1),
-    warp(21, 9, 'MAP_PALLET_TOWN_PROFESSOR_OAKS_LAB', 0),
-    warp(27, 9, 'MAP_TIDEMARK_TOWN_HOUSE', 0),
+    warp(19, 9, 'MAP_PALLET_TOWN_PROFESSOR_OAKS_LAB', 0),
+    warp(25, 9, 'MAP_TIDEMARK_TOWN_HOUSE', 0),
     warp(7, 18, 'MAP_TIDEMARK_TOWN_POKEMON_CENTER_1F', 0),
-    warp(17, 18, 'MAP_TIDEMARK_TOWN_MART', 0),
+    warp(18, 18, 'MAP_TIDEMARK_TOWN_MART', 0),
     warp(24, 18, 'MAP_TIDEMARK_TOWN_GYM', 0),
     warp(18, 31, 'MAP_TIDEMARK_TOWN_HARBOR', 0),
 ]
 m['coord_events'] = [{'type': 'trigger', 'x': x, 'y': 3, 'elevation': 3, 'var': 'VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB',
-                      'var_value': '1', 'script': 'TidemarkTown_EventScript_NeedStarter'} for x in (12, 13)]
-m['bg_events'] = [sign(11, 10, 'TidemarkTown_EventScript_TownSign'), sign(23, 10, 'TidemarkTown_EventScript_LabSign'),
+                      'var_value': '1', 'script': 'TidemarkTown_EventScript_NeedStarter'} for x in (13, 14)]
+m['bg_events'] = [sign(11, 10, 'TidemarkTown_EventScript_TownSign'), sign(21, 10, 'TidemarkTown_EventScript_LabSign'),
                   sign(19, 22, 'TidemarkTown_EventScript_BeachSign')]
 MAPS['TidemarkTown'] = (m, '''TidemarkTown_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, TidemarkTown_OnTransition

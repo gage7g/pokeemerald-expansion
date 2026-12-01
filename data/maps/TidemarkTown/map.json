@@ -144,14 +144,14 @@
       "dest_warp_id": "1"
     },
     {
-      "x": 21,
+      "x": 19,
       "y": 9,
       "elevation": 0,
       "dest_map": "MAP_PALLET_TOWN_PROFESSOR_OAKS_LAB",
       "dest_warp_id": "0"
     },
     {
-      "x": 27,
+      "x": 25,
       "y": 9,
       "elevation": 0,
       "dest_map": "MAP_TIDEMARK_TOWN_HOUSE",
@@ -165,7 +165,7 @@
       "dest_warp_id": "0"
     },
     {
-      "x": 17,
+      "x": 18,
       "y": 18,
       "elevation": 0,
       "dest_map": "MAP_TIDEMARK_TOWN_MART",
@@ -189,7 +189,7 @@
   "coord_events": [
     {
       "type": "trigger",
-      "x": 12,
+      "x": 13,
       "y": 3,
       "elevation": 3,
       "var": "VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB",
@@ -198,7 +198,7 @@
     },
     {
       "type": "trigger",
-      "x": 13,
+      "x": 14,
       "y": 3,
       "elevation": 3,
       "var": "VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB",
@@ -217,7 +217,7 @@
     },
     {
       "type": "sign",
-      "x": 23,
+      "x": 21,
       "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",

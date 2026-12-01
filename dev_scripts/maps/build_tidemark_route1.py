@@ -14,45 +14,42 @@ t = Map(W, H)
 for y in range(H + 1):
     sx = 23 if y < 10 else 22 if y < 22 else 24 if y < 32 else 25
     wx = sx + (4 if y % 9 < 5 else 5)
-    if y > 38:
-        sx, wx = W + 5, W + 5
+    if y > 33:          # the sea ends first, then the sand, so water never touches grass
+        wx = W + 5
+    if y > 36:
+        sx = W + 5
     t.vrect(sx, y, W, y, 'S')
     t.vrect(wx, y, W, y, 'W')
 # north cove: a beach across the top with the sea beyond
-t.vrect(4, 0, W, 5, 'S')
-t.vrect(8, 0, W, 2, 'W')
+t.vrect(8, 0, W, 5, 'S')
+t.vrect(10, 0, W, 2, 'W')
 for x in range(W + 1):
-    if x < 8:
+    if x < 10:
         continue
     t.vrect(x, 0, x, 2 + (1 if x % 7 in (2, 3, 4) else 0), 'W')
 
 # forest: west side, the bottom (except the way to town) and a few clumps
-t.forest(0, 4, 3, H - 1)
-t.forest(0, 0, 3, 3)
-t.forest(4, 40, W - 1, H - 1)
-t.clear_forest(12, 40, 13, H - 1)
-t.forest(4, 14, 7, 27)
-t.forest(14, 30, 17, 35)
-t.forest(10, 8, 13, 11)
+t.forest(0, 0, 5, H - 1)
+t.forest(6, 41, W - 1, H - 1)
+t.clear_forest(12, 41, 15, H - 1)
+t.forest(12, 30, 15, 33)
+t.forest(12, 8, 15, 11)
 
 # path: up from town, east, north, west, north to the cove
-t.path(12, 36, 12, 43)
-t.path(12, 36, 19, 36)
-t.path(19, 17, 19, 36)
-t.path(9, 17, 19, 17)
-t.path(9, 6, 9, 17)
+t.path(13, 36, 14, 43)
+t.path(13, 36, 18, 36)
+t.path(18, 17, 18, 36)
+t.path(9, 17, 18, 17)
+t.path(9, 8, 9, 17)
 
 # tall grass patches
 def grass(x0, y0, x1, y1):
-    for y in range(y0, y1 + 1):
-        for x in range(x0, x1 + 1):
-            if t.cells[y][x] is None:
-                t.cells[y][x] = walk(TALL)
-grass(5, 30, 11, 38)
-grass(15, 20, 18, 30)
-grass(8, 20, 12, 27)
-grass(11, 3, 17, 7)
-grass(14, 11, 18, 15)
+    t.tall_grass(x0, y0, x1, y1)
+grass(7, 30, 10, 38)
+grass(14, 20, 16, 28)
+grass(7, 20, 12, 28)
+grass(16, 7, 20, 10)
+grass(17, 12, 20, 15)
 
 # flowers and a sign
 for (x, y) in [(20, 38), (21, 38), (12, 13), (12, 14)]:

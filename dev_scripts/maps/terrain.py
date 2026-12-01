@@ -30,6 +30,7 @@ class Map:
         self.P = [[0] * (w + 1) for _ in range(h + 1)]
         self.cells = [[None] * w for _ in range(h)]
         self.trees = [[False] * w for _ in range(h)]
+        self.tall = [[False] * w for _ in range(h)]
 
     def vrect(self, x0, y0, x1, y1, t):   # vertex rectangle (inclusive)
         for y in range(max(0, y0), min(self.h, y1) + 1):
@@ -41,44 +42,18 @@ class Map:
             for x in range(x0, x1 + 2):
                 self.P[y][x] = 1
 
-    def build(self):
-        out = [[0] * self.w for _ in range(self.h)]
-        for y in range(self.h):
-            for x in range(self.w):
-                c = (self.V[y][x], self.V[y][x+1], self.V[y+1][x], self.V[y+1][x+1])
-                s = set(c)
-                if s == {'G'}:
-                    p = (self.P[y][x], self.P[y][x+1], self.P[y+1][x], self.P[y+1][x+1])
-                    out[y][x] = walk(PATH.get(p, 0xdc)) if any(p) else walk(GRASS[y % 2][x % 2])
-                elif s == {'W'}:
-                    out[y][x] = sea(0x12b)
-                elif 'W' in s:
-                    k = tuple(0 if v == 'W' else 1 for v in c)
-                    mt = SAND_WATER.get(k, 0x115)
-                    out[y][x] = walk(mt) if mt != 0x12b else sea(mt)
-                else:
-                    k = tuple(1 if v == 'S' else 0 for v in c)
-                    out[y][x] = walk(GRASS_SAND.get(k, 0x115))
-                if self.trees[y][x]:
-                    out[y][x] = self._tree_tile(x, y)
-                if self.cells[y][x] is not None:
-                    out[y][x] = self.cells[y][x]
-        # canopy: the tips of the top trees poke into the grass above them
-        for y in range(1, self.h):
-            for x in range(self.w):
-                if self.trees[y][x] and not self.trees[y - 1][x] and self.cells[y - 1][x] in (None, walk(0x0d)):
-                    above = out[y - 1][x] & 0x3FF
-                    if above in (0x08, 0x09, 0x10, 0x11, 0x01, 0x0d):   # (tall grass gives way to the tips)
-                        out[y - 1][x] = walk(0x0e + x % 2)
-        return out
-
     def forest(self, x0, y0, x1, y1):
-        """Trees are 2x2 metatiles on an even grid, so forests should start on even
-        x/y and end on odd x/y, or the edge trees get cut in half."""
+        """Trees are 2 metatiles wide on an even grid: start forests on even x and end them on odd x."""
         for y in range(y0, y1 + 1):
             for x in range(x0, x1 + 1):
                 if 0 <= x < self.w and 0 <= y < self.h:
                     self.trees[y][x] = True
+
+    def tall_grass(self, x0, y0, x1, y1):
+        """Tall grass only grows on plain grass (never on paths, sand or their edges)."""
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                self.tall[y][x] = True
 
     def clear_forest(self, x0, y0, x1, y1):
         for y in range(y0, y1 + 1):
@@ -91,18 +66,18 @@ class Map:
         return self.trees[y][x]
 
     def _tree_tile(self, x, y):
-        """FRLG forest tiles, as used in Route 1 and the Kanto maps. Going down a column of trees:
-        (canopy tips on the grass above) B, A, B, A, ..., B, trunks.  B rows right under the canopy
-        use the open-topped 1e/1f; later B rows use 1c/1d. Open left/right sides use the grass-edged
-        versions. Trees sit on an even grid: start forests on even x/y and end them on odd x/y."""
+        """FRLG forest tiles, copied from how Route 1 and Pallet Town are built. Going down a column:
+        (canopy tips 0e/0f on the grass above) B, A, B, A, ..., B, trunks.
+        B rows: 1c/1d inside, 1e/1f where the top or a side is open.  A rows: 14/15, 16/17 open sides.
+        Trunks: 24/25, 26/27 open sides. A trunk row always comes right after a B row."""
         px = x % 2
         ys = y
         while ys > 0 and self._is_tree(x, ys - 1):
             ys -= 1
         k = y - ys
         top_open = ys > 0
-        left_open = not self._is_tree(x - 1, y) and px == 0
-        right_open = not self._is_tree(x + 1, y) and px == 1
+        left_open = px == 0 and not self._is_tree(x - 1, y)
+        right_open = px == 1 and not self._is_tree(x + 1, y)
         if not self._is_tree(x, y + 1):                      # trunks
             if left_open:
                 return wall(0x26)
@@ -115,7 +90,7 @@ class Map:
             if right_open:
                 return wall(0x17)
             return wall(0x14 + px)
-        if (k == 0 and top_open) or left_open or right_open:  # B row, open top or sides
+        if left_open or right_open or (k == 0 and top_open):  # B row
             return wall(0x1e + px)
         return wall(0x1c + px)
 
@@ -127,7 +102,12 @@ class Map:
                 s = set(c)
                 if s == {'G'}:
                     p = (self.P[y][x], self.P[y][x+1], self.P[y+1][x], self.P[y+1][x+1])
-                    out[y][x] = walk(PATH.get(p, 0xdc)) if any(p) else walk(GRASS[y % 2][x % 2])
+                    if any(p):
+                        out[y][x] = walk(PATH.get(p, 0xdc))
+                    elif self.tall[y][x]:
+                        out[y][x] = walk(0x0d)
+                    else:
+                        out[y][x] = walk(GRASS[y % 2][x % 2])
                 elif s == {'W'}:
                     out[y][x] = sea(0x12b)
                 elif 'W' in s:
@@ -141,53 +121,73 @@ class Map:
                     out[y][x] = self._tree_tile(x, y)
                 if self.cells[y][x] is not None:
                     out[y][x] = self.cells[y][x]
+        self._canopy = set()
+        self._repair(out)
         # canopy: the tips of the top trees poke into the grass above them
         for y in range(1, self.h):
             for x in range(self.w):
-                if self.trees[y][x] and not self.trees[y - 1][x] and self.cells[y - 1][x] in (None, walk(0x0d)):
+                if self.trees[y][x] and not self.trees[y - 1][x]:
                     above = out[y - 1][x] & 0x3FF
-                    if above in (0x08, 0x09, 0x10, 0x11, 0x01, 0x0d):   # (tall grass gives way to the tips)
+                    if above in (0x08, 0x09, 0x10, 0x11, 0x01, 0x0d):   # tall grass gives way to the tips
                         out[y - 1][x] = walk(0x0e + x % 2)
+                        self._canopy.add((x, y - 1))
+        self._repair_canopy(out)
         return out
 
-    def forest(self, x0, y0, x1, y1):
-        """Trees are 2x2 metatiles on an even grid, so forests should start on even
-        x/y and end on odd x/y, or the edge trees get cut in half."""
-        for y in range(y0, y1 + 1):
-            for x in range(x0, x1 + 1):
-                if 0 <= x < self.w and 0 <= y < self.h:
-                    self.trees[y][x] = True
+    def _repair_canopy(self, out):
+        import validate
+        V, H = Map._pairs
+        n = validate.norm
+        fam = [0x0a, 0x0b, 0x0c, 0x0e, 0x0f]
+        def cost(x, y, t):
+            c = 0
+            if y > 0 and (n(out[y-1][x] & 0x3FF), t) not in V: c += 1
+            if y + 1 < self.h and (t, n(out[y+1][x] & 0x3FF)) not in V: c += 1
+            if x > 0 and (n(out[y][x-1] & 0x3FF), t) not in H: c += 1
+            if x + 1 < self.w and (t, n(out[y][x+1] & 0x3FF)) not in H: c += 1
+            return c
+        for _ in range(2):
+            for (x, y) in sorted(self._canopy):
+                t = out[y][x] & 0x3FF
+                best = min(fam, key=lambda c: (cost(x, y, c), c != t))
+                if cost(x, y, best) < cost(x, y, t):
+                    out[y][x] = walk(best)
 
-    def clear_forest(self, x0, y0, x1, y1):
-        for y in range(y0, y1 + 1):
-            for x in range(x0, x1 + 1):
-                self.trees[y][x] = False
-
-    def _is_tree(self, x, y):
-        if not (0 <= x < self.w and 0 <= y < self.h):
-            return True       # the map edge counts as more forest
-        return self.trees[y][x]
-
-    def _tree_tile(self, x, y):
-        px, py = x % 2, y % 2
-        left, right, below = self._is_tree(x - 1, y), self._is_tree(x + 1, y), self._is_tree(x, y + 1)
-        if not below:
-            if not left and px == 0:
-                return wall(0x26)              # bottom-left corner
-            if not right and px == 1:
-                return wall(0x27)              # bottom-right corner
-            return wall(0x24 + px)             # trunks over the grass
-        if not left and px == 0:
-            return wall(0x16 if py == 0 else 0x1e)
-        if not right and px == 1:
-            return wall(0x17 if py == 0 else 0x1f)
-        return wall(TREE[py][px])
+    def _repair(self, out):
+        """Where a forest tile has a neighbor pair that never happens in the real FRLG maps
+        (inside corners, mostly), swap in the forest tile that fits all four neighbors."""
+        import validate
+        if not hasattr(Map, '_pairs'):
+            Map._pairs = validate.pairs()
+        V, H = Map._pairs
+        n = validate.norm
+        fam = [0x14, 0x15, 0x16, 0x17, 0x1c, 0x1d, 0x1e, 0x1f, 0x24, 0x25, 0x26, 0x27]
+        def cost(x, y, t):
+            c = 0
+            if y > 0 and (n(out[y-1][x] & 0x3FF), t) not in V: c += 1
+            if y + 1 < self.h and (t, n(out[y+1][x] & 0x3FF)) not in V: c += 1
+            if x > 0 and (n(out[y][x-1] & 0x3FF), t) not in H: c += 1
+            if x + 1 < self.w and (t, n(out[y][x+1] & 0x3FF)) not in H: c += 1
+            return c
+        for _ in range(3):
+            for y in range(self.h):
+                for x in range(self.w):
+                    if not self.trees[y][x] or self.cells[y][x] is not None:
+                        continue
+                    t = out[y][x] & 0x3FF
+                    if cost(x, y, t) == 0:
+                        continue
+                    best = min(fam, key=lambda c: (cost(x, y, c), c != t, abs(c - t)))
+                    if cost(x, y, best) < cost(x, y, t):
+                        out[y][x] = wall(best)
 
     def stamp(self, ch, x0, y0, water_to_sea=False):
         for dy, row in enumerate(ch):
             for dx, b in enumerate(row):
                 if water_to_sea and (b & 0x3FF) in WATER_MTS:
-                    b = sea(0x12b)
+                    self.cells[y0 + dy][x0 + dx] = None     # let the terrain draw the sea and its shore
+                    self.vrect(x0 + dx, y0 + dy, x0 + dx + 1, y0 + dy + 1, 'W')
+                    continue
                 self.cells[y0 + dy][x0 + dx] = b
 
     def cell(self, x, y, b):

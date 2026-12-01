@@ -9,7 +9,7 @@ m = header('MAP_TIDEMARK_ROUTE1', 'TidemarkRoute1', 'LAYOUT_TIDEMARK_ROUTE1', 'M
 m['region_map_section'] = 'MAPSEC_ROUTE_1'
 m['connections'] = [{'map': 'MAP_TIDEMARK_TOWN', 'offset': 0, 'direction': 'down'}]
 m['object_events'] = [
-    obj('OBJ_EVENT_GFX_ITEM_BALL', 6, 31, 'TidemarkRoute1_EventScript_ItemPotion', flag='FLAG_ITEM_TIDEMARK_ROUTE1_POTION'),
+    obj('OBJ_EVENT_GFX_ITEM_BALL', 8, 31, 'TidemarkRoute1_EventScript_ItemPotion', flag='FLAG_ITEM_TIDEMARK_ROUTE1_POTION'),
     obj('OBJ_EVENT_GFX_ITEM_BALL', 12, 4, 'TidemarkRoute1_EventScript_ItemPokeBall', flag='FLAG_ITEM_TIDEMARK_ROUTE1_POKE_BALL'),
     obj('OBJ_EVENT_GFX_SPECIES(PYUKUMUKU)', 26, 15, 'TidemarkRoute1_EventScript_Pyukumuku', 'MOVEMENT_TYPE_LOOK_AROUND'),
     obj('OBJ_EVENT_GFX_SPECIES(PYUKUMUKU)', 18, 4, 'TidemarkRoute1_EventScript_Pyukumuku', 'MOVEMENT_TYPE_LOOK_AROUND'),
