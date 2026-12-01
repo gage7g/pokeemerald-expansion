@@ -189,17 +189,17 @@ gPikachuIntro_Text_Page3::
 gOakSpeech_Text_WelcomeToTheWorld::
 	.string "Hello, there!\n"
 	.string "Glad to meet you!\p"
-	.string "Welcome to the world of POKéMON!\p"
-	.string "My name is OAK.\p"
-	.string "People affectionately refer to me\n"
-	.string "as the POKéMON PROFESSOR.\p$"
+	.string "Welcome to the MAREA region!\p"
+	.string "My name is ALMOND.\p"
+	.string "Folks around here call me\n"
+	.string "the POKéMON PROFESSOR.\p$"
 
 gOakSpeech_Text_ThisWorld::
-	.string "This world…$"
+	.string "Marea…$"
 
 gOakSpeech_Text_IsInhabitedFarAndWide::
-	.string "…is inhabited far and wide by\n"
-	.string "creatures called POKéMON.\p$"
+	.string "…is a ring of islands in the\n"
+	.string "AZURA SEA, full of POKéMON.\p$"
 
 gOakSpeech_Text_IStudyPokemon::
 	.string "For some people, POKéMON are pets.\n"

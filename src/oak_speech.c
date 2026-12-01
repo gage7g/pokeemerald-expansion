@@ -84,7 +84,7 @@ static void Task_OakSpeech_HandleRivalNameInput(u8);
 static void Task_OakSpeech_DoNamingScreen(u8);
 static void Task_OakSpeech_ConfirmName(u8);
 static void Task_OakSpeech_HandleConfirmNameInput(u8);
-static void Task_OakSpeech_FadeOutPlayerPic(u8);
+static void UNUSED Task_OakSpeech_FadeOutPlayerPic(u8);
 static void Task_OakSpeech_FadeOutRivalPic(u8);
 static void Task_OakSpeech_FadeInRivalPic(u8);
 static void Task_OakSpeech_AskRivalsName(u8);
@@ -132,8 +132,8 @@ static const u16 sOakSpeech_Leaf_Pal[] = INCGFX_U16("graphics/oak_speech/leaf/pa
 static const u32 sOakSpeech_Leaf_Tiles[] = INCGFX_U32("graphics/oak_speech/leaf/pic.png", ".8bpp.smol");
 static const u16 sOakSpeech_Red_Pal[] = INCGFX_U16("graphics/oak_speech/red/pal.pal", ".gbapal");
 static const u32 sOakSpeech_Red_Tiles[] = INCGFX_U32("graphics/oak_speech/red/pic.png", ".8bpp.smol");
-static const u16 sOakSpeech_Oak_Pal[] = INCGFX_U16("graphics/oak_speech/oak/pal.pal", ".gbapal");
-static const u32 sOakSpeech_Oak_Tiles[] = INCGFX_U32("graphics/oak_speech/oak/pic.png", ".8bpp.smol");
+static const u16 sOakSpeech_Oak_Pal[] = INCGFX_U16("graphics/oak_speech/almond/pal.pal", ".gbapal");
+static const u32 sOakSpeech_Oak_Tiles[] = INCGFX_U32("graphics/oak_speech/almond/pic.png", ".8bpp.smol");
 static const u16 sOakSpeech_Rival_Pal[] = INCGFX_U16("graphics/oak_speech/rival/pal.pal", ".gbapal");
 static const u32 sOakSpeech_Rival_Tiles[] = INCGFX_U32("graphics/oak_speech/rival/pic.png", ".8bpp.smol");
 static const u16 sOakSpeech_Platform_Pal[] = INCGFX_U16("graphics/oak_speech/platform.pal", ".gbapal");
@@ -1502,9 +1502,12 @@ static void Task_OakSpeech_HandleConfirmNameInput(u8 taskId)
         gTasks[taskId].tTimer = 40;
         if (sOakSpeechResources->hasPlayerBeenNamed == FALSE)
         {
+            // Shining Helix: no rival naming. The rival is always TYLER.
+            StringCopy(gSaveBlock1Ptr->rivalName, COMPOUND_STRING("TYLER"));
+            sOakSpeechResources->hasPlayerBeenNamed = TRUE;
             ClearDialogWindowAndFrame(WIN_INTRO_TEXTBOX, TRUE);
             CreateFadeInTask(taskId, 2);
-            gTasks[taskId].func = Task_OakSpeech_FadeOutPlayerPic;
+            gTasks[taskId].func = Task_OakSpeech_ReshowPlayersPic;
         }
         else
         {
@@ -1524,7 +1527,7 @@ static void Task_OakSpeech_HandleConfirmNameInput(u8 taskId)
     }
 }
 
-static void Task_OakSpeech_FadeOutPlayerPic(u8 taskId)
+static void UNUSED Task_OakSpeech_FadeOutPlayerPic(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
