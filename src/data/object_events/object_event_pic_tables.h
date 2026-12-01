@@ -1072,6 +1072,10 @@ static const struct SpriteFrameImage sPicTable_RayquazaCutscene[] = {
     overworld_ascending_frames(gObjectEventPic_RayquazaCutscene, 8, 8),
 };
 
+static const struct SpriteFrameImage sPicTable_DeoxysChamber[] = {
+    obj_frame_tiles(gObjectEventPic_DeoxysChamber),
+};
+
 static const struct SpriteFrameImage sPicTable_BirthIslandStone[] = {
     obj_frame_tiles(gObjectEventPic_BirthIslandStone),
 };
