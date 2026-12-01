@@ -108,6 +108,20 @@
     },
     {
       "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LEADER_BROOKS",
+      "x": 20,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TidemarkRoute1_EventScript_Brooks",
+      "flag": "FLAG_TALKED_BROOKS_COVE"
+    },
+    {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F_LAND",
       "x": 24,
       "y": 22,

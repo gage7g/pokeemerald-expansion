@@ -231,6 +231,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Red;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Leaf;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Deoxys;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DeoxysChamber;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderBrooks;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RivalTyler;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ProfAlmond;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HelixOctavian;
@@ -644,6 +645,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_LEAF] =                     &gObjectEventGraphicsInfo_Leaf,
     [OBJ_EVENT_GFX_DEOXYS] =                   &gObjectEventGraphicsInfo_Deoxys,
     [OBJ_EVENT_GFX_DEOXYS_CHAMBER] =           &gObjectEventGraphicsInfo_DeoxysChamber,
+    [OBJ_EVENT_GFX_LEADER_BROOKS] = &gObjectEventGraphicsInfo_LeaderBrooks,
     [OBJ_EVENT_GFX_RIVAL_TYLER] = &gObjectEventGraphicsInfo_RivalTyler,
     [OBJ_EVENT_GFX_PROF_ALMOND] = &gObjectEventGraphicsInfo_ProfAlmond,
     [OBJ_EVENT_GFX_HELIX_OCTAVIAN] = &gObjectEventGraphicsInfo_HelixOctavian,

@@ -19,7 +19,12 @@ FRAMES = [(0, 0, 0), (3, 0, 0), (1, 0, 0), (0, 1, 0), (0, 3, 0), (3, 1, 0), (3, 
 CHARS_GYM = {'helix_apollo': '04_Gym_4_Apollo_Jones'}
 FRAMES_GYM = [(1, 0, 0), (0, 0, 0), (2, 0, 0), (1, 1, 0), (1, 1, 1), (0, 1, 0), (0, 1, 1), (2, 1, 0), (3, 0, 0)]
 
-jobs = [(n, s, 64, FRAMES) for n, s in CHARS.items()] + [(n, s, 32, FRAMES_GYM) for n, s in CHARS_GYM.items()]
+# 3-column gym leader sheets: rows N / S / W / E, columns stand, walk 1, walk 2
+CHARS_GYM3 = {'leader_brooks_ow': '01_Gym_1_Brooks_Reyes'}
+FRAMES_GYM3 = [(1, 0, 0), (0, 0, 0), (2, 0, 0), (1, 1, 0), (1, 2, 0), (0, 1, 0), (0, 2, 0), (2, 1, 0), (2, 2, 0)]
+
+jobs = [(n, s, 64, FRAMES) for n, s in CHARS.items()] + [(n, s, 32, FRAMES_GYM) for n, s in CHARS_GYM.items()] + \
+       [(n, s, 32, FRAMES_GYM3) for n, s in CHARS_GYM3.items()]
 for name, sheet, size, frames in jobs:
     im = Image.open('docs/character_designs/%s.png' % sheet).convert('RGBA')
     strip = Image.new('RGBA', (32 * len(frames), 32), (0, 0, 0, 0))
