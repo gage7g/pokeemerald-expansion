@@ -930,7 +930,9 @@
     "DuskmurkTown",
     "DuskmurkMarsh",
     "GloamreachTunnel",
-    "HollowedCanyon"
+    "HollowedCanyon",
+    "GlaciaCity",
+    "FrostbiteRoute"
   ],
   "gMapGroup_IndoorPallet_Frlg": [
     "PalletTown_PlayersHouse_1F_Frlg",
@@ -1186,6 +1188,13 @@
     "DuskmurkTown_House2",
     "DuskmurkTown_Gym",
     "DuskmurkTown_Harbor",
-    "HollowedCanyon_DigSite"
+    "HollowedCanyon_DigSite",
+    "GlaciaCity_PokemonCenter_1F",
+    "GlaciaCity_Mart",
+    "GlaciaCity_Harbor",
+    "GlaciaCity_House1",
+    "GlaciaCity_House2",
+    "GlaciaCity_Gym",
+    "FrostbiteCavern"
   ]
 }

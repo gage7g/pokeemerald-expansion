@@ -1,0 +1,193 @@
+"""Shining Helix map-data helpers (no side effects on import). Run scripts from the repo root."""
+import json, os
+
+
+def obj(gfx, x, y, script, move='MOVEMENT_TYPE_FACE_DOWN', local_id=None, rx=0, ry=0, flag='0', elevation=3):
+    o = {'type': 'object', 'graphics_id': gfx, 'x': x, 'y': y, 'elevation': elevation, 'movement_type': move,
+         'movement_range_x': rx, 'movement_range_y': ry, 'trainer_type': 'TRAINER_TYPE_NONE',
+         'trainer_sight_or_berry_tree_id': '0', 'script': script, 'flag': flag}
+    if local_id:
+        o = {'local_id': local_id, **o}
+    return o
+
+
+def trainer(gfx, x, y, script, move, sight=3, **kw):
+    return dict(obj(gfx, x, y, script, move, **kw), trainer_type='TRAINER_TYPE_NORMAL', trainer_sight_or_berry_tree_id=str(sight))
+
+
+def warp(x, y, dest, wid, elev=3):
+    return {'x': x, 'y': y, 'elevation': elev, 'dest_map': dest, 'dest_warp_id': str(wid)}
+
+
+def sign(x, y, script):
+    return {'type': 'sign', 'x': x, 'y': y, 'elevation': 0, 'player_facing_dir': 'BG_EVENT_PLAYER_FACING_ANY', 'script': script}
+
+
+def header(mid, name, layout, music, mtype, show=False, scene='MAP_BATTLE_SCENE_NORMAL', weather='WEATHER_NONE', mapsec='MAPSEC_PALLET_TOWN'):
+    return {'id': mid, 'name': name, 'layout': layout, 'music': music, 'region': 'REGION_KANTO',
+            'region_map_section': mapsec, 'requires_flash': False, 'weather': weather, 'map_type': mtype,
+            'allow_cycling': mtype != 'MAP_TYPE_INDOOR', 'allow_escaping': mtype == 'MAP_TYPE_UNDERGROUND',
+            'allow_running': mtype != 'MAP_TYPE_INDOOR', 'show_map_name': show, 'floor_number': 0, 'battle_scene': scene}
+
+
+def _dump(path, data):
+    json.dump(data, open(path, 'w'), indent=2)
+    open(path, 'a').write('\n')
+
+
+def save_map(name, data, script):
+    d = 'data/maps/' + name
+    os.makedirs(d, exist_ok=True)
+    _dump(d + '/map.json', data)
+    open(d + '/scripts.inc', 'w').write(script)
+
+
+def add_layout(lid, name, w, h, folder, primary='gTileset_General_Frlg', secondary='gTileset_SeviiIslands123'):
+    lj = json.load(open('data/layouts/layouts.json'))
+    lj['layouts'] = [l for l in lj['layouts'] if l.get('id') != lid]
+    lj['layouts'].append({'id': lid, 'name': name, 'width': w, 'height': h, 'border_width': 2, 'border_height': 2,
+                          'primary_tileset': primary, 'secondary_tileset': secondary,
+                          'border_filepath': 'data/layouts/%s/border.bin' % folder,
+                          'blockdata_filepath': 'data/layouts/%s/map.bin' % folder, 'layout_version': 'frlg'})
+    _dump('data/layouts/layouts.json', lj)
+
+
+def add_to_group(name, group='gMapGroup_TownsAndRoutes_Frlg'):
+    g = json.load(open('data/maps/map_groups.json'))
+    if name not in g[group]:
+        g[group].append(name)
+        _dump('data/maps/map_groups.json', g)
+
+
+def add_script_include(name, after):
+    es = open('data/event_scripts.s').read()
+    line = '\t.include "data/maps/%s/scripts.inc"\n' % name
+    if line not in es:
+        a = '\t.include "data/maps/%s/scripts.inc"\n' % after
+        assert a in es, after
+        es = es.replace(a, a + line)
+        open('data/event_scripts.s', 'w').write(es)
+
+
+def add_flag(name, unused):
+    fl = open('include/constants/flags.h').read()
+    if name not in fl:
+        assert '#define %s ' % unused in fl
+        fl = fl.replace('#define FLAG_UNUSED_0x4A0 ', '#define %s %s // Shining Helix\n#define FLAG_UNUSED_0x4A0 ' % (name, unused), 1)
+        open('include/constants/flags.h', 'w').write(fl)
+
+
+def mons(rows):
+    return [{'min_level': a, 'max_level': b, 'species': 'SPECIES_' + s} for s, a, b in rows]
+
+
+def set_encounters(mapid, label, **kinds):
+    w = json.load(open('src/data/wild_encounters.json'))
+    enc = w['wild_encounter_groups'][0]['encounters']
+    enc[:] = [e for e in enc if not e['base_label'].startswith(label + '_')]
+    for ver in ('FireRed', 'LeafGreen'):
+        enc.append(dict({'map': mapid, 'base_label': label + '_' + ver}, **kinds))
+    _dump('src/data/wild_encounters.json', w)
+
+
+def rename_mapsec(sec, name):
+    p = 'src/data/region_map/region_map_sections.json'
+    j = json.load(open(p))
+    for s in j['map_sections']:
+        if s['id'] == sec:
+            s['name'] = name
+    _dump(p, j)
+
+
+def set_party(tid, mons_, cls=None):
+    p = 'src/data/trainers_frlg.party'
+    t = open(p).read()
+    a = t.index('=== %s ===' % tid)
+    b = t.index('\n=== ', a + 5)
+    head = t[a:b].split('\n\n')[0]
+    if cls:
+        head = '\n'.join(('Class: ' + cls) if l.startswith('Class:') else l for l in head.split('\n'))
+    t = t[:a] + head + '\n\n' + '\n\n'.join('%s\nLevel: %d' % m for m in mons_) + '\n' + t[b:]
+    open(p, 'w').write(t)
+
+
+def set_heal(hid, mapid, x, y, respawn_map):
+    p = 'src/data/heal_locations.json'
+    j = json.load(open(p))
+    for h in j['heal_locations']:
+        if h['id'] == hid:
+            h.update({'map': mapid, 'x': x, 'y': y, 'respawn_map': respawn_map, 'respawn_npc': '0'})
+    _dump(p, j)
+
+
+def town_interiors(prefix, mid_prefix, town_map, mapsec, heal, warps, after, group='gMapGroup_IndoorTidemark'):
+    """Pokemon Center, Mart and the ferry harbor for a town. warps: town warp indexes for pc, mart, harbor.
+    Returns the names written (their scripts need including)."""
+    names = []
+    pc = header(mid_prefix + '_POKEMON_CENTER_1F', prefix + '_PokemonCenter_1F', 'LAYOUT_POKEMON_CENTER_1F_FRLG',
+                'MUS_RG_POKE_CENTER', 'MAP_TYPE_INDOOR', mapsec=mapsec)
+    pc.update(object_events=[obj('OBJ_EVENT_GFX_NURSE_FRLG', 7, 2, prefix + '_PokemonCenter_1F_EventScript_Nurse')],
+              warp_events=[warp(7, 8, town_map, warps[0])], coord_events=[], bg_events=[])
+    save_map(prefix + '_PokemonCenter_1F', pc, '''%(p)s_PokemonCenter_1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, %(p)s_PokemonCenter_1F_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
+	.byte 0
+
+%(p)s_PokemonCenter_1F_OnTransition:
+	setrespawn %(h)s
+	end
+
+%(p)s_PokemonCenter_1F_EventScript_Nurse::
+	lock
+	faceplayer
+	call EventScript_PkmnCenterNurse_Frlg
+	release
+	end
+''' % {'p': prefix, 'h': heal})
+    mart = header(mid_prefix + '_MART', prefix + '_Mart', 'LAYOUT_MART_FRLG', 'MUS_RG_POKE_CENTER', 'MAP_TYPE_INDOOR', mapsec=mapsec)
+    mart.update(object_events=[obj('OBJ_EVENT_GFX_CLERK', 2, 3, prefix + '_Mart_EventScript_Clerk', 'MOVEMENT_TYPE_FACE_RIGHT')],
+                warp_events=[warp(4, 7, town_map, warps[1])], coord_events=[], bg_events=[])
+    save_map(prefix + '_Mart', mart, '''%(p)s_Mart_MapScripts::
+	.byte 0
+
+%(p)s_Mart_EventScript_Clerk::
+	lock
+	faceplayer
+	message gText_HowMayIServeYou
+	waitmessage
+	pokemart %(p)s_Mart_Items
+	msgbox gText_PleaseComeAgain
+	release
+	end
+
+	.align 2
+%(p)s_Mart_Items::
+	.2byte ITEM_GREAT_BALL
+	.2byte ITEM_POKE_BALL
+	.2byte ITEM_SUPER_POTION
+	.2byte ITEM_POTION
+	.2byte ITEM_REVIVE
+	.2byte ITEM_ANTIDOTE
+	.2byte ITEM_PARALYZE_HEAL
+	.2byte ITEM_AWAKENING
+	.2byte ITEM_BURN_HEAL
+	.2byte ITEM_ICE_HEAL
+	.2byte ITEM_REPEL
+	.2byte ITEM_ESCAPE_ROPE
+	.2byte ITEM_NONE
+	release
+	end
+''' % {'p': prefix})
+    hb = header(mid_prefix + '_HARBOR', prefix + '_Harbor', 'LAYOUT_ISLAND_HARBOR_FRLG', 'MUS_RG_SEVII_123', 'MAP_TYPE_INDOOR', mapsec=mapsec)
+    hb.update(object_events=[obj('OBJ_EVENT_GFX_SEAGALLOP', 8, 9, '0x0'),
+                             obj('OBJ_EVENT_GFX_SAILOR_FRLG', 8, 6, prefix + '_Harbor_EventScript_Sailor')],
+              warp_events=[warp(8, 2, town_map, warps[2])], coord_events=[], bg_events=[])
+    names += [prefix + '_PokemonCenter_1F', prefix + '_Mart', prefix + '_Harbor']
+    return names, hb
+
+
+def house(prefix, name, mid, town_map, wid, mapsec, layout, people, script):
+    h = header(mid, prefix + '_' + name, layout, 'MUS_RG_SEVII_123', 'MAP_TYPE_INDOOR', mapsec=mapsec)
+    h.update(object_events=people, warp_events=[warp(4, 7, town_map, wid)], coord_events=[], bg_events=[])
+    save_map(prefix + '_' + name, h, script)
+    return prefix + '_' + name

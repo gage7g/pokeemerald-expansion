@@ -709,7 +709,7 @@
     },
     {
       "id": "MAPSEC_PEWTER_CITY",
-      "name": "PEWTER CITY",
+      "name": "GLACIA CITY",
       "x": 4,
       "y": 4,
       "width": 1,
@@ -831,7 +831,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_5",
-      "name": "ROUTE 5",
+      "name": "FROSTBITE ROUTE",
       "x": 14,
       "y": 4,
       "width": 1,
@@ -1096,7 +1096,7 @@
     },
     {
       "id": "MAPSEC_ROCK_TUNNEL",
-      "name": "ROCK TUNNEL",
+      "name": "FROSTBITE CAVERN",
       "x": 18,
       "y": 5,
       "width": 1,

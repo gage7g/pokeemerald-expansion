@@ -208,11 +208,11 @@
     },
     {
       "id": "HEAL_LOCATION_PEWTER_CITY",
-      "map": "MAP_PEWTER_CITY",
-      "x": 17,
-      "y": 26,
-      "respawn_map": "MAP_PEWTER_CITY_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_PEWTER_NURSE"
+      "map": "MAP_GLACIA_CITY",
+      "x": 10,
+      "y": 18,
+      "respawn_map": "MAP_GLACIA_CITY_POKEMON_CENTER_1F",
+      "respawn_npc": "0"
     },
     {
       "id": "HEAL_LOCATION_CERULEAN_CITY",

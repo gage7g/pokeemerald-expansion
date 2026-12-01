@@ -1391,13 +1391,11 @@ Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Magnemite
-Level: 11
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Vanillite
+Level: 29
 
-Voltorb
-Level: 11
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Bergmite
+Level: 29
 
 === TRAINER_SUPER_NERD_MIGUEL ===
 Name: MIGUEL
@@ -1599,13 +1597,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Machop
-Level: 15
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Swinub
+Level: 30
 
-Geodude
-Level: 15
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Bergmite
+Level: 30
 
 === TRAINER_HIKER_NOB ===
 Name: NOB
@@ -1616,21 +1612,14 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Geodude
-Level: 13
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Swinub
+Level: 28
 
-Geodude
-Level: 13
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Snorunt
+Level: 28
 
-Machop
-Level: 13
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Geodude
-Level: 13
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Cryogonal
+Level: 29
 
 === TRAINER_HIKER_WAYNE ===
 Name: WAYNE
@@ -3249,13 +3238,11 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move
 
-Bellsprout
-Level: 24
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Snover
+Level: 29
 
-Bellsprout
-Level: 24
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Snorunt
+Level: 30
 
 === TRAINER_BEAUTY_LORI ===
 Name: LORI
@@ -3266,9 +3253,11 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move
 
-Exeggcute
-Level: 24
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Spheal
+Level: 30
+
+Vanillite
+Level: 31
 
 === TRAINER_BEAUTY_LOLA ===
 Name: LOLA
@@ -3279,17 +3268,11 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move
 
-Rattata
-Level: 27
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Snom
+Level: 28
 
-Pikachu
-Level: 27
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Rattata
-Level: 27
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Smoochum
+Level: 29
 
 === TRAINER_BEAUTY_SHEILA ===
 Name: SHEILA
@@ -5102,54 +5085,48 @@ Level: 25
 
 === TRAINER_TEAM_ROCKET_GRUNT_4 ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Rattata
-Level: 13
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Sneasel
+Level: 30
 
-Sandshrew
-Level: 13
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Koffing
+Level: 30
 
 === TRAINER_TEAM_ROCKET_GRUNT_5 ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Machop
-Level: 17
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Golbat
+Level: 30
 
-Drowzee
-Level: 17
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Snorunt
+Level: 31
 
 === TRAINER_TEAM_ROCKET_GRUNT_6 ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Ekans
-Level: 15
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Muk
+Level: 31
 
-Zubat
-Level: 15
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Glalie
+Level: 31
 
 === TRAINER_TEAM_ROCKET_GRUNT_7 ===
 Name: GRUNT

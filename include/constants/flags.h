@@ -1254,6 +1254,12 @@
 #define FLAG_HIDE_DIG_SITE_GENE FLAG_UNUSED_0x4B2 // Shining Helix
 #define FLAG_ITEM_DIG_SITE_REVIVE FLAG_UNUSED_0x4B3 // Shining Helix
 #define FLAG_ITEM_DIG_SITE_NUGGET FLAG_UNUSED_0x4B4 // Shining Helix
+#define FLAG_GOT_TM_FROM_GIDEON FLAG_UNUSED_0x4B5 // Shining Helix
+#define FLAG_ITEM_FROSTBITE_ROUTE_ICE_HEAL FLAG_UNUSED_0x4B6 // Shining Helix
+#define FLAG_ITEM_FROSTBITE_ROUTE_NEVER_MELT_ICE FLAG_UNUSED_0x4B7 // Shining Helix
+#define FLAG_HIDE_FROSTBITE_LOCUS FLAG_UNUSED_0x4B8 // Shining Helix
+#define FLAG_ITEM_FROSTBITE_CAVERN_ULTRA_BALL FLAG_UNUSED_0x4B9 // Shining Helix
+#define FLAG_ITEM_FROSTBITE_CAVERN_MAX_REVIVE FLAG_UNUSED_0x4BA // Shining Helix
 #define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
 #define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
 #define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag

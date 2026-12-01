@@ -446,19 +446,8 @@ TidemarkTown_Harbor_EventScript_Sailor::
 	end
 
 TidemarkTown_Harbor_EventScript_Ferry::
-	msgbox TidemarkTown_Harbor_Text_SailToGloamreach, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, TidemarkTown_Harbor_EventScript_Stay
-	msgbox TidemarkTown_Harbor_Text_AllAboard
-	closemessage
-	warp MAP_DUSKMURK_TOWN_HARBOR, 8, 5
-	waitstate
-	release
-	end
-
-TidemarkTown_Harbor_EventScript_Stay::
-	msgbox TidemarkTown_Harbor_Text_Stay
-	release
-	end
+	setvar VAR_0x8004, 1
+	goto SH_EventScript_Ferry
 
 TidemarkTown_Harbor_Text_Sailor:
 	.string "This ferry runs to the other\\n"
@@ -467,15 +456,6 @@ TidemarkTown_Harbor_Text_Sailor:
 	.string "though. Come back once you've\\l"
 	.string "earned BROOKS's badge!$"
 
-TidemarkTown_Harbor_Text_SailToGloamreach:
-	.string "That's BROOKS's badge! Want to sail\\n"
-	.string "to GLOAMREACH?$"
-
-TidemarkTown_Harbor_Text_AllAboard:
-	.string "All aboard! Next stop, GLOAMREACH!$"
-
-TidemarkTown_Harbor_Text_Stay:
-	.string "Come back when you're ready.$"
 ''')
 
 # ---------------------------------------------------------------- write maps

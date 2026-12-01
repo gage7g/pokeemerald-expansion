@@ -9492,6 +9492,58 @@
       "border_filepath": "data/layouts/HollowedCanyon_DigSite/border.bin",
       "blockdata_filepath": "data/layouts/HollowedCanyon_DigSite/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_GLACIA_CITY",
+      "name": "GlaciaCity_Layout",
+      "width": 40,
+      "height": 38,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_GeneralSnow",
+      "secondary_tileset": "gTileset_SeviiIslands45",
+      "border_filepath": "data/layouts/GlaciaCity/border.bin",
+      "blockdata_filepath": "data/layouts/GlaciaCity/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_GLACIA_CITY_GYM",
+      "name": "GlaciaCity_Gym_Layout",
+      "width": 17,
+      "height": 22,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_CeladonGymIce",
+      "border_filepath": "data/layouts/GlaciaCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/GlaciaCity_Gym/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_FROSTBITE_ROUTE",
+      "name": "FrostbiteRoute_Layout",
+      "width": 40,
+      "height": 50,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_GeneralSnow",
+      "secondary_tileset": "gTileset_SeviiIslands123",
+      "border_filepath": "data/layouts/FrostbiteRoute/border.bin",
+      "blockdata_filepath": "data/layouts/FrostbiteRoute/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_FROSTBITE_CAVERN",
+      "name": "FrostbiteCavern_Layout",
+      "width": 32,
+      "height": 24,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_RockTunnelIce",
+      "border_filepath": "data/layouts/FrostbiteCavern/border.bin",
+      "blockdata_filepath": "data/layouts/FrostbiteCavern/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }

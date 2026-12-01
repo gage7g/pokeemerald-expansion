@@ -100,3 +100,81 @@ const struct Tileset %s =
 
 if __name__ == '__main__':
     main()
+
+
+# ---------------------------------------------------------------- recolored room tile sets (whole-palette colour shifts)
+import colorsys
+
+
+def _shift(fn):
+    def go(c):
+        h, s, v = colorsys.rgb_to_hsv(*(x / 255 for x in c))
+        h, s, v = fn(h * 360, s, v)
+        return snap(tuple(min(255, max(0, int(x * 255))) for x in colorsys.hsv_to_rgb((h % 360) / 360, min(1, s), min(1, v))))
+    return go
+
+
+def ice(h, s, v):
+    if 60 <= h <= 185:            # greens and teals -> frost
+        return 205, s * 0.35, min(1, v * 1.08 + 0.08)
+    if 25 <= h < 60:              # sand -> packed snow
+        return 210, s * 0.2, min(1, v * 1.05)
+    return h, s, v
+
+
+def desert(h, s, v):
+    if 60 <= h <= 185:            # greens and teals -> dry sand and scrub
+        return 38, s * 0.55, v * (0.95 if v > 0.6 else 0.85)
+    return h, s, v
+
+
+def sandstone(h, s, v):
+    if 30 <= h <= 200:            # cave floor and stone -> warm sandstone
+        return 34, min(1, s * 1.3 + 0.1), min(1, v * 1.05)
+    return h, s, v
+
+
+def lava(h, s, v):
+    if 30 <= h <= 200:            # cave floor and stone -> scorched red rock
+        return 8 + (h - 30) * 0.08, min(1, s * 1.4 + 0.15), v * 0.9
+    return h, s, v
+
+
+ROOM_VARIANTS = [  # (source tile set, new name, colour shift)
+    ('gTileset_CeladonGym', 'CeladonGymIce', ice),
+    ('gTileset_CeladonGym', 'CeladonGymDesert', desert),
+    ('gTileset_RockTunnel', 'RockTunnelIce', ice),
+    ('gTileset_RockTunnel', 'RockTunnelDesert', sandstone),
+    ('gTileset_RockTunnel', 'RockTunnelLava', lava),
+]
+
+
+def room_variants():
+    gfx = open('src/data/tilesets/graphics.h').read()
+    hdr = open('src/data/tilesets/headers.h').read()
+    inc = open('include/tilesets.h').read()
+    for src, name, fn in ROOM_VARIANTS:
+        body = re.search(r'const struct Tileset %s =\s*\{(.*?)\};' % src, hdr, re.S).group(1)
+        pal_src = re.search(r'\.palettes\s*=\s*(\w+)', body).group(1)
+        pal_dir = re.search(pal_src + r'\[\]\[16\]\s*=\s*\{\s*INCGFX_U16\("([^"]+)/palettes/00\.pal"', gfx).group(1)
+        d = 'data/tilesets/secondary/%s' % re.sub(r'(?<!^)(?=[A-Z])', '_', name).lower()
+        os.makedirs(d + '/palettes', exist_ok=True)
+        go = _shift(fn)
+        for i in range(16):
+            cols = read_pal('%s/palettes/%02d.pal' % (pal_dir, i))
+            write_pal('%s/palettes/%02d.pal' % (d, i), [cols[0]] + [go(c) for c in cols[1:]])
+        pal_sym, ts_sym = 'gTilesetPalettes_%s' % name, 'gTileset_%s' % name
+        if pal_sym not in gfx:
+            lines = ''.join('    INCGFX_U16("%s/palettes/%02d.pal", ".gbapal"),\n' % (d, i) for i in range(16))
+            gfx += '\nconst u16 ALIGNED(4) %s[][16] =\n{\n%s};\n' % (pal_sym, lines)
+        if ts_sym not in hdr:
+            hdr += '\nconst struct Tileset %s =\n{%s};\n' % (ts_sym, re.sub(r'\.palettes\s*=\s*\w+', '.palettes = ' + pal_sym, body))
+        if ts_sym not in inc:
+            inc = inc.replace('extern const struct Tileset %s;\n' % src, 'extern const struct Tileset %s;\nextern const struct Tileset %s;\n' % (src, ts_sym))
+    open('src/data/tilesets/graphics.h', 'w').write(gfx)
+    open('src/data/tilesets/headers.h', 'w').write(hdr)
+    open('include/tilesets.h', 'w').write(inc)
+
+
+if __name__ == '__main__':
+    room_variants()
