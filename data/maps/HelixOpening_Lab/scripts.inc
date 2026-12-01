@@ -34,6 +34,9 @@ HelixOpening_Lab_EventScript_Scene::
 	removeobject LOCALID_OPENING_NIDORINO
 	clearflag FLAG_TEMP_1
 	addobject LOCALID_OPENING_NIDORINO_SHINY
+	setvar VAR_0x8004, LOCALID_OPENING_NIDORINO_SHINY
+	setvar VAR_0x8005, SPECIES_NIDORINO
+	callnative Script_MakeObjectSynthetic
 	fadescreenspeed FADE_FROM_WHITE, 2
 	waitse
 	playse SE_SHINY

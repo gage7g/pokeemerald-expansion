@@ -10,5 +10,8 @@
 const u16 *GetSyntheticShinyPalette(enum Species species);
 
 void Script_MakePartyMonSynthetic(void);
+// VAR_0x8004 = local id of a Pokemon object on this map, VAR_0x8005 = its species.
+// Recolors that object with its synthetic overworld palette (cutscenes).
+void Script_MakeObjectSynthetic(void);
 
 #endif // GUARD_SYNTHETIC_SHINY_H

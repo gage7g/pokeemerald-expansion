@@ -1440,6 +1440,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     const u16 gOverworldPalette_Nidorino[] = INCGFX_U16("graphics/pokemon/nidorino/overworld_normal.pal", ".gbapal");
     const u16 gShinyOverworldPalette_Nidorino[] = INCGFX_U16("graphics/pokemon/nidorino/overworld_shiny.pal", ".gbapal");
+    const u16 gSyntheticOverworldPalette_Nidorino[] = INCGFX_U16("graphics/pokemon/nidorino/overworld_synthetic.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 

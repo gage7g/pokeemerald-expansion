@@ -166,3 +166,34 @@ void Script_MakePartyMonSynthetic(void)
     SetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_IS_SHINY, &value);
     SetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_IS_SYNTHETIC, &value);
 }
+
+// ---------------------------------------------------------------- overworld objects (cutscenes)
+#include "event_object_movement.h"
+#include "palette.h"
+#include "sprite.h"
+
+#if OW_POKEMON_OBJECT_EVENTS && OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+extern const u16 gSyntheticOverworldPalette_Nidorino[];
+#endif
+
+static const u16 *GetSyntheticOverworldPalette(u16 species)
+{
+#if OW_POKEMON_OBJECT_EVENTS && OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    switch (species)
+    {
+    case SPECIES_NIDORINO:
+        return gSyntheticOverworldPalette_Nidorino;
+    }
+#endif
+    return NULL;
+}
+
+void Script_MakeObjectSynthetic(void)
+{
+    const u16 *pal = GetSyntheticOverworldPalette(gSpecialVar_0x8005);
+    u8 objectEventId = GetObjectEventIdByLocalIdAndMap(gSpecialVar_0x8004, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+
+    if (pal == NULL || objectEventId >= OBJECT_EVENTS_COUNT)
+        return;
+    LoadPalette(pal, OBJ_PLTT_ID(gSprites[gObjectEvents[objectEventId].spriteId].oam.paletteNum), PLTT_SIZE_4BPP);
+}
