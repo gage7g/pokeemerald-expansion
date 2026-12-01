@@ -25,7 +25,9 @@ SPECIES = [
     ('minior/core/red', ['MINIOR_CORE_RED'], 'drift'),
     ('staryu', ['STARYU'], 'drift'), ('starmie', ['STARMIE'], 'drift'), ('starmie/mega', ['STARMIE_MEGA'], 'drift'),
     ('porygon', ['PORYGON'], 'drift'), ('porygon2', ['PORYGON2'], 'drift'), ('porygon_z', ['PORYGON_Z'], 'drift'),
-    ('type_null', ['TYPE_NULL'], 'drift'), ('silvally', ['SILVALLY_NORMAL'], 'drift'), ('silvally/fairy', ['SILVALLY_FAIRY'], 'drift'),
+    ('type_null', ['TYPE_NULL'], 'drift'), ('silvally', ['SILVALLY_NORMAL'], 'drift'), ] + [('silvally/' + t, ['SILVALLY_' + t.upper()], 'drift') for t in (
+        'bug', 'dark', 'dragon', 'electric', 'fairy', 'fighting', 'fire', 'flying', 'ghost', 'grass',
+        'ground', 'ice', 'poison', 'psychic', 'rock', 'steel', 'water')] + [
     # Gene
     ('zubat', ['ZUBAT'], 'drift'), ('golbat', ['GOLBAT'], 'drift'), ('crobat', ['CROBAT'], 'drift'),
     ('nidoran_m', ['NIDORAN_M'], 'drift'), ('nidorino', ['NIDORINO'], 'drift'), ('nidoking', ['NIDOKING'], 'drift'),

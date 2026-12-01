@@ -17,7 +17,23 @@ static const u16 sSyntheticPal_Porygon2[] = INCGFX_U16("graphics/pokemon/porygon
 static const u16 sSyntheticPal_PorygonZ[] = INCGFX_U16("graphics/pokemon/porygon_z/synthetic.pal", ".gbapal");
 static const u16 sSyntheticPal_TypeNull[] = INCGFX_U16("graphics/pokemon/type_null/synthetic.pal", ".gbapal");
 static const u16 sSyntheticPal_Silvally[] = INCGFX_U16("graphics/pokemon/silvally/synthetic.pal", ".gbapal");
+static const u16 sSyntheticPal_SilvallyBug[] = INCGFX_U16("graphics/pokemon/silvally/bug/synthetic.pal", ".gbapal");
+static const u16 sSyntheticPal_SilvallyDark[] = INCGFX_U16("graphics/pokemon/silvally/dark/synthetic.pal", ".gbapal");
+static const u16 sSyntheticPal_SilvallyDragon[] = INCGFX_U16("graphics/pokemon/silvally/dragon/synthetic.pal", ".gbapal");
+static const u16 sSyntheticPal_SilvallyElectric[] = INCGFX_U16("graphics/pokemon/silvally/electric/synthetic.pal", ".gbapal");
 static const u16 sSyntheticPal_SilvallyFairy[] = INCGFX_U16("graphics/pokemon/silvally/fairy/synthetic.pal", ".gbapal");
+static const u16 sSyntheticPal_SilvallyFighting[] = INCGFX_U16("graphics/pokemon/silvally/fighting/synthetic.pal", ".gbapal");
+static const u16 sSyntheticPal_SilvallyFire[] = INCGFX_U16("graphics/pokemon/silvally/fire/synthetic.pal", ".gbapal");
+static const u16 sSyntheticPal_SilvallyFlying[] = INCGFX_U16("graphics/pokemon/silvally/flying/synthetic.pal", ".gbapal");
+static const u16 sSyntheticPal_SilvallyGhost[] = INCGFX_U16("graphics/pokemon/silvally/ghost/synthetic.pal", ".gbapal");
+static const u16 sSyntheticPal_SilvallyGrass[] = INCGFX_U16("graphics/pokemon/silvally/grass/synthetic.pal", ".gbapal");
+static const u16 sSyntheticPal_SilvallyGround[] = INCGFX_U16("graphics/pokemon/silvally/ground/synthetic.pal", ".gbapal");
+static const u16 sSyntheticPal_SilvallyIce[] = INCGFX_U16("graphics/pokemon/silvally/ice/synthetic.pal", ".gbapal");
+static const u16 sSyntheticPal_SilvallyPoison[] = INCGFX_U16("graphics/pokemon/silvally/poison/synthetic.pal", ".gbapal");
+static const u16 sSyntheticPal_SilvallyPsychic[] = INCGFX_U16("graphics/pokemon/silvally/psychic/synthetic.pal", ".gbapal");
+static const u16 sSyntheticPal_SilvallyRock[] = INCGFX_U16("graphics/pokemon/silvally/rock/synthetic.pal", ".gbapal");
+static const u16 sSyntheticPal_SilvallySteel[] = INCGFX_U16("graphics/pokemon/silvally/steel/synthetic.pal", ".gbapal");
+static const u16 sSyntheticPal_SilvallyWater[] = INCGFX_U16("graphics/pokemon/silvally/water/synthetic.pal", ".gbapal");
 static const u16 sSyntheticPal_Zubat[] = INCGFX_U16("graphics/pokemon/zubat/synthetic.pal", ".gbapal");
 static const u16 sSyntheticPal_Golbat[] = INCGFX_U16("graphics/pokemon/golbat/synthetic.pal", ".gbapal");
 static const u16 sSyntheticPal_Crobat[] = INCGFX_U16("graphics/pokemon/crobat/synthetic.pal", ".gbapal");
@@ -127,8 +143,40 @@ static const u16 *GetSyntheticShinyPaletteInternal(enum Species species)
         return sSyntheticPal_TypeNull;
     case SPECIES_SILVALLY_NORMAL:
         return sSyntheticPal_Silvally;
+    case SPECIES_SILVALLY_BUG:
+        return sSyntheticPal_SilvallyBug;
+    case SPECIES_SILVALLY_DARK:
+        return sSyntheticPal_SilvallyDark;
+    case SPECIES_SILVALLY_DRAGON:
+        return sSyntheticPal_SilvallyDragon;
+    case SPECIES_SILVALLY_ELECTRIC:
+        return sSyntheticPal_SilvallyElectric;
     case SPECIES_SILVALLY_FAIRY:
         return sSyntheticPal_SilvallyFairy;
+    case SPECIES_SILVALLY_FIGHTING:
+        return sSyntheticPal_SilvallyFighting;
+    case SPECIES_SILVALLY_FIRE:
+        return sSyntheticPal_SilvallyFire;
+    case SPECIES_SILVALLY_FLYING:
+        return sSyntheticPal_SilvallyFlying;
+    case SPECIES_SILVALLY_GHOST:
+        return sSyntheticPal_SilvallyGhost;
+    case SPECIES_SILVALLY_GRASS:
+        return sSyntheticPal_SilvallyGrass;
+    case SPECIES_SILVALLY_GROUND:
+        return sSyntheticPal_SilvallyGround;
+    case SPECIES_SILVALLY_ICE:
+        return sSyntheticPal_SilvallyIce;
+    case SPECIES_SILVALLY_POISON:
+        return sSyntheticPal_SilvallyPoison;
+    case SPECIES_SILVALLY_PSYCHIC:
+        return sSyntheticPal_SilvallyPsychic;
+    case SPECIES_SILVALLY_ROCK:
+        return sSyntheticPal_SilvallyRock;
+    case SPECIES_SILVALLY_STEEL:
+        return sSyntheticPal_SilvallySteel;
+    case SPECIES_SILVALLY_WATER:
+        return sSyntheticPal_SilvallyWater;
     case SPECIES_ZUBAT:
         return sSyntheticPal_Zubat;
     case SPECIES_GOLBAT:
