@@ -20,7 +20,7 @@ HARBOR = m.chunk(TWO, 7, 7, 13, 13)            # warp (3, 1)
 
 t = Map(W, H)
 # beach: grass down to vertex row 25, then sand, then the sea with a wavy coast
-t.vrect(0, 26, W, H, 'S')
+t.vrect(0, 26, W, H, 'S')   # sand starts under the ledge row (24) and its grass fringe (25)
 coast = {}
 for x in range(W + 1):
     coast[x] = 31 if x < 6 else 32 if x < 11 else 31 if x < 15 else 30 if x < 23 else 31 if x < 28 else 30
@@ -46,7 +46,7 @@ t.path(5, 20, 28, 20)      # lower street
 t.path(7, 19, 7, 19)       # Pokemon Center
 t.path(17, 19, 17, 19)     # Mart
 t.path(24, 19, 24, 19)     # Gym
-t.path(17, 21, 17, 24)     # down to the beach
+t.path(17, 21, 17, 23)     # down to the stairs
 
 # buildings
 t.stamp(PURPLE_HOUSE, 5, 6)   # your house, door (6, 9)
@@ -57,11 +57,14 @@ t.stamp(MART, 15, 15)         # Poke Mart, door (17, 18)
 t.stamp(GYM, 22, 15)          # Gym (Brooks, Water), door (24, 18)
 t.stamp(HARBOR, 15, 30, water_to_sea=True)  # ferry harbor, warp (18, 31)
 
+# a ledge down to the beach (one way), with stairs where the path goes down
+t.ledge(0, W - 1, 24, stairs=(17, 18))
+
 # decorations: flowers and bushes
 FLOWER, BUSH = 0x04, 0x05
 for (x, y) in [(4, 7), (4, 8), (11, 7), (11, 8), (25, 13), (26, 13), (9, 13), (10, 13), (20, 17), (21, 17), (10, 22)]:
     t.cell(x, y, walk(FLOWER))
-for (x, y) in [(16, 6), (16, 8), (14, 14), (14, 16), (28, 16), (28, 17), (4, 24), (29, 24)]:
+for (x, y) in [(16, 6), (16, 8), (14, 14), (14, 16), (28, 16), (28, 17), (5, 22), (29, 22)]:
     t.cell(x, y, 0x3400 | BUSH)
 # signs
 SIGN = 0x03
