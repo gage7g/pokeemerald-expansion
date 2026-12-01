@@ -30,8 +30,9 @@ for x in range(W + 1):
 
 # forest: west side, the bottom (except the way to town) and a few clumps
 t.forest(0, 0, 5, H - 1)
-t.forest(6, 41, W - 1, H - 1)
-t.clear_forest(12, 41, 15, H - 1)
+t.clear_forest(0, 6, 5, 11)       # the way west into Tidemark Woods
+t.forest(6, 40, W - 1, H - 1)
+t.clear_forest(12, 40, 15, H - 1)
 t.forest(12, 30, 15, 33)
 t.forest(12, 8, 15, 11)
 
@@ -41,6 +42,7 @@ t.path(13, 36, 18, 36)
 t.path(18, 17, 18, 36)
 t.path(9, 17, 18, 17)
 t.path(9, 8, 9, 17)
+t.path(0, 8, 9, 8)             # west to Tidemark Woods
 
 # tall grass patches
 def grass(x0, y0, x1, y1):

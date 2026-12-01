@@ -63,3 +63,34 @@ if __name__ == '__main__':
         for x, y, d, t, u in bad:
             dr.rectangle((x * 16, y * 16, x * 16 + 15, y * 16 + 15), outline=(255, 0, 0, 255), width=2)
         img.save(sys.argv[-1])
+
+def check_seam(top_lay, bottom_lay, offset=0, V=None):
+    """Checks the rows where two connected maps meet (top_lay above bottom_lay, x offset of bottom_lay)."""
+    if V is None:
+        V, _ = pairs()
+    a = read = m.read_blocks(top_lay)[-1]
+    b = m.read_blocks(bottom_lay)[0]
+    bad = []
+    for x in range(len(b)):
+        ax = x + offset
+        if 0 <= ax < len(a):
+            t, u = norm(a[ax] & 0x3FF), norm(b[x] & 0x3FF)
+            if (t in WATCH or u in WATCH) and (t, u) not in V:
+                bad.append((x, t, u))
+    return bad
+
+def check_seam_h(left_lay, right_lay, offset=0, H=None):
+    """Checks the columns where two maps meet side by side (left_lay on the left; right_lay's
+    rows are offset by `offset` relative to left_lay's rows)."""
+    if H is None:
+        _, H = pairs()
+    a = [row[-1] for row in m.read_blocks(left_lay)]
+    b = [row[0] for row in m.read_blocks(right_lay)]
+    bad = []
+    for y in range(len(b)):
+        ay = y + offset
+        if 0 <= ay < len(a):
+            t, u = norm(a[ay] & 0x3FF), norm(b[y] & 0x3FF)
+            if (t in WATCH or u in WATCH) and (t, u) not in H:
+                bad.append((y, t, u))
+    return bad

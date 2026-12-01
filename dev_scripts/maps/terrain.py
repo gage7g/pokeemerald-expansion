@@ -90,6 +90,11 @@ class Map:
             if right_open:
                 return wall(0x17)
             return wall(0x14 + px)
+        # a B row also holds the lower half of the tree above it, so it is open on a side
+        # if either its own row or the row above is open there
+        if k > 0:
+            left_open = left_open or (px == 0 and not self._is_tree(x - 1, y - 1))
+            right_open = right_open or (px == 1 and not self._is_tree(x + 1, y - 1))
         if left_open or right_open or (k == 0 and top_open):  # B row
             return wall(0x1e + px)
         return wall(0x1c + px)

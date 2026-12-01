@@ -19,6 +19,11 @@
       "map": "MAP_TIDEMARK_TOWN",
       "offset": 0,
       "direction": "down"
+    },
+    {
+      "map": "MAP_TIDEMARK_WOODS",
+      "offset": -12,
+      "direction": "left"
     }
   ],
   "object_events": [
