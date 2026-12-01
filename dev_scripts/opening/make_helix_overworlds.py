@@ -11,14 +11,20 @@ CHARS = {
     'helix_gene': '21_Admin_Gene',
     'helix_locus': '22_Admin_Locus',
 }
-# GBA frame order: face S, N, W, walk S1, S2, N1, N2, W1, W2  (sheet row, col)
-FRAMES = [(0, 0), (3, 0), (1, 0), (0, 1), (0, 3), (3, 1), (3, 3), (1, 1), (1, 3)]
+# GBA frame order: face S, N, W, walk S1, S2, N1, N2, W1, W2  (sheet row, col, mirrored)
+FRAMES = [(0, 0, 0), (3, 0, 0), (1, 0, 0), (0, 1, 0), (0, 3, 0), (3, 1, 0), (3, 3, 0), (1, 1, 0), (1, 3, 0)]
+# Gym leader sheets: 32x32 cells, 2 per row: N, N walk / S, S walk / W, W walk / W walk 2
+CHARS_GYM = {'helix_apollo': '04_Gym_4_Apollo_Jones'}
+FRAMES_GYM = [(1, 0, 0), (0, 0, 0), (2, 0, 0), (1, 1, 0), (1, 1, 1), (0, 1, 0), (0, 1, 1), (2, 1, 0), (3, 0, 0)]
 
-for name, sheet in CHARS.items():
+jobs = [(n, s, 64, FRAMES) for n, s in CHARS.items()] + [(n, s, 32, FRAMES_GYM) for n, s in CHARS_GYM.items()]
+for name, sheet, size, frames in jobs:
     im = Image.open('docs/character_designs/%s.png' % sheet).convert('RGBA')
-    strip = Image.new('RGBA', (32 * len(FRAMES), 32), (0, 0, 0, 0))
-    for i, (r, c) in enumerate(FRAMES):
-        cell = im.crop((c * 64, r * 64, c * 64 + 64, r * 64 + 64)).resize((32, 32), Image.NEAREST)
+    strip = Image.new('RGBA', (32 * len(frames), 32), (0, 0, 0, 0))
+    for i, (r, c, flip) in enumerate(frames):
+        cell = im.crop((c * size, r * size, c * size + size, r * size + size)).resize((32, 32), Image.NEAREST)
+        if flip:
+            cell = cell.transpose(Image.FLIP_LEFT_RIGHT)
         strip.paste(cell, (i * 32, 0))
     # 15 colors + transparent
     rgb = Image.new('RGB', strip.size, (0, 0, 0))

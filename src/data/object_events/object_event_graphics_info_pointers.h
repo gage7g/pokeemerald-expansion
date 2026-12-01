@@ -235,6 +235,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HelixOctavi
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HelixCodon;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HelixGene;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HelixLocus;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HelixApollo;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BirthIslandStone;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Brandon;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RubySapphireBrendan;
@@ -645,6 +646,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_HELIX_CODON] = &gObjectEventGraphicsInfo_HelixCodon,
     [OBJ_EVENT_GFX_HELIX_GENE] = &gObjectEventGraphicsInfo_HelixGene,
     [OBJ_EVENT_GFX_HELIX_LOCUS] = &gObjectEventGraphicsInfo_HelixLocus,
+    [OBJ_EVENT_GFX_HELIX_APOLLO] = &gObjectEventGraphicsInfo_HelixApollo,
     [OBJ_EVENT_GFX_DEOXYS_TRIANGLE] =          &gObjectEventGraphicsInfo_BirthIslandStone,
     [OBJ_EVENT_GFX_BRANDON] =                  &gObjectEventGraphicsInfo_Brandon,
     [OBJ_EVENT_GFX_LINK_RS_BRENDAN] =          &gObjectEventGraphicsInfo_RubySapphireBrendan,

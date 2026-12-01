@@ -65,7 +65,7 @@ HelixOpening_Movement_CodonWalk:
 	step_end
 
 HelixOpening_Text_Scientist1:
-	.string "SCIENTIST: The micro-dose is ready.\n"
+	.string "DR. APOLLO: The micro-dose is ready.\n"
 	.string "Deoxys DNA, with the radiation pulse.$"
 
 HelixOpening_Text_LabGene1:

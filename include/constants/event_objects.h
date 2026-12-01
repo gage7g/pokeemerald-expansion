@@ -418,6 +418,7 @@ enum
     OBJ_EVENT_GFX_HELIX_CODON,
     OBJ_EVENT_GFX_HELIX_GENE,
     OBJ_EVENT_GFX_HELIX_LOCUS,
+    OBJ_EVENT_GFX_HELIX_APOLLO,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -612,6 +613,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_HELIX_OCTAVIAN          0x116C
 #define OBJ_EVENT_PAL_TAG_HELIX_CODON             0x116D
 #define OBJ_EVENT_PAL_TAG_HELIX_GENE              0x116E
+#define OBJ_EVENT_PAL_TAG_HELIX_APOLLO            0x1170
 #define OBJ_EVENT_PAL_TAG_HELIX_LOCUS             0x116F
 #endif //OW_FOLLOWERS_POKEBALLS
 // Used as a placeholder follower graphic

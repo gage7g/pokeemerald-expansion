@@ -533,6 +533,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_HelixCodon, OBJ_EVENT_PAL_TAG_HELIX_CODON},
     {gObjectEventPal_HelixGene, OBJ_EVENT_PAL_TAG_HELIX_GENE},
     {gObjectEventPal_HelixLocus, OBJ_EVENT_PAL_TAG_HELIX_LOCUS},
+    {gObjectEventPal_HelixApollo, OBJ_EVENT_PAL_TAG_HELIX_APOLLO},
     {gObjectEventPal_HoOh,                  OBJ_EVENT_PAL_TAG_HO_OH},
     {gObjectEventPal_Lugia,                 OBJ_EVENT_PAL_TAG_LUGIA},
     {gObjectEventPal_RubySapphireBrendan,   OBJ_EVENT_PAL_TAG_RS_BRENDAN},
