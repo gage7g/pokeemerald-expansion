@@ -23,15 +23,15 @@ for y in range(13,21):
     for x in range(32,45):
         if px[x,y] in HAIR: px[x,y]=C['1' if x<42 else '2']
 # bald dome
-B={4:(35,40),5:(33,42),6:(32,43),7:(31,44),8:(30,45),9:(30,45),10:(29,46),11:(29,46),12:(29,46)}
+B={7:(35,40),8:(33,42),9:(31,44),10:(30,45),11:(29,46),12:(29,46)}
 for y,(l,r) in B.items():
     for x in range(l,r+1):
-        if y==4 or x in (l,r): c='4'
+        if y==7 or x in (l,r): c='4'
         elif x>=r-1: c='3'
         elif x>=r-4: c='2'
         else: c='1'
         P(x,y,c)
-for x,y in [(34,6),(35,6),(36,6),(33,7),(34,7),(35,7),(33,8),(34,8),(32,9)]: P(x,y,'e')
+for x,y in [(35,8),(36,8),(37,8),(33,9),(34,9),(35,9),(32,10)]: P(x,y,'e')
 # side tufts, tight to head (left drawn x25..31, right mirrored x51..45)
 tl=["...oo..","..okkoo",".okkkko","okkkkkl","okklkkl","okkkkml",".okklml","okkmmo.","okkmmo.",".olmo..",".omo...","..o...."]
 tr=["...oo..","..okkoo",".okkkko","okkkkml","okkmkml","okkkmml",".okmmnl","okmmno.","okmnno.",".omno..",".ono...","..o...."]
@@ -55,10 +55,9 @@ for x in range(37,41): P(x,25,'n')
 P(41,25,'m'); P(42,25,'m'); P(43,25,'o')
 P(34,26,'o'); P(43,26,'o')
 # age: forehead wrinkles, crow's feet, eye bags, age spot
-for x in range(35,41): P(x,9,'2')
 for x in list(range(34,38))+list(range(39,43)): P(x,11,'2')
 for x in range(35,40): P(x,13,'2')
-for (x,y,c) in [(32,20,'3'),(33,21,'2'),(34,21,'2'),(35,21,'2'),(41,21,'2'),(42,21,'2'),(43,21,'2'),(44,20,'3'),(41,6,'2')]:
+for (x,y,c) in [(32,20,'3'),(33,21,'2'),(34,21,'2'),(35,21,'2'),(41,21,'2'),(42,21,'2'),(43,21,'2'),(44,20,'3'),(41,9,'2')]:
     P(x,y,c)
 for i,c in enumerate(pal): pp[(96+i)*3:(96+i)*3+3]=c
 o.putpalette(pp)
