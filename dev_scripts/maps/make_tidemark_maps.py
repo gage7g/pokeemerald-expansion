@@ -230,12 +230,24 @@ TidemarkTown_Mart_Items::
 ''')
 
 # ---------------------------------------------------------------- Gym (Brooks is out on the beach)
-m = header('MAP_TIDEMARK_TOWN_GYM', 'TidemarkTown_Gym', 'LAYOUT_CERULEAN_CITY_GYM', 'MUS_RG_GYM', 'MAP_TYPE_INDOOR', scene='MAP_BATTLE_SCENE_GYM')
-m['object_events'] = [obj('OBJ_EVENT_GFX_GYM_GUY', 7, 16, 'TidemarkTown_Gym_EventScript_GymGuy'),
-                      obj('OBJ_EVENT_GFX_LEADER_BROOKS', 8, 6, 'TidemarkTown_Gym_EventScript_Brooks', flag='FLAG_HIDE_GYM_BROOKS')]
-m['warp_events'] = [warp(7, 18, 'MAP_TIDEMARK_TOWN', 5, 3), warp(8, 18, 'MAP_TIDEMARK_TOWN', 5, 3), warp(9, 18, 'MAP_TIDEMARK_TOWN', 5, 3)]
+_lj = json.load(open('data/layouts/layouts.json'))
+if not any(l.get('id') == 'LAYOUT_TIDEMARK_TOWN_GYM' for l in _lj['layouts']):
+    _lj['layouts'].append({'id': 'LAYOUT_TIDEMARK_TOWN_GYM', 'name': 'TidemarkTown_Gym_Layout', 'width': 19, 'height': 23,
+                           'border_width': 2, 'border_height': 2, 'primary_tileset': 'gTileset_BuildingFrlg',
+                           'secondary_tileset': 'gTileset_CeruleanGym', 'border_filepath': 'data/layouts/TidemarkTown_Gym/border.bin',
+                           'blockdata_filepath': 'data/layouts/TidemarkTown_Gym/map.bin', 'layout_version': 'frlg'})
+    json.dump(_lj, open('data/layouts/layouts.json', 'w'), indent=2)
+    open('data/layouts/layouts.json', 'a').write('\n')
+def _gym_trainer(gfx, x, y, script, move, sight=3):
+    return dict(obj(gfx, x, y, script, move), trainer_type='TRAINER_TYPE_NORMAL', trainer_sight_or_berry_tree_id=str(sight))
+m = header('MAP_TIDEMARK_TOWN_GYM', 'TidemarkTown_Gym', 'LAYOUT_TIDEMARK_TOWN_GYM', 'MUS_RG_GYM', 'MAP_TYPE_INDOOR', scene='MAP_BATTLE_SCENE_GYM')
+m['object_events'] = [obj('OBJ_EVENT_GFX_GYM_GUY', 8, 19, 'TidemarkTown_Gym_EventScript_GymGuy'),
+                      obj('OBJ_EVENT_GFX_LEADER_BROOKS', 9, 6, 'TidemarkTown_Gym_EventScript_Brooks', flag='FLAG_HIDE_GYM_BROOKS'),
+                      dict(_gym_trainer('OBJ_EVENT_GFX_SWIMMER_M_WATER', 7, 14, 'TidemarkTown_Gym_EventScript_Luis', 'MOVEMENT_TYPE_FACE_UP', 2), elevation=0),
+                      _gym_trainer('OBJ_EVENT_GFX_PICNICKER_FRLG', 10, 10, 'TidemarkTown_Gym_EventScript_Diana', 'MOVEMENT_TYPE_FACE_RIGHT', 3)]
+m['warp_events'] = [warp(8, 21, 'MAP_TIDEMARK_TOWN', 5, 3), warp(9, 21, 'MAP_TIDEMARK_TOWN', 5, 3), warp(10, 21, 'MAP_TIDEMARK_TOWN', 5, 3)]
 m['coord_events'] = []
-m['bg_events'] = [sign(6, 17, 'TidemarkTown_Gym_EventScript_Statue'), sign(10, 17, 'TidemarkTown_Gym_EventScript_Statue')]
+m['bg_events'] = [sign(7, 20, 'TidemarkTown_Gym_EventScript_Statue'), sign(11, 20, 'TidemarkTown_Gym_EventScript_Statue')]
 MAPS['TidemarkTown_Gym'] = (m, '''TidemarkTown_Gym_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, TidemarkTown_Gym_OnTransition
 	.byte 0
@@ -247,6 +259,38 @@ TidemarkTown_Gym_OnTransition:
 	clearflag FLAG_HIDE_GYM_BROOKS
 TidemarkTown_Gym_EventScript_End:
 	end
+
+TidemarkTown_Gym_EventScript_Luis::
+	trainerbattle_single TRAINER_SWIMMER_MALE_LUIS, TidemarkTown_Gym_Text_LuisIntro, TidemarkTown_Gym_Text_LuisDefeat
+	msgbox TidemarkTown_Gym_Text_LuisPost, MSGBOX_AUTOCLOSE
+	end
+
+TidemarkTown_Gym_EventScript_Diana::
+	trainerbattle_single TRAINER_PICNICKER_DIANA, TidemarkTown_Gym_Text_DianaIntro, TidemarkTown_Gym_Text_DianaDefeat
+	msgbox TidemarkTown_Gym_Text_DianaPost, MSGBOX_AUTOCLOSE
+	end
+
+TidemarkTown_Gym_Text_LuisIntro:
+	.string "Splash! The tide brought you\\n"
+	.string "right to me!$"
+
+TidemarkTown_Gym_Text_LuisDefeat:
+	.string "Washed out…$"
+
+TidemarkTown_Gym_Text_LuisPost:
+	.string "BROOKS trains out in the waves\\n"
+	.string "every morning. He's tough!$"
+
+TidemarkTown_Gym_Text_DianaIntro:
+	.string "This dock is my lookout spot.\\n"
+	.string "Nobody gets by without a battle!$"
+
+TidemarkTown_Gym_Text_DianaDefeat:
+	.string "You made a big splash!$"
+
+TidemarkTown_Gym_Text_DianaPost:
+	.string "ELECTRIC and GRASS moves are\\n"
+	.string "great against BROOKS's team.$"
 
 TidemarkTown_Gym_EventScript_GymGuy::
 	goto_if_set FLAG_BADGE01_GET, TidemarkTown_Gym_EventScript_GymGuyWon

@@ -10,6 +10,38 @@ TidemarkTown_Gym_OnTransition:
 TidemarkTown_Gym_EventScript_End:
 	end
 
+TidemarkTown_Gym_EventScript_Luis::
+	trainerbattle_single TRAINER_SWIMMER_MALE_LUIS, TidemarkTown_Gym_Text_LuisIntro, TidemarkTown_Gym_Text_LuisDefeat
+	msgbox TidemarkTown_Gym_Text_LuisPost, MSGBOX_AUTOCLOSE
+	end
+
+TidemarkTown_Gym_EventScript_Diana::
+	trainerbattle_single TRAINER_PICNICKER_DIANA, TidemarkTown_Gym_Text_DianaIntro, TidemarkTown_Gym_Text_DianaDefeat
+	msgbox TidemarkTown_Gym_Text_DianaPost, MSGBOX_AUTOCLOSE
+	end
+
+TidemarkTown_Gym_Text_LuisIntro:
+	.string "Splash! The tide brought you\n"
+	.string "right to me!$"
+
+TidemarkTown_Gym_Text_LuisDefeat:
+	.string "Washed out…$"
+
+TidemarkTown_Gym_Text_LuisPost:
+	.string "BROOKS trains out in the waves\n"
+	.string "every morning. He's tough!$"
+
+TidemarkTown_Gym_Text_DianaIntro:
+	.string "This dock is my lookout spot.\n"
+	.string "Nobody gets by without a battle!$"
+
+TidemarkTown_Gym_Text_DianaDefeat:
+	.string "You made a big splash!$"
+
+TidemarkTown_Gym_Text_DianaPost:
+	.string "ELECTRIC and GRASS moves are\n"
+	.string "great against BROOKS's team.$"
+
 TidemarkTown_Gym_EventScript_GymGuy::
 	goto_if_set FLAG_BADGE01_GET, TidemarkTown_Gym_EventScript_GymGuyWon
 	goto_if_set FLAG_TALKED_BROOKS_COVE, TidemarkTown_Gym_EventScript_GymGuyBack

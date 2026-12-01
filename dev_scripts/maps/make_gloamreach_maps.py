@@ -167,12 +167,67 @@ DuskmurkTown_House2_Text_OldMan:
 ''')
 
 # gym 2: Marley
-interior('DuskmurkTown_Gym', 'MAP_DUSKMURK_TOWN_GYM', 'LAYOUT_CELADON_CITY_GYM',
-         [obj('OBJ_EVENT_GFX_LEADER_MARLEY', 6, 4, 'DuskmurkTown_Gym_EventScript_Marley'),
-          obj('OBJ_EVENT_GFX_GYM_GUY', 7, 16, 'DuskmurkTown_Gym_EventScript_GymGuy')],
-         [warp(5, 18, 'MAP_DUSKMURK_TOWN', 4, 3), warp(6, 18, 'MAP_DUSKMURK_TOWN', 4, 3), warp(7, 18, 'MAP_DUSKMURK_TOWN', 4, 3)],
+add_layout('LAYOUT_DUSKMURK_TOWN_GYM', 'DuskmurkTown_Gym_Layout', 15, 22, 'DuskmurkTown_Gym',
+           primary='gTileset_BuildingFrlg', secondary='gTileset_CeladonGym')
+def gym_trainer(gfx, x, y, script, move, sight=3):
+    return dict(obj(gfx, x, y, script, move), trainer_type='TRAINER_TYPE_NORMAL', trainer_sight_or_berry_tree_id=str(sight))
+interior('DuskmurkTown_Gym', 'MAP_DUSKMURK_TOWN_GYM', 'LAYOUT_DUSKMURK_TOWN_GYM',
+         [obj('OBJ_EVENT_GFX_LEADER_MARLEY', 7, 4, 'DuskmurkTown_Gym_EventScript_Marley'),
+          obj('OBJ_EVENT_GFX_GYM_GUY', 5, 19, 'DuskmurkTown_Gym_EventScript_GymGuy'),
+          gym_trainer('OBJ_EVENT_GFX_PICNICKER_FRLG', 4, 11, 'DuskmurkTown_Gym_EventScript_Tina', 'MOVEMENT_TYPE_FACE_DOWN'),
+          gym_trainer('OBJ_EVENT_GFX_LASS_FRLG', 11, 13, 'DuskmurkTown_Gym_EventScript_Kay', 'MOVEMENT_TYPE_FACE_LEFT'),
+          gym_trainer('OBJ_EVENT_GFX_BEAUTY_FRLG', 7, 8, 'DuskmurkTown_Gym_EventScript_Bridget', 'MOVEMENT_TYPE_FACE_DOWN')],
+         [warp(6, 20, 'MAP_DUSKMURK_TOWN', 4, 3), warp(7, 20, 'MAP_DUSKMURK_TOWN', 4, 3), warp(8, 20, 'MAP_DUSKMURK_TOWN', 4, 3)],
          '''DuskmurkTown_Gym_MapScripts::
 	.byte 0
+
+DuskmurkTown_Gym_EventScript_Tina::
+	trainerbattle_single TRAINER_PICNICKER_TINA, DuskmurkTown_Gym_Text_TinaIntro, DuskmurkTown_Gym_Text_TinaDefeat
+	msgbox DuskmurkTown_Gym_Text_TinaPost, MSGBOX_AUTOCLOSE
+	end
+
+DuskmurkTown_Gym_EventScript_Kay::
+	trainerbattle_single TRAINER_LASS_KAY, DuskmurkTown_Gym_Text_KayIntro, DuskmurkTown_Gym_Text_KayDefeat
+	msgbox DuskmurkTown_Gym_Text_KayPost, MSGBOX_AUTOCLOSE
+	end
+
+DuskmurkTown_Gym_EventScript_Bridget::
+	trainerbattle_single TRAINER_BEAUTY_BRIDGET, DuskmurkTown_Gym_Text_BridgetIntro, DuskmurkTown_Gym_Text_BridgetDefeat
+	msgbox DuskmurkTown_Gym_Text_BridgetPost, MSGBOX_AUTOCLOSE
+	end
+
+DuskmurkTown_Gym_Text_TinaIntro:
+	.string "Lost in the hedges already?\\n"
+	.string "The marsh swallows the careless!$"
+
+DuskmurkTown_Gym_Text_TinaDefeat:
+	.string "Okay, okay, you found your way!$"
+
+DuskmurkTown_Gym_Text_TinaPost:
+	.string "The path bends left before it\\n"
+	.string "lets you go up. Remember that.$"
+
+DuskmurkTown_Gym_Text_KayIntro:
+	.string "Shh… Do you hear the hedges\\n"
+	.string "whisper? That's my POKéMON!$"
+
+DuskmurkTown_Gym_Text_KayDefeat:
+	.string "The whispers stopped…$"
+
+DuskmurkTown_Gym_Text_KayPost:
+	.string "MARLEY's POKéMON love to poison\\n"
+	.string "and to haunt. Bring ANTIDOTES.$"
+
+DuskmurkTown_Gym_Text_BridgetIntro:
+	.string "Nobody walks the sand path to\\n"
+	.string "MARLEY without getting past me!$"
+
+DuskmurkTown_Gym_Text_BridgetDefeat:
+	.string "My garden wilted…$"
+
+DuskmurkTown_Gym_Text_BridgetPost:
+	.string "Go on. MARLEY is waiting at\\n"
+	.string "the end of the sand.$"
 
 DuskmurkTown_Gym_EventScript_GymGuy::
 	goto_if_set FLAG_BADGE02_GET, DuskmurkTown_Gym_EventScript_GymGuyWon

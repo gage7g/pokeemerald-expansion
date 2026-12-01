@@ -9414,6 +9414,45 @@
       "border_filepath": "data/layouts/DuskmurkMarsh/border.bin",
       "blockdata_filepath": "data/layouts/DuskmurkMarsh/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_DUSKMURK_TOWN_GYM",
+      "name": "DuskmurkTown_Gym_Layout",
+      "width": 15,
+      "height": 22,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_CeladonGym",
+      "border_filepath": "data/layouts/DuskmurkTown_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/DuskmurkTown_Gym/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_TIDEMARK_WOODS_CAVE",
+      "name": "TidemarkWoods_Cave_Layout",
+      "width": 26,
+      "height": 19,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_RockTunnel",
+      "border_filepath": "data/layouts/TidemarkWoods_Cave/border.bin",
+      "blockdata_filepath": "data/layouts/TidemarkWoods_Cave/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_TIDEMARK_TOWN_GYM",
+      "name": "TidemarkTown_Gym_Layout",
+      "width": 19,
+      "height": 23,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_CeruleanGym",
+      "border_filepath": "data/layouts/TidemarkTown_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/TidemarkTown_Gym/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }

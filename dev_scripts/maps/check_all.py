@@ -38,4 +38,31 @@ for name in MAPS:
             continue
         print('   join %s/%s: %s' % (oname, name, 'ok' if not j else j))
         ok &= not j
+
+ROOMS = ['DuskmurkTown_Gym', 'TidemarkWoods_Cave', 'TidemarkTown_Gym']
+
+
+def unreachable(name):
+    """People/items nobody can walk up to, starting from the first warp."""
+    mj = json.load(open('data/maps/%s/map.json' % name))
+    b = m.read_blocks(L[mj['layout']])
+    h, w = len(b), len(b[0])
+    people = {(o['x'], o['y']) for o in mj['object_events']}
+    start = [(e['x'], e['y']) for e in mj['warp_events'][:1]]
+    if not start:  # routes: start from any open tile on the map edge
+        start = [(x, y) for y in range(h) for x in range(w) if (x in (0, w - 1) or y in (0, h - 1)) and not b[y][x] & 0xC00]
+    seen, todo = set(start), list(start)
+    while todo:
+        x, y = todo.pop()
+        for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= nx < w and 0 <= ny < h and (nx, ny) not in seen and not b[ny][nx] & 0xC00 and (nx, ny) not in people:
+                seen.add((nx, ny))
+                todo.append((nx, ny))
+    return [p for p in people if not any(q in seen for q in ((p[0] + 1, p[1]), (p[0] - 1, p[1]), (p[0], p[1] + 1), (p[0], p[1] - 1)))]
+
+
+for name in MAPS + ROOMS:
+    u = unreachable(name)
+    print('%-16s %d people/items you cannot reach' % (name, len(u)), u)
+    ok &= not u
 print('ALL GOOD' if ok else 'PROBLEMS FOUND')

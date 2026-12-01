@@ -1,6 +1,54 @@
 DuskmurkTown_Gym_MapScripts::
 	.byte 0
 
+DuskmurkTown_Gym_EventScript_Tina::
+	trainerbattle_single TRAINER_PICNICKER_TINA, DuskmurkTown_Gym_Text_TinaIntro, DuskmurkTown_Gym_Text_TinaDefeat
+	msgbox DuskmurkTown_Gym_Text_TinaPost, MSGBOX_AUTOCLOSE
+	end
+
+DuskmurkTown_Gym_EventScript_Kay::
+	trainerbattle_single TRAINER_LASS_KAY, DuskmurkTown_Gym_Text_KayIntro, DuskmurkTown_Gym_Text_KayDefeat
+	msgbox DuskmurkTown_Gym_Text_KayPost, MSGBOX_AUTOCLOSE
+	end
+
+DuskmurkTown_Gym_EventScript_Bridget::
+	trainerbattle_single TRAINER_BEAUTY_BRIDGET, DuskmurkTown_Gym_Text_BridgetIntro, DuskmurkTown_Gym_Text_BridgetDefeat
+	msgbox DuskmurkTown_Gym_Text_BridgetPost, MSGBOX_AUTOCLOSE
+	end
+
+DuskmurkTown_Gym_Text_TinaIntro:
+	.string "Lost in the hedges already?\n"
+	.string "The marsh swallows the careless!$"
+
+DuskmurkTown_Gym_Text_TinaDefeat:
+	.string "Okay, okay, you found your way!$"
+
+DuskmurkTown_Gym_Text_TinaPost:
+	.string "The path bends left before it\n"
+	.string "lets you go up. Remember that.$"
+
+DuskmurkTown_Gym_Text_KayIntro:
+	.string "Shh… Do you hear the hedges\n"
+	.string "whisper? That's my POKéMON!$"
+
+DuskmurkTown_Gym_Text_KayDefeat:
+	.string "The whispers stopped…$"
+
+DuskmurkTown_Gym_Text_KayPost:
+	.string "MARLEY's POKéMON love to poison\n"
+	.string "and to haunt. Bring ANTIDOTES.$"
+
+DuskmurkTown_Gym_Text_BridgetIntro:
+	.string "Nobody walks the sand path to\n"
+	.string "MARLEY without getting past me!$"
+
+DuskmurkTown_Gym_Text_BridgetDefeat:
+	.string "My garden wilted…$"
+
+DuskmurkTown_Gym_Text_BridgetPost:
+	.string "Go on. MARLEY is waiting at\n"
+	.string "the end of the sand.$"
+
 DuskmurkTown_Gym_EventScript_GymGuy::
 	goto_if_set FLAG_BADGE02_GET, DuskmurkTown_Gym_EventScript_GymGuyWon
 	msgbox DuskmurkTown_Gym_Text_GymGuy, MSGBOX_NPC

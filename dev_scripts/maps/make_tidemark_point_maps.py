@@ -111,12 +111,13 @@ set_encounters('MAP_TIDEMARK_POINT', 'sTidemarkPoint', land_mons={'encounter_rat
                water_mons={'encounter_rate': 2, 'mons': WATER}, fishing_mons={'encounter_rate': 20, 'mons': FISH})
 
 # ---------------------------------------------------------------- the cave in the woods
-m = header('MAP_TIDEMARK_WOODS_CAVE', 'TidemarkWoods_Cave', 'LAYOUT_SIX_ISLAND_ALTERING_CAVE', 'MUS_RG_SEVII_CAVE', 'MAP_TYPE_UNDERGROUND')
+add_layout('LAYOUT_TIDEMARK_WOODS_CAVE', 'TidemarkWoods_Cave_Layout', 26, 19, 'TidemarkWoods_Cave', secondary='gTileset_RockTunnel')
+m = header('MAP_TIDEMARK_WOODS_CAVE', 'TidemarkWoods_Cave', 'LAYOUT_TIDEMARK_WOODS_CAVE', 'MUS_RG_SEVII_CAVE', 'MAP_TYPE_UNDERGROUND')
 m['region_map_section'] = 'MAPSEC_VIRIDIAN_FOREST'
 m['battle_scene'] = 'MAP_BATTLE_SCENE_NORMAL'
-m['object_events'] = [obj('OBJ_EVENT_GFX_ITEM_BALL', 9, 3, 'TidemarkWoods_Cave_EventScript_ItemHardStone', flag='FLAG_ITEM_TIDEMARK_WOODS_CAVE_HARD_STONE'),
-                      obj('OBJ_EVENT_GFX_HIKER', 20, 14, 'TidemarkWoods_Cave_EventScript_Hiker', 'MOVEMENT_TYPE_WANDER_AROUND', rx=1, ry=1)]
-m['warp_events'] = [warp(18, 22, 'MAP_TIDEMARK_WOODS', 0, 3)]
+m['object_events'] = [obj('OBJ_EVENT_GFX_ITEM_BALL', 4, 3, 'TidemarkWoods_Cave_EventScript_ItemHardStone', flag='FLAG_ITEM_TIDEMARK_WOODS_CAVE_HARD_STONE'),
+                      obj('OBJ_EVENT_GFX_HIKER', 21, 5, 'TidemarkWoods_Cave_EventScript_Hiker', 'MOVEMENT_TYPE_WANDER_AROUND', rx=1, ry=1)]
+m['warp_events'] = [warp(12, 17, 'MAP_TIDEMARK_WOODS', 0, 3)]
 m['coord_events'] = []
 m['bg_events'] = []
 save_map('TidemarkWoods_Cave', m, '''TidemarkWoods_Cave_MapScripts::

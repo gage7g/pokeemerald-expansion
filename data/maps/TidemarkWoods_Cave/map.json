@@ -1,7 +1,7 @@
 {
   "id": "MAP_TIDEMARK_WOODS_CAVE",
   "name": "TidemarkWoods_Cave",
-  "layout": "LAYOUT_SIX_ISLAND_ALTERING_CAVE",
+  "layout": "LAYOUT_TIDEMARK_WOODS_CAVE",
   "music": "MUS_RG_SEVII_CAVE",
   "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_VIRIDIAN_FOREST",
@@ -18,7 +18,7 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 9,
+      "x": 4,
       "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -32,8 +32,8 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 20,
-      "y": 14,
+      "x": 21,
+      "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
       "movement_range_x": 1,
@@ -46,8 +46,8 @@
   ],
   "warp_events": [
     {
-      "x": 18,
-      "y": 22,
+      "x": 12,
+      "y": 17,
       "elevation": 3,
       "dest_map": "MAP_TIDEMARK_WOODS",
       "dest_warp_id": "0"

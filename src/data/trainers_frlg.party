@@ -752,13 +752,11 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move
 
-Bellsprout
+Shuppet
 Level: 23
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Weepinbell
+Gloom
 Level: 23
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_LASS_LISA ===
 Name: LISA
@@ -1046,9 +1044,11 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move
 
-Goldeen
-Level: 19
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Marill
+Level: 18
+
+Shellder
+Level: 18
 
 === TRAINER_PICNICKER_NANCY ===
 Name: NANCY
@@ -1224,13 +1224,11 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move
 
-Bulbasaur
-Level: 24
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Oddish
+Level: 22
 
-Ivysaur
-Level: 24
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ekans
+Level: 22
 
 === TRAINER_PICNICKER_HANNAH ===
 Name: HANNAH
@@ -2686,13 +2684,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Horsea
-Level: 16
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Tentacool
+Level: 17
 
-Shellder
-Level: 16
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Wingull
+Level: 18
 
 === TRAINER_SWIMMER_MALE_RICHARD ===
 Name: RICHARD
@@ -3244,21 +3240,11 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move
 
-Oddish
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Skiploom
+Level: 23
 
-Bellsprout
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Oddish
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Bellsprout
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Croagunk
+Level: 24
 
 === TRAINER_BEAUTY_TAMIA ===
 Name: TAMIA
