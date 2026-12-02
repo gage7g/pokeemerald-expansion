@@ -58,7 +58,8 @@ def cloud_ridge(png):
 
 def drakeshire(png):
     """44 x 30. West gap rows 8..13 (from Lumara East Road, path row 10)."""
-    HALL = m.chunk(ONE, 11, 1, 17, 5)    # door (3, 4)
+    RED = m.chunk(THREE, 2, 28, 6, 31)   # long red-roof house, door (1, 3)
+    HALL = [r[:3] + [r[2]] * 4 + r[3:] for r in RED]   # stretched into a 9-wide great hall, door (1, 3)
     PC = m.chunk(THREE, 12, 23, 16, 27)  # door (2, 4)
     MART = m.chunk(THREE, 16, 9, 19, 12)  # door (2, 3)
     HOUSE_A = m.chunk(THREE, 11, 9, 15, 12)  # door (1, 3)
@@ -71,7 +72,7 @@ def drakeshire(png):
     t.path(30, 6, 30, 10)
     t.path(14, 10, 14, 19)
     t.path(10, 19, 34, 19)
-    t.stamp(HALL, 27, 2)                 # Venessa's great hall, door (30, 6)
+    t.stamp(HALL, 29, 3)                 # Venessa's great hall, door (30, 6)
     t.stamp(PC, 8, 12)                   # Pokemon Center, door (10, 16)
     t.stamp(MART, 17, 13)                # Mart, door (19, 16)
     t.stamp(HOUSE_A, 23, 15)             # house, door (24, 18)
@@ -80,7 +81,6 @@ def drakeshire(png):
     t.pond(28, 13, 38, 23)               # the sanctuary lake
     t.forest(6, 2, 9, 5)
     t.forest(16, 2, 19, 5)
-    t.tall_grass(35, 2, 38, 6)
     t.tall_grass(16, 21, 26, 24)
     t.cell(32, 7, wall(0x03))            # gym sign
     t.cell(6, 9, wall(0x03))             # town sign
