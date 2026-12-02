@@ -39,13 +39,25 @@ SH_EventScript_FerryAsk3::
 	end
 
 SH_EventScript_FerryAsk4::
-	goto_if_eq VAR_0x8004, 4, SH_EventScript_FerryNone
-	goto_if_unset FLAG_BADGE03_GET, SH_EventScript_FerryNone
+	goto_if_eq VAR_0x8004, 4, SH_EventScript_FerryAsk5
+	goto_if_unset FLAG_BADGE03_GET, SH_EventScript_FerryAsk5
 	msgbox SH_Text_FerrySail4, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SH_EventScript_FerryNone
+	goto_if_eq VAR_RESULT, NO, SH_EventScript_FerryAsk5
 	msgbox SH_Text_FerryAllAboard
 	closemessage
 	warp MAP_DUNE_SCAR_HARBOR, 8, 5
+	waitstate
+	release
+	end
+
+SH_EventScript_FerryAsk5::
+	goto_if_eq VAR_0x8004, 5, SH_EventScript_FerryNone
+	goto_if_unset FLAG_BADGE04_GET, SH_EventScript_FerryNone
+	msgbox SH_Text_FerrySail5, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SH_EventScript_FerryNone
+	msgbox SH_Text_FerryAllAboard
+	closemessage
+	warp MAP_LUMARA_CITY, 31, 42
 	waitstate
 	release
 	end
@@ -76,3 +88,6 @@ SH_Text_FerrySail3:
 
 SH_Text_FerrySail4:
 	.string "Sail to DUNE SCAR?$"
+
+SH_Text_FerrySail5:
+	.string "Sail to LUMARA CITY?$"

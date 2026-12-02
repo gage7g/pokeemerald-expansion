@@ -1629,3 +1629,36 @@ const struct Tileset gTileset_RockTunnelLava =
     .metatileAttributes = gMetatileAttributes_RockTunnel,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_CeladonGymSteel =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CeladonGym,
+    .palettes = gTilesetPalettes_CeladonGymSteel,
+    .metatiles = gMetatiles_CeladonGym,
+    .metatileAttributes = gMetatileAttributes_CeladonGym,
+    .callback = InitTilesetAnim_CeladonGym,
+};
+
+const struct Tileset gTileset_CeruleanGymPsychic =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CeruleanGym,
+    .palettes = gTilesetPalettes_CeruleanGymPsychic,
+    .metatiles = gMetatiles_CeruleanGym,
+    .metatileAttributes = gMetatileAttributes_CeruleanGym,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CeladonGymEmber =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CeladonGym,
+    .palettes = gTilesetPalettes_CeladonGymEmber,
+    .metatiles = gMetatiles_CeladonGym,
+    .metatileAttributes = gMetatileAttributes_CeladonGym,
+    .callback = InitTilesetAnim_CeladonGym,
+};

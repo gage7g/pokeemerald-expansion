@@ -934,7 +934,16 @@
     "GlaciaCity",
     "FrostbiteRoute",
     "DuneScar",
-    "DuneScarDesert"
+    "DuneScarDesert",
+    "LumaraCity",
+    "LumaraCity_Gym",
+    "LumaraNorthRoad",
+    "CloudRidge",
+    "CloudRidge_Gym",
+    "LumaraEastRoad",
+    "Drakeshire",
+    "Drakeshire_Gym",
+    "Magmaw"
   ],
   "gMapGroup_IndoorPallet_Frlg": [
     "PalletTown_PlayersHouse_1F_Frlg",
@@ -1204,6 +1213,19 @@
     "DuneScar_House1",
     "DuneScar_House2",
     "DuneScar_Gym",
-    "AegisRuins"
+    "AegisRuins",
+    "LumaraCity_PokemonCenter_1F",
+    "LumaraCity_Mart",
+    "LumaraCity_House1",
+    "LumaraCity_House2",
+    "CloudRidge_PokemonCenter_1F",
+    "CloudRidge_Mart",
+    "CloudRidge_House1",
+    "CloudRidge_House2",
+    "Drakeshire_PokemonCenter_1F",
+    "Drakeshire_Mart",
+    "Drakeshire_House1",
+    "PyroCave",
+    "Magmaw_Hideout"
   ]
 }

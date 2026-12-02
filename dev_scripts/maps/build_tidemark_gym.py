@@ -45,7 +45,9 @@ def full():
     return {m: n.most_common(1)[0][0] for m, n in c.items()}
 
 
-def build():
+def build(walkways=None):
+    """walkways: set of (x, y) walkway cells (default: Brooks's maze)."""
+    WALK = walkways if walkways is not None else globals()['WALK']
     F = full()
     out = [[F[0x291]] * W for _ in range(H)]
     put = lambda x, y, m: out[y].__setitem__(x, F[m])

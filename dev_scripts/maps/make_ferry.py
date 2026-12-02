@@ -6,7 +6,9 @@ STOPS = [  # (island number, name shown, harbor map, badge needed)
     (2, 'GLOAMREACH', 'MAP_DUSKMURK_TOWN_HARBOR', 'FLAG_BADGE01_GET'),
     (3, 'FRISKHOLD', 'MAP_GLACIA_CITY_HARBOR', 'FLAG_BADGE02_GET'),
     (4, 'DUNE SCAR', 'MAP_DUNE_SCAR_HARBOR', 'FLAG_BADGE03_GET'),
+    (5, 'LUMARA CITY', 'MAP_LUMARA_CITY', 'FLAG_BADGE04_GET'),
 ]
+ARRIVE = {'MAP_LUMARA_CITY': (31, 42)}   # outdoor stops: where you step off (harbors: 8, 5)
 
 
 def main():
@@ -18,7 +20,7 @@ def main():
         if badge:
             s.append('\tgoto_if_unset %s, %s' % (badge, nxt))
         s += ['\tmsgbox SH_Text_FerrySail%d, MSGBOX_YESNO' % n, '\tgoto_if_eq VAR_RESULT, NO, %s' % nxt,
-              '\tmsgbox SH_Text_FerryAllAboard', '\tclosemessage', '\twarp %s, 8, 5' % harbor, '\twaitstate',
+              '\tmsgbox SH_Text_FerryAllAboard', '\tclosemessage', '\twarp %s, %d, %d' % ((harbor,) + ARRIVE.get(harbor, (8, 5))), '\twaitstate',
               '\trelease', '\tend', '']
     s += ['SH_EventScript_FerryNone::', '\tmsgbox SH_Text_FerryStay', '\trelease', '\tend', '',
           'SH_Text_FerryHello:', '\t.string "The ferry sails all over MAREA.\\n"', '\t.string "Where are you headed?$"', '',

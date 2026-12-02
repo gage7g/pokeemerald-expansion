@@ -5,14 +5,15 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import maptool as m, validate as v
 
-MAPS = ['TidemarkTown', 'TidemarkRoute1', 'TidemarkWoods', 'TidemarkPoint', 'DuskmurkTown', 'DuskmurkMarsh', 'HollowedCanyon', 'GlaciaCity', 'FrostbiteRoute', 'DuneScar', 'DuneScarDesert']
+MAPS = ['TidemarkTown', 'TidemarkRoute1', 'TidemarkWoods', 'TidemarkPoint', 'DuskmurkTown', 'DuskmurkMarsh', 'HollowedCanyon', 'GlaciaCity', 'FrostbiteRoute', 'DuneScar', 'DuneScarDesert', 'LumaraCity', 'LumaraNorthRoad', 'LumaraEastRoad', 'CloudRidge', 'Drakeshire', 'Magmaw']
 V, H = v.pairs()
 L = m.layouts()
 ok = True
 
 def ignorable(a, c):
     return a >= 0x280 or c >= 0x280 or 0x89 in (a, c) or c in (0x1c5, 0x1c6, 0x1c7) or (a, c) == (0xdb, 0xb1) \
-        or (0x12b in (a, c) and max(a, c) >= 0x280)
+        or (0x12b in (a, c) and max(a, c) >= 0x280) \
+        or (a in (0x1c5, 0x1c6, 0x1c7) and c == 0x12b)
 
 for name in MAPS:
     mj = json.load(open('data/maps/%s/map.json' % name))
@@ -39,7 +40,7 @@ for name in MAPS:
         print('   join %s/%s: %s' % (oname, name, 'ok' if not j else j))
         ok &= not j
 
-ROOMS = ['DuskmurkTown_Gym', 'TidemarkWoods_Cave', 'TidemarkTown_Gym', 'GloamreachTunnel', 'HollowedCanyon_DigSite', 'GlaciaCity_Gym', 'FrostbiteCavern', 'DuneScar_Gym', 'AegisRuins']
+ROOMS = ['DuskmurkTown_Gym', 'TidemarkWoods_Cave', 'TidemarkTown_Gym', 'GloamreachTunnel', 'HollowedCanyon_DigSite', 'GlaciaCity_Gym', 'FrostbiteCavern', 'DuneScar_Gym', 'AegisRuins', 'LumaraCity_Gym', 'CloudRidge_Gym', 'Drakeshire_Gym', 'PyroCave', 'Magmaw_Hideout']
 
 
 def unreachable(name):

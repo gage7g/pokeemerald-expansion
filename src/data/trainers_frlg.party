@@ -1684,21 +1684,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Geodude
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Magnitude
-- Rock Throw
-- Mud Sport
-- Defense Curl
+Graveler
+Level: 44
 
-Onix
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Harden
-- Rock Throw
-- Bind
-- Screech
+Steelix
+Level: 45
 
 === TRAINER_HIKER_TRENT ===
 Name: TRENT
@@ -1709,13 +1699,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Onix
-Level: 19
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Coalossal
+Level: 55
 
-Graveler
-Level: 19
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Camerupt
+Level: 56
 
 === TRAINER_HIKER_DUDLEY ===
 Name: DUDLEY
@@ -1864,29 +1852,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Koffing
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Smokescreen
-- Sludge
-- Smog
-- Poison Gas
+Weezing
+Level: 44
 
-Koffing
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Smokescreen
-- Sludge
-- Smog
-- Tackle
-
-Koffing
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Smokescreen
-- Sludge
-- Smog
-- Tackle
+Scrafty
+Level: 45
 
 === TRAINER_BIKER_MALIK ===
 Name: MALIK
@@ -1897,21 +1867,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Koffing
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Smokescreen
-- Sludge
-- Smog
-- Tackle
+Toxicroak
+Level: 51
 
-Grimer
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Screech
-- Minimize
-- Sludge
-- Disable
+Weezing
+Level: 51
 
 === TRAINER_BIKER_ERNEST ===
 Name: ERNEST
@@ -2393,9 +2353,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Magnemite
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Elekid
+Level: 43
+
+Magneton
+Level: 43
 
 === TRAINER_ENGINEER_BERNIE ===
 Name: BERNIE
@@ -2939,17 +2901,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Machop
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Hariyama
+Level: 52
 
-Mankey
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Machop
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Pangoro
+Level: 52
 
 === TRAINER_CUE_BALL_LUKE ===
 Name: LUKE
@@ -2960,13 +2916,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Mankey
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Machoke
+Level: 49
 
-Machop
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Hitmonchan
+Level: 49
 
 === TRAINER_CUE_BALL_CAMRON ===
 Name: CAMRON
@@ -3336,13 +3290,11 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move
 
-Pidgeotto
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Altaria
+Level: 51
 
-Wigglytuff
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Milotic
+Level: 52
 
 === TRAINER_BEAUTY_OLIVIA ===
 Name: OLIVIA
@@ -3519,17 +3471,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Slowpoke
-Level: 33
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Kadabra
+Level: 45
 
-Slowpoke
-Level: 33
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Slowbro
-Level: 33
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Meditite
+Level: 45
 
 === TRAINER_PSYCHIC_PRESTON ===
 Name: PRESTON
@@ -3540,9 +3486,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Slowbro
-Level: 38
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Gallade
+Level: 50
+
+Medicham
+Level: 50
 
 === TRAINER_ROCKER_RANDALL ===
 Name: RANDALL
@@ -3591,13 +3539,14 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Kadabra
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Magnemite
+Level: 42
 
-Mr Mime
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Pawmi
+Level: 42
+
+Voltorb
+Level: 43
 
 === TRAINER_JUGGLER_NELSON ===
 Name: NELSON
@@ -3763,13 +3712,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Sandslash
-Level: 34
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Shelgon
+Level: 55
 
-Arbok
-Level: 34
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Gabite
+Level: 55
 
 === TRAINER_TAMER_EDGAR ===
 Name: EDGAR
@@ -3780,17 +3727,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Arbok
-Level: 33
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Flygon
+Level: 55
 
-Sandslash
-Level: 33
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-
-Arbok
-Level: 33
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Hakamo-o
+Level: 56
 
 === TRAINER_TAMER_JASON ===
 Name: JASON
@@ -5158,84 +5099,48 @@ Level: 35
 
 === TRAINER_TEAM_ROCKET_GRUNT_10 ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Grimer
-Level: 20
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Minimize
-- Sludge
-- Disable
-- Harden
+Houndoom
+Level: 56
 
-Koffing
-Level: 20
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Smog
-- Tackle
-- Poison Gas
-
-Koffing
-Level: 20
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Smog
-- Tackle
-- Poison Gas
+Muk
+Level: 56
 
 === TRAINER_TEAM_ROCKET_GRUNT_11 ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Rattata
-Level: 19
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Weezing
+Level: 56
 
-Raticate
-Level: 19
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Raticate
-Level: 19
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Rattata
-Level: 19
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Crobat
+Level: 57
 
 === TRAINER_TEAM_ROCKET_GRUNT_12 ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Grimer
-Level: 22
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Minimize
-- Sludge
-- Disable
-- Harden
+Magnezone
+Level: 57
 
-Koffing
-Level: 22
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Sludge
-- Smog
-- Tackle
-- Poison Gas
+Porygon-Z
+Level: 57
 
 === TRAINER_TEAM_ROCKET_GRUNT_13 ===
 Name: GRUNT

@@ -140,7 +140,34 @@ def lava(h, s, v):
     return h, s, v
 
 
+def steel(h, s, v):
+    if 60 <= h < 130:             # bush greens -> yellow coils
+        return 52, s * 0.9, v
+    if 130 <= h <= 185:           # teal floor -> steel grey
+        return 215, s * 0.18, v
+    if 25 <= h < 60:              # sand -> warning yellow
+        return 50, min(1, s * 1.2), v
+    return h, s, v
+
+
+def psychic(h, s, v):
+    if 170 <= h <= 250:           # pool blues -> violet
+        return h + 70, s, v
+    return h, s, v
+
+
+def ember(h, s, v):
+    if 60 <= h <= 185:            # greens -> dark red-brown scales
+        return 8, min(1, s * 1.1), v * 0.85
+    if 25 <= h < 60:              # sand -> ash grey
+        return 30, s * 0.25, v * 0.9
+    return h, s, v
+
+
 ROOM_VARIANTS = [  # (source tile set, new name, colour shift)
+    ('gTileset_CeladonGym', 'CeladonGymSteel', steel),
+    ('gTileset_CeruleanGym', 'CeruleanGymPsychic', psychic),
+    ('gTileset_CeladonGym', 'CeladonGymEmber', ember),
     ('gTileset_CeladonGym', 'CeladonGymIce', ice),
     ('gTileset_CeladonGym', 'CeladonGymDesert', desert),
     ('gTileset_RockTunnel', 'RockTunnelIce', ice),

@@ -1267,6 +1267,14 @@
 #define FLAG_HIDE_AEGIS_VECTOR FLAG_UNUSED_0x4BF // Shining Helix
 #define FLAG_ITEM_AEGIS_RUINS_RARE_CANDY FLAG_UNUSED_0x4C0 // Shining Helix
 #define FLAG_ITEM_AEGIS_RUINS_STAR_PIECE FLAG_UNUSED_0x4C1 // Shining Helix
+#define FLAG_GOT_TM_FROM_ROYCE FLAG_UNUSED_0x4C2 // Shining Helix
+#define FLAG_ITEM_LUMARA_NORTH_MAX_ETHER FLAG_UNUSED_0x4C3 // Shining Helix
+#define FLAG_GOT_TM_FROM_TOBIAS FLAG_UNUSED_0x4C4 // Shining Helix
+#define FLAG_ITEM_LUMARA_EAST_DRAGON_FANG FLAG_UNUSED_0x4C5 // Shining Helix
+#define FLAG_GOT_TM_FROM_VENESSA FLAG_UNUSED_0x4C6 // Shining Helix
+#define FLAG_ITEM_MAGMAW_FIRE_STONE FLAG_UNUSED_0x4C7 // Shining Helix
+#define FLAG_ITEM_PYRO_CAVE_CHARCOAL FLAG_UNUSED_0x4C8 // Shining Helix
+#define FLAG_ITEM_PYRO_CAVE_MAGMARIZER FLAG_UNUSED_0x4C9 // Shining Helix
 #define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
 #define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
 #define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag

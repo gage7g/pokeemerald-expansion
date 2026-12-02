@@ -191,3 +191,138 @@ def house(prefix, name, mid, town_map, wid, mapsec, layout, people, script):
     h.update(object_events=people, warp_events=[warp(4, 7, town_map, wid)], coord_events=[], bg_events=[])
     save_map(prefix + '_' + name, h, script)
     return prefix + '_' + name
+
+
+def s_(text):
+    """Text lines -> .string lines. Use '|' for a new box (\\p) and '/' for a new line (\\n / \\l)."""
+    out, boxes = [], text.split('|')
+    for bi, box in enumerate(boxes):
+        lines = box.split('/')
+        for li, line in enumerate(lines):
+            last = li == len(lines) - 1
+            if last:
+                end = '\\\\p' if bi < len(boxes) - 1 else '$'
+            else:
+                end = '\\\\n' if li == 0 else '\\\\l'
+            out.append('\t.string "%s%s"' % (line, end))
+    return '\n'.join(out).replace('\\\\', '\\')
+
+
+def trainer_block(prefix, label, tid, intro, defeat, post):
+    return '''%(p)s_EventScript_%(l)s::
+	trainerbattle_single %(t)s, %(p)s_Text_%(l)sIntro, %(p)s_Text_%(l)sDefeat
+	msgbox %(p)s_Text_%(l)sPost, MSGBOX_AUTOCLOSE
+	end
+
+%(p)s_Text_%(l)sIntro:
+%(i)s
+
+%(p)s_Text_%(l)sDefeat:
+%(d)s
+
+%(p)s_Text_%(l)sPost:
+%(o)s
+
+''' % {'p': prefix, 'l': label, 't': tid, 'i': s_(intro), 'd': s_(defeat), 'o': s_(post)}
+
+
+def npc_block(prefix, label, text, kind='MSGBOX_NPC'):
+    return '''%(p)s_EventScript_%(l)s::
+	msgbox %(p)s_Text_%(l)s, %(k)s
+	end
+
+%(p)s_Text_%(l)s:
+%(t)s
+
+''' % {'p': prefix, 'l': label, 'k': kind, 't': s_(text)}
+
+
+def gym_map(prefix, mid, layout, w, h, town_map, town_warp, mapsec, leader, trainers, guy, door_x=None):
+    """leader: dict(gfx, x, y, tid, badge_flag, badge, name, tm, tm_flag, intro, defeat, post, tm_text)
+    trainers: [(label, gfx, x, y, move, sight, tid, intro, defeat, post, party)]; guy: (x, y, text, won_text)"""
+    door_x = door_x if door_x is not None else w // 2
+    p = prefix
+    objs = [obj(leader['gfx'], leader['x'], leader['y'], p + '_EventScript_Leader'),
+            obj('OBJ_EVENT_GFX_GYM_GUY', guy[0], guy[1], p + '_EventScript_GymGuy')]
+    body = p + '_MapScripts::\n\t.byte 0\n\n'
+    for (label, gfx, x, y, move, sight, tid, intro, defeat, post, party) in trainers:
+        objs.append(trainer(gfx, x, y, p + '_EventScript_' + label, move, sight))
+        body += trainer_block(p, label, tid, intro, defeat, post)
+        set_party(tid, party)
+    L = dict(leader, p=p)
+    L['intro_s'], L['defeat_s'], L['post_s'], L['tm_s'] = s_(leader['intro']), s_(leader['defeat']), s_(leader['post']), s_(leader['tm_text'])
+    L['guy_s'], L['won_s'] = s_(guy[2]), s_(guy[3])
+    body += '''%(p)s_EventScript_GymGuy::
+	goto_if_set %(badge_flag)s, %(p)s_EventScript_GymGuyWon
+	msgbox %(p)s_Text_GymGuy, MSGBOX_NPC
+	end
+
+%(p)s_EventScript_GymGuyWon::
+	msgbox %(p)s_Text_GymGuyWon, MSGBOX_NPC
+	end
+
+%(p)s_EventScript_Leader::
+	trainerbattle_single %(tid)s, %(p)s_Text_LeaderIntro, %(p)s_Text_LeaderDefeat, %(p)s_EventScript_Defeated, NO_MUSIC
+	goto_if_unset %(tm_flag)s, %(p)s_EventScript_GiveTM
+	msgbox %(p)s_Text_LeaderPost
+	release
+	end
+
+%(p)s_EventScript_Defeated::
+	setflag %(badge_flag)s
+	message %(p)s_Text_ReceivedBadge
+	waitmessage
+	playfanfare MUS_RG_OBTAIN_BADGE
+	waitfanfare
+	goto %(p)s_EventScript_GiveTM
+
+%(p)s_EventScript_GiveTM::
+	msgbox %(p)s_Text_TakeThis
+	checkitemspace %(tm)s
+	goto_if_eq VAR_RESULT, FALSE, %(p)s_EventScript_NoRoom
+	giveitem %(tm)s
+	setflag %(tm_flag)s
+	msgbox %(p)s_Text_ExplainTM
+	release
+	end
+
+%(p)s_EventScript_NoRoom::
+	msgbox %(p)s_Text_NoRoom
+	release
+	end
+
+%(p)s_Text_GymGuy:
+%(guy_s)s
+
+%(p)s_Text_GymGuyWon:
+%(won_s)s
+
+%(p)s_Text_LeaderIntro:
+%(intro_s)s
+
+%(p)s_Text_LeaderDefeat:
+%(defeat_s)s
+
+%(p)s_Text_ReceivedBadge:
+	.string "{PLAYER} received the %(badge)s\\n"
+	.string "from %(name)s!$"
+
+%(p)s_Text_TakeThis:
+	.string "%(name)s: Take this, too.$"
+
+%(p)s_Text_ExplainTM:
+%(tm_s)s
+
+%(p)s_Text_NoRoom:
+	.string "Your BAG is full. Come back later.$"
+
+%(p)s_Text_LeaderPost:
+%(post_s)s
+''' % L
+    g = header(mid, prefix, layout, 'MUS_RG_GYM', 'MAP_TYPE_INDOOR', scene='MAP_BATTLE_SCENE_GYM', mapsec=mapsec)
+    g['object_events'] = objs
+    g['warp_events'] = [warp(door_x + d, h - 2, town_map, town_warp) for d in (-1, 0, 1)]
+    g['coord_events'] = []
+    g['bg_events'] = []
+    save_map(prefix, g, body)
+    return prefix

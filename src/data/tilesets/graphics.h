@@ -3198,3 +3198,63 @@ const u16 ALIGNED(4) gTilesetPalettes_RockTunnelLava[][16] =
     INCGFX_U16("data/tilesets/secondary/rock_tunnel_lava/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/rock_tunnel_lava/palettes/15.pal", ".gbapal"),
 };
+
+const u16 ALIGNED(4) gTilesetPalettes_CeladonGymSteel[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_steel/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_steel/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_steel/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_steel/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_steel/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_steel/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_steel/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_steel/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_steel/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_steel/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_steel/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_steel/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_steel/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_steel/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_steel/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_steel/palettes/15.pal", ".gbapal"),
+};
+
+const u16 ALIGNED(4) gTilesetPalettes_CeruleanGymPsychic[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/cerulean_gym_psychic/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cerulean_gym_psychic/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cerulean_gym_psychic/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cerulean_gym_psychic/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cerulean_gym_psychic/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cerulean_gym_psychic/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cerulean_gym_psychic/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cerulean_gym_psychic/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cerulean_gym_psychic/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cerulean_gym_psychic/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cerulean_gym_psychic/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cerulean_gym_psychic/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cerulean_gym_psychic/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cerulean_gym_psychic/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cerulean_gym_psychic/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cerulean_gym_psychic/palettes/15.pal", ".gbapal"),
+};
+
+const u16 ALIGNED(4) gTilesetPalettes_CeladonGymEmber[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_ember/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_ember/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_ember/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_ember/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_ember/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_ember/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_ember/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_ember/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_ember/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_ember/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_ember/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_ember/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_ember/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_ember/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_ember/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/celadon_gym_ember/palettes/15.pal", ".gbapal"),
+};

@@ -240,19 +240,19 @@
     },
     {
       "id": "HEAL_LOCATION_CELADON_CITY",
-      "map": "MAP_CELADON_CITY",
-      "x": 48,
-      "y": 12,
-      "respawn_map": "MAP_CELADON_CITY_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_CELADON_NURSE"
+      "map": "MAP_LUMARA_CITY",
+      "x": 10,
+      "y": 27,
+      "respawn_map": "MAP_LUMARA_CITY_POKEMON_CENTER_1F",
+      "respawn_npc": "0"
     },
     {
       "id": "HEAL_LOCATION_FUCHSIA_CITY",
-      "map": "MAP_FUCHSIA_CITY",
-      "x": 25,
-      "y": 32,
-      "respawn_map": "MAP_FUCHSIA_CITY_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_FUCHSIA_NURSE"
+      "map": "MAP_DRAKESHIRE",
+      "x": 10,
+      "y": 17,
+      "respawn_map": "MAP_DRAKESHIRE_POKEMON_CENTER_1F",
+      "respawn_npc": "0"
     },
     {
       "id": "HEAL_LOCATION_CINNABAR_ISLAND",
@@ -272,11 +272,11 @@
     },
     {
       "id": "HEAL_LOCATION_SAFFRON_CITY",
-      "map": "MAP_SAFFRON_CITY",
-      "x": 24,
-      "y": 39,
-      "respawn_map": "MAP_SAFFRON_CITY_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_SAFFRON_NURSE"
+      "map": "MAP_CLOUD_RIDGE",
+      "x": 9,
+      "y": 28,
+      "respawn_map": "MAP_CLOUD_RIDGE_POKEMON_CENTER_1F",
+      "respawn_npc": "0"
     },
     {
       "id": "HEAL_LOCATION_ROUTE4",
