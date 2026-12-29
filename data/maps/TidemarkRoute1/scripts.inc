@@ -66,3 +66,52 @@ TidemarkRoute1_Text_Swimmer:
 TidemarkRoute1_Text_RouteSign:
 	.string "ROUTE 1\n"
 	.string "TIDEMARK TOWN - NORTH COVE$"
+
+@ --- gen4 additions ---
+TidemarkRoute1_EventScript_Ben::
+	trainerbattle_single TRAINER_YOUNGSTER_BEN, TidemarkRoute1_Text_BenIntro, TidemarkRoute1_Text_BenDefeat
+	msgbox TidemarkRoute1_Text_BenPost, MSGBOX_AUTOCLOSE
+	end
+
+TidemarkRoute1_Text_BenIntro:
+	.string "My shorts are full of sand, but I am\n"
+	.string "ready to battle!$"
+
+TidemarkRoute1_Text_BenDefeat:
+	.string "Aw, sand in my eyes...$"
+
+TidemarkRoute1_Text_BenPost:
+	.string "If you get hurt, hop down the\n"
+	.string "ledges to get home fast.$"
+
+TidemarkRoute1_EventScript_CrossSign::
+	msgbox TidemarkRoute1_Text_CrossSign, MSGBOX_SIGN
+	end
+
+TidemarkRoute1_Text_CrossSign:
+	.string "NORTH: THE COVE\n"
+	.string "WEST: TIDEMARK WOODS\l"
+	.string "SOUTH: TIDEMARK TOWN$"
+
+TidemarkRoute1_EventScript_BridgeGirl::
+	msgbox TidemarkRoute1_Text_BridgeGirl, MSGBOX_NPC
+	end
+
+TidemarkRoute1_Text_BridgeGirl:
+	.string "The sea comes in under this bridge\n"
+	.string "twice a day.\p"
+	.string "At low tide I once saw something\n"
+	.string "sparkle by the pond boulder!$"
+
+TidemarkRoute1_EventScript_Hiker::
+	msgbox TidemarkRoute1_Text_Hiker, MSGBOX_NPC
+	end
+
+TidemarkRoute1_Text_Hiker:
+	.string "There is a grove past the pond, but\n"
+	.string "a skinny tree grew over the gap.\p"
+	.string "I should have taught my POKéMON CUT!$"
+
+TidemarkRoute1_EventScript_ItemGrove::
+	finditem ITEM_PP_UP
+	end

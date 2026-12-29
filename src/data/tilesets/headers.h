@@ -1959,3 +1959,14 @@ const struct Tileset gTileset_G4CeladonCity =
     .metatileAttributes = gMetatileAttributes_G4CeladonCity,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_G4SeviiIslands123Canyon =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4SeviiIslands123,
+    .palettes = gTilesetPalettes_G4SeviiIslands123Canyon,
+    .metatiles = gMetatiles_G4SeviiIslands123,
+    .metatileAttributes = gMetatileAttributes_G4SeviiIslands123,
+    .callback = NULL,
+};

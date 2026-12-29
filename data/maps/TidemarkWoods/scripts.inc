@@ -56,3 +56,101 @@ TidemarkWoods_Text_Lass:
 TidemarkWoods_Text_Sign:
 	.string "TIDEMARK WOODS\n"
 	.string "Please don't scare the POKéMON.$"
+
+@ --- gen4 additions ---
+TidemarkWoods_EventScript_Colton::
+	trainerbattle_single TRAINER_BUG_CATCHER_JAMES, TidemarkWoods_Text_ColtonIntro, TidemarkWoods_Text_ColtonDefeat
+	msgbox TidemarkWoods_Text_ColtonPost, MSGBOX_AUTOCLOSE
+	end
+
+TidemarkWoods_Text_ColtonIntro:
+	.string "Shh! You scared off a big one!\p"
+	.string "You owe me a battle for that!$"
+
+TidemarkWoods_Text_ColtonDefeat:
+	.string "My bugs flew away again...$"
+
+TidemarkWoods_Text_ColtonPost:
+	.string "Follow this trail south and you come\n"
+	.string "out at TIDEMARK POINT.$"
+
+TidemarkWoods_EventScript_Camper::
+	lock
+	faceplayer
+	goto_if_set FLAG_TIDEMARK_WOODS_QUEST_DONE, TidemarkWoods_EventScript_CamperDone
+	checkspecies SPECIES_CUTIEFLY
+	goto_if_eq VAR_RESULT, FALSE, TidemarkWoods_EventScript_CamperAsk
+	msgbox TidemarkWoods_Text_CamperHasIt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, TidemarkWoods_EventScript_CamperNo
+	checkitemspace ITEM_NET_BALL, 5
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	msgbox TidemarkWoods_Text_CamperThanks
+	giveitem ITEM_NET_BALL, 5
+	setflag FLAG_TIDEMARK_WOODS_QUEST_DONE
+	msgbox TidemarkWoods_Text_CamperDone
+	release
+	end
+
+TidemarkWoods_EventScript_CamperAsk::
+	msgbox TidemarkWoods_Text_CamperAsk
+	release
+	end
+
+TidemarkWoods_EventScript_CamperNo::
+	msgbox TidemarkWoods_Text_CamperNo
+	release
+	end
+
+TidemarkWoods_EventScript_CamperDone::
+	msgbox TidemarkWoods_Text_CamperDone
+	release
+	end
+
+TidemarkWoods_Text_CamperAsk:
+	.string "I am painting every POKéMON in these\n"
+	.string "woods. Only one page is still empty.\p"
+	.string "I need a CUTIEFLY! They hide in the\n"
+	.string "tall grass around here.\p"
+	.string "If you catch one, please bring it\n"
+	.string "along so I can paint it!$"
+
+TidemarkWoods_Text_CamperHasIt:
+	.string "Is that a CUTIEFLY with you?\n"
+	.string "May I paint it? It takes a minute!$"
+
+TidemarkWoods_Text_CamperThanks:
+	.string "Hold still... and... done! Look at\n"
+	.string "those tiny wings!\p"
+	.string "These BALLS are great for bugs. Take\n"
+	.string "them, please!$"
+
+TidemarkWoods_Text_CamperNo:
+	.string "Oh. Maybe later, then?$"
+
+TidemarkWoods_Text_CamperDone:
+	.string "The best page in my whole book!\p"
+	.string "Did you find the trail behind the\n"
+	.string "round boulder up north? Only someone\l"
+	.string "with great STRENGTH could move it.$"
+
+TidemarkWoods_EventScript_FallsMan::
+	msgbox TidemarkWoods_Text_FallsMan, MSGBOX_NPC
+	end
+
+TidemarkWoods_Text_FallsMan:
+	.string "The water comes down from the upper\n"
+	.string "pond, and nobody knows from where.\p"
+	.string "Climb the stairs and walk around it.\n"
+	.string "People drop things up there.$"
+
+TidemarkWoods_EventScript_PointSign::
+	msgbox TidemarkWoods_Text_PointSign, MSGBOX_SIGN
+	end
+
+TidemarkWoods_Text_PointSign:
+	.string "SOUTH: TIDEMARK POINT\n"
+	.string "NORTH: ROUTE 1$"
+
+TidemarkWoods_EventScript_ItemHollow::
+	finditem ITEM_MIRACLE_SEED
+	end

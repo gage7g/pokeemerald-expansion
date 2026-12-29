@@ -44,7 +44,7 @@ HollowedCanyon_EventScript_GuardMoves::
 HollowedCanyon_Movement_GuardAside:
 	walk_right
 	walk_right
-	walk_up
+	walk_down
 	step_end
 
 HollowedCanyon_EventScript_ItemSuperPotion::
@@ -100,3 +100,119 @@ HollowedCanyon_Text_GuardMoves:
 	.string "Huh? That's MARLEY's badge…\p"
 	.string "…Fine. ADMIN GENE will deal with\n"
 	.string "you herself. Go on in, if you dare.$"
+
+@ --- gen4 additions ---
+HollowedCanyon_EventScript_Liam::
+	trainerbattle_single TRAINER_CAMPER_LIAM, HollowedCanyon_Text_LiamIntro, HollowedCanyon_Text_LiamDefeat
+	msgbox HollowedCanyon_Text_LiamPost, MSGBOX_AUTOCLOSE
+	end
+
+HollowedCanyon_Text_LiamIntro:
+	.string "I climbed down and now I cannot get\n"
+	.string "back up! Battle me!$"
+
+HollowedCanyon_Text_LiamDefeat:
+	.string "Today is not my day.$"
+
+HollowedCanyon_Text_LiamPost:
+	.string "The ledge in this pass only goes\n"
+	.string "one way: down to the river.$"
+
+HollowedCanyon_EventScript_Herman::
+	trainerbattle_single TRAINER_POKEMANIAC_HERMAN, HollowedCanyon_Text_HermanIntro, HollowedCanyon_Text_HermanDefeat
+	msgbox HollowedCanyon_Text_HermanPost, MSGBOX_AUTOCLOSE
+	end
+
+HollowedCanyon_Text_HermanIntro:
+	.string "Fossils! Bones! Teeth!\n"
+	.string "This river bed has them all!$"
+
+HollowedCanyon_Text_HermanDefeat:
+	.string "Extinct...$"
+
+HollowedCanyon_Text_HermanPost:
+	.string "A long time ago this whole valley\n"
+	.string "was under water.$"
+
+HollowedCanyon_EventScript_Prospector::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOLLOWED_CANYON_PROSPECTOR_QUEST, HollowedCanyon_EventScript_ProspectorAfter
+	checkitem ITEM_RED_SHARD
+	goto_if_eq VAR_RESULT, TRUE, HollowedCanyon_EventScript_ProspectorHave
+	msgbox HollowedCanyon_Text_ProspectorAsk
+	release
+	end
+
+HollowedCanyon_EventScript_ProspectorHave::
+	msgbox HollowedCanyon_Text_ProspectorHave, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HollowedCanyon_EventScript_ProspectorNo
+	checkitemspace ITEM_HARD_STONE, 1
+	goto_if_eq VAR_RESULT, FALSE, HollowedCanyon_EventScript_ProspectorFull
+	removeitem ITEM_RED_SHARD
+	msgbox HollowedCanyon_Text_ProspectorThanks
+	giveitem ITEM_HARD_STONE, 1
+	setflag FLAG_HOLLOWED_CANYON_PROSPECTOR_QUEST
+	release
+	end
+
+HollowedCanyon_EventScript_ProspectorNo::
+	msgbox HollowedCanyon_Text_ProspectorAsk
+	release
+	end
+
+HollowedCanyon_EventScript_ProspectorFull::
+	msgbox HollowedCanyon_Text_ProspectorFull
+	release
+	end
+
+HollowedCanyon_EventScript_ProspectorAfter::
+	msgbox HollowedCanyon_Text_ProspectorAfter
+	release
+	end
+
+HollowedCanyon_Text_ProspectorAsk:
+	.string "I lost my lucky RED SHARD down in\n"
+	.string "the dry river.\p"
+	.string "I was resting by three stones, all\n"
+	.string "in a row. It must be close to them.$"
+
+HollowedCanyon_Text_ProspectorHave:
+	.string "That is my lucky RED SHARD!\n"
+	.string "Can I have it back?$"
+
+HollowedCanyon_Text_ProspectorThanks:
+	.string "You found it! My luck is back.\p"
+	.string "Here, this stone is no good for\n"
+	.string "digging, but it packs a punch.$"
+
+HollowedCanyon_Text_ProspectorFull:
+	.string "Your BAG is full! Make some room\n"
+	.string "and come back.$"
+
+HollowedCanyon_Text_ProspectorAfter:
+	.string "With my luck back, I may find gold\n"
+	.string "before HELIX digs it all up!$"
+
+HollowedCanyon_EventScript_Traveler::
+	msgbox HollowedCanyon_Text_Traveler, MSGBOX_NPC
+	end
+
+HollowedCanyon_Text_Traveler:
+	.string "Water! Real water!\p"
+	.string "The river dried up when the digging\n"
+	.string "started. Only this pool is left.$"
+
+HollowedCanyon_EventScript_Worker::
+	msgbox HollowedCanyon_Text_Worker, MSGBOX_NPC
+	end
+
+HollowedCanyon_Text_Worker:
+	.string "I drive the drill for HELIX. Good\n"
+	.string "pay, no questions.\p"
+	.string "They want something that fell from\n"
+	.string "the sky, not gold.$"
+
+HollowedCanyon_EventScript_ItemFireStone::
+	finditem ITEM_FIRE_STONE
+	end

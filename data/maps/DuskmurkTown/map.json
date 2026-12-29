@@ -17,7 +17,7 @@
   "connections": [
     {
       "map": "MAP_DUSKMURK_MARSH",
-      "offset": 2,
+      "offset": 0,
       "direction": "up"
     }
   ],
@@ -25,10 +25,10 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
-      "x": 20,
-      "y": 27,
+      "x": 26,
+      "y": 8,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -39,7 +39,7 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BOY",
-      "x": 17,
+      "x": 47,
       "y": 23,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
@@ -53,8 +53,8 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SAILOR_FRLG",
-      "x": 9,
-      "y": 38,
+      "x": 28,
+      "y": 54,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -67,57 +67,155 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_FISHER",
-      "x": 34,
-      "y": 28,
+      "x": 20,
+      "y": 32,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "DuskmurkTown_EventScript_Fisher",
       "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2_FRLG",
+      "x": 46,
+      "y": 38,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "DuskmurkTown_EventScript_Herbalist",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
+      "x": 12,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "DuskmurkTown_EventScript_BellKeeper",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL_FRLG",
+      "x": 27,
+      "y": 38,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "DuskmurkTown_EventScript_Girl",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN_FRLG",
+      "x": 11,
+      "y": 36,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "DuskmurkTown_EventScript_Reedcutter",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR_FRLG",
+      "x": 38,
+      "y": 55,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "DuskmurkTown_EventScript_Dockhand",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 55,
+      "y": 51,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "DuskmurkTown_EventScript_ItemLeafStone",
+      "flag": "FLAG_ITEM_DUSKMURK_TOWN_LEAF_STONE"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG",
+      "x": 53,
+      "y": 41,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_CutTree",
+      "flag": "FLAG_TEMP_11"
     }
   ],
   "warp_events": [
     {
-      "x": 13,
-      "y": 22,
+      "x": 24,
+      "y": 23,
       "elevation": 0,
       "dest_map": "MAP_DUSKMURK_TOWN_POKEMON_CENTER_1F",
       "dest_warp_id": "0"
     },
     {
-      "x": 26,
-      "y": 22,
+      "x": 35,
+      "y": 23,
       "elevation": 0,
       "dest_map": "MAP_DUSKMURK_TOWN_MART",
       "dest_warp_id": "0"
     },
     {
-      "x": 15,
-      "y": 28,
+      "x": 5,
+      "y": 38,
       "elevation": 0,
       "dest_map": "MAP_DUSKMURK_TOWN_HOUSE1",
       "dest_warp_id": "0"
     },
     {
-      "x": 26,
-      "y": 38,
+      "x": 44,
+      "y": 37,
       "elevation": 0,
       "dest_map": "MAP_DUSKMURK_TOWN_HOUSE2",
       "dest_warp_id": "0"
     },
     {
-      "x": 20,
-      "y": 8,
+      "x": 49,
+      "y": 18,
       "elevation": 0,
       "dest_map": "MAP_DUSKMURK_TOWN_GYM",
       "dest_warp_id": "0"
     },
     {
-      "x": 7,
-      "y": 43,
+      "x": 32,
+      "y": 52,
       "elevation": 0,
       "dest_map": "MAP_DUSKMURK_TOWN_HARBOR",
       "dest_warp_id": "0"
@@ -127,11 +225,89 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 22,
-      "y": 10,
+      "x": 31,
+      "y": 22,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "DuskmurkTown_EventScript_TownSign"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 21,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "DuskmurkTown_EventScript_TowerDoor"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 24,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "DuskmurkTown_EventScript_Memorial"
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 24,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "DuskmurkTown_EventScript_Memorial"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 26,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "DuskmurkTown_EventScript_Memorial"
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 26,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "DuskmurkTown_EventScript_Memorial"
+    },
+    {
+      "type": "sign",
+      "x": 33,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "DuskmurkTown_EventScript_LookoutSign"
+    },
+    {
+      "type": "hidden_item",
+      "x": 35,
+      "y": 12,
+      "elevation": 3,
+      "item": "ITEM_PEARL",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE4_GREAT_BALL",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 5,
+      "y": 25,
+      "elevation": 3,
+      "item": "ITEM_SPELL_TAG",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE3_ORAN_BERRY",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 10,
+      "y": 51,
+      "elevation": 3,
+      "item": "ITEM_RARE_CANDY",
+      "flag": "FLAG_HIDDEN_ITEM_CERULEAN_CITY_RARE_CANDY",
+      "quantity": 1,
+      "underfoot": false
     }
   ]
 }

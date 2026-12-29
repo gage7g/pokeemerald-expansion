@@ -6,8 +6,9 @@ import os, struct, sys
 sys.path.insert(0, 'dev_scripts/gen4')
 from PIL import Image
 import refs, biomes
+from gen4map import CL
 USED = [  # (secondary number, biome): keep in step with the maps
-    (61, ''), (1, ''), (5, 'Marsh'), (58, 'Marsh'), (3, 'Canyon'), (4, 'Snow'), (38, 'Snow'), (8, 'Desert'), (9, 'Desert'),
+    (61, ''), (1, ''), (5, 'Marsh'), (58, 'Marsh'), (3, 'Canyon'), (61, 'Canyon'), (4, 'Snow'), (38, 'Snow'), (8, 'Desert'), (9, 'Desert'),
     (11, ''), (4, ''), (3, 'Highland'), (2, 'Autumn'), (10, 'Autumn'), (9, 'Ash'), (3, ''), (2, ''), (6, ''), (7, '')]
 
 
@@ -27,6 +28,25 @@ def tiles(path, ts):
     im.save(path, bits=4)
 
 
+# The pack uses FireRed behaviour numbers; the game (expansion) numbers these differently: strength button, ice, rock stairs, fast water, fall hole, signpost
+MB = {0x20: 0x23, 0x23: 0x20, 0x2a: 'MB_ROCK_STAIRS', 0x11: 'MB_FAST_WATER', 0x66: 'MB_MT_PYRE_HOLE', 0x84: 'MB_SIGNPOST'}
+DRIFT = set(range(0x2f3, 0x2f6)) | {0x2f8, 0x2f9, 0x2fb, 0x2fc, 0x2fd, 0x300, 0x301, 0x303, 0x304, 0x305}
+
+
+def attributes(n):
+    """Metatile attributes of set n with the game's behaviour numbers. Seafoam (38) is used outdoors: only its snowdrifts have wild Pokemon."""
+    names = [l.split(',')[0].strip() for l in open('include/constants/metatile_behaviors.h') if l.startswith('    MB_')]
+    out = []
+    for i, a in enumerate((refs.sec(n) if n else refs.P).attr):
+        b = MB.get(a & 0x1ff, a & 0x1ff)
+        b = names.index(b) if isinstance(b, str) else b
+        if not n and b == 0 and CL.get(i) in ('w', 'W'):      # the pack left ponds without water behaviour: no Surf
+            b = names.index('MB_POND_WATER' if CL[i] == 'w' else 'MB_OCEAN_WATER')
+        if n == 38 and b == 8 and i + 640 not in DRIFT: b = 0
+        out.append(a & ~0x1ff | b)
+    return out
+
+
 def main():
     gfx, meta, hdr = (open('src/data/tilesets/%s.h' % f).read() for f in ('graphics', 'metatiles', 'headers'))
     def shared(kind, folder, sym, ts):
@@ -35,7 +55,7 @@ def main():
         os.makedirs(d, exist_ok=True)
         tiles(d + '/tiles.png', ts)
         open(d + '/metatiles.bin', 'wb').write(b''.join(struct.pack('<8H', *m) for m in ts.meta))
-        open(d + '/metatile_attributes.bin', 'wb').write(struct.pack('<%dI' % ts.count, *ts.attr))
+        open(d + '/metatile_attributes.bin', 'wb').write(struct.pack('<%dI' % ts.count, *attributes(int(ts is not refs.P) and next(k for k in refs.SECS if refs.sec(k) is ts))))
         if 'gTilesetTiles_%s[]' % sym not in gfx:
             gfx += TILE % (sym, d)
         if 'gMetatiles_%s[]' % sym not in meta:

@@ -64,3 +64,105 @@ FrostbiteRoute_Text_JovanDefeat:
 FrostbiteRoute_Text_JovanPost:
 	.string "HELIX scientists are studying the\n"
 	.string "cavern ice. Ancient DNA, I bet.$"
+
+@ --- gen4 additions ---
+FrostbiteRoute_EventScript_Dudley::
+	trainerbattle_single TRAINER_HIKER_DUDLEY, FrostbiteRoute_Text_DudleyIntro, FrostbiteRoute_Text_DudleyDefeat
+	msgbox FrostbiteRoute_Text_DudleyPost, MSGBOX_AUTOCLOSE
+	end
+
+FrostbiteRoute_Text_DudleyIntro:
+	.string "I ate three hot buns before this\n"
+	.string "climb. I feel unstoppable!$"
+
+FrostbiteRoute_Text_DudleyDefeat:
+	.string "I feel… very full.$"
+
+FrostbiteRoute_Text_DudleyPost:
+	.string "Walk around the pond or slide\n"
+	.string "across it. Your choice!$"
+
+FrostbiteRoute_EventScript_Dawn::
+	trainerbattle_single TRAINER_LASS_DAWN, FrostbiteRoute_Text_DawnIntro, FrostbiteRoute_Text_DawnDefeat
+	msgbox FrostbiteRoute_Text_DawnPost, MSGBOX_AUTOCLOSE
+	end
+
+FrostbiteRoute_Text_DawnIntro:
+	.string "My mittens match my POKéMON!\n"
+	.string "Want to see?$"
+
+FrostbiteRoute_Text_DawnDefeat:
+	.string "We still look the cutest!$"
+
+FrostbiteRoute_Text_DawnPost:
+	.string "I saw someone walk in right next\n"
+	.string "to the ice fall and not come out.$"
+
+FrostbiteRoute_EventScript_Warren::
+	trainerbattle_single TRAINER_COOLTRAINER_WARREN, FrostbiteRoute_Text_WarrenIntro, FrostbiteRoute_Text_WarrenDefeat
+	msgbox FrostbiteRoute_Text_WarrenPost, MSGBOX_AUTOCLOSE
+	end
+
+FrostbiteRoute_Text_WarrenIntro:
+	.string "Past me is the cavern, and it is\n"
+	.string "crawling with HELIX.\p"
+	.string "Prove you can handle it!$"
+
+FrostbiteRoute_Text_WarrenDefeat:
+	.string "All right. You can handle it.$"
+
+FrostbiteRoute_Text_WarrenPost:
+	.string "Heal up before you go in. The\n"
+	.string "people in there do not play fair.$"
+
+FrostbiteRoute_EventScript_Guide::
+	msgbox FrostbiteRoute_Text_Guide, MSGBOX_NPC
+	end
+
+FrostbiteRoute_Text_Guide:
+	.string "The grey snow is trodden flat, so\n"
+	.string "it is safe to walk on.\p"
+	.string "Wild POKéMON hide in the bright,\n"
+	.string "deep drifts.\p"
+	.string "And once you step on blue ice, you\n"
+	.string "slide until something stops you!$"
+
+FrostbiteRoute_EventScript_SummitSign::
+	msgbox FrostbiteRoute_Text_SummitSign, MSGBOX_SIGN
+	end
+
+FrostbiteRoute_Text_SummitSign:
+	.string "FROSTBITE CAVERN\n"
+	.string "KEEP OUT!\p"
+	.string "It is signed HELIX CORPORATION.$"
+
+FrostbiteRoute_EventScript_ItemDawnStone::
+	finditem ITEM_DAWN_STONE
+	end
+
+FrostbiteRoute_EventScript_ItemIceStone::
+	finditem ITEM_ICE_STONE
+	end
+
+FrostbiteRoute_EventScript_Bell::
+	lockall
+	goto_if_set FLAG_FOUND_GLACIA_BELL, FrostbiteRoute_EventScript_BellGone
+	msgbox FrostbiteRoute_Text_Bell
+	playfanfare MUS_RG_OBTAIN_KEY_ITEM
+	waitfanfare
+	setflag FLAG_FOUND_GLACIA_BELL
+	releaseall
+	end
+
+FrostbiteRoute_EventScript_BellGone::
+	msgbox FrostbiteRoute_Text_BellGone
+	releaseall
+	end
+
+FrostbiteRoute_Text_Bell:
+	.string "Something shines in the ice chunk…\p"
+	.string "It is a small silver bell!\n"
+	.string "Someone in GLACIA must miss it.$"
+
+FrostbiteRoute_Text_BellGone:
+	.string "Just a chunk of clear ice.$"

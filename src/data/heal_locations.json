@@ -191,8 +191,8 @@
     {
       "id": "HEAL_LOCATION_PALLET_TOWN",
       "map": "MAP_TIDEMARK_TOWN",
-      "x": 6,
-      "y": 10,
+      "x": 9,
+      "y": 11,
       "respawn_x": 8,
       "respawn_y": 5,
       "respawn_map": "MAP_PALLET_TOWN_PLAYERS_HOUSE_1F",
@@ -201,8 +201,8 @@
     {
       "id": "HEAL_LOCATION_VIRIDIAN_CITY",
       "map": "MAP_DUSKMURK_TOWN",
-      "x": 13,
-      "y": 23,
+      "x": 24,
+      "y": 24,
       "respawn_map": "MAP_DUSKMURK_TOWN_POKEMON_CENTER_1F",
       "respawn_npc": "0"
     },
@@ -210,7 +210,7 @@
       "id": "HEAL_LOCATION_PEWTER_CITY",
       "map": "MAP_GLACIA_CITY",
       "x": 10,
-      "y": 18,
+      "y": 43,
       "respawn_map": "MAP_GLACIA_CITY_POKEMON_CENTER_1F",
       "respawn_npc": "0"
     },

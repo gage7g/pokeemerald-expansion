@@ -109,3 +109,59 @@ TidemarkTown_Text_Woman:
 TidemarkTown_Text_Sailor:
 	.string "Ferries to the other islands\n"
 	.string "leave from this harbor.$"
+
+@ --- gen4 additions ---
+TidemarkTown_EventScript_BeachKid::
+	msgbox TidemarkTown_Text_BeachKid, MSGBOX_NPC
+	end
+
+TidemarkTown_Text_BeachKid:
+	.string "I jump off the ledge, run up the\n"
+	.string "stairs and jump again!\p"
+	.string "You can hop down a ledge, but you\n"
+	.string "can never climb back up it.$"
+
+TidemarkTown_EventScript_Gardener::
+	msgbox TidemarkTown_Text_Gardener, MSGBOX_NPC
+	end
+
+TidemarkTown_Text_Gardener:
+	.string "I planted every flower in this town.\p"
+	.string "The skinny trees are not mine. They\n"
+	.string "grow right across the old trails!\p"
+	.string "A POKéMON that knows CUT could clear\n"
+	.string "them. You need a BADGE for that.$"
+
+TidemarkTown_EventScript_PondMan::
+	msgbox TidemarkTown_Text_PondMan, MSGBOX_NPC
+	end
+
+TidemarkTown_Text_PondMan:
+	.string "My granddaughter lives in the house\n"
+	.string "on the east side, below the stairs.\p"
+	.string "She collects shells. She would trade\n"
+	.string "anything for a real PEARL.$"
+
+TidemarkTown_EventScript_ShoreWoman::
+	msgbox TidemarkTown_Text_ShoreWoman, MSGBOX_NPC
+	end
+
+TidemarkTown_Text_ShoreWoman:
+	.string "See the narrow shore below the\n"
+	.string "cliff? It runs north, all the way\l"
+	.string "to the inlet on ROUTE 1.\p"
+	.string "A big cracked rock blocks the end,\n"
+	.string "though.$"
+
+TidemarkTown_EventScript_GymSign::
+	msgbox TidemarkTown_Text_GymSign, MSGBOX_SIGN
+	end
+
+TidemarkTown_Text_GymSign:
+	.string "TIDEMARK TOWN POKéMON GYM\n"
+	.string "LEADER: BROOKS\p"
+	.string "The lifeguard who never sinks!$"
+
+TidemarkTown_EventScript_ItemIslet::
+	finditem ITEM_BIG_PEARL
+	end

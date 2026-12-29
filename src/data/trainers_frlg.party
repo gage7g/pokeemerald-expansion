@@ -15,13 +15,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Rattata
-Level: 11
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Wingull
+Level: 4
 
-Ekans
-Level: 11
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Skwovet
+Level: 5
 
 === TRAINER_YOUNGSTER_CALVIN ===
 Name: CALVIN
@@ -32,9 +30,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Spearow
-Level: 14
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Crabrawler
+Level: 7
+
+Pikipek
+Level: 7
 
 === TRAINER_YOUNGSTER_JOSH ===
 Name: JOSH
@@ -279,17 +279,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Caterpie
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Surskit
+Level: 14
 
-Weedle
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Caterpie
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Spinarak
+Level: 15
 
 === TRAINER_BUG_CATCHER_GREG ===
 Name: GREG
@@ -300,21 +294,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Weedle
-Level: 9
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Volbeat
+Level: 15
 
-Kakuna
-Level: 9
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Caterpie
-Level: 9
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Metapod
-Level: 9
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Illumise
+Level: 15
 
 === TRAINER_BUG_CATCHER_JAMES ===
 Name: JAMES
@@ -325,13 +309,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Caterpie
-Level: 11
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Grubbin
+Level: 6
 
-Metapod
-Level: 11
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Sewaddle
+Level: 6
 
 === TRAINER_BUG_CATCHER_KENT ===
 Name: KENT
@@ -651,13 +633,14 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move
 
-Rattata
-Level: 18
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Snom
+Level: 28
 
-Pikachu
-Level: 18
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Snover
+Level: 28
+
+Delibird
+Level: 29
 
 === TRAINER_LASS_PAIGE ===
 Name: PAIGE
@@ -920,18 +903,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Geodude
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Tackle
-- Defense Curl
+Rockruff
+Level: 21
 
-Sandshrew
-Level: 11
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Scratch
-- Defense Curl
-- Sand Attack
+Sandile
+Level: 22
 
 === TRAINER_CAMPER_SHANE ===
 Name: SHANE
@@ -1268,13 +1244,11 @@ Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Rhyhorn
-Level: 29
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Goomy
+Level: 20
 
-Lickitung
-Level: 29
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Croagunk
+Level: 21
 
 === TRAINER_POKEMANIAC_HERMAN ===
 Name: HERMAN
@@ -1285,13 +1259,11 @@ Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Cubone
-Level: 20
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Cranidos
+Level: 21
 
-Slowpoke
-Level: 20
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Shieldon
+Level: 22
 
 === TRAINER_POKEMANIAC_COOPER ===
 Name: COOPER
@@ -1688,29 +1660,14 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Geodude
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Magnitude
-- Rock Throw
-- Mud Sport
-- Defense Curl
+Cubchoo
+Level: 28
 
-Geodude
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Magnitude
-- Rock Throw
-- Mud Sport
-- Defense Curl
+Swinub
+Level: 28
 
-Graveler
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Magnitude
-- Rock Throw
-- Mud Sport
-- Defense Curl
+Sealeo
+Level: 29
 
 === TRAINER_HIKER_ALLEN ===
 Name: ALLEN
@@ -6194,45 +6151,14 @@ Items: Hyper Potion
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Marowak
-Level: 37
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Bonemerang
-- Headbutt
-- Leer
-- Growl
+Sneasel
+Level: 30
 
-Marowak
-Level: 37
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Bonemerang
-- Headbutt
-- Leer
-- Growl
+Glalie
+Level: 30
 
-Rhyhorn
-Level: 38
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Take Down
-- Rock Blast
-- Fury Attack
-- Scary Face
-
-Nidorina
-Level: 39
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Fury Swipes
-- Bite
-- Poison Sting
-- Double Kick
-
-Nidoqueen
-Level: 39
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Body Slam
-- Bite
-- Poison Sting
-- Double Kick
+Piloswine
+Level: 31
 
 === TRAINER_COOLTRAINER_MARY ===
 Name: MARY
@@ -6344,45 +6270,14 @@ Items: Full Restore
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Clefairy
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Light Screen
-- Cosmic Power
-- Double Slap
-- Encore
+Glaceon
+Level: 30
 
-Jigglypuff
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Sing
-- Body Slam
-- Rollout
-- Disable
+Mamoswine
+Level: 30
 
-Persian
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Pay Day
-- Faint Attack
-- Bite
-- Screech
-
-Dewgong
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Sheer Cold
-- Take Down
-- Rest
-- Aurora Beam
-
-Chansey
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Sing
-- Egg Bomb
-- Soft Boiled
-- Minimize
+Weavile
+Level: 31
 
 === TRAINER_COOLTRAINER_SHANNON ===
 Name: SHANNON

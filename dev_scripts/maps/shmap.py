@@ -75,6 +75,24 @@ def add_flag(name, unused):
         assert '#define %s ' % unused in fl
         fl = fl.replace('#define FLAG_UNUSED_0x4A0 ', '#define %s %s // Shining Helix\n#define FLAG_UNUSED_0x4A0 ' % (name, unused), 1)
         open('include/constants/flags.h', 'w').write(fl)
+    sync_flags()
+
+
+def sync_flags():
+    """The FireRed build reads flags_frlg.h, not flags.h: give it our flags too, on the free block 0x300-0x35F."""
+    import re
+    fl = open('include/constants/flags.h').read()
+    rows = sorted({(int(n, 16), a) for a, n in re.findall(r'^#define (FLAG_\w+)\s+FLAG_UNUSED_0x([0-9A-F]+) // Shining Helix', fl, re.M)})
+    nums = [n for n, _ in rows]
+    assert len(nums) == len(set(nums)), 'two flags share a number: %s' % [r for r in rows if nums.count(r[0]) > 1]
+    out = '// Made by dev_scripts/maps/shmap.py sync_flags(). Do not edit.\n' + ''.join('#define %s FLAG_0x%03X\n' % (a, 0x300 + n - 0x4A0) for n, a in rows)
+    if not os.path.exists('include/constants/flags_helix.h') or open('include/constants/flags_helix.h').read() != out:
+        open('include/constants/flags_helix.h', 'w').write(out)
+    fr = open('include/constants/flags_frlg.h').read()
+    inc = '#include "constants/flags_helix.h"\n'
+    if inc not in fr:
+        i = fr.rindex('#endif')
+        open('include/constants/flags_frlg.h', 'w').write(fr[:i] + '// Shining Helix\n' + inc + '\n' + fr[i:])
 
 
 def mons(rows):

@@ -2696,4 +2696,7 @@
 #define FLAG_TEMP_HIDE_MIRAGE_ISLAND_BERRY_TREE FLAG_TEMP_11
 
 
+// Shining Helix
+#include "constants/flags_helix.h"
+
 #endif // GUARD_CONSTANTS_FLAGS_H
