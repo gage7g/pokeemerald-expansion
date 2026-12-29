@@ -57,6 +57,7 @@ TidemarkTown_Gym_EventScript_GymGuyWon::
 	end
 
 TidemarkTown_Gym_EventScript_Brooks::
+	call TideQuest_EventScript_BrooksReward	@ tide quests
 	trainerbattle_single TRAINER_LEADER_BROOKS, TidemarkTown_Gym_Text_BrooksIntro, TidemarkTown_Gym_Text_BrooksDefeat, TidemarkTown_Gym_EventScript_DefeatedBrooks, NO_MUSIC
 	goto_if_unset FLAG_GOT_TM_FROM_BROOKS, TidemarkTown_Gym_EventScript_GiveTM
 	msgbox TidemarkTown_Gym_Text_BrooksPostBattle
@@ -154,3 +155,45 @@ TidemarkTown_Gym_Text_StatueWon:
 	.string "TIDEMARK POKéMON GYM\n"
 	.string "LEADER: BROOKS\p"
 	.string "WINNING TRAINERS: {PLAYER}$"
+
+@ --- tide quests (made by dev_scripts/gen4/tide_quests.py) ---
+TideQuest_EventScript_BrooksReward::
+	getqueststate QUEST_LIFEGUARD_DRILL
+	goto_if_ne VAR_RESULT, QUEST_STATE_READY, TideQuest_EventScript_BrooksRewardNo
+	lock
+	faceplayer
+	goto TideQuest_EventScript_DrillReward
+
+TideQuest_EventScript_BrooksRewardNo::
+	return
+
+TideQuest_EventScript_DrillReward::
+	msgbox TideQuest_Text_DrillRewardThanks
+	giveitem ITEM_MYSTIC_WATER, 1
+	goto_if_eq VAR_RESULT, FALSE, TideQuest_EventScript_DrillRewardFull
+	completequest QUEST_LIFEGUARD_DRILL
+	closemessage
+	msgbox TideQuest_Text_DrillRewardDone
+	closemessage
+	return
+
+TideQuest_EventScript_DrillRewardFull::
+	questready QUEST_LIFEGUARD_DRILL
+	msgbox TideQuest_Text_DrillRewardFull
+	closemessage
+	return
+
+TideQuest_Text_DrillRewardThanks:
+	.string "BROOKS: You beat all three of my\n"
+	.string "lifeguards? No way!\p"
+	.string "A promise is a promise, kid.$"
+
+TideQuest_Text_DrillRewardDone:
+	.string "It makes WATER moves stronger. I\n"
+	.string "wore one when I was your size.$"
+
+TideQuest_Text_DrillRewardFull:
+	.string "BROOKS: Whoa, your BAG is full!\n"
+	.string "I will hold on to your prize.$"
+
+@ --- end of tide quests ---

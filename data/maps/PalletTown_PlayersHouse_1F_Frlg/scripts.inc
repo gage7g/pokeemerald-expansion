@@ -27,6 +27,7 @@ PalletTown_PlayersHouse_1F_EventScript_MomHeal::
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
 	msgbox PalletTown_PlayersHouse_1F_Text_LookingGreatTakeCare
+	call TideQuest_EventScript_Mom	@ tide quests
 	release
 	end
 
@@ -90,3 +91,100 @@ PalletTown_PlayersHouse_1F_Text_MovieOnTVGirlOnBrickRoad::
 
 PalletTown_PlayersHouse_1F_Text_OopsWrongSide::
 	.string "Oops, wrong side…$"
+
+@ --- tide quests (made by dev_scripts/gen4/tide_quests.py) ---
+TideQuest_EventScript_Mom::
+	getqueststate QUEST_MOMS_PANTRY
+	goto_if_eq VAR_RESULT, QUEST_STATE_DONE, TideQuest_EventScript_MomBack
+	goto_if_ne VAR_RESULT, QUEST_STATE_HIDDEN, TideQuest_EventScript_MomCheck
+	msgbox TideQuest_Text_MomAsk
+	startquest QUEST_MOMS_PANTRY
+	checkitem ITEM_ORAN_BERRY, 4
+	goto_if_eq VAR_RESULT, TRUE, TideQuest_EventScript_MomHave
+	return
+
+TideQuest_EventScript_MomBack::
+	return
+
+TideQuest_EventScript_MomCheck::
+	checkitem ITEM_ORAN_BERRY, 4
+	goto_if_eq VAR_RESULT, TRUE, TideQuest_EventScript_MomHave
+	goto_if_unset FLAG_TIDE_SKWOVET_ROUTE1, TideQuest_EventScript_MomWait
+	goto_if_unset FLAG_TIDE_SKWOVET_WOODS, TideQuest_EventScript_MomWait
+	checkitemspace ITEM_SOOTHE_BELL
+	goto_if_eq VAR_RESULT, FALSE, TideQuest_EventScript_MomFull
+	msgbox TideQuest_Text_MomAte
+	goto TideQuest_EventScript_MomReward
+
+TideQuest_EventScript_MomWait::
+	msgbox TideQuest_Text_MomWait
+	return
+
+TideQuest_EventScript_MomHave::
+	msgbox TideQuest_Text_MomHave, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, TideQuest_EventScript_MomNo
+	checkitemspace ITEM_SOOTHE_BELL
+	goto_if_eq VAR_RESULT, FALSE, TideQuest_EventScript_MomFull
+	removeitem ITEM_ORAN_BERRY, 4
+	msgbox TideQuest_Text_MomThanks
+	goto TideQuest_EventScript_MomReward
+
+TideQuest_EventScript_MomNo::
+	msgbox TideQuest_Text_MomNo
+	return
+
+TideQuest_EventScript_MomFull::
+	msgbox TideQuest_Text_MomFull
+	return
+
+TideQuest_EventScript_MomReward::
+	completequest QUEST_MOMS_PANTRY
+	giveitem ITEM_SOOTHE_BELL
+	msgbox TideQuest_Text_MomDone
+	return
+
+TideQuest_Text_MomAsk:
+	.string "MOM: Oh, {PLAYER}, one more thing.\p"
+	.string "I want to cook something nice, but\n"
+	.string "the pantry is empty!\p"
+	.string "Could you bring me 4 ORAN BERRIES?\p"
+	.string "Look on ROUTE 1 and in the woods.\n"
+	.string "The SKWOVET find them first.$"
+
+TideQuest_Text_MomWait:
+	.string "MOM: I still need 4 ORAN BERRIES\n"
+	.string "for dinner.\p"
+	.string "Follow the SKWOVET on ROUTE 1 and\n"
+	.string "in the woods. Bring a napkin.$"
+
+TideQuest_Text_MomHave:
+	.string "MOM: Oh, you have 4 ORAN BERRIES!\n"
+	.string "May I cook them?$"
+
+TideQuest_Text_MomNo:
+	.string "MOM: Keep them for your POKéMON,\n"
+	.string "then. Dinner can wait.$"
+
+TideQuest_Text_MomFull:
+	.string "MOM: I have a present for you, but\n"
+	.string "your BAG is full! Make some room.$"
+
+TideQuest_Text_MomThanks:
+	.string "MOM: Thank you! Can you smell it?\n"
+	.string "It is almost done.\p"
+	.string "Eat first. The world can wait for\n"
+	.string "one more bowl.$"
+
+TideQuest_Text_MomAte:
+	.string "MOM: Not enough berries left? You\n"
+	.string "ate them on the way, did you not?\p"
+	.string "Ha ha! You did that when you were\n"
+	.string "little, too. I will make noodles.$"
+
+TideQuest_Text_MomDone:
+	.string "MOM: I wore that BELL on my own\n"
+	.string "journey. Now it is yours.\p"
+	.string "There is always a plate for you\n"
+	.string "here. Come home sometimes.$"
+
+@ --- end of tide quests ---

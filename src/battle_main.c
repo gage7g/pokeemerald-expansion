@@ -44,6 +44,7 @@
 #include "pokedex.h"
 #include "pokemon.h"
 #include "pokerus.h"
+#include "quest_book.h"
 #include "random.h"
 #include "recorded_battle.h"
 #include "roamer.h"
@@ -5323,6 +5324,8 @@ static void FreeResetData_ReturnToOvOrDoEvolutions(void)
     if (!gPaletteFade.active)
     {
         memset(&gBattleMons, 0, sizeof(struct BattlePokemon) * MAX_BATTLERS_COUNT);
+        if (gIsFishingEncounter && gBattleOutcome == B_OUTCOME_CAUGHT)
+            Quest_CountRodCatch();
         gIsFishingEncounter = FALSE;
         gIsSurfingEncounter = FALSE;
         if (gDexNavSpecies && (gBattleOutcome == B_OUTCOME_WON || gBattleOutcome == B_OUTCOME_CAUGHT))

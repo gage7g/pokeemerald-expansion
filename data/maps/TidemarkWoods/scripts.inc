@@ -157,3 +157,35 @@ TidemarkWoods_Text_PointSign:
 TidemarkWoods_EventScript_ItemHollow::
 	finditem ITEM_MIRACLE_SEED
 	end
+
+@ --- tide quests (made by dev_scripts/gen4/tide_quests.py) ---
+TideQuest_EventScript_SkwovetWoods::
+	lock
+	faceplayer
+	playmoncry SPECIES_SKWOVET, CRY_MODE_NORMAL
+	goto_if_set FLAG_TIDE_SKWOVET_WOODS, TideQuest_EventScript_SkwovetAfter
+	msgbox TideQuest_Text_Skwovet
+	giveitem ITEM_ORAN_BERRY, 2
+	goto_if_eq VAR_RESULT, FALSE, TideQuest_EventScript_SkwovetFull
+	setflag FLAG_TIDE_SKWOVET_WOODS
+	release
+	end
+
+TideQuest_EventScript_Murkrow::
+	lock
+	faceplayer
+	playmoncry SPECIES_MURKROW, CRY_MODE_NORMAL
+	msgbox TideQuest_Text_Murkrow
+	waitmoncry
+	closemessage
+	playse SE_FALL
+	removeobject VAR_LAST_TALKED
+	goto TideQuest_EventScript_LensFound
+
+TideQuest_Text_Murkrow:
+	.string "MURKROW sits on something shiny.\p"
+	.string "{PLAYER} asks for it, politely.\p"
+	.string "MURKROW is so surprised that it\n"
+	.string "drops it and flies away!$"
+
+@ --- end of tide quests ---

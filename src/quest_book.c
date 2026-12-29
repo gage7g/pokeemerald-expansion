@@ -95,6 +95,9 @@ static void RefreshQuest(u32 questId)
     case QUEST_SHELL_HOUSE_PEARL:
         ready = CheckBagHasItem(ITEM_PEARL, 1);
         break;
+    case QUEST_MOMS_PANTRY:
+        ready = CheckBagHasItem(ITEM_ORAN_BERRY, 4);
+        break;
     case QUEST_WOODS_PAINTING:
         ready = PartyHasSpecies(SPECIES_CUTIEFLY);
         break;
@@ -130,6 +133,51 @@ void Quest_GetState(void)
 {
     RefreshQuest(gSpecialVar_0x8004);
     gSpecialVar_Result = GetQuestState(gSpecialVar_0x8004);
+}
+
+// Tide Pool Fishing: how many Pokemon you caught with a rod since the quest started (0-5, kept in three flags).
+#define ROD_CATCHES_NEEDED 5
+
+static u32 GetRodCatches(void)
+{
+#ifdef FLAG_TIDE_ROD_CATCH_1
+    return FlagGet(FLAG_TIDE_ROD_CATCH_1) + FlagGet(FLAG_TIDE_ROD_CATCH_2) * 2 + FlagGet(FLAG_TIDE_ROD_CATCH_4) * 4;
+#else
+    return 0;
+#endif
+}
+
+#ifdef FLAG_TIDE_ROD_CATCH_1
+static void WriteFlag(u32 flag, bool32 on)
+{
+    if (on)
+        FlagSet(flag);
+    else
+        FlagClear(flag);
+}
+#endif
+
+// Called at the end of a battle that started with a fishing rod and ended with a catch.
+void Quest_CountRodCatch(void)
+{
+#ifdef FLAG_TIDE_ROD_CATCH_1
+    u32 count;
+
+    if (GetQuestState(QUEST_TIDE_POOL_FISHING) != QUEST_STATE_ACTIVE)
+        return;
+    count = GetRodCatches() + 1;
+    WriteFlag(FLAG_TIDE_ROD_CATCH_1, count & 1);
+    WriteFlag(FLAG_TIDE_ROD_CATCH_2, count & 2);
+    WriteFlag(FLAG_TIDE_ROD_CATCH_4, count & 4);
+    if (count >= ROD_CATCHES_NEEDED)
+        SetQuestState(QUEST_TIDE_POOL_FISHING, QUEST_STATE_READY);
+#endif
+}
+
+// VAR_RESULT = Pokemon caught with a rod so far
+void Quest_GetRodCatches(void)
+{
+    gSpecialVar_Result = GetRodCatches();
 }
 
 // VAR_0x8004 = lore entry

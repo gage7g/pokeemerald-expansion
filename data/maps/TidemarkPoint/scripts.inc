@@ -2,6 +2,7 @@ TidemarkPoint_MapScripts::
 	.byte 0
 
 TidemarkPoint_EventScript_Fisher::
+	goto TideQuest_EventScript_RodFisher	@ tide quests
 	msgbox TidemarkPoint_Text_Fisher, MSGBOX_NPC
 	end
 
@@ -113,3 +114,134 @@ TidemarkPoint_Text_PointSign:
 TidemarkPoint_EventScript_ItemIslet::
 	finditem ITEM_MYSTIC_WATER
 	end
+
+@ --- tide quests (made by dev_scripts/gen4/tide_quests.py) ---
+TideQuest_EventScript_Clamperl::
+	lock
+	faceplayer
+	playmoncry SPECIES_CLAMPERL, CRY_MODE_NORMAL
+	goto_if_set FLAG_TIDE_SHELL_POINT, TideQuest_EventScript_ClamperlAfter
+	msgbox TideQuest_Text_Clamperl
+	playfanfare MUS_OBTAIN_ITEM
+	message TideQuest_Text_ClamperlShell
+	waitmessage
+	waitfanfare
+	setflag FLAG_TIDE_SHELL_POINT
+	call TideQuest_EventScript_ShellFound
+	release
+	end
+
+TideQuest_EventScript_ClamperlAfter::
+	msgbox TideQuest_Text_ClamperlAfter
+	waitmoncry
+	release
+	end
+
+TideQuest_Text_Clamperl:
+	.string "What a big shell! {PLAYER} picked\n"
+	.string "it up...\p"
+	.string "...It is a CLAMPERL! It looks very\n"
+	.string "grumpy. {PLAYER} put it back.\p"
+	.string "CLAMPERL thinks for a while, and\n"
+	.string "pushes an old shell over.$"
+
+TideQuest_Text_ClamperlShell:
+	.string "{PLAYER} got a big striped shell\n"
+	.string "from CLAMPERL!$"
+
+TideQuest_Text_ClamperlAfter:
+	.string "CLAMPERL is blowing bubbles.\p"
+	.string "Please do not pick it up again.$"
+
+TideQuest_EventScript_RodFisher::
+	lock
+	faceplayer
+	getqueststate QUEST_TIDE_POOL_FISHING
+	goto_if_eq VAR_RESULT, QUEST_STATE_DONE, TideQuest_EventScript_RodFisherDone
+	goto_if_eq VAR_RESULT, QUEST_STATE_READY, TideQuest_EventScript_RodReward
+	goto_if_eq VAR_RESULT, QUEST_STATE_ACTIVE, TideQuest_EventScript_RodFisherWait
+	msgbox TideQuest_Text_RodFisherAsk
+	startquest QUEST_TIDE_POOL_FISHING
+	call_if_unset FLAG_GOT_OLD_ROD, TideQuest_EventScript_RodFisherNoRod
+	release
+	end
+
+TideQuest_EventScript_RodFisherWait::
+	goto_if_unset FLAG_GOT_OLD_ROD, TideQuest_EventScript_RodFisherWaitNoRod
+	callnative Quest_GetRodCatches
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox TideQuest_Text_RodFisherWait
+	release
+	end
+
+TideQuest_EventScript_RodFisherWaitNoRod::
+	call TideQuest_EventScript_RodFisherNoRod
+	release
+	end
+
+TideQuest_EventScript_RodFisherNoRod::
+	msgbox TideQuest_Text_RodFisherNoRod
+	return
+
+TideQuest_EventScript_RodFisherDone::
+	msgbox TideQuest_Text_RodRewardDone
+	release
+	end
+
+TideQuest_Text_RodFisherAsk:
+	.string "Shh! This is the best fishing spot\n"
+	.string "on the whole island.\p"
+	.string "Can you keep a secret? And can you\n"
+	.string "fish? Then show me!\p"
+	.string "Catch 5 POKéMON with a ROD from\n"
+	.string "now on, and my GOOD ROD is yours.$"
+
+TideQuest_Text_RodFisherNoRod:
+	.string "What, no ROD? The old man on the\n"
+	.string "south shore has a spare one.\p"
+	.string "He is below the old lighthouse\n"
+	.string "ground, just around the POINT.$"
+
+TideQuest_Text_RodFisherWait:
+	.string "Caught with a ROD so far:\n"
+	.string "{STR_VAR_1} out of 5.\p"
+	.string "Any spot by the sea will do.\n"
+	.string "When it bites, be quick!$"
+
+TideQuest_EventScript_RodReward::
+	msgbox TideQuest_Text_RodRewardThanks
+	giveitem ITEM_GOOD_ROD, 1
+	goto_if_eq VAR_RESULT, FALSE, TideQuest_EventScript_RodRewardFull
+	completequest QUEST_TIDE_POOL_FISHING
+	closemessage
+	msgbox TideQuest_Text_RodRewardDone
+	release
+	end
+
+TideQuest_EventScript_RodRewardFull::
+	questready QUEST_TIDE_POOL_FISHING
+	msgbox TideQuest_Text_RodRewardFull
+	release
+	end
+
+TideQuest_Text_RodRewardThanks:
+	.string "Five! And I only heard you fall in\n"
+	.string "once. You are a natural!\p"
+	.string "I am too old for the big ones.\n"
+	.string "Take my GOOD ROD. Treat it well.$"
+
+TideQuest_Text_RodRewardDone:
+	.string "Bigger POKéMON bite on that ROD,\n"
+	.string "so be careful with it.\p"
+	.string "And not a word about this spot!$"
+
+TideQuest_Text_RodRewardFull:
+	.string "Oh, your BAG is full.\p"
+	.string "Make some room and come back. I\n"
+	.string "will keep it safe for you.$"
+
+TideQuest_EventScript_LensShore::
+	lock
+	goto TideQuest_EventScript_LensFound
+
+@ --- end of tide quests ---

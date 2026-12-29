@@ -180,6 +180,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TidemarkWoods_EventScript_ItemHollow",
       "flag": "FLAG_ITEM_TIDEMARK_WOODS_HOLLOW"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SKWOVET)",
+      "x": 33,
+      "y": 45,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TideQuest_EventScript_SkwovetWoods",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MURKROW)",
+      "x": 39,
+      "y": 27,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TideQuest_EventScript_Murkrow",
+      "flag": "FLAG_TIDE_LENS_WOODS"
     }
   ],
   "warp_events": [

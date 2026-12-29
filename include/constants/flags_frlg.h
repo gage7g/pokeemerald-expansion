@@ -883,17 +883,17 @@
 #define FLAG_0x37F               0x37F
 #define FLAG_0x380               0x380
 #define FLAG_0x381               0x381
-#define FLAG_0x382               0x382
-#define FLAG_0x383               0x383
-#define FLAG_0x384               0x384
-#define FLAG_0x385               0x385
-#define FLAG_0x386               0x386
-#define FLAG_0x387               0x387
-#define FLAG_0x388               0x388
-#define FLAG_0x389               0x389
-#define FLAG_0x38A               0x38A
-#define FLAG_0x38B               0x38B
-#define FLAG_0x38C               0x38C
+#define FLAG_TIDE_SHELL_TOWN     0x382 // Shining Helix side quests (tide_quests.py)
+#define FLAG_TIDE_SHELL_COVE     0x383 // Shining Helix side quests (tide_quests.py)
+#define FLAG_TIDE_SHELL_POINT    0x384 // Shining Helix side quests (tide_quests.py)
+#define FLAG_TIDE_LENS_SHORE     0x385 // Shining Helix side quests (tide_quests.py)
+#define FLAG_TIDE_LENS_COVE      0x386 // Shining Helix side quests (tide_quests.py)
+#define FLAG_TIDE_LENS_WOODS     0x387 // Shining Helix side quests (tide_quests.py)
+#define FLAG_TIDE_SKWOVET_ROUTE1 0x388 // Shining Helix side quests (tide_quests.py)
+#define FLAG_TIDE_SKWOVET_WOODS  0x389 // Shining Helix side quests (tide_quests.py)
+#define FLAG_TIDE_ROD_CATCH_1    0x38A // Shining Helix side quests (tide_quests.py)
+#define FLAG_TIDE_ROD_CATCH_2    0x38B // Shining Helix side quests (tide_quests.py)
+#define FLAG_TIDE_ROD_CATCH_4    0x38C // Shining Helix side quests (tide_quests.py)
 #define FLAG_0x38D               0x38D
 #define FLAG_0x38E               0x38E
 #define FLAG_0x38F               0x38F

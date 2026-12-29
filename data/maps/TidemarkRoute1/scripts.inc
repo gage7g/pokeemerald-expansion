@@ -10,6 +10,7 @@ TidemarkRoute1_EventScript_ItemPokeBall::
 	end
 
 TidemarkRoute1_EventScript_Pyukumuku::
+	goto TideQuest_EventScript_Pyukumuku	@ tide quests
 	lock
 	playmoncry SPECIES_PYUKUMUKU, CRY_MODE_NORMAL
 	msgbox TidemarkRoute1_Text_Pyukumuku, MSGBOX_DEFAULT
@@ -21,6 +22,7 @@ TidemarkRoute1_EventScript_Brooks::
 	lock
 	faceplayer
 	msgbox TidemarkRoute1_Text_Brooks, MSGBOX_DEFAULT
+	call TideQuest_EventScript_BrooksAsks	@ tide quests
 	closemessage
 	fadescreen FADE_TO_BLACK
 	setflag FLAG_TALKED_BROOKS_COVE
@@ -115,3 +117,134 @@ TidemarkRoute1_Text_Hiker:
 TidemarkRoute1_EventScript_ItemGrove::
 	finditem ITEM_PP_UP
 	end
+
+@ --- tide quests (made by dev_scripts/gen4/tide_quests.py) ---
+TideQuest_EventScript_BrooksAsks::
+	getqueststate QUEST_PYUKUMUKU_RESCUE
+	call_if_lt VAR_RESULT, QUEST_STATE_READY, TideQuest_EventScript_BrooksAsksPyuku
+	msgbox TideQuest_Text_BrooksDrill
+	startquest QUEST_LIFEGUARD_DRILL
+	call TideQuest_EventScript_DrillCheck
+	msgbox TideQuest_Text_BrooksBye
+	return
+
+TideQuest_EventScript_BrooksAsksPyuku::
+	msgbox TideQuest_Text_BrooksPyuku
+	startquest QUEST_PYUKUMUKU_RESCUE
+	return
+
+TideQuest_Text_BrooksPyuku:
+	.string "Oh, and toss back any PYUKUMUKU\n"
+	.string "you see, okay?\p"
+	.string "The FISHERMAN on the town beach\n"
+	.string "keeps count of them.$"
+
+TideQuest_Text_BrooksDrill:
+	.string "Want to warm up first? My three\n"
+	.string "lifeguards need a drill!\p"
+	.string "Two are on the town beach, and one\n"
+	.string "is right here in the cove.\p"
+	.string "Beat them all, and I will have a\n"
+	.string "prize for you at the GYM.$"
+
+TideQuest_Text_BrooksBye:
+	.string "See you there, {PLAYER}!$"
+
+TideQuest_EventScript_DrillCheck::
+	getqueststate QUEST_LIFEGUARD_DRILL
+	goto_if_ne VAR_RESULT, QUEST_STATE_ACTIVE, TideQuest_EventScript_Back
+	goto_if_not_defeated TRAINER_SWIMMER_MALE_RICHARD, TideQuest_EventScript_Back
+	goto_if_not_defeated TRAINER_SWIMMER_FEMALE_NORA, TideQuest_EventScript_Back
+	goto_if_not_defeated TRAINER_SWIMMER_MALE_REECE, TideQuest_EventScript_Back
+	questready QUEST_LIFEGUARD_DRILL
+	msgbox TideQuest_Text_DrillAll
+	return
+
+TideQuest_EventScript_Back::
+	return
+
+TideQuest_Text_DrillAll:
+	.string "You beat all 3 lifeguards!\n"
+	.string "BROOKS has a prize at the GYM.$"
+
+TideQuest_EventScript_Reece::
+	goto_if_unset FLAG_SYS_POKEMON_GET, TideQuest_EventScript_NoBattleYet
+	trainerbattle_single TRAINER_SWIMMER_MALE_REECE, TideQuest_Text_ReeceIntro, TideQuest_Text_ReeceDefeat, TideQuest_EventScript_ReeceBeaten
+	msgbox TideQuest_Text_ReecePost, MSGBOX_AUTOCLOSE
+	end
+
+TideQuest_EventScript_ReeceBeaten::
+	msgbox TideQuest_Text_ReecePost
+	call TideQuest_EventScript_DrillCheck
+	release
+	end
+
+TideQuest_Text_ReeceIntro:
+	.string "Shh. I am watching the waves.\n"
+	.string "...\p"
+	.string "Fine. The waves can wait!$"
+
+TideQuest_Text_ReeceDefeat:
+	.string "I blinked!$"
+
+TideQuest_Text_ReecePost:
+	.string "BROOKS trained all of us. We still\n"
+	.string "cannot beat him in a race.$"
+
+TideQuest_EventScript_ShellCove::
+	lock
+	playfanfare MUS_OBTAIN_ITEM
+	message TideQuest_Text_ShellCove
+	waitmessage
+	waitfanfare
+	removeobject VAR_LAST_TALKED
+	call TideQuest_EventScript_ShellFound
+	release
+	end
+
+TideQuest_Text_ShellCove:
+	.string "{PLAYER} found a smooth shell that\n"
+	.string "shines like the evening sky!$"
+
+TideQuest_EventScript_SkwovetRoute::
+	lock
+	faceplayer
+	playmoncry SPECIES_SKWOVET, CRY_MODE_NORMAL
+	goto_if_set FLAG_TIDE_SKWOVET_ROUTE1, TideQuest_EventScript_SkwovetAfter
+	msgbox TideQuest_Text_Skwovet
+	giveitem ITEM_ORAN_BERRY, 2
+	goto_if_eq VAR_RESULT, FALSE, TideQuest_EventScript_SkwovetFull
+	setflag FLAG_TIDE_SKWOVET_ROUTE1
+	release
+	end
+
+TideQuest_EventScript_SkwovetFull::
+	msgbox TideQuest_Text_SkwovetFull
+	release
+	end
+
+TideQuest_EventScript_SkwovetAfter::
+	msgbox TideQuest_Text_SkwovetAfter
+	waitmoncry
+	release
+	end
+
+TideQuest_Text_Skwovet:
+	.string "SKWOVET has its cheeks full. It\n"
+	.string "looks at {PLAYER}... and coughs.\p"
+	.string "Out come two berries. They are\n"
+	.string "only a little wet.$"
+
+TideQuest_Text_SkwovetFull:
+	.string "There is no room in the BAG.\p"
+	.string "SKWOVET puts the berries back into\n"
+	.string "its cheeks. Yuck.$"
+
+TideQuest_Text_SkwovetAfter:
+	.string "SKWOVET pats its round belly.$"
+
+TideQuest_EventScript_LensCove::
+	lock
+	goto TideQuest_EventScript_LensFound
+
+@ --- end of tide quests ---

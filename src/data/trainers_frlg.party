@@ -2482,13 +2482,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Tentacool
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Wingull
+Level: 6
 
-Shellder
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Shellos
+Level: 6
 
 === TRAINER_SWIMMER_MALE_REECE ===
 Name: REECE
@@ -2499,17 +2497,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Goldeen
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Horsea
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Shellder
+Level: 7
 
 Staryu
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Level: 8
 
 === TRAINER_SWIMMER_MALE_MATTHEW ===
 Name: MATTHEW
@@ -3101,17 +3093,11 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move
 
-Shellder
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Finneon
+Level: 7
 
-Shellder
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Cloyster
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Corphish
+Level: 7
 
 === TRAINER_SWIMMER_FEMALE_MELISSA ===
 Name: MELISSA

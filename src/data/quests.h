@@ -13,8 +13,8 @@ static const struct QuestInfo sQuests[QUEST_COUNT] =
     [QUEST_PYUKUMUKU_RESCUE] =
     {
         .name = COMPOUND_STRING("Pyukumuku Rescue"),
-        .where = COMPOUND_STRING("Tidemark Isle beaches."),
-        .objective = COMPOUND_STRING("Stranded Pyukumuku need help\ngetting back to the sea.\pReturn them to the water\nall along the beaches."),
+        .where = COMPOUND_STRING("The fisherman on the beach\nin Tidemark."),
+        .objective = COMPOUND_STRING("Stranded Pyukumuku want to\ngo back to the sea.\pToss back 3 on the town\nbeach and 3 in the cove on\pRoute 1. Then tell the\nfisherman."),
         .reward = COMPOUND_STRING("5 Super Potions"),
     },
     [QUEST_FIRST_ENTRIES] =
@@ -27,43 +27,43 @@ static const struct QuestInfo sQuests[QUEST_COUNT] =
     [QUEST_SHELL_COLLECTOR] =
     {
         .name = COMPOUND_STRING("Shell Collector"),
-        .where = COMPOUND_STRING("A kid on Tidemark Isle."),
-        .objective = COMPOUND_STRING("Find 3 rare shells on the\nbeaches for the kid."),
+        .where = COMPOUND_STRING("A girl on the beach in\nTidemark."),
+        .objective = COMPOUND_STRING("Find 3 special shells for a\nsand castle.\pLook on the town beach, in\nthe cove on Route 1 and on\pthe west beach at Tidemark\nPoint."),
         .reward = COMPOUND_STRING("a Pearl"),
     },
     [QUEST_TIDE_POOL_FISHING] =
     {
         .name = COMPOUND_STRING("Tide Pool Fishing"),
-        .where = COMPOUND_STRING("A fisherman by the tide\npools, Tidemark Isle."),
-        .objective = COMPOUND_STRING("Catch 5 Pokémon with\na fishing rod."),
+        .where = COMPOUND_STRING("The fisherman on the west\nbeach, Tidemark Point."),
+        .objective = COMPOUND_STRING("Catch 5 Pokémon with a\nfishing rod.\pNo rod? Ask the old man on\nthe south shore of the point."),
         .reward = COMPOUND_STRING("the Good Rod"),
     },
     [QUEST_LOST_LETTER] =
     {
         .name = COMPOUND_STRING("Lost Letter"),
-        .where = COMPOUND_STRING("A house in Tidemark."),
-        .objective = COMPOUND_STRING("Carry a letter to the other\nhouse it was meant for."),
+        .where = COMPOUND_STRING("The house next to the lab\nin Tidemark."),
+        .objective = COMPOUND_STRING("Carry a letter to the Shell\nHouse, the purple house on\pthe east side, below the\nstairs."),
         .reward = COMPOUND_STRING("3 Repels"),
     },
     [QUEST_MOMS_PANTRY] =
     {
         .name = COMPOUND_STRING("Mom's Pantry"),
         .where = COMPOUND_STRING("Your house, Tidemark."),
-        .objective = COMPOUND_STRING("Bring Mom 4 Berries\nfor dinner."),
+        .objective = COMPOUND_STRING("Bring Mom 4 Oran Berries\nfor dinner.\pThe Skwovet on Route 1 and\nin the woods know where\pto find them."),
         .reward = COMPOUND_STRING("a Soothe Bell"),
     },
     [QUEST_LIFEGUARD_DRILL] =
     {
         .name = COMPOUND_STRING("Lifeguard Drill"),
-        .where = COMPOUND_STRING("Brooks, at the beach on\nTidemark Isle."),
-        .objective = COMPOUND_STRING("Beat the 3 swimmers on\nthe beach for Brooks."),
+        .where = COMPOUND_STRING("Brooks, at the cove on\nRoute 1."),
+        .objective = COMPOUND_STRING("Beat 3 lifeguards: 2 on the\ntown beach and 1 in the\pcove on Route 1. Then see\nBrooks at the Gym."),
         .reward = COMPOUND_STRING("a Mystic Water"),
     },
     [QUEST_LIGHTHOUSE_KEEPER] =
     {
         .name = COMPOUND_STRING("Lighthouse Keeper"),
-        .where = COMPOUND_STRING("The lighthouse,\nTidemark Isle."),
-        .objective = COMPOUND_STRING("The old keeper lost 3 lens\npieces around the island.\pFind them and bring them\nback to him."),
+        .where = COMPOUND_STRING("The old keeper by the beach\nin Tidemark."),
+        .objective = COMPOUND_STRING("The lens of the old light\nbroke into 3 pieces.\pLook at the west end of the\ncove on Route 1, by the\pupper pond in the woods,\nand on the shore below the\plighthouse ground."),
         .reward = COMPOUND_STRING("a Rare Candy and a lore\nentry"),
     },
     [QUEST_SHELL_HOUSE_PEARL] =

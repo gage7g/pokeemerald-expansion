@@ -4,6 +4,7 @@ TidemarkTown_ShellHouse_MapScripts::
 TidemarkTown_ShellHouse_EventScript_Collector::
 	lock
 	faceplayer
+	call TideQuest_EventScript_LetterArrives	@ tide quests
 	goto_if_set FLAG_TIDEMARK_SHELL_QUEST_DONE, TidemarkTown_ShellHouse_EventScript_CollectorDone
 	checkitem ITEM_PEARL
 	goto_if_eq VAR_RESULT, FALSE, TidemarkTown_ShellHouse_EventScript_CollectorAsk
@@ -72,3 +73,52 @@ TidemarkTown_ShellHouse_Text_Pyukumuku:
 	.string "PYUKUMUKU: Pyuuu...\n"
 	.string "(It is very happy in its tub.)$"
 
+@ --- tide quests (made by dev_scripts/gen4/tide_quests.py) ---
+TideQuest_EventScript_LetterArrives::
+	getqueststate QUEST_LOST_LETTER
+	goto_if_eq VAR_RESULT, QUEST_STATE_READY, TideQuest_EventScript_LetterReward
+	goto_if_ne VAR_RESULT, QUEST_STATE_ACTIVE, TideQuest_EventScript_LetterNone
+	msgbox TideQuest_Text_LetterRead
+	questready QUEST_LOST_LETTER
+	goto TideQuest_EventScript_LetterReward
+
+TideQuest_EventScript_LetterNone::
+	return
+
+TideQuest_Text_LetterRead:
+	.string "A letter for me? Oh, this is from\n"
+	.string "GRANDPA! He lives by the pond.\p"
+	.string "“My dear, I am fine. The pond is\n"
+	.string "fine. Are you eating enough?”\p"
+	.string "He could just walk over here, but\n"
+	.string "he says letters last longer.$"
+
+TideQuest_EventScript_LetterReward::
+	msgbox TideQuest_Text_LetterRewardThanks
+	giveitem ITEM_REPEL, 3
+	goto_if_eq VAR_RESULT, FALSE, TideQuest_EventScript_LetterRewardFull
+	completequest QUEST_LOST_LETTER
+	closemessage
+	msgbox TideQuest_Text_LetterRewardDone
+	return
+
+TideQuest_EventScript_LetterRewardFull::
+	questready QUEST_LOST_LETTER
+	msgbox TideQuest_Text_LetterRewardFull
+	return
+
+TideQuest_Text_LetterRewardThanks:
+	.string "He puts REPELS in every letter.\n"
+	.string "He worries about the tall grass.\p"
+	.string "I have a whole drawer full. Here,\n"
+	.string "these are for you.$"
+
+TideQuest_Text_LetterRewardDone:
+	.string "Thank you for bringing it! I will\n"
+	.string "write back to him tonight.$"
+
+TideQuest_Text_LetterRewardFull:
+	.string "Your BAG is full! I will keep the\n"
+	.string "REPELS here for you.$"
+
+@ --- end of tide quests ---
