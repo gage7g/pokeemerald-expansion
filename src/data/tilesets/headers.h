@@ -1970,3 +1970,25 @@ const struct Tileset gTileset_G4SeviiIslands123Canyon =
     .metatileAttributes = gMetatileAttributes_G4SeviiIslands123,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_G4SeviiIslands123Ash =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4SeviiIslands123,
+    .palettes = gTilesetPalettes_G4SeviiIslands123Ash,
+    .metatiles = gMetatiles_G4SeviiIslands123,
+    .metatileAttributes = gMetatileAttributes_G4SeviiIslands123,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4BerryForest =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4BerryForest,
+    .palettes = gTilesetPalettes_G4BerryForest,
+    .metatiles = gMetatiles_G4BerryForest,
+    .metatileAttributes = gMetatileAttributes_G4BerryForest,
+    .callback = NULL,
+};

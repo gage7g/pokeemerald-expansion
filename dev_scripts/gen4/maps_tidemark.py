@@ -569,7 +569,7 @@ def do_town():
                        item_ball(11, 48, n + '_EventScript_ItemIslet', 'FLAG_ITEM_TIDEMARK_TOWN_ISLET')],
           add_signs=[sign(31, 25, n + '_EventScript_GymSign'),
                      hidden(9, 38, 'ITEM_STARDUST', HID + 'UNUSED_0x2D'), hidden(41, 37, 'ITEM_HEART_SCALE', HID + 'POWER_PLANT_MAX_ELIXIR'),
-                     hidden(46, 6, 'ITEM_ETHER', HID + 'ROUTE25_ETHER'), hidden(12, 50, 'ITEM_RARE_CANDY', HID + 'UNUSED_0x7C')],
+                     hidden(46, 6, 'ITEM_ETHER', HID + 'UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL_ETHER'), hidden(12, 50, 'ITEM_RARE_CANDY', HID + 'UNUSED_0x7C')],
           add_script=t, connections=[{'map': 'MAP_TIDEMARK_ROUTE1', 'offset': 0, 'direction': 'up'}, {'map': 'MAP_TIDEMARK_POINT', 'offset': 0, 'direction': 'left'}])
     # coming home after a blackout: in front of the player's door
     p = 'src/data/heal_locations.json'
@@ -702,7 +702,7 @@ def do_point():
                        obj('OBJ_EVENT_GFX_WORKER_M', 33, 41, n + '_EventScript_Builder', LEFT),
                        item_ball(47, 45, n + '_EventScript_ItemIslet', 'FLAG_ITEM_TIDEMARK_POINT_ISLET')],
           add_signs=[sign(23, 41, n + '_EventScript_BuildSign'), sign(28, 13, n + '_EventScript_PointSign'),
-                     hidden(33, 48, 'ITEM_PEARL', HID + 'ROUTE23_ULTRA_BALL'), hidden(42, 28, 'ITEM_GREAT_BALL', HID + 'PEWTER_CITY_POKE_BALL'),
+                     hidden(33, 48, 'ITEM_PEARL', HID + 'VICTORY_ROAD_1F_ULTRA_BALL'), hidden(42, 28, 'ITEM_GREAT_BALL', HID + 'PEWTER_CITY_POKE_BALL'),
                      hidden(3, 42, 'ITEM_PP_UP', HID + 'UNUSED_0x2B'), hidden(21, 33, 'ITEM_ORAN_BERRY', HID + 'UNUSED_0x07')],
           add_script=t, connections=[{'map': 'MAP_TIDEMARK_WOODS', 'offset': 0, 'direction': 'up'}, {'map': 'MAP_TIDEMARK_TOWN', 'offset': 0, 'direction': 'right'}])
 

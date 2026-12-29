@@ -8,7 +8,7 @@ from PIL import Image
 import refs, biomes
 from gen4map import CL
 USED = [  # (secondary number, biome): keep in step with the maps
-    (61, ''), (1, ''), (5, 'Marsh'), (58, 'Marsh'), (3, 'Canyon'), (61, 'Canyon'), (4, 'Snow'), (38, 'Snow'), (8, 'Desert'), (9, 'Desert'),
+    (61, ''), (1, ''), (5, 'Marsh'), (58, 'Marsh'), (3, 'Canyon'), (61, 'Canyon'), (61, 'Ash'), (58, ''), (4, 'Snow'), (38, 'Snow'), (8, 'Desert'), (9, 'Desert'),
     (11, ''), (4, ''), (3, 'Highland'), (2, 'Autumn'), (10, 'Autumn'), (9, 'Ash'), (3, ''), (2, ''), (6, ''), (7, '')]
 
 

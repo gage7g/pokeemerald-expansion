@@ -431,7 +431,7 @@ MAGMAW_SPOTS = dict(deserter=(36, 52), arnie=(41, 47), simon=(17, 36), jason=(33
 def magmaw():
     W, H = 60, 64
     g = Map(W, H, 61, seed=5)
-    g.rect(0, 0, W, H, 'W')
+    g.rect(0, 0, W, H, 'w')                  # the sea: pond tiles stay blue in the Ash colours, 'W' is lava
     # ---- coast (level 0): the landing beach in the south
     coast = {42: (6, 53), 46: (7, 52), 48: (9, 52), 51: (11, 50), 53: (14, 47), 55: (18, 45), 57: (22, 41), 59: None}
     pick = lambda tab, y: tab[max([a for a in tab if a <= y] or [min(tab)])]
@@ -473,7 +473,7 @@ def magmaw():
     g.rect(29, 16, 31, 19, 'W')
     g.blob(29, 25.5, 6, 3.4, 'W', 9, .14, only='p'); g.rect(29, 22, 31, 26, 'W'); g.rect(26, 26, 28, 32, 'W')
     g.blob(25, 37.5, 5.6, 2.6, 'W', 2, .1, only='gp'); g.rect(26, 35, 28, 38, 'W'); g.rect(19, 38, 21, 43, 'W')
-    g.blob(18, 49.5, 5, 3, 'W', 6, .12, only='gp'); g.rect(19, 46, 21, 49, 'W'); g.road([(14, 50), (9, 57)], 'W', 4)
+    g.blob(20, 49.5, 2.4, 1.5, 'W', 6, .05, only='gp'); g.rect(19, 46, 21, 48, 'W')
     g.blob(40, 26, 3.4, 1.4, 'W', 5, .1, only='p')
     g.blob(45, 38, 3.6, 1.3, 'W', 5, .1, only='g')
     g.smooth('W')
@@ -492,7 +492,7 @@ def magmaw():
     g.rect(21, 15, 28, 15, 'p')
     g.rect(29, 18, 31, 18, 'p')
     g.rect(20, 37, 31, 37, 'p')                                    # shelf 1
-    g.rect(13, 47, 24, 47, 'p')                                    # beach
+    g.rect(13, 47, 24, 47, 'p'); g.rect(22, 48, 24, 48, 'p')       # beach
     # ash scrub (encounters)
     g.blob(46, 48.5, 3.4, 1.6, 't', 5, .1, 'g'); g.blob(27, 54.5, 3, 1.5, 't', 6, .1, 'g')
     g.blob(36, 41, 2.6, 1.0, 't', 6, .1, 'g'); g.blob(9.5, 38, 2, 2.2, 't', 6, .1, 'g')
@@ -505,8 +505,7 @@ def magmaw():
     for x in range(23, 32):
         g.block(x, 28, [[0x37f], [0x387], [0x38f]], 0)
         if g.g[31][x] == 'W': g.block(x, 31, [[0x377 if x % 3 == 0 else 0x386]])
-    for y in range(58, 63): g.block(31, y, [[0x3c4, 0x3c5, 0x3c6]], 0)
-    for x in range(31, 34): g.block(x, 63, [[0x377 if x != 32 else 0x386]])
+    for y in range(58, 64): g.block(31, y, [[0x3c4, 0x3c5, 0x3c6]], 0)
     # ---- burnt groves, rocks, Helix gear
     for v in MAGMAW_SPOTS.values(): g.reserve(*[(v[0] + i, v[1] + j) for i, j in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1))])
     g.reserve(*[(x, y) for x in range(12, 17) for y in range(33, 36)], *[(x, y) for x in range(38, 44) for y in range(39, 48)], *[(x, y) for x in range(16, 26) for y in range(17, 23)],
@@ -524,7 +523,9 @@ def magmaw():
     g.block(34, 53, [[0x4b]])
     g.props([SPIRE_G], 7, 3, 'g'); g.props([SPIRE_P], 5, 4, 'p', lambda x, y: y < 30)
     g.scatter([0x39], 26, 5, 'g', gap=3); g.scatter([0x38], 22, 6, 'p', gap=3, where=lambda x, y: y < 31)
-    g.props(SEAROCKS, 60, 7, 'W', gap=5, margin=1, where=lambda x, y: x < 5 or x > 52 or y > 48 or y < 2)
+    g.props([[[0x153, 0x154], [0x15b, 0x15c]]], 60, 7, 'w', gap=5, margin=1, where=lambda x, y: x < 5 or x > 52 or y > 48 or y < 2)
+    old = g._cliff                                                # corners over the sea: the pack's have deep-sea (lava) pixels
+    g._cliff = lambda x, y: {0x120: 0xe8, 0x121: 0xea, 0x128: 0xf8, 0x129: 0xfa}.get(old(x, y), old(x, y))
     return g
 
 def magmaw_data():

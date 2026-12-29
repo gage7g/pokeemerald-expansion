@@ -57,7 +57,7 @@ SH_EventScript_FerryAsk5::
 	goto_if_eq VAR_RESULT, NO, SH_EventScript_FerryNone
 	msgbox SH_Text_FerryAllAboard
 	closemessage
-	warp MAP_LUMARA_CITY, 31, 42
+	warp MAP_LUMARA_CITY, 48, 60
 	waitstate
 	release
 	end

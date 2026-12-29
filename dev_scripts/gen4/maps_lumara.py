@@ -699,7 +699,7 @@ def do_lumara():
         item_ball(64, 11, e + 'ItemAlley', HF + 'SILPH_CO_2F_ULTRA_BALL'),
         cut_tree(8, 29)]
     sig = [sign(36, 41, e + 'ParkSign'), sign(42, 29, e + 'HelixSign'), sign(59, 28, e + 'EastSign'), sign(8, 53, e + 'Locket'),
-           hidden(6, 32, 'ITEM_RARE_CANDY', HF + 'SAFARI_ZONE_NORTH_EAST_RARE_CANDY'), hidden(20, 52, 'ITEM_BIG_PEARL', HF + 'UNDERGROUND_PATH_EAST_WEST_TUNNEL_ETHER'),
+           hidden(6, 32, 'ITEM_RARE_CANDY', HF + 'ROUTE10_CHERI_BERRY'), hidden(20, 52, 'ITEM_BIG_PEARL', HF + 'UNDERGROUND_PATH_EAST_WEST_TUNNEL_ETHER'),
            hidden(39, 8, 'ITEM_NUGGET', HF + 'ROCKET_HIDEOUT_B3F_NUGGET'), hidden(30, 44, 'ITEM_PP_UP', HF + 'SILPH_CO_5F_PP_UP'),
            hidden(65, 24, 'ITEM_FULL_HEAL', HF + 'UNDERGROUND_PATH_EAST_WEST_TUNNEL_BURN_HEAL'), hidden(19, 16, 'ITEM_REVIVE', HF + 'SILPH_CO_11F_REVIVE')]
     txt = (npc_block(P, 'Loader', 'Crates in, crates out. All night./Don\'t ask what\'s inside.|Hey! I said don\'t ask!')
@@ -843,7 +843,7 @@ def do_ridge():
         cut_tree(41, 44)]
     sig = [sign(45, 3, e + 'Tablet1'), sign(44, 3, e + 'Tablet2'), sign(46, 3, e + 'Tablet3'), sign(26, 34, e + 'Board'), sign(45, 34, e + 'EmptyHouse'),
            hidden(50, 7, 'ITEM_SOOTHE_BELL', HF + 'POKEMON_TOWER_7F_SOOTHE_BELL'), hidden(8, 46, 'ITEM_BIG_MUSHROOM', HF + 'POKEMON_TOWER_5F_BIG_MUSHROOM'),
-           hidden(28, 21, 'ITEM_ZINC', HF + 'SAFARI_ZONE_NORTH_EAST_ZINC'), hidden(49, 26 + 3, 'ITEM_MAX_POTION', HF + 'SILPH_CO_9F_MAX_POTION')]
+           hidden(28, 21, 'ITEM_ZINC', HF + 'ROUTE12_LEFTOVERS'), hidden(49, 26 + 3, 'ITEM_MAX_POTION', HF + 'SILPH_CO_9F_MAX_POTION')]
     txt = (npc_block(P, 'Machoke', 'MACHOKE: Choke! Choke!|(It\'s holding a boulder up/with one hand.)')
         + npc_block(P, 'Mother', 'The HELIX men came up here with/a big offer for the shrine.|TOBIAS sent them back down the/stairs. Quickly.')
         + npc_block(P, 'Boy', 'When the fog is thick I hear/a deep, low song.|Mom says it\'s just the wind.')

@@ -241,16 +241,16 @@
     {
       "id": "HEAL_LOCATION_CELADON_CITY",
       "map": "MAP_LUMARA_CITY",
-      "x": 10,
-      "y": 27,
+      "x": 14,
+      "y": 39,
       "respawn_map": "MAP_LUMARA_CITY_POKEMON_CENTER_1F",
       "respawn_npc": "0"
     },
     {
       "id": "HEAL_LOCATION_FUCHSIA_CITY",
       "map": "MAP_DRAKESHIRE",
-      "x": 10,
-      "y": 17,
+      "x": 22,
+      "y": 36,
       "respawn_map": "MAP_DRAKESHIRE_POKEMON_CENTER_1F",
       "respawn_npc": "0"
     },
@@ -274,7 +274,7 @@
       "id": "HEAL_LOCATION_SAFFRON_CITY",
       "map": "MAP_CLOUD_RIDGE",
       "x": 9,
-      "y": 28,
+      "y": 37,
       "respawn_map": "MAP_CLOUD_RIDGE_POKEMON_CENTER_1F",
       "respawn_npc": "0"
     },

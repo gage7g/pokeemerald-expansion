@@ -75,4 +75,11 @@ def Autumn(h, s, v):                       # Drakeshire: red and gold leaves, wa
     return h, s, v
 
 
+# In Ash the light pond colours stay blue (that is the sea around Magmaw); the deep-sea colours are lava.
+BLUE_IN_ASH = {(4, 1), (4, 12), (4, 13), (5, 5)}
+_ash = Ash
+def Ash(p, i, c):
+    return tuple(c) if (p, i) in BLUE_IN_ASH else _ash(p, i, c)
+
+
 ALL = {f.__name__: f for f in (Snow, Marsh, Canyon, Desert, Ash, Highland, Autumn)}

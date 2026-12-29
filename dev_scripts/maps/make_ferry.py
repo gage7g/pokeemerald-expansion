@@ -8,7 +8,7 @@ STOPS = [  # (island number, name shown, harbor map, badge needed)
     (4, 'DUNE SCAR', 'MAP_DUNE_SCAR_HARBOR', 'FLAG_BADGE03_GET'),
     (5, 'LUMARA CITY', 'MAP_LUMARA_CITY', 'FLAG_BADGE04_GET'),
 ]
-ARRIVE = {'MAP_LUMARA_CITY': (31, 42)}   # outdoor stops: where you step off (harbors: 8, 5)
+ARRIVE = {'MAP_LUMARA_CITY': (48, 60)}   # outdoor stops: where you step off (harbors: 8, 5)
 
 
 def main():

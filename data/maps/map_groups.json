@@ -943,7 +943,9 @@
     "LumaraEastRoad",
     "Drakeshire",
     "Drakeshire_Gym",
-    "Magmaw"
+    "Magmaw",
+    "RidgeHollow",
+    "DrakesPass"
   ],
   "gMapGroup_IndoorPallet_Frlg": [
     "PalletTown_PlayersHouse_1F_Frlg",

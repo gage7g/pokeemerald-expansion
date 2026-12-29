@@ -2222,13 +2222,11 @@ Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Charmander
-Level: 34
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Magcargo
+Level: 55
 
-Charmeleon
-Level: 34
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Houndoom
+Level: 56
 
 === TRAINER_BURGLAR_SIMON ===
 Name: SIMON
@@ -2240,8 +2238,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Ninetales
-Level: 38
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Level: 56
+
+Salazzle
+Level: 56
 
 === TRAINER_BURGLAR_LEWIS ===
 Name: LEWIS
@@ -2252,13 +2252,11 @@ Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Growlithe
-Level: 34
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Heatmor
+Level: 56
 
-Ponyta
-Level: 34
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Coalossal
+Level: 57
 
 === TRAINER_ENGINEER_BAILY ===
 Name: BAILY
@@ -2514,12 +2512,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Seaking
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Level: 51
 
-Goldeen
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Gyarados
+Level: 52
 
 === TRAINER_FISHERMAN_ANDREW ===
 Name: ANDREW
@@ -3513,21 +3509,14 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Drowzee
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Electrode
+Level: 43
 
-Drowzee
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Mr. Mime
+Level: 43
 
 Kadabra
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Drowzee
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Level: 44
 
 === TRAINER_JUGGLER_SHAWN ===
 Name: SHAWN
@@ -3673,9 +3662,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Rhyhorn
-Level: 43
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Turtonator
+Level: 56
+
+Pyroar
+Level: 57
 
 === TRAINER_TAMER_COLE ===
 Name: COLE
@@ -3687,12 +3678,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Arbok
-Level: 39
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Level: 51
 
 Tauros
-Level: 39
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Level: 52
 
 === TRAINER_TAMER_VINCENT ===
 Name: VINCENT
@@ -4092,13 +4081,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Hitmonlee @ Black Belt
-Level: 37
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Hitmonlee
+Level: 45
 
-Hitmonchan @ Black Belt
-Level: 37
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Machoke
+Level: 45
 
 === TRAINER_BLACK_BELT_MIKE ===
 Name: MIKE
@@ -4130,13 +4117,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Machop @ Black Belt
-Level: 32
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Machoke
+Level: 47
 
-Machoke @ Black Belt
-Level: 32
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Hitmontop
+Level: 48
 
 === TRAINER_BLACK_BELT_AARON ===
 Name: AARON
@@ -4147,9 +4132,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Primeape @ Black Belt
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Primeape
+Level: 45
+
+Hariyama
+Level: 45
 
 === TRAINER_BLACK_BELT_HITOSHI ===
 Name: HITOSHI
@@ -7044,13 +7031,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Growlithe
-Level: 17
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Persian
+Level: 44
 
-Ponyta
-Level: 17
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Arcanine
+Level: 45
 
 === TRAINER_RIVAL_SS_ANNE_SQUIRTLE ===
 Name: TERRY
