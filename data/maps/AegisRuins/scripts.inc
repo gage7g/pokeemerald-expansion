@@ -17,18 +17,7 @@ AegisRuins_EventScript_Grunt3::
 	end
 
 AegisRuins_EventScript_Vector::
-	lock
-	faceplayer
-	msgbox AegisRuins_Text_VectorIntro
-	trainerbattle_no_intro TRAINER_HELIX_ADMIN_VECTOR_1, AegisRuins_Text_VectorDefeat
-	msgbox AegisRuins_Text_VectorAfter
-	closemessage
-	fadescreen FADE_TO_BLACK
-	removeobject VAR_LAST_TALKED
-	setflag FLAG_HIDE_AEGIS_VECTOR
-	fadescreen FADE_FROM_BLACK
-	release
-	end
+	goto HelixScene_EventScript_Vector
 
 AegisRuins_EventScript_ItemRareCandy::
 	finditem ITEM_RARE_CANDY

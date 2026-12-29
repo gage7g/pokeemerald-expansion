@@ -1,128 +1,56 @@
 gOtherText_NewName::
 	.string "NEW NAME$"
 
-gNameChoice_Green::
-	.string "GREEN$"
+gNameChoice_River::
+	.string "RIVER$"
 
-gNameChoice_Red::
-	.string "RED$"
+gNameChoice_Wren::
+	.string "WREN$"
 
-gNameChoice_Leaf::
-	.string "LEAF$"
+gNameChoice_Robin::
+	.string "ROBIN$"
 
-gNameChoice_Fire::
-	.string "FIRE$"
+gNameChoice_Quinn::
+	.string "QUINN$"
 
-gNameChoice_Gary::
-	.string "GARY$"
+gNameChoice_Shay::
+	.string "SHAY$"
 
-gNameChoice_Kaz::
-	.string "KAZ$"
+gNameChoice_Emery::
+	.string "EMERY$"
 
-gNameChoice_Toru::
-	.string "TORU$"
+gNameChoice_Arden::
+	.string "ARDEN$"
 
-gNameChoice_Ash::
-	.string "ASH$"
+gNameChoice_Ellis::
+	.string "ELLIS$"
 
-gNameChoice_Kene::
-	.string "KENE$"
+gNameChoice_Jules::
+	.string "JULES$"
 
-gNameChoice_Geki::
-	.string "GEKI$"
+gNameChoice_Lane::
+	.string "LANE$"
 
-gNameChoice_Jak::
-	.string "JAK$"
+gNameChoice_Remy::
+	.string "REMY$"
 
-gNameChoice_Janne::
-	.string "JANNE$"
+gNameChoice_Sorrel::
+	.string "SORREL$"
 
-gNameChoice_Jonn::
-	.string "JONN$"
+gNameChoice_Kit::
+	.string "KIT$"
 
-gNameChoice_Kamon::
-	.string "KAMON$"
+gNameChoice_Finley::
+	.string "FINLEY$"
 
-gNameChoice_Karl::
-	.string "KARL$"
+gNameChoice_Aubrey::
+	.string "AUBREY$"
 
-gNameChoice_Taylor::
-	.string "TAYLOR$"
+gNameChoice_Tern::
+	.string "TERN$"
 
-gNameChoice_Oscar::
-	.string "OSCAR$"
-
-gNameChoice_Hiro::
-	.string "HIRO$"
-
-gNameChoice_Max::
-	.string "MAX$"
-
-gNameChoice_Jon::
-	.string "JON$"
-
-gNameChoice_Ralph::
-	.string "RALPH$"
-
-gNameChoice_Kay::
-	.string "KAY$"
-
-gNameChoice_Tosh::
-	.string "TOSH$"
-
-gNameChoice_Roak::
-	.string "ROAK$"
-
-gNameChoice_Omi::
-	.string "OMI$"
-
-gNameChoice_Jodi::
-	.string "JODI$"
-
-gNameChoice_Amanda::
-	.string "AMANDA$"
-
-gNameChoice_Hillary::
-	.string "HILLARY$"
-
-gNameChoice_Makey::
-	.string "MAKEY$"
-
-gNameChoice_Michi::
-	.string "MICHI$"
-
-gNameChoice_Paula::
-	.string "PAULA$"
-
-gNameChoice_June::
-	.string "JUNE$"
-
-gNameChoice_Cassie::
-	.string "CASSIE$"
-
-gNameChoice_Rey::
-	.string "REY$"
-
-gNameChoice_Seda::
-	.string "SEDA$"
-
-gNameChoice_Kiko::
-	.string "KIKO$"
-
-gNameChoice_Mina::
-	.string "MINA$"
-
-gNameChoice_Norie::
-	.string "NORIE$"
-
-gNameChoice_Sai::
-	.string "SAI$"
-
-gNameChoice_Momo::
-	.string "MOMO$"
-
-gNameChoice_Suzi::
-	.string "SUZI$"
+gNameChoice_Tyler::
+	.string "TYLER$"
 
 gControlsGuide_Text_Intro::
 	.string "The various buttons will be explained in\n"

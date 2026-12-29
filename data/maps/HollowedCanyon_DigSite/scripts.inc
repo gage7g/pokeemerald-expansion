@@ -17,18 +17,7 @@ HollowedCanyon_DigSite_EventScript_Grunt3::
 	end
 
 HollowedCanyon_DigSite_EventScript_Gene::
-	lock
-	faceplayer
-	msgbox HollowedCanyon_DigSite_Text_GeneIntro
-	trainerbattle_no_intro TRAINER_HELIX_ADMIN_GENE_1, HollowedCanyon_DigSite_Text_GeneDefeat
-	msgbox HollowedCanyon_DigSite_Text_GeneAfter
-	closemessage
-	fadescreen FADE_TO_BLACK
-	removeobject VAR_LAST_TALKED
-	setflag FLAG_HIDE_DIG_SITE_GENE
-	fadescreen FADE_FROM_BLACK
-	release
-	end
+	goto HelixScene_EventScript_Gene
 
 HollowedCanyon_DigSite_EventScript_ItemRevive::
 	finditem ITEM_REVIVE

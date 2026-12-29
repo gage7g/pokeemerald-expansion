@@ -798,6 +798,7 @@ gStdScripts_End::
 	.include "data/maps/HelixOpening_Crater/scripts.inc"
 	.include "data/maps/HelixOpening_Lab/scripts.inc"
 	.include "data/scripts/sh_ferry.inc"
+	.include "data/scripts/helix_admin_scenes.inc"
 	.include "data/maps/TidemarkTown/scripts.inc"
 	.include "data/maps/TidemarkRoute1/scripts.inc"
 	.include "data/maps/TidemarkWoods/scripts.inc"

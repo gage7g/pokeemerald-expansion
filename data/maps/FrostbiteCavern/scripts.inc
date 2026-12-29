@@ -17,18 +17,7 @@ FrostbiteCavern_EventScript_Grunt3::
 	end
 
 FrostbiteCavern_EventScript_Locus::
-	lock
-	faceplayer
-	msgbox FrostbiteCavern_Text_LocusIntro
-	trainerbattle_no_intro TRAINER_HELIX_ADMIN_LOCUS_1, FrostbiteCavern_Text_LocusDefeat
-	msgbox FrostbiteCavern_Text_LocusAfter
-	closemessage
-	fadescreen FADE_TO_BLACK
-	removeobject VAR_LAST_TALKED
-	setflag FLAG_HIDE_FROSTBITE_LOCUS
-	fadescreen FADE_FROM_BLACK
-	release
-	end
+	goto HelixScene_EventScript_Locus
 
 FrostbiteCavern_EventScript_ItemUltraBall::
 	finditem ITEM_ULTRA_BALL
