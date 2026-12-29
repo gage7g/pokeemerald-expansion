@@ -19,6 +19,7 @@ enum DoorSize
     DOOR_SIZE_1x2,
     DOOR_SIZE_2x2_LEFT,
     DOOR_SIZE_2x2_RIGHT,
+    DOOR_SIZE_G4, // Shining Helix: 1x1, keeps the ground and the palette of the door's own metatile (Gen 4 tile sets)
     DOOR_SIZE_COUNT,
 };
 
@@ -184,6 +185,17 @@ static const u8 sDoorAnimTiles_Teleporter[] = INCGFX_U8("graphics/door_anims/tel
 static const u8 sDoorAnimTiles_TrainerTowerLobbyElevator[] = INCGFX_U8("graphics/door_anims/trainer_tower_lobby_elevator.png", ".4bpp");
 static const u8 sDoorAnimTiles_TrainerTowerRoofElevator[] = INCGFX_U8("graphics/door_anims/trainer_tower_roof_elevator.png", ".4bpp");
 
+// Gen 4 tile sets, made by dev_scripts/gen4/anims.py
+static const u8 sDoorAnimTiles_G4Center[] = INCGFX_U8("graphics/door_anims/g4_center.png", ".4bpp");
+static const u8 sDoorAnimTiles_G4Mart[] = INCGFX_U8("graphics/door_anims/g4_mart.png", ".4bpp");
+static const u8 sDoorAnimTiles_G4Gym[] = INCGFX_U8("graphics/door_anims/g4_gym.png", ".4bpp");
+static const u8 sDoorAnimTiles_G4House61[] = INCGFX_U8("graphics/door_anims/g4_house61.png", ".4bpp");
+static const u8 sDoorAnimTiles_G4Lab[] = INCGFX_U8("graphics/door_anims/g4_lab.png", ".4bpp");
+static const u8 sDoorAnimTiles_G4House4[] = INCGFX_U8("graphics/door_anims/g4_house4.png", ".4bpp");
+static const u8 sDoorAnimTiles_G4House5[] = INCGFX_U8("graphics/door_anims/g4_house5.png", ".4bpp");
+static const u8 sDoorAnimTiles_G4House8[] = INCGFX_U8("graphics/door_anims/g4_house8.png", ".4bpp");
+static const u8 sDoorAnimTiles_G4Hall8[] = INCGFX_U8("graphics/door_anims/g4_hall8.png", ".4bpp");
+
 #endif // IS_FRLG
 
 static const struct DoorAnimFrame sDoorAnimFrames_Open1x1[] = {
@@ -257,6 +269,11 @@ static const struct DoorSizeInfo sDoorSizeInfo[DOOR_SIZE_COUNT] =
     {
         .openAnimFrames = sDoorAnimFrames_Open2x2,
         .closeAnimFrames = sDoorAnimFrames_Close2x2,
+    },
+    [DOOR_SIZE_G4] =
+    {
+        .openAnimFrames = sDoorAnimFrames_Open1x1,
+        .closeAnimFrames = sDoorAnimFrames_Close1x1,
     },
 };
 
@@ -1040,6 +1057,77 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .tiles = sDoorAnimTiles_TrainerTowerRoofElevator,
         .palettes = sDoorAnimPalettes_TrainerTowerRoofElevator
     },
+    // Gen 4 tile sets (recolored copies share the tiles, so one row covers every biome)
+    {
+        .metatileNum = 0x1BB, // Pokemon Center, Mart
+        .tileset = &gTileset_G4Main,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_G4,
+        .tiles = sDoorAnimTiles_G4Center,
+    },
+    {
+        .metatileNum = 0x17B, // Mart on grass
+        .tileset = &gTileset_G4Main,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_G4,
+        .tiles = sDoorAnimTiles_G4Mart,
+    },
+    {
+        .metatileNum = 0x1E9, // Gym, big hall
+        .tileset = &gTileset_G4Main,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_G4,
+        .tiles = sDoorAnimTiles_G4Gym,
+    },
+    {
+        .metatileNum = 0x2E7, // Gym on city ground
+        .tileset = &gTileset_G4SaffronCity,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_G4,
+        .tiles = sDoorAnimTiles_G4Gym,
+    },
+    {
+        .metatileNum = 0x297, // House
+        .tileset = &gTileset_G4SeviiIslands123,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_G4,
+        .tiles = sDoorAnimTiles_G4House61,
+    },
+    {
+        .metatileNum = 0x29B, // Lab
+        .tileset = &gTileset_G4SeviiIslands123,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_G4,
+        .tiles = sDoorAnimTiles_G4Lab,
+    },
+    {
+        .metatileNum = 0x298, // House
+        .tileset = &gTileset_G4CeruleanCity,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_G4,
+        .tiles = sDoorAnimTiles_G4House4,
+    },
+    {
+        .metatileNum = 0x2E7, // House
+        .tileset = &gTileset_G4LavenderTownMarsh,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_G4,
+        .tiles = sDoorAnimTiles_G4House5,
+    },
+    {
+        .metatileNum = 0x3B1, // House
+        .tileset = &gTileset_G4FuchsiaCityDesert,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_G4,
+        .tiles = sDoorAnimTiles_G4House8,
+    },
+    {
+        .metatileNum = 0x2D2, // Harbor
+        .tileset = &gTileset_G4FuchsiaCityDesert,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_G4,
+        .tiles = sDoorAnimTiles_G4Hall8,
+    },
 #endif // !IS_FRLG
     {},
 };
@@ -1049,11 +1137,15 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
 //       animation is played they will be overwritten.
 #define DOOR_TILE_START_SIZE1 (NUM_TILES_TOTAL - 8)
 #define DOOR_TILE_START_SIZE2 (NUM_TILES_TOTAL - 16)
+// The Gen 4 sets use their last tiles for buildings; these four are blank in gTileset_G4Main and no metatile uses them.
+#define DOOR_TILE_START_G4 496
 
 static void CopyDoorTilesToVram(const struct DoorGraphics *gfx, const struct DoorAnimFrame *frame)
 {
     if (gfx->size == DOOR_SIZE_2x2_LEFT || gfx->size == DOOR_SIZE_2x2_RIGHT)
         CpuFastCopy(gfx->tiles + frame->offset, (void *)(VRAM + TILE_OFFSET_4BPP(DOOR_TILE_START_SIZE2)), 16 * TILE_SIZE_4BPP);
+    else if (gfx->size == DOOR_SIZE_G4)
+        CpuFastCopy(gfx->tiles + frame->offset, (void *)(VRAM + TILE_OFFSET_4BPP(DOOR_TILE_START_G4)), 4 * TILE_SIZE_4BPP);
     else
         CpuFastCopy(gfx->tiles + frame->offset, (void *)(VRAM + TILE_OFFSET_4BPP(DOOR_TILE_START_SIZE1)), 8 * TILE_SIZE_4BPP);
 }
@@ -1076,6 +1168,26 @@ static void BuildDoorTiles(u16 *tiles, u16 tileNum, const u8 *paletteNums)
         tile = *(paletteNums++) << 12;
         tiles[i] = tile;
     }
+}
+
+// Copies the door's own metatile and swaps only the layer that holds the door, so the ground under it and the biome's colors stay.
+static void BuildDoorTilesG4(u16 *tiles, u32 metatileId)
+{
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+    const u16 *src;
+    u32 i, top;
+
+    if (metatileId < GetNumMetatilesInPrimary(layout))
+        src = layout->primaryTileset->metatiles + metatileId * NUM_TILES_PER_METATILE;
+    else
+        src = layout->secondaryTileset->metatiles + (metatileId - GetNumMetatilesInPrimary(layout)) * NUM_TILES_PER_METATILE;
+
+    for (i = 0; i < NUM_TILES_PER_METATILE; i++)
+        tiles[i] = src[i];
+
+    top = ((src[4] | src[5] | src[6] | src[7]) & 0x3FF) ? 4 : 0;
+    for (i = 0; i < 4; i++)
+        tiles[top + i] = (src[top + i] & 0xF000) | (DOOR_TILE_START_G4 + i);
 }
 
 static void DrawCurrentDoorAnimFrame(const struct DoorGraphics *gfx, u32 x, u32 y, const u8 *paletteNums)
@@ -1125,6 +1237,10 @@ static void DrawCurrentDoorAnimFrame(const struct DoorGraphics *gfx, u32 x, u32 
 
         // Bottom metatile
         BuildDoorTiles(&tiles[0], DOOR_TILE_START_SIZE1 + 4, &paletteNums[4]);
+        DrawDoorMetatileAt(x, y, &tiles[0]);
+        break;
+    case DOOR_SIZE_G4:
+        BuildDoorTilesG4(&tiles[0], MapGridGetMetatileIdAt(x, y));
         DrawDoorMetatileAt(x, y, &tiles[0]);
         break;
     default:

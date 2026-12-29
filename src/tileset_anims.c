@@ -1432,3 +1432,140 @@ void InitTilesetAnim_CeladonGym(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_CeladonGym;
 }
 
+// Shining Helix: Gen 4 tile sets (all gTileset_G4Main<Biome>). Frames are made by dev_scripts/gen4/anims.py; 8 frames, loops.
+static const u16 sTilesetAnims_G4Main_Water_Frame0[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/water/0.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Water_Frame1[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/water/1.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Water_Frame2[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/water/2.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Water_Frame3[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/water/3.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Water_Frame4[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/water/4.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Water_Frame5[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/water/5.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Water_Frame6[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/water/6.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Water_Frame7[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/water/7.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_G4Main_Water[] = {
+    sTilesetAnims_G4Main_Water_Frame0,
+    sTilesetAnims_G4Main_Water_Frame1,
+    sTilesetAnims_G4Main_Water_Frame2,
+    sTilesetAnims_G4Main_Water_Frame3,
+    sTilesetAnims_G4Main_Water_Frame4,
+    sTilesetAnims_G4Main_Water_Frame5,
+    sTilesetAnims_G4Main_Water_Frame6,
+    sTilesetAnims_G4Main_Water_Frame7
+};
+
+static const u16 sTilesetAnims_G4Main_Waterfall_Frame0[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/waterfall/0.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Waterfall_Frame1[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/waterfall/1.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Waterfall_Frame2[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/waterfall/2.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Waterfall_Frame3[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/waterfall/3.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Waterfall_Frame4[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/waterfall/4.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Waterfall_Frame5[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/waterfall/5.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Waterfall_Frame6[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/waterfall/6.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Waterfall_Frame7[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/waterfall/7.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_G4Main_Waterfall[] = {
+    sTilesetAnims_G4Main_Waterfall_Frame0,
+    sTilesetAnims_G4Main_Waterfall_Frame1,
+    sTilesetAnims_G4Main_Waterfall_Frame2,
+    sTilesetAnims_G4Main_Waterfall_Frame3,
+    sTilesetAnims_G4Main_Waterfall_Frame4,
+    sTilesetAnims_G4Main_Waterfall_Frame5,
+    sTilesetAnims_G4Main_Waterfall_Frame6,
+    sTilesetAnims_G4Main_Waterfall_Frame7
+};
+
+static const u16 sTilesetAnims_G4Main_Shore_Frame0[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/shore/0.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Shore_Frame1[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/shore/1.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Shore_Frame2[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/shore/2.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Shore_Frame3[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/shore/3.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Shore_Frame4[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/shore/4.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Shore_Frame5[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/shore/5.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Shore_Frame6[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/shore/6.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Shore_Frame7[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/shore/7.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_G4Main_Shore[] = {
+    sTilesetAnims_G4Main_Shore_Frame0,
+    sTilesetAnims_G4Main_Shore_Frame1,
+    sTilesetAnims_G4Main_Shore_Frame2,
+    sTilesetAnims_G4Main_Shore_Frame3,
+    sTilesetAnims_G4Main_Shore_Frame4,
+    sTilesetAnims_G4Main_Shore_Frame5,
+    sTilesetAnims_G4Main_Shore_Frame6,
+    sTilesetAnims_G4Main_Shore_Frame7
+};
+
+static const u16 sTilesetAnims_G4Main_Beach_Frame0[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/beach/0.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Beach_Frame1[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/beach/1.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Beach_Frame2[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/beach/2.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Beach_Frame3[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/beach/3.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Beach_Frame4[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/beach/4.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Beach_Frame5[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/beach/5.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Beach_Frame6[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/beach/6.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_Beach_Frame7[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/beach/7.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_G4Main_Beach[] = {
+    sTilesetAnims_G4Main_Beach_Frame0,
+    sTilesetAnims_G4Main_Beach_Frame1,
+    sTilesetAnims_G4Main_Beach_Frame2,
+    sTilesetAnims_G4Main_Beach_Frame3,
+    sTilesetAnims_G4Main_Beach_Frame4,
+    sTilesetAnims_G4Main_Beach_Frame5,
+    sTilesetAnims_G4Main_Beach_Frame6,
+    sTilesetAnims_G4Main_Beach_Frame7
+};
+
+static const u16 sTilesetAnims_G4Main_PondRock_Frame0[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/pondrock/0.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_PondRock_Frame1[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/pondrock/1.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_PondRock_Frame2[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/pondrock/2.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_PondRock_Frame3[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/pondrock/3.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_PondRock_Frame4[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/pondrock/4.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_PondRock_Frame5[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/pondrock/5.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_PondRock_Frame6[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/pondrock/6.png", ".4bpp");
+static const u16 sTilesetAnims_G4Main_PondRock_Frame7[] = INCGFX_U16("data/tilesets/primary/g4_main/anim/pondrock/7.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_G4Main_PondRock[] = {
+    sTilesetAnims_G4Main_PondRock_Frame0,
+    sTilesetAnims_G4Main_PondRock_Frame1,
+    sTilesetAnims_G4Main_PondRock_Frame2,
+    sTilesetAnims_G4Main_PondRock_Frame3,
+    sTilesetAnims_G4Main_PondRock_Frame4,
+    sTilesetAnims_G4Main_PondRock_Frame5,
+    sTilesetAnims_G4Main_PondRock_Frame6,
+    sTilesetAnims_G4Main_PondRock_Frame7
+};
+
+// Sea, pond and rocks in the water (tiles 416-447)
+static void QueueAnimTiles_G4Main_Water(u16 frame)
+{
+    AppendTilesetAnimToBuffer(sTilesetAnims_G4Main_Water[frame], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(416)), 32 * TILE_SIZE_4BPP);
+}
+
+static void QueueAnimTiles_G4Main_Waterfall(u16 frame)
+{
+    AppendTilesetAnimToBuffer(sTilesetAnims_G4Main_Waterfall[frame], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(448)), 12 * TILE_SIZE_4BPP);
+}
+
+// Foam on the beaches and the rocks in the ponds
+static void QueueAnimTiles_G4Main_Shore(u16 frame)
+{
+    AppendTilesetAnimToBuffer(sTilesetAnims_G4Main_Shore[frame], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(464)), 16 * TILE_SIZE_4BPP);
+    AppendTilesetAnimToBuffer(sTilesetAnims_G4Main_Beach[frame], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(512)), 32 * TILE_SIZE_4BPP);
+    AppendTilesetAnimToBuffer(sTilesetAnims_G4Main_PondRock[frame], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(160)), 2 * TILE_SIZE_4BPP);
+    AppendTilesetAnimToBuffer(sTilesetAnims_G4Main_PondRock[frame] + 2 * TILE_SIZE_4BPP / sizeof(u16), (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(176)), 2 * TILE_SIZE_4BPP);
+}
+
+static void TilesetAnim_G4Main(u16 timer)
+{
+    if (timer % 16 == 0)
+        QueueAnimTiles_G4Main_Water(timer / 16 % 8);
+    if (timer % 16 == 1)
+        QueueAnimTiles_G4Main_Shore(timer / 16 % 8);
+    if (timer % 8 == 2)
+        QueueAnimTiles_G4Main_Waterfall(timer / 8 % 8);
+}
+
+void InitTilesetAnim_G4Main(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 128;
+    sPrimaryTilesetAnimCallback = TilesetAnim_G4Main;
+}

@@ -2,10 +2,10 @@
 """Put the Gen 4 tile pack into the game as new tile sets (the FireRed ones stay as they are).
    gTileset_G4Main<Biome>  primary;   gTileset_G4<Set><Biome>  secondary.   Biome '' = normal colours.
 Tiles: see dev_scripts/gen4/CREDITS.txt. Run from the repo root; safe to run again."""
-import os, struct, sys
+import os, re, struct, sys
 sys.path.insert(0, 'dev_scripts/gen4')
 from PIL import Image
-import refs, biomes
+import refs, biomes, anims
 from gen4map import CL
 USED = [  # (secondary number, biome): keep in step with the maps
     (61, ''), (1, ''), (5, 'Marsh'), (58, 'Marsh'), (3, 'Canyon'), (61, 'Canyon'), (61, 'Ash'), (58, ''), (4, 'Snow'), (38, 'Snow'), (8, 'Desert'), (9, 'Desert'),
@@ -70,7 +70,7 @@ def main():
             gfx += '\nconst u16 ALIGNED(4) gTilesetPalettes_%s[][16] =\n{\n%s};\n' % (sym, ''.join(
                 '    INCGFX_U16("%s/%02d.pal", ".gbapal"),\n' % (d, i) for i in range(16)))
         if 'gTileset_%s =' % sym not in hdr:
-            hdr += HEAD % (sym, 'TRUE' if second else 'FALSE', base, sym, base, base)
+            hdr += HEAD % (sym, 'TRUE' if second else 'FALSE', base, sym, base, base, 'NULL' if second else CALLBACK)
     shared('primary', 'g4_main', 'G4Main', refs.P)
     for b in [''] + list(biomes.ALL):
         f = biomes.ALL.get(b, lambda p, i, c: c)
@@ -79,13 +79,15 @@ def main():
         name = refs.SECS[n]; f = biomes.ALL.get(b, lambda p, i, c: c); ts = refs.sec(n)
         shared('secondary', 'g4_' + name.lower(), 'G4' + name, ts)
         one('secondary', 'g4_' + name.lower() + b.lower(), 'G4' + name + b, 'G4' + name, [[f(p, i, c) for i, c in enumerate(r)] for p, r in enumerate(ts.pals)], True)
+    # sets imported before the water moved: give them the callback too
+    hdr = re.sub(r'(gTileset_G4Main\w* =\n\{[^}]*?\.callback = )\w+,', r'\g<1>%s,' % CALLBACK, hdr)
+    anims.write()
     for f, s in (('graphics', gfx), ('metatiles', meta), ('headers', hdr)):
         open('src/data/tilesets/%s.h' % f, 'w').write(s)
 
 
 g = open('src/data/tilesets/graphics.h').read()
 m = open('src/data/tilesets/metatiles.h').read()
-import re
 line = re.search(r'^const u32 (?:ALIGNED\(4\) )?gTilesetTiles_CeladonGym\[\].*$', g, re.M).group(0)
 TILE = '\n' + line.replace('gTilesetTiles_CeladonGym', 'gTilesetTiles_%s').replace(re.search(r'"([^"]+)/tiles\.png"', line).group(1), '%s') + '\n'
 a = re.search(r'^.*gMetatiles_General_Frlg\[\].*$', m, re.M).group(0)
@@ -100,8 +102,9 @@ const struct Tileset gTileset_%s =
     .palettes = gTilesetPalettes_%s,
     .metatiles = gMetatiles_%s,
     .metatileAttributes = gMetatileAttributes_%s,
-    .callback = NULL,
+    .callback = %s,
 };
 '''
+CALLBACK = 'InitTilesetAnim_G4Main'      # moving water, see anims.py and src/tileset_anims.c
 if __name__ == '__main__':
     print(TILE, META); main()

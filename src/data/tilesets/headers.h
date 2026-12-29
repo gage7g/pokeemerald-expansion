@@ -1671,7 +1671,7 @@ const struct Tileset gTileset_G4Main =
     .palettes = gTilesetPalettes_G4Main,
     .metatiles = gMetatiles_G4Main,
     .metatileAttributes = gMetatileAttributes_G4Main,
-    .callback = NULL,
+    .callback = InitTilesetAnim_G4Main,
 };
 
 const struct Tileset gTileset_G4MainSnow =
@@ -1682,7 +1682,7 @@ const struct Tileset gTileset_G4MainSnow =
     .palettes = gTilesetPalettes_G4MainSnow,
     .metatiles = gMetatiles_G4Main,
     .metatileAttributes = gMetatileAttributes_G4Main,
-    .callback = NULL,
+    .callback = InitTilesetAnim_G4Main,
 };
 
 const struct Tileset gTileset_G4MainMarsh =
@@ -1693,7 +1693,7 @@ const struct Tileset gTileset_G4MainMarsh =
     .palettes = gTilesetPalettes_G4MainMarsh,
     .metatiles = gMetatiles_G4Main,
     .metatileAttributes = gMetatileAttributes_G4Main,
-    .callback = NULL,
+    .callback = InitTilesetAnim_G4Main,
 };
 
 const struct Tileset gTileset_G4MainCanyon =
@@ -1704,7 +1704,7 @@ const struct Tileset gTileset_G4MainCanyon =
     .palettes = gTilesetPalettes_G4MainCanyon,
     .metatiles = gMetatiles_G4Main,
     .metatileAttributes = gMetatileAttributes_G4Main,
-    .callback = NULL,
+    .callback = InitTilesetAnim_G4Main,
 };
 
 const struct Tileset gTileset_G4MainDesert =
@@ -1715,7 +1715,7 @@ const struct Tileset gTileset_G4MainDesert =
     .palettes = gTilesetPalettes_G4MainDesert,
     .metatiles = gMetatiles_G4Main,
     .metatileAttributes = gMetatileAttributes_G4Main,
-    .callback = NULL,
+    .callback = InitTilesetAnim_G4Main,
 };
 
 const struct Tileset gTileset_G4MainAsh =
@@ -1726,7 +1726,7 @@ const struct Tileset gTileset_G4MainAsh =
     .palettes = gTilesetPalettes_G4MainAsh,
     .metatiles = gMetatiles_G4Main,
     .metatileAttributes = gMetatileAttributes_G4Main,
-    .callback = NULL,
+    .callback = InitTilesetAnim_G4Main,
 };
 
 const struct Tileset gTileset_G4MainHighland =
@@ -1737,7 +1737,7 @@ const struct Tileset gTileset_G4MainHighland =
     .palettes = gTilesetPalettes_G4MainHighland,
     .metatiles = gMetatiles_G4Main,
     .metatileAttributes = gMetatileAttributes_G4Main,
-    .callback = NULL,
+    .callback = InitTilesetAnim_G4Main,
 };
 
 const struct Tileset gTileset_G4MainAutumn =
@@ -1748,7 +1748,7 @@ const struct Tileset gTileset_G4MainAutumn =
     .palettes = gTilesetPalettes_G4MainAutumn,
     .metatiles = gMetatiles_G4Main,
     .metatileAttributes = gMetatileAttributes_G4Main,
-    .callback = NULL,
+    .callback = InitTilesetAnim_G4Main,
 };
 
 const struct Tileset gTileset_G4SeviiIslands123 =
