@@ -8,7 +8,7 @@ DuskRoad_EventScript_RoadSign::
 DuskRoad_Text_RoadSign:
 	.string "DUSK ROAD\n"
 	.string "North: DRAKESHIRE\l"
-	.string "South: NIGHTFALL$"
+	.string "South: NOXLIGHT$"
 
 DuskRoad_EventScript_TunnelSign::
 	msgbox DuskRoad_Text_TunnelSign, MSGBOX_SIGN
@@ -46,7 +46,7 @@ DuskRoad_EventScript_Guard::
 
 DuskRoad_Text_Guard:
 	.string "State your business in\n"
-	.string "NIGHTFALL!\p"
+	.string "NOXLIGHT!\p"
 	.string "…Shopping? Good answer. HELIX\n"
 	.string "shops are the only shops.$"
 
@@ -75,7 +75,7 @@ DuskRoad_EventScript_Runaway::
 
 DuskRoad_Text_Runaway:
 	.string "I used to own a bakery in\n"
-	.string "NIGHTFALL.\p"
+	.string "NOXLIGHT.\p"
 	.string "HELIX doubled the rent until\n"
 	.string "I gave them the keys.\p"
 	.string "If you go there, be kind to\n"

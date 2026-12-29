@@ -4,7 +4,7 @@
    and only the "coordinates" and "stages" blocks need to stay. */
 
 /* ---- maps ---- */
-#define PH_MAP_TOWER_LAB         MAP_HELIX_OPENING_LAB   /* (new) hidden lab, floor -7 of the Lumara tower */
+#define PH_MAP_TOWER_LAB         MAP_HELIX_OPENING_LAB   /* (new) hidden lab: the drafted floor HelixTower_B4F */
 #define PH_MAP_CELLS             MAP_MAGMAW_HIDEOUT      /* (new) prison version of the drafted Magmaw_Hideout_B2F: same layout, own objects, NO wild encounters */
 #define PH_MAP_LUGIA_FLASHBACK   MAP_HELIX_OPENING_LAB   /* (new) small Helix lab with the Deoxys chamber, player hidden */
 /* existing maps used as they are: MAP_MAGMAW, MAP_CLOUD_RIDGE, MAP_LUMARA_CITY */
@@ -70,11 +70,11 @@
 #define PH_LOCALID_LUMARA_TYLER    40 /* new, add at the end */
 
 /* ---- coordinates (cells: read from the drafted Magmaw_Hideout_B2F, 62 x 48) ---- */
-#define PH_LAB_IN_X        7     /* elevator tile; the lab scene is laid out from here, going up */
-#define PH_LAB_IN_Y        12
+#define PH_LAB_IN_X        6     /* in front of the lab's elevator (HelixTower_B4F) */
+#define PH_LAB_IN_Y        28
 #define PH_CELL_X          52    /* your place in cell six */
 #define PH_CELL_Y          16
-#define PH_DOOR_X          46    /* behind the drums by the red door */
+#define PH_DOOR_X          45    /* left of the drums by the red door */
 #define PH_DOOR_Y          35
 #define PH_BELT_MON_X      15    /* where your partner stands in the guard room */
 #define PH_BELT_MON_Y      30

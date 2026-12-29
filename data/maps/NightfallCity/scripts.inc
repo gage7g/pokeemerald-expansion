@@ -6,7 +6,7 @@ NightfallCity_EventScript_TownSign::
 	end
 
 NightfallCity_Text_TownSign:
-	.string "NIGHTFALL CITY\n"
+	.string "NOXLIGHT CITY\n"
 	.string "A HELIX COMMUNITY\p"
 	.string "Under it, scratched out:\n"
 	.string "“Harbor of a thousand lamps.”$"
@@ -16,7 +16,7 @@ NightfallCity_EventScript_GymSign::
 	end
 
 NightfallCity_Text_GymSign:
-	.string "NIGHTFALL CITY POKéMON GYM\n"
+	.string "NOXLIGHT CITY POKéMON GYM\n"
 	.string "LEADER: ???\p"
 	.string "Stay out of the light.$"
 

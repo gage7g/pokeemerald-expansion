@@ -22,7 +22,7 @@ HarborTunnel_EventScript_Guard::
 	end
 
 HarborTunnel_Text_Guard:
-	.string "NIGHTFALL is through here.\p"
+	.string "NOXLIGHT is through here.\p"
 	.string "Lights off means nothing in\n"
 	.string "that town. Keep walking.$"
 

@@ -40455,204 +40455,6 @@
           }
         },
         {
-          "map": "MAP_DUSK_ROAD",
-          "base_label": "sDuskRoad_FireRed",
-          "land_mons": {
-            "encounter_rate": 18,
-            "mons": [
-              {
-                "min_level": 56,
-                "max_level": 58,
-                "species": "SPECIES_MIGHTYENA"
-              },
-              {
-                "min_level": 56,
-                "max_level": 58,
-                "species": "SPECIES_WEEZING"
-              },
-              {
-                "min_level": 56,
-                "max_level": 58,
-                "species": "SPECIES_MURKROW"
-              },
-              {
-                "min_level": 56,
-                "max_level": 58,
-                "species": "SPECIES_LIEPARD"
-              },
-              {
-                "min_level": 57,
-                "max_level": 59,
-                "species": "SPECIES_SKUNTANK"
-              },
-              {
-                "min_level": 57,
-                "max_level": 59,
-                "species": "SPECIES_GOLBAT"
-              },
-              {
-                "min_level": 57,
-                "max_level": 59,
-                "species": "SPECIES_THIEVUL"
-              },
-              {
-                "min_level": 57,
-                "max_level": 59,
-                "species": "SPECIES_GRAFAIAI"
-              },
-              {
-                "min_level": 58,
-                "max_level": 60,
-                "species": "SPECIES_HOUNDOOM"
-              },
-              {
-                "min_level": 58,
-                "max_level": 60,
-                "species": "SPECIES_SCRAFTY"
-              },
-              {
-                "min_level": 59,
-                "max_level": 61,
-                "species": "SPECIES_ABSOL"
-              },
-              {
-                "min_level": 59,
-                "max_level": 61,
-                "species": "SPECIES_HONCHKROW"
-              }
-            ]
-          },
-          "water_mons": {
-            "encounter_rate": 4,
-            "mons": [
-              {
-                "min_level": 52,
-                "max_level": 56,
-                "species": "SPECIES_WINGULL"
-              },
-              {
-                "min_level": 52,
-                "max_level": 56,
-                "species": "SPECIES_TENTACOOL"
-              },
-              {
-                "min_level": 55,
-                "max_level": 59,
-                "species": "SPECIES_PELIPPER"
-              },
-              {
-                "min_level": 55,
-                "max_level": 59,
-                "species": "SPECIES_TENTACRUEL"
-              },
-              {
-                "min_level": 57,
-                "max_level": 60,
-                "species": "SPECIES_SHARPEDO"
-              }
-            ]
-          }
-        },
-        {
-          "map": "MAP_DUSK_ROAD",
-          "base_label": "sDuskRoad_LeafGreen",
-          "land_mons": {
-            "encounter_rate": 18,
-            "mons": [
-              {
-                "min_level": 56,
-                "max_level": 58,
-                "species": "SPECIES_MIGHTYENA"
-              },
-              {
-                "min_level": 56,
-                "max_level": 58,
-                "species": "SPECIES_WEEZING"
-              },
-              {
-                "min_level": 56,
-                "max_level": 58,
-                "species": "SPECIES_MURKROW"
-              },
-              {
-                "min_level": 56,
-                "max_level": 58,
-                "species": "SPECIES_LIEPARD"
-              },
-              {
-                "min_level": 57,
-                "max_level": 59,
-                "species": "SPECIES_SKUNTANK"
-              },
-              {
-                "min_level": 57,
-                "max_level": 59,
-                "species": "SPECIES_GOLBAT"
-              },
-              {
-                "min_level": 57,
-                "max_level": 59,
-                "species": "SPECIES_THIEVUL"
-              },
-              {
-                "min_level": 57,
-                "max_level": 59,
-                "species": "SPECIES_GRAFAIAI"
-              },
-              {
-                "min_level": 58,
-                "max_level": 60,
-                "species": "SPECIES_HOUNDOOM"
-              },
-              {
-                "min_level": 58,
-                "max_level": 60,
-                "species": "SPECIES_SCRAFTY"
-              },
-              {
-                "min_level": 59,
-                "max_level": 61,
-                "species": "SPECIES_ABSOL"
-              },
-              {
-                "min_level": 59,
-                "max_level": 61,
-                "species": "SPECIES_HONCHKROW"
-              }
-            ]
-          },
-          "water_mons": {
-            "encounter_rate": 4,
-            "mons": [
-              {
-                "min_level": 52,
-                "max_level": 56,
-                "species": "SPECIES_WINGULL"
-              },
-              {
-                "min_level": 52,
-                "max_level": 56,
-                "species": "SPECIES_TENTACOOL"
-              },
-              {
-                "min_level": 55,
-                "max_level": 59,
-                "species": "SPECIES_PELIPPER"
-              },
-              {
-                "min_level": 55,
-                "max_level": 59,
-                "species": "SPECIES_TENTACRUEL"
-              },
-              {
-                "min_level": 57,
-                "max_level": 60,
-                "species": "SPECIES_SHARPEDO"
-              }
-            ]
-          }
-        },
-        {
           "map": "MAP_DRAKESHIRE",
           "base_label": "sDrakeshire_FireRed",
           "land_mons": {
@@ -42466,6 +42268,204 @@
                 "min_level": 57,
                 "max_level": 59,
                 "species": "SPECIES_SALAZZLE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_DUSK_ROAD",
+          "base_label": "sDuskRoad_FireRed",
+          "land_mons": {
+            "encounter_rate": 18,
+            "mons": [
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_MIGHTYENA"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_WEEZING"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_LIEPARD"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_SKUNTANK"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_THIEVUL"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GRAFAIAI"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HOUNDOOM"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_SCRAFTY"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_ABSOL"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_HONCHKROW"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 52,
+                "max_level": 56,
+                "species": "SPECIES_WINGULL"
+              },
+              {
+                "min_level": 52,
+                "max_level": 56,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 55,
+                "max_level": 59,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 55,
+                "max_level": 59,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 57,
+                "max_level": 60,
+                "species": "SPECIES_SHARPEDO"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_DUSK_ROAD",
+          "base_label": "sDuskRoad_LeafGreen",
+          "land_mons": {
+            "encounter_rate": 18,
+            "mons": [
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_MIGHTYENA"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_WEEZING"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_LIEPARD"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_SKUNTANK"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_THIEVUL"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GRAFAIAI"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HOUNDOOM"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_SCRAFTY"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_ABSOL"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_HONCHKROW"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 52,
+                "max_level": 56,
+                "species": "SPECIES_WINGULL"
+              },
+              {
+                "min_level": 52,
+                "max_level": 56,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 55,
+                "max_level": 59,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 55,
+                "max_level": 59,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 57,
+                "max_level": 60,
+                "species": "SPECIES_SHARPEDO"
               }
             ]
           }

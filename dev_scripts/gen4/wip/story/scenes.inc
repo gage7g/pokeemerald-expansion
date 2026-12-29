@@ -156,25 +156,27 @@ SH_Tower_Text_PanelTooFew:
 
 SH_Tower_Text_PanelCard:
 	.string "You slide the card in. A new\n"
-	.string "number lights up: -7.\p"
+	.string "number lights up: B4F.\p"
 	.string "There is no way to know what\n"
 	.string "waits down there. Go down?$"
 
 SH_Tower_Text_PanelStay:
-	.string "The -7 goes dark again.$"
+	.string "The B4F goes dark again.$"
 
 SH_Tower_Text_PanelDead:
 	.string "The card slot has been welded\n"
 	.string "shut.$"
 
 @ ============================================================ SCENES 2-4: the hidden lab
-@ Layout: elevator tile (X,Y) at the bottom, free floor from (X-1,Y-6) to (X+2,Y). Codon stands at (X,Y-6).
-@ Objects: Codon (always), Locus, Gene, Vector at (X,Y) hidden by FLAG_TEMP_2/3/4,
-@          the chosen Pokemon at (X,Y-3), OBJ_EVENT_GFX_VAR_0, facing down, hidden by FLAG_TEMP_5.
+@ Room: the drafted floor HelixTower_B4F (43 x 36). The player steps out of the elevator at the lower left, can look around,
+@ and reaches the core room through the red gate. Codon stands in front of the big tank.
+@ Coord events (VAR_SH_STORY = SH_ST_LAB): (21,12) -> SH_TowerLab_EventScript_EnterLeft, (22,12) -> _EnterRight. The gate must be open.
+@ Objects: Codon (21,8) facing up, no flag. Locus, Gene, Vector at (21,14), facing up, hidden by FLAG_TEMP_2/3/4.
+@          The chosen Pokemon (21,10), OBJ_EVENT_GFX_VAR_0, facing down, hidden by FLAG_TEMP_5.
+@ End position: player (21,9), chosen Pokemon (21,10), row 11 from left to right: Locus, Vector, Codon, Gene.
 
 SH_TowerLab_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SH_TowerLab_OnTransition
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, SH_TowerLab_OnFrame
 	.byte 0
 
 SH_TowerLab_OnTransition:
@@ -184,11 +186,11 @@ SH_TowerLab_OnTransition:
 	setflag FLAG_TEMP_5
 	end
 
-SH_TowerLab_OnFrame:
-	map_script_2 VAR_SH_STORY, SH_ST_LAB, SH_TowerLab_EventScript_Codon
-	.2byte 0
-
-SH_TowerLab_EventScript_Codon::
+SH_TowerLab_EventScript_EnterRight::
+	lockall
+	applymovement LOCALID_PLAYER, SH_Movement_WalkLeft
+	waitmovement 0
+SH_TowerLab_EventScript_EnterLeft::
 	lockall
 	applymovement LOCALID_PLAYER, SH_TowerLab_Movement_PlayerIn
 	waitmovement 0
@@ -331,14 +333,14 @@ SH_TowerLab_EventScript_Ambush::
 	msgbox SH_Cells_Text_WakeUp, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_SH_STORY, SH_ST_FIRST_DAY
-	@ MISSING 2: setrespawn needs a healing place on Magmaw (new entry in heal_locations.json)
+	@ MISSING 2: a loss must bring the player back to the cells (new entry in heal_locations.json)
+	@	setrespawn HEAL_LOCATION_MAGMAW_CELLS
 	warpsilent PH_MAP_CELLS, PH_CELL_X, PH_CELL_Y
 	waitstate
 	releaseall
 	end
 
 SH_TowerLab_Movement_PlayerIn:
-	walk_up
 	walk_up
 	walk_up
 	walk_up
@@ -353,19 +355,24 @@ SH_TowerLab_Movement_PlayerTurns:
 
 SH_TowerLab_Movement_LocusIn:
 	walk_up
+	walk_up
+	walk_up
 	walk_left
 	face_up
 	step_end
 
 SH_TowerLab_Movement_GeneIn:
 	walk_up
+	walk_up
+	walk_right
+	walk_up
 	walk_right
 	face_up
 	step_end
 
 SH_TowerLab_Movement_VectorIn:
-	walk_right
-	walk_right
+	walk_up
+	walk_up
 	walk_up
 	face_up
 	step_end
@@ -374,9 +381,6 @@ SH_TowerLab_Movement_CodonJoins:
 	walk_right
 	walk_down
 	walk_down
-	walk_down
-	walk_down
-	walk_left
 	walk_down
 	face_up
 	step_end
@@ -396,8 +400,8 @@ SH_Movement_StepUp:
 	step_end
 
 SH_TowerLab_Text_Codon1:
-	.string "CODON: Minus seven. No sign, no\n"
-	.string "stairs, not on any plan.\p"
+	.string "CODON: B4F. No sign, no stairs.\n"
+	.string "Not on any plan.\p"
 	.string "And still, you found the button.$"
 
 SH_TowerLab_Text_Codon2:
@@ -419,7 +423,7 @@ SH_TowerLab_Text_CodonDefeat:
 
 SH_TowerLab_Text_CodonAfter:
 	.string "CODON: Five badges. Four admins.\n"
-	.string "And you are not even out of breath.$"
+	.string "And you are not even tired.$"
 
 SH_TowerLab_Text_Question:
 	.string "CODON: One question, and then you\n"
@@ -465,8 +469,8 @@ SH_TowerLab_Text_Codon4:
 	.string "This morning it was at the top.$"
 
 SH_TowerLab_Text_Locus1:
-	.string "LOCUS: You should have stayed home,\n"
-	.string "child. I mean that kindly.$"
+	.string "LOCUS: You should have stayed\n"
+	.string "home, child. I mean that kindly.$"
 
 SH_TowerLab_Text_Codon5:
 	.string "CODON: No more battles. You are\n"
@@ -496,7 +500,7 @@ SH_TowerLab_Text_Vector3:
 
 SH_TowerLab_Text_Locus2:
 	.string "LOCUS: Child, if you can hear me,\n"
-	.string "call it back. Please. Call it back!$"
+	.string "call it back. Please! Call it!$"
 
 SH_TowerLab_Text_Stand2:
 	.string "You try to say its name.\n"
@@ -534,12 +538,14 @@ SH_TowerLab_Text_Codon7:
 
 @ ============================================================ SCENES 5-10: two years in the cells
 @ Map: prison version of the drafted Magmaw_Hideout_B2F (same layout), no wild encounters, no escaping, no ladder warp.
-@ Objects 1-4 (workers): OBJ_EVENT_GFX_VAR_1 to _VAR_4, always there. Evening places: 1 (48,21), 2 (38,21), 3 (30,27), 4 (28,21).
+@ Objects 1-4 (workers): OBJ_EVENT_GFX_VAR_1 to _VAR_4, always there. Evening places: 1 (57,22) behind the crates, 2 (41,20) facing up,
+@ 3 (25,29) in the dirt, 4 (29,31) by the lava.
 @ Object 5 old man (45,18), always. 6 guard (52,21) FLAG_TEMP_2. 7 Locus (52,20) FLAG_TEMP_3. 8 Tyler (38,21) FLAG_TEMP_4.
-@ 9 Octavian (51,34) facing up FLAG_TEMP_5. 10 Vector (51,40) FLAG_TEMP_6. 11 breakable rock (55,13) FLAG_TEMP_7.
-@ 12, 13 breakout grunts, trainers, corridor (27,21) and (44,22), FLAG_TEMP_8.
+@ 9 Octavian (51,34) facing up FLAG_TEMP_5. 10 Vector (51,40) FLAG_TEMP_6. 11 breakable rock (55,13) FLAG_TEMP_7;
+@ it must use SH_Cells_EventScript_Rock, NOT the normal rock script: the hidden party would still count for Rock Smash.
+@ 12, 13 breakout grunts, trainers, corridor (27,21) and (44,22), FLAG_TEMP_8 (cleared = they appear when the camera gets there).
 @ Background events: bed in cell six, beam of cell five (45,19) for the old man, belt (14,29) in the guard room.
-@ Coord events (VAR_SH_STORY): hole room (53,8) at SH_ST_GET_BELT -> HoleNoBelt, at SH_ST_RUN -> Hole.
+@ Coord events (VAR_SH_STORY): tunnel tiles (55,10) and (56,10), at SH_ST_GET_BELT -> HoleNoBelt, at SH_ST_RUN -> Hole.
 
 SH_Cells_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SH_Cells_OnTransition
@@ -709,7 +715,7 @@ SH_Cells_EventScript_Worker1_E2b::
 
 SH_Cells_EventScript_Worker2::
 	lock
-	faceplayer
+	call_if_ne VAR_SH_STORY, SH_ST_EVENING_1, SH_Cells_EventScript_FacePlayer
 	goto_if_eq VAR_SH_TIME, 0, SH_Cells_EventScript_TooTired
 	goto_if_ge VAR_TEMP_6, 2, SH_Cells_EventScript_Asleep
 	call SH_Cells_EventScript_Worker2Story
@@ -719,6 +725,10 @@ SH_Cells_EventScript_Worker2::
 	call SH_Cells_EventScript_ShareBread
 	call_if_eq VAR_RESULT, YES, SH_Cells_EventScript_Bread2
 	goto SH_Cells_EventScript_TimePasses
+
+SH_Cells_EventScript_FacePlayer::
+	faceplayer
+	return
 
 SH_Cells_EventScript_Bread2::
 	addvar VAR_SH_BOND_2, 2
@@ -896,6 +906,12 @@ SH_Cells_EventScript_OldManE2::
 
 SH_Cells_EventScript_OldManGone::
 	msgbox SH_Cells_Text_OldManGone, MSGBOX_DEFAULT
+	releaseall
+	end
+
+SH_Cells_EventScript_Rock::
+	lockall
+	msgbox SH_Cells_Text_Rock, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -1100,13 +1116,14 @@ SH_Cells_EventScript_Belt::
 	closemessage
 	fadescreen FADE_TO_BLACK
 	call SH_EventScript_PartnerLocalId
-	setobjectxy VAR_TEMP_3, PH_BELT_MON_X, PH_BELT_MON_Y
+	setobjectxyperm VAR_TEMP_3, PH_BELT_MON_X, PH_BELT_MON_Y
+	addobject VAR_TEMP_3
 	fadescreen FADE_FROM_BLACK
 	applymovement LOCALID_PLAYER, SH_Movement_FaceRight
 	applymovement VAR_TEMP_3, SH_Movement_FaceLeft
 	waitmovement 0
 	msgbox SH_Cells_Text_Join1, MSGBOX_DEFAULT
-	@ level = the current level cap minus 3 (50 after badge 5): keeps Lairon below nothing it should not be, Pupitar unevolved
+	@ level = the current level cap minus 3 (50 after badge 5): high enough to fight at once, too low for Pupitar to evolve
 	callnative Script_SetApexDeoxysLevels
 	subvar VAR_0x8001, 3
 	switch VAR_SH_PARTNER
@@ -1133,9 +1150,8 @@ SH_Cells_EventScript_Joined::
 	waitbuttonpress
 	closemessage
 	removeobject VAR_TEMP_3
+	setobjectxyperm VAR_TEMP_3, 0, 0  @ or it would come back as soon as the camera moves
 	clearflag FLAG_TEMP_8
-	addobject PH_LOCALID_CELL_GRUNT_1
-	addobject PH_LOCALID_CELL_GRUNT_2
 	setvar VAR_SH_STORY, SH_ST_RUN
 	playbgm MUS_MT_CHIMNEY, FALSE
 	msgbox SH_Cells_Text_RunHint, MSGBOX_DEFAULT
@@ -1182,16 +1198,12 @@ SH_Cells_EventScript_Hole::
 	msgbox SH_Cells_Text_Hole, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_SH_STORY, SH_ST_PIER
-	call_if_set FLAG_SH_CAUGHT_LUGIA, SH_Cells_EventScript_HoleHome
+	@ MISSING 2: from here on a loss brings the player back to the path above the pier
+	@	setrespawn HEAL_LOCATION_MAGMAW_PIER
 	warp MAP_MAGMAW, PH_MAGMAW_IN_X, PH_MAGMAW_IN_Y
 	waitstate
 	releaseall
 	end
-
-@ safety net only: the hole cannot be reached again after Lugia
-SH_Cells_EventScript_HoleHome::
-	setvar VAR_SH_STORY, SH_ST_DONE
-	return
 
 SH_Cells_EventScript_HoleNoBelt::
 	lockall
@@ -1212,6 +1224,10 @@ SH_Movement_FaceLeft:
 
 SH_Movement_FaceRight:
 	face_right
+	step_end
+
+SH_Movement_WalkLeft:
+	walk_left
 	step_end
 
 SH_Movement_WalkDown:
@@ -1360,7 +1376,7 @@ SH_Cells_Text_Aron_E1b:
 
 SH_Cells_Text_Aron_E2a:
 	.string "ARON has eaten a guard's belt\n"
-	.string "buckle. Then his keys. Then his cup.\p"
+	.string "buckle, his keys and his cup.\p"
 	.string "It saved you the handle.$"
 
 SH_Cells_Text_Aron_E2b:
@@ -1426,7 +1442,7 @@ SH_Cells_Text_Larvitar_E1b:
 
 SH_Cells_Text_Larvitar_E2a:
 	.string "LARVITAR has started eating the\n"
-	.string "wall behind your bed.\p"
+	.string "rock in the corner of your cell.\p"
 	.string "You hang your blanket over the\n"
 	.string "hole. Nobody has to know.$"
 
@@ -1443,7 +1459,7 @@ SH_Cells_Text_Pupitar_E3a:
 
 SH_Cells_Text_Pupitar_E3b:
 	.string "A cold draft comes from the hole\n"
-	.string "behind your bed.\p"
+	.string "in the corner of your cell.\p"
 	.string "It smells like the sea.\n"
 	.string "PUPITAR hums, very pleased.$"
 
@@ -1536,6 +1552,10 @@ SH_Cells_Text_OldManE3:
 SH_Cells_Text_OldManGone:
 	.string "The cell is empty. Good.$"
 
+SH_Cells_Text_Rock:
+	.string "Solid rock. Far too heavy to move\n"
+	.string "with bare hands.$"
+
 SH_Cells_Text_Card8Months:
 	.string "Days turned into weeks.\p"
 	.string "EIGHT MONTHS LATER$"
@@ -1557,13 +1577,13 @@ SH_Cells_Text_Deoxys1:
 	.string "…MORE COLORS. MORE EYES.$"
 
 SH_Cells_Text_Octavian2:
-	.string "OCTAVIAN: They all think it's about\n"
-	.string "money. GENE counts it.\p"
+	.string "OCTAVIAN: They all think it is\n"
+	.string "about money. GENE counts it.\p"
 	.string "CODON stacks it. Let them.$"
 
 SH_Cells_Text_Octavian3:
 	.string "OCTAVIAN: Every shiny we sell has\n"
-	.string "one drop of you inside.$"
+	.string "one drop of you inside, DEOXYS.$"
 
 SH_Cells_Text_Deoxys2:
 	.string "…EVERY DROP SEES. EVERY DROP\n"
@@ -1643,8 +1663,8 @@ SH_Cells_Text_Free2:
 	.string "knew this night was coming.$"
 
 SH_Cells_Text_Free3:
-	.string "Boom! The rocks behind your bed\n"
-	.string "fly apart. Fresh sea air!\p"
+	.string "Boom! The beam gate flies right\n"
+	.string "out of the wall.\p"
 	.string "PUPITAR rolls out of the dust,\n"
 	.string "humming.$"
 
@@ -1657,8 +1677,8 @@ SH_Cells_Text_Free4:
 SH_Cells_Text_OldManFree:
 	.string "The others have broken the next\n"
 	.string "gate already!\p"
-	.string "OLD MAN: Ha! Eleven years, and my\n"
-	.string "knees choose tonight to hurt!$"
+	.string "OLD MAN: Ha! Six years down here.\n"
+	.string "And my knees hurt TONIGHT?!$"
 
 SH_Cells_Text_Tyler1:
 	.string "TYLER: …$"
@@ -1693,7 +1713,7 @@ SH_Cells_Text_Tyler6:
 	.string "busy. I'm good at being annoying.$"
 
 SH_Cells_Text_OldManGo:
-	.string "OLD MAN: The hole behind your bed\n"
+	.string "OLD MAN: The hole in your cell\n"
 	.string "goes to the shore. We'll go ahead!\p"
 	.string "The little ones know the way.\n"
 	.string "They dug it.$"
@@ -1706,8 +1726,8 @@ SH_Cells_Text_Belt2:
 	.string "You got your POKéMON back!$"
 
 SH_Cells_Text_Belt3:
-	.string "Every ball starts to shake at once.\n"
-	.string "They never stopped waiting.\p"
+	.string "Every ball starts to shake. They\n"
+	.string "never stopped waiting for you.\p"
 	.string "One place on the belt is empty.\p"
 	.string "You put the ball of your\n"
 	.string "{STR_VAR_1} back where it belongs.$"
@@ -2176,8 +2196,8 @@ SH_Magmaw_Text_Again:
 	.string "ship! Come on, one more time!$"
 
 SH_Magmaw_Text_Won1:
-	.string "The shadow slides off its wings\n"
-	.string "like black rain.\p"
+	.string "Something dark runs off its wings\n"
+	.string "like black rain. The scars stay.\p"
 	.string "LUGIA lies still. Then it lifts\n"
 	.string "its head.$"
 
@@ -2296,8 +2316,8 @@ SH_Lumara_Text_Speaker:
 
 SH_Lumara_Text_Tyler1:
 	.string "TYLER: Hear that? Welcome home.\p"
-	.string "While it rained, people went broke.\n"
-	.string "HELIX bought everything.\p"
+	.string "While it rained, people went\n"
+	.string "broke. HELIX bought everything.\p"
 	.string "Shops. Harbors. Whole streets.\n"
 	.string "All paid for with shiny money.$"
 

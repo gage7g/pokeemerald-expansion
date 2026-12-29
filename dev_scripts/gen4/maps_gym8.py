@@ -11,7 +11,7 @@ from shmap import obj, trainer, warp, sign, npc_block, trainer_block, set_party,
 from g4data import hidden, cut_tree, smash_rock, boulder, item_ball
 
 # ================================================================ NAMES: change them here only, then run again
-TOWN = 'NIGHTFALL'                      # as players read it
+TOWN = 'NOXLIGHT'                      # as players read it
 T, TID = 'NightfallCity', 'MAP_NIGHTFALL_CITY'          # map folder names / ids
 ROAD, ROAD_NAME, RID = 'DuskRoad', 'DUSK ROAD', 'MAP_DUSK_ROAD'
 TUN, TUN_NAME, NID = 'HarborTunnel', 'HARBOR TUNNEL', 'MAP_HARBOR_TUNNEL'

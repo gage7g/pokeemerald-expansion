@@ -1,0 +1,958 @@
+/*
+Shining Helix, the ending: DRAFT teams. Nothing reads this file yet.
+Part 1 goes into src/data/battle_partners.party (new partners), part 2 replaces the entries with the same names in
+src/data/trainers_frlg.party. Species, levels, natures and EVs of part 2 are the ones already in the game; new are:
+- "Multi Party: Half" on the four raid admins: you bring 3, your partner brings 3, the admin has 6. Without it you would be 12 against 6.
+- a held item on every Pokemon (until now only the aces had one),
+- moves: no Earthquake that hits the user's own partner, no second Sticky Web, a missing 4th move for Klinklang.
+Boss levels should follow your highest level (needs code, see storyboard.md): the levels here are then the lowest they can be.
+*/
+
+/* PART 1: battle partners */
+
+=== PARTNER_MARLEY ===
+Name: MARLEY
+Class: Leader Frlg
+Pic: Leader Marley
+Gender: Female
+Music: Serious
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Roserade @ Black Sludge
+Level: 64
+Ability: Natural Cure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Sludge Bomb
+- Energy Ball
+- Sleep Powder
+- Protect
+
+Mismagius @ Colbur Berry
+Level: 64
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Shadow Ball
+- Mystical Fire
+- Will-O-Wisp
+- Protect
+
+Gengar @ Gengarite
+Level: 65
+Ability: Cursed Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Shadow Ball
+- Psychic
+- Icy Wind
+- Protect
+
+=== PARTNER_GIDEON ===
+Name: GIDEON
+Class: Leader Frlg
+Pic: Leader Gideon
+Gender: Male
+Music: Serious
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Froslass @ Focus Sash
+Level: 64
+Ability: Cursed Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Icy Wind
+- Shadow Ball
+- Will-O-Wisp
+- Protect
+
+Weavile @ Life Orb
+Level: 64
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Fake Out
+- Triple Axel
+- Knock Off
+- Ice Shard
+
+Mamoswine @ Never-Melt Ice
+Level: 65
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Icicle Crash
+- High Horsepower
+- Ice Shard
+- Protect
+
+=== PARTNER_APOLLO ===
+Name: APOLLO
+Class: Leader Frlg
+Pic: Leader Apollo
+Gender: Male
+Music: Serious
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Torkoal @ Heat Rock
+Level: 64
+Ability: Drought
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Quiet
+- Flamethrower
+- Earth Power
+- Will-O-Wisp
+- Protect
+
+Rhyperior @ Assault Vest
+Level: 64
+Ability: Solid Rock
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Adamant
+- High Horsepower
+- Rock Slide
+- Fire Punch
+- Megahorn
+
+Camerupt @ Cameruptite
+Level: 65
+Ability: Solid Rock
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Quiet
+- Heat Wave
+- Earth Power
+- Flash Cannon
+- Protect
+
+=== PARTNER_TYLER ===
+Name: TYLER
+Class: Leader Frlg
+Pic: Leader Tyler
+Gender: Male
+Music: Serious
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Grimmsnarl @ Light Clay
+Level: 65
+Ability: Prankster
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Impish
+- Reflect
+- Light Screen
+- Spirit Break
+- Taunt
+
+Kingambit @ Black Glasses
+Level: 65
+Ability: Supreme Overlord
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Adamant
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Protect
+
+Greninja @ Greninjite
+Level: 66
+Ability: Protean
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Hydro Pump
+- Dark Pulse
+- Ice Beam
+- Protect
+
+/* PART 2: rematches */
+
+/* Raid, scenes 5 to 8 (3 + 3 against 6) */
+=== TRAINER_HELIX_ADMIN_GENE_2 ===
+Name: GENE
+Class: Helix Admin
+Pic: Rocket Grunt F Frlg
+Gender: Female
+Music: Serious
+Double Battle: Yes
+Multi Party: Half
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Crobat @ Focus Sash
+Level: 63
+Ability: Infiltrator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+Shiny: Synthetic
+- Tailwind
+- Brave Bird
+- Super Fang
+- Taunt
+
+Amoonguss @ Rocky Helmet
+Level: 63
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+- Spore
+- Rage Powder
+- Pollen Puff
+- Clear Smog
+
+Toxicroak @ Black Sludge
+Level: 64
+Ability: Dry Skin
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Fake Out
+- Gunk Shot
+- Drain Punch
+- Sucker Punch
+
+Drapion @ Scope Lens
+Level: 64
+Ability: Sniper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Knock Off
+- Cross Poison
+- Protect
+- Taunt
+
+Scolipede @ Lum Berry
+Level: 64
+Ability: Speed Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Swords Dance
+- Megahorn
+- Poison Jab
+- Protect
+
+Nidoking @ Life Orb
+Level: 65
+Ability: Sheer Force
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+Shiny: Synthetic
+- Earth Power
+- Sludge Wave
+- Ice Beam
+- Flamethrower
+
+=== TRAINER_HELIX_ADMIN_LOCUS_2 ===
+Name: LOCUS
+Class: Helix Admin
+Pic: Rocket Grunt M Frlg
+Gender: Male
+Music: Serious
+Double Battle: Yes
+Multi Party: Half
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Claydol @ Mental Herb
+Level: 63
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Nature: Sassy
+- Trick Room
+- Earth Power
+- Psychic
+- Light Screen
+
+Gastrodon @ Leftovers
+Level: 63
+Ability: Storm Drain
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Nature: Calm
+- Earth Power
+- Scald
+- Recover
+- Yawn
+
+Flygon @ Yache Berry
+Level: 64
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+Shiny: Synthetic
+- Earthquake
+- Dragon Claw
+- U-turn
+- Tailwind
+
+Donphan @ Sitrus Berry
+Level: 64
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Adamant
+- Stealth Rock
+- High Horsepower
+- Ice Shard
+- Knock Off
+
+Mudsdale @ Assault Vest
+Level: 64
+Ability: Stamina
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Brave
+- High Horsepower
+- Heavy Slam
+- Rock Slide
+- Close Combat
+
+Sandaconda @ Rocky Helmet
+Level: 65
+Ability: Shed Skin
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Impish
+Shiny: Synthetic
+- Coil
+- Glare
+- High Horsepower
+- Stone Edge
+
+=== TRAINER_HELIX_ADMIN_VECTOR_2 ===
+Name: VECTOR
+Class: Helix Admin
+Pic: Engineer Frlg
+Gender: Male
+Music: Serious
+Double Battle: Yes
+Multi Party: Half
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Rotom-Wash @ Sitrus Berry
+Level: 63
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+Shiny: Synthetic
+- Hydro Pump
+- Volt Switch
+- Will-O-Wisp
+- Protect
+
+Vikavolt @ Life Orb
+Level: 63
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Modest
+- Thunderbolt
+- Bug Buzz
+- Energy Ball
+- Sticky Web
+
+Klinklang @ Leftovers
+Level: 64
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Shift Gear
+- Gear Grind
+- Wild Charge
+- Protect
+
+Galvantula @ Focus Sash
+Level: 64
+Ability: Compound Eyes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Electroweb
+- Thunder
+- Bug Buzz
+- Protect
+
+Electivire @ Expert Belt
+Level: 64
+Ability: Motor Drive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Wild Charge
+- Ice Punch
+- Cross Chop
+- Fire Punch
+
+Magnezone @ Air Balloon
+Level: 65
+Ability: Analytic
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Modest
+Shiny: Synthetic
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Body Press
+
+=== TRAINER_HELIX_ADMIN_CODON_2 ===
+Name: CODON
+Class: Helix Admin
+Pic: Scientist Frlg
+Gender: Male
+Music: Serious
+Double Battle: Yes
+Multi Party: Half
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Bronzong @ Mental Herb
+Level: 63
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Relaxed
+- Trick Room
+- Gyro Ball
+- Body Press
+- Reflect
+
+Ferrothorn @ Leftovers
+Level: 63
+Ability: Iron Barbs
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Relaxed
+- Leech Seed
+- Power Whip
+- Gyro Ball
+- Protect
+
+Aegislash @ Weakness Policy
+Level: 64
+Ability: Stance Change
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Quiet
+Shiny: Synthetic
+- King's Shield
+- Shadow Ball
+- Flash Cannon
+- Shadow Sneak
+
+Copperajah @ Assault Vest
+Level: 64
+Ability: Sheer Force
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Brave
+- Heavy Slam
+- High Horsepower
+- Play Rough
+- Superpower
+
+Orthworm @ Sitrus Berry
+Level: 64
+Ability: Earth Eater
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Relaxed
+- Shed Tail
+- Body Press
+- Iron Defense
+- Heavy Slam
+
+Mawile @ Mawilite
+Level: 65
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Brave
+Shiny: Synthetic
+- Play Rough
+- Iron Head
+- Sucker Punch
+- Protect
+
+/* Raid, scene 9 (single battle, 6 against 6) */
+=== TRAINER_HELIX_BOSS_OCTAVIAN ===
+Name: OCTAVIAN
+Class: Helix Boss
+Pic: Cooltrainer M Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Metagross @ Occa Berry
+Level: 64
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Adamant
+Shiny: Synthetic
+- Stealth Rock
+- Meteor Mash
+- Earthquake
+- Bullet Punch
+
+Minior @ White Herb
+Level: 65
+Ability: Shields Down
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 128 Atk / 128 SpA / 252 Spe
+Nature: Naive
+Shiny: Synthetic
+- Shell Smash
+- Acrobatics
+- Power Gem
+- Earthquake
+
+Starmie @ Life Orb
+Level: 65
+Ability: Analytic
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+Shiny: Synthetic
+- Hydro Pump
+- Psyshock
+- Ice Beam
+- Recover
+
+Porygon-Z @ Expert Belt
+Level: 65
+Ability: Adaptability
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+Shiny: Synthetic
+- Nasty Plot
+- Tri Attack
+- Shadow Ball
+- Thunderbolt
+
+Silvally-Fairy @ Fairy Memory
+Level: 66
+Ability: RKS System
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+Shiny: Synthetic
+- Swords Dance
+- Multi-Attack
+- Iron Head
+- Parting Shot
+
+Mewtwo @ Mewtwonite Y
+Level: 67
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+Shiny: Synthetic
+- Psystrike
+- Aura Sphere
+- Ice Beam
+- Recover
+
+/* Old Victory Road, scenes 17 and 18 (solo double battles) */
+=== TRAINER_HELIX_ADMIN_GENE_3 ===
+Name: GENE
+Class: Helix Admin
+Pic: Rocket Grunt F Frlg
+Gender: Female
+Music: Serious
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Crobat @ Focus Sash
+Level: 76
+Ability: Infiltrator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+Shiny: Synthetic
+- Tailwind
+- Brave Bird
+- Super Fang
+- Taunt
+
+Amoonguss @ Rocky Helmet
+Level: 76
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+- Spore
+- Rage Powder
+- Pollen Puff
+- Clear Smog
+
+Toxicroak @ Black Sludge
+Level: 77
+Ability: Dry Skin
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Fake Out
+- Gunk Shot
+- Drain Punch
+- Sucker Punch
+
+Scolipede @ Lum Berry
+Level: 77
+Ability: Speed Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Swords Dance
+- Megahorn
+- Poison Jab
+- Protect
+
+Nidoking @ Life Orb
+Level: 77
+Ability: Sheer Force
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+Shiny: Synthetic
+- Earth Power
+- Sludge Wave
+- Ice Beam
+- Flamethrower
+
+Beedrill @ Beedrillite
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+Shiny: Synthetic
+- U-turn
+- Poison Jab
+- Drill Run
+- Protect
+
+=== TRAINER_HELIX_ADMIN_LOCUS_3 ===
+Name: LOCUS
+Class: Helix Admin
+Pic: Rocket Grunt M Frlg
+Gender: Male
+Music: Serious
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Claydol @ Mental Herb
+Level: 76
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Nature: Sassy
+- Trick Room
+- Earth Power
+- Psychic
+- Light Screen
+
+Gastrodon @ Leftovers
+Level: 76
+Ability: Storm Drain
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Nature: Calm
+- Earth Power
+- Scald
+- Recover
+- Yawn
+
+Flygon @ Yache Berry
+Level: 77
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+Shiny: Synthetic
+- Earthquake
+- Dragon Claw
+- U-turn
+- Tailwind
+
+Donphan @ Sitrus Berry
+Level: 77
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Adamant
+- Stealth Rock
+- High Horsepower
+- Ice Shard
+- Knock Off
+
+Sandaconda @ Rocky Helmet
+Level: 77
+Ability: Shed Skin
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Impish
+Shiny: Synthetic
+- Coil
+- Glare
+- High Horsepower
+- Stone Edge
+
+Golurk @ Golurkite
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Adamant
+Shiny: Synthetic
+- Drain Punch
+- Earthquake
+- Poltergeist
+- Ice Punch
+
+=== TRAINER_HELIX_ADMIN_VECTOR_3 ===
+Name: VECTOR
+Class: Helix Admin
+Pic: Engineer Frlg
+Gender: Male
+Music: Serious
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Rotom-Wash @ Sitrus Berry
+Level: 76
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+Shiny: Synthetic
+- Hydro Pump
+- Volt Switch
+- Will-O-Wisp
+- Protect
+
+Vikavolt @ Life Orb
+Level: 76
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Modest
+- Thunderbolt
+- Bug Buzz
+- Energy Ball
+- Sticky Web
+
+Klinklang @ Leftovers
+Level: 77
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Shift Gear
+- Gear Grind
+- Wild Charge
+- Protect
+
+Galvantula @ Focus Sash
+Level: 77
+Ability: Compound Eyes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Electroweb
+- Thunder
+- Bug Buzz
+- Protect
+
+Magnezone @ Air Balloon
+Level: 77
+Ability: Analytic
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Modest
+Shiny: Synthetic
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Body Press
+
+Ampharos @ Ampharosite
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Modest
+Shiny: Synthetic
+- Thunderbolt
+- Dragon Pulse
+- Focus Blast
+- Volt Switch
+
+=== TRAINER_HELIX_ADMIN_CODON_3 ===
+Name: CODON
+Class: Helix Admin
+Pic: Scientist Frlg
+Gender: Male
+Music: Serious
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Bronzong @ Mental Herb
+Level: 76
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Relaxed
+- Trick Room
+- Gyro Ball
+- Body Press
+- Reflect
+
+Ferrothorn @ Leftovers
+Level: 76
+Ability: Iron Barbs
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Relaxed
+- Leech Seed
+- Power Whip
+- Gyro Ball
+- Protect
+
+Aegislash @ Weakness Policy
+Level: 77
+Ability: Stance Change
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Quiet
+Shiny: Synthetic
+- King's Shield
+- Shadow Ball
+- Flash Cannon
+- Shadow Sneak
+
+Copperajah @ Assault Vest
+Level: 77
+Ability: Sheer Force
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Brave
+- Heavy Slam
+- High Horsepower
+- Play Rough
+- Superpower
+
+Orthworm @ Sitrus Berry
+Level: 77
+Ability: Earth Eater
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Relaxed
+- Shed Tail
+- Body Press
+- Iron Defense
+- Heavy Slam
+
+Mawile @ Mawilite
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Brave
+Shiny: Synthetic
+- Play Rough
+- Iron Head
+- Sucker Punch
+- Protect
+
+=== TRAINER_HELIX_BOSS_OCTAVIAN_POSTGAME ===
+Name: OCTAVIAN
+Class: Helix Boss
+Pic: Cooltrainer M Frlg
+Gender: Male
+Music: Serious
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Metagross @ Occa Berry
+Level: 76
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Adamant
+Shiny: Synthetic
+- Stealth Rock
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+
+Minior @ White Herb
+Level: 77
+Ability: Shields Down
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 128 Atk / 128 SpA / 252 Spe
+Nature: Naive
+Shiny: Synthetic
+- Shell Smash
+- Acrobatics
+- Power Gem
+- Protect
+
+Porygon-Z @ Expert Belt
+Level: 77
+Ability: Adaptability
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+Shiny: Synthetic
+- Nasty Plot
+- Tri Attack
+- Shadow Ball
+- Thunderbolt
+
+Silvally-Fairy @ Fairy Memory
+Level: 77
+Ability: RKS System
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+Shiny: Synthetic
+- Swords Dance
+- Multi-Attack
+- Iron Head
+- Parting Shot
+
+Mewtwo @ Mewtwonite Y
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+Shiny: Synthetic
+- Psystrike
+- Aura Sphere
+- Ice Beam
+- Recover
+
+Mewtwo @ Mewtwonite X
+Level: 78
+Ability: Steadfast
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+Shiny: Synthetic
+- Bulk Up
+- Drain Punch
+- Zen Headbutt
+- Ice Punch
