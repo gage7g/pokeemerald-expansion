@@ -46,7 +46,7 @@ N4 = [(0, -1), (-1, 0), (1, 0), (0, 1)]
 UN = [collections.defaultdict(collections.Counter) for _ in range(3)]
 H, V = collections.Counter(), collections.Counter()          # neighbour pairs, primary only
 HS, VS = {}, {}                                              # pairs with secondary tiles, per set
-SAME = {0: 8, 1: 8, 0xa: 8, 0xb: 8, 0x2a: 8}                 # plain grass variants look alike
+SAME = {0: 8, 1: 8, 0xa: 8, 0xb: 8, 0x2a: 8, 0xdc: 0xd9, 0xd4: 0xd1, 0xe4: 0xe1}     # look alike
 
 
 def nz(t):
@@ -230,7 +230,7 @@ class GMap:
                 break
         # sprinkle the grass variants the artists use
         for x, y in order:
-            if t[y][x] in SAME or t[y][x] == 8:
+            if nz(t[y][x]) == 8:
                 r = self.rng.random()
                 t[y][x] = 1 if r < .06 else 0xa if r < .10 else 0xb if r < .14 else 0x2a if r < .18 else 8 if r < .6 else 0
         out = np.array([[self.fix.get((x, y), refs.full(t[y][x], self.sec)) for x in range(w)] for y in range(h)])

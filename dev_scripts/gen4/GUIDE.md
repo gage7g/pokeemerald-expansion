@@ -34,3 +34,4 @@ Original designs only: never reproduce a real Kanto/Sevii/other-game map or a bi
 - Work only inside your worktree and /tmp/<you>/. No git push, no commits, no installs, no network. Do not run make.
 - Finish with: python3 your script twice (second run clean), final pictures with picture() saved as /tmp/<you>/final_<Map>.png.
 - Report back SHORT: map sizes, connections/offsets, what is on each map to explore, any check() errors you left on purpose, shared-tool changes.
+- Building sets/biomes available in the game are listed in import_tiles.py USED. You may use another (set, biome) pair: just name it in your report and it will be imported.
