@@ -2710,6 +2710,15 @@
 #define FLAG_HELIX_TOWER_FREED_CAGES       FLAG_0x36F
 // end of the tower
 
+// Shining Helix gym8 (made by dev_scripts/gen4/maps_gym8.py)
+#define FLAG_GOT_TM_FROM_TYLER                   FLAG_0x370
+#define FLAG_ITEM_DUSK_ROAD_GROVE                FLAG_0x371
+#define FLAG_ITEM_DUSK_ROAD_POINT                FLAG_0x372
+#define FLAG_ITEM_DUSK_ROAD_COVE                 FLAG_0x373
+#define FLAG_ITEM_NIGHTFALL_ISLET                FLAG_0x374
+#define FLAG_NIGHTFALL_FOUND_RADIO_PART          FLAG_0x375
+#define FLAG_NIGHTFALL_RADIO_DONE                FLAG_0x376
+#define FLAG_ITEM_NIGHTFALL_GYM                  FLAG_0x377
 // Shining Helix
 #include "constants/flags_helix.h"
 

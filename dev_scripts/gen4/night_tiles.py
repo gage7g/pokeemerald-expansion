@@ -93,10 +93,19 @@ class Set:
         return g
 
     def over(self, ground, q, beh=0, cover=True):
+        """put four top-layer entries on a ground tile; the ground's behaviour (water!) stays"""
         import refs
         m = self.meta[ground - 640] if ground >= 640 else refs.P.meta[ground]
         assert not any(e & 0x3ff for e in m[4:]), 'that ground already has two layers'
+        beh = beh or (self.attr[ground - 640] if ground >= 640 else refs.P.attr[ground]) & 0x1fffffff
         return self.metatile(m[:4], q, beh, cover) if any(q) else ground
+
+    def on(self, prim, ground):
+        """a primary building tile that brings its own grass, on another ground"""
+        import refs
+        m = refs.P.meta[prim]
+        if any(e & 0x3ff not in (1, 2) for e in m[:4]): return prim
+        return self.metatile(self.meta[ground - 640][:4], m[4:], 0, cover=refs.P.attr[prim] >> 29 & 3 == 0)
 
     # what refs / import_tiles expect of a set
     def finish(self, lit=lambda c: c):

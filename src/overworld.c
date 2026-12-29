@@ -66,6 +66,7 @@
 #include "string_util.h"
 #include "task.h"
 #include "tileset_anims.h"
+#include "tilesets.h"
 #include "time_events.h"
 #include "trainer_hill.h"
 #include "trainer_pokemon_sprites.h"
@@ -1777,6 +1778,10 @@ void UpdateTimeOfDay(bool32 updateBlend)
 // Whether a map type is naturally lit/outside
 bool32 MapHasNaturalLight(enum MapType mapType)
 {
+    // Shining Helix: the gym 8 city is drawn as night already, so the clock must not darken it again
+    if (gMapHeader.mapLayout != NULL && gMapHeader.mapLayout->primaryTileset == &gTileset_G4MainNight)
+        return FALSE;
+
     return (OW_ENABLE_DNS
          && (mapType == MAP_TYPE_TOWN
           || mapType == MAP_TYPE_CITY

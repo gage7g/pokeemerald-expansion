@@ -1800,45 +1800,14 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Koffing
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Smokescreen
-- Sludge
-- Smog
-- Tackle
+Houndoom
+Level: 61
 
-Koffing
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Smokescreen
-- Sludge
-- Smog
-- Tackle
+Mightyena
+Level: 61
 
-Weezing
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Smokescreen
-- Sludge
-- Smog
-- Tackle
-
-Koffing
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Smokescreen
-- Sludge
-- Smog
-- Tackle
-
-Grimer
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Minimize
-- Sludge
-- Disable
-- Pound
+Skuntank
+Level: 61
 
 === TRAINER_BIKER_ALEX ===
 Name: ALEX
@@ -1882,21 +1851,14 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Grimer
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Screech
-- Minimize
-- Sludge
-- Disable
+Umbreon
+Level: 59
 
-Koffing
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Smokescreen
-- Sludge
-- Smog
-- Tackle
+Mienshao
+Level: 59
+
+Pelipper
+Level: 59
 
 === TRAINER_BIKER_HIDEO ===
 Name: HIDEO
@@ -1920,29 +1882,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Weezing
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Smokescreen
-- Sludge
-- Smog
-- Tackle
+Revavroom
+Level: 59
 
-Koffing
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Smokescreen
-- Sludge
-- Smog
-- Tackle
-
-Weezing
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Smokescreen
-- Sludge
-- Smog
-- Tackle
+Skuntank
+Level: 60
 
 === TRAINER_BIKER_BILLY ===
 Name: BILLY
@@ -1992,20 +1936,13 @@ Double Battle: No
 AI: Check Bad Move
 
 Weezing
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Sludge
-- Smokescreen
-- Smog
-- Tackle
+Level: 58
 
-Muk
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Screech
-- Minimize
-- Sludge
-- Disable
+Garbodor
+Level: 58
+
+Toxtricity
+Level: 59
 
 === TRAINER_BIKER_WILLIAM ===
 Name: WILLIAM
@@ -2862,13 +2799,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Mankey
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Pangoro
+Level: 60
 
-Primeape
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Obstagoon
+Level: 61
 
 === TRAINER_CUE_BALL_ISAIAH ===
 Name: ISAIAH
@@ -2896,9 +2831,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Machoke
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Incineroar
+Level: 63
+
+Obstagoon
+Level: 63
 
 === TRAINER_CUE_BALL_JAMAL ===
 Name: JAMAL
@@ -2934,13 +2871,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Primeape
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Scrafty
+Level: 58
 
-Machoke
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Machamp
+Level: 59
 
 === TRAINER_CUE_BALL_CHASE ===
 Name: CHASE
@@ -5799,45 +5734,11 @@ Items: Full Restore
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Seel
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Take Down
-- Aurora Beam
-- Icy Wind
-- Growl
+Liepard
+Level: 61
 
-Graveler
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Rock Blast
-- Magnitude
-- Rock Throw
-- Mud Sport
-
-Kingler
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Guillotine
-- Stomp
-- Mud Shot
-- Bubble
-
-Onix
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Slam
-- Sandstorm
-- Dragon Breath
-- Rock Throw
-
-Cloyster
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Spike Cannon
-- Aurora Beam
-- Supersonic
-- Protect
+Drapion
+Level: 61
 
 === TRAINER_COOLTRAINER_YUJI ===
 Name: YUJI
@@ -6175,45 +6076,11 @@ Items: Hyper Potion
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Persian
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Fury Swipes
-- Bite
-- Screech
-- Faint Attack
+Umbreon
+Level: 61
 
-Ninetales
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Flamethrower
-- Will O Wisp
-- Confuse Ray
-- Grudge
-
-Rapidash
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Fury Attack
-- Fire Spin
-- Take Down
-- Agility
-
-Pikachu
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Thunderbolt
-- Thunder Wave
-- Double Team
-- Quick Attack
-
-Raichu
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Thunder
-- Thunder Wave
-- Slam
-- Double Team
+Honchkrow
+Level: 62
 
 === TRAINER_ELITE_FOUR_LORELEI ===
 Name: LORELEI
@@ -7678,29 +7545,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Weezing
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Smokescreen
-- Sludge
-- Smog
-- Tackle
-
-Koffing
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Smokescreen
-- Sludge
-- Smog
-- Tackle
+Muk
+Level: 60
 
 Weezing
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Smokescreen
-- Sludge
-- Smog
-- Tackle
+Level: 60
 
 === TRAINER_CAMPER_FLINT ===
 Name: FLINT
@@ -12466,45 +12315,11 @@ Items: Full Restore
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Rhydon
-Level: 52
-IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
-- Earthquake
-- Horn Drill
-- Rock Blast
-- Scary Face
+Malamar
+Level: 62
 
-Slowbro
-Level: 54
-IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
-- Psychic
-- Headbutt
-- Amnesia
-- Disable
-
-Kangaskhan
-Level: 52
-IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
-- Dizzy Punch
-- Bite
-- Endure
-- Reversal
-
-Machamp
-Level: 52
-IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
-- Cross Chop
-- Vital Throw
-- Revenge
-- Seismic Toss
-
-Ursaring
-Level: 55
-IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
-- Slash
-- Faint Attack
-- Snore
-- Rest
+Sharpedo
+Level: 62
 
 === TRAINER_COOLTRAINER_MICHELLE_2 ===
 Name: MICHELLE
@@ -12516,45 +12331,11 @@ Items: Hyper Potion
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Persian
-Level: 53
-IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
-- Slash
-- Screech
-- Faint Attack
-- Bite
+Absol
+Level: 62
 
-Dewgong
-Level: 53
-IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
-- Ice Beam
-- Take Down
-- Icy Wind
-- Sheer Cold
-
-Ninetales
-Level: 54
-IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
-- Flamethrower
-- Confuse Ray
-- Will O Wisp
-- Grudge
-
-Rapidash
-Level: 54
-IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
-- Bounce
-- Agility
-- Fire Spin
-- Take Down
-
-Girafarig
-Level: 56
-IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
-- Crunch
-- Psybeam
-- Stomp
-- Odor Sleuth
+Scrafty
+Level: 62
 
 === TRAINER_COOL_COUPLE_LEX_NYA_2 ===
 Name: LEX & NYA

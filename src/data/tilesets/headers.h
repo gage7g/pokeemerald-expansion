@@ -1993,94 +1993,6 @@ const struct Tileset gTileset_G4BerryForest =
     .callback = NULL,
 };
 
-const struct Tileset gTileset_CaveBIce =
-{
-    .isCompressed = TRUE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_CaveBIce,
-    .palettes = gTilesetPalettes_CaveBIce,
-    .metatiles = gMetatiles_CaveBIce,
-    .metatileAttributes = gMetatileAttributes_CaveBIce,
-    .callback = InitTilesetAnim_General_Frlg,
-};
-
-const struct Tileset gTileset_CaveBIceRock =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_CaveBIceRock,
-    .palettes = gTilesetPalettes_CaveBIceRock,
-    .metatiles = gMetatiles_SeafoamIslands,
-    .metatileAttributes = gMetatileAttributes_SeafoamIslands,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_CaveBDrake =
-{
-    .isCompressed = TRUE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_CaveBDrake,
-    .palettes = gTilesetPalettes_CaveBDrake,
-    .metatiles = gMetatiles_CaveBDrake,
-    .metatileAttributes = gMetatileAttributes_CaveBDrake,
-    .callback = InitTilesetAnim_General_Frlg,
-};
-
-const struct Tileset gTileset_CaveBDrakeRock =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_CaveBDrakeRock,
-    .palettes = gTilesetPalettes_CaveBDrakeRock,
-    .metatiles = gMetatiles_NavelRock_Frlg,
-    .metatileAttributes = gMetatileAttributes_NavelRock_Frlg,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_CaveBPyro =
-{
-    .isCompressed = TRUE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_CaveBPyro,
-    .palettes = gTilesetPalettes_CaveBPyro,
-    .metatiles = gMetatiles_CaveBPyro,
-    .metatileAttributes = gMetatileAttributes_CaveBPyro,
-    .callback = InitTilesetAnim_General_Frlg,
-};
-
-const struct Tileset gTileset_CaveBPyroRock =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_CaveBPyroRock,
-    .palettes = gTilesetPalettes_CaveBPyroRock,
-    .metatiles = gMetatiles_MtEmber,
-    .metatileAttributes = gMetatileAttributes_MtEmber,
-    .callback = InitTilesetAnim_MtEmber,
-};
-
-const struct Tileset gTileset_CaveBMagmaw =
-{
-    .isCompressed = TRUE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_CaveBMagmaw,
-    .palettes = gTilesetPalettes_CaveBMagmaw,
-    .metatiles = gMetatiles_CaveBMagmaw,
-    .metatileAttributes = gMetatileAttributes_CaveBMagmaw,
-    .callback = InitTilesetAnim_General_Frlg,
-};
-
-const struct Tileset gTileset_CaveBMagmawRock =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_CaveBMagmawRock,
-    .palettes = gTilesetPalettes_CaveBMagmawRock,
-    .metatiles = gMetatiles_MtEmber,
-    .metatileAttributes = gMetatileAttributes_MtEmber,
-    .callback = InitTilesetAnim_MtEmber,
-};
-
 const struct Tileset gTileset_CaveTideMain =
 {
     .isCompressed = TRUE,
@@ -2684,4 +2596,125 @@ const struct Tileset gTileset_HelixLab =
     .metatiles = gMetatiles_HelixLab,
     .metatileAttributes = gMetatileAttributes_HelixLab,
     .callback = NULL,
+};
+
+const struct Tileset gTileset_G4MainNight =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_G4Main,
+    .palettes = gTilesetPalettes_G4MainNight,
+    .metatiles = gMetatiles_G4Main,
+    .metatileAttributes = gMetatileAttributes_G4Main,
+    .callback = InitTilesetAnim_G4Main,
+};
+
+const struct Tileset gTileset_G4NightfallNight =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4Nightfall,
+    .palettes = gTilesetPalettes_G4NightfallNight,
+    .metatiles = gMetatiles_G4Nightfall,
+    .metatileAttributes = gMetatileAttributes_G4Nightfall,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4NightRooms =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4NightRooms,
+    .palettes = gTilesetPalettes_G4NightRooms,
+    .metatiles = gMetatiles_G4NightRooms,
+    .metatileAttributes = gMetatileAttributes_G4NightRooms,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CaveBIce =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_CaveBIce,
+    .palettes = gTilesetPalettes_CaveBIce,
+    .metatiles = gMetatiles_CaveBIce,
+    .metatileAttributes = gMetatileAttributes_CaveBIce,
+    .callback = InitTilesetAnim_General_Frlg,
+};
+
+const struct Tileset gTileset_CaveBIceRock =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CaveBIceRock,
+    .palettes = gTilesetPalettes_CaveBIceRock,
+    .metatiles = gMetatiles_SeafoamIslands,
+    .metatileAttributes = gMetatileAttributes_SeafoamIslands,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CaveBDrake =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_CaveBDrake,
+    .palettes = gTilesetPalettes_CaveBDrake,
+    .metatiles = gMetatiles_CaveBDrake,
+    .metatileAttributes = gMetatileAttributes_CaveBDrake,
+    .callback = InitTilesetAnim_General_Frlg,
+};
+
+const struct Tileset gTileset_CaveBDrakeRock =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CaveBDrakeRock,
+    .palettes = gTilesetPalettes_CaveBDrakeRock,
+    .metatiles = gMetatiles_NavelRock_Frlg,
+    .metatileAttributes = gMetatileAttributes_NavelRock_Frlg,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CaveBPyro =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_CaveBPyro,
+    .palettes = gTilesetPalettes_CaveBPyro,
+    .metatiles = gMetatiles_CaveBPyro,
+    .metatileAttributes = gMetatileAttributes_CaveBPyro,
+    .callback = InitTilesetAnim_General_Frlg,
+};
+
+const struct Tileset gTileset_CaveBPyroRock =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CaveBPyroRock,
+    .palettes = gTilesetPalettes_CaveBPyroRock,
+    .metatiles = gMetatiles_MtEmber,
+    .metatileAttributes = gMetatileAttributes_MtEmber,
+    .callback = InitTilesetAnim_MtEmber,
+};
+
+const struct Tileset gTileset_CaveBMagmaw =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_CaveBMagmaw,
+    .palettes = gTilesetPalettes_CaveBMagmaw,
+    .metatiles = gMetatiles_CaveBMagmaw,
+    .metatileAttributes = gMetatileAttributes_CaveBMagmaw,
+    .callback = InitTilesetAnim_General_Frlg,
+};
+
+const struct Tileset gTileset_CaveBMagmawRock =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CaveBMagmawRock,
+    .palettes = gTilesetPalettes_CaveBMagmawRock,
+    .metatiles = gMetatiles_MtEmber,
+    .metatileAttributes = gMetatileAttributes_MtEmber,
+    .callback = InitTilesetAnim_MtEmber,
 };

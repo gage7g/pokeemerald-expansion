@@ -1,4 +1,5 @@
 Drakeshire_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Drakeshire_OnTransition
 	.byte 0
 
 Drakeshire_EventScript_TownSign::
@@ -73,6 +74,24 @@ Drakeshire_Text_Traveler:
 	.string "never summer in DRAKESHIRE.\p"
 	.string "They say dragon breath keeps\n"
 	.string "the valley warm and dry.$"
+
+Drakeshire_EventScript_GateGuard::
+	msgbox Drakeshire_Text_GateGuard, MSGBOX_NPC
+	end
+
+Drakeshire_Text_GateGuard:
+	.string "This is the south gate. The road\n"
+	.string "behind it is dangerous now.\p"
+	.string "Only those who carry VENESSA's\n"
+	.string "badge may pass.$"
+
+Drakeshire_OnTransition:
+	call_if_set FLAG_BADGE07_GET, Drakeshire_EventScript_OpenGate
+	end
+
+Drakeshire_EventScript_OpenGate:
+	setflag FLAG_TEMP_11 @ the guard at the south gate goes home
+	return
 
 Drakeshire_EventScript_ItemDracoPlate::
 	finditem ITEM_DRACO_PLATE

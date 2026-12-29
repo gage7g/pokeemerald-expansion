@@ -606,3 +606,9 @@ const u16 gMetatileAttributes_HelixOffice[] = INCBIN_U16("data/tilesets/secondar
 
 const u16 gMetatiles_HelixLab[] = INCBIN_U16("data/tilesets/secondary/helix_lab/metatiles.bin");
 const u16 gMetatileAttributes_HelixLab[] = INCBIN_U16("data/tilesets/secondary/helix_lab/metatile_attributes.bin");
+
+const u16 gMetatiles_G4Nightfall[] = INCBIN_U16("data/tilesets/secondary/g4_nightfall/metatiles.bin");
+const u16 gMetatileAttributes_G4Nightfall[] = INCBIN_U16("data/tilesets/secondary/g4_nightfall/metatile_attributes.bin");
+
+const u16 gMetatiles_G4NightRooms[] = INCBIN_U16("data/tilesets/secondary/g4_nightrooms/metatiles.bin");
+const u16 gMetatileAttributes_G4NightRooms[] = INCBIN_U16("data/tilesets/secondary/g4_nightrooms/metatile_attributes.bin");

@@ -733,7 +733,7 @@
     },
     {
       "id": "MAPSEC_VERMILION_CITY",
-      "name": "VERMILION CITY",
+      "name": "NIGHTFALL CITY",
       "x": 14,
       "y": 9,
       "width": 1,
@@ -879,7 +879,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_11",
-      "name": "ROUTE 11",
+      "name": "DUSK ROAD",
       "x": 15,
       "y": 9,
       "width": 3,
@@ -1040,7 +1040,7 @@
     },
     {
       "id": "MAPSEC_DIGLETTS_CAVE",
-      "name": "DIGLETT'S CAVE",
+      "name": "HARBOR TUNNEL",
       "x": 15,
       "y": 9,
       "width": 1,

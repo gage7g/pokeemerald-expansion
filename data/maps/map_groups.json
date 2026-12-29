@@ -945,7 +945,10 @@
     "Drakeshire_Gym",
     "Magmaw",
     "RidgeHollow",
-    "DrakesPass"
+    "DrakesPass",
+    "DuskRoad",
+    "NightfallCity",
+    "NightfallCity_Gym"
   ],
   "gMapGroup_IndoorPallet_Frlg": [
     "PalletTown_PlayersHouse_1F_Frlg",
@@ -1248,6 +1251,13 @@
     "HelixTower_3F",
     "HelixTower_4F",
     "HelixTower_B4F",
-    "HelixTower_Elevator"
+    "HelixTower_Elevator",
+    "NightfallCity_PokemonCenter_1F",
+    "NightfallCity_Mart",
+    "NightfallCity_House1",
+    "NightfallCity_House2",
+    "NightfallCity_House3",
+    "HarborTunnel",
+    "NightfallCity_Cellar"
   ]
 }

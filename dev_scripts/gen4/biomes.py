@@ -82,4 +82,28 @@ def Ash(p, i, c):
     return tuple(c) if (p, i) in BLUE_IN_ASH else _ash(p, i, c)
 
 
-ALL = {f.__name__: f for f in (Snow, Marsh, Canyon, Desert, Ash, Highland, Autumn)}
+class Lit(tuple):
+    """A colour that already is what it should be at night (neon, lit windows): Night leaves it alone."""
+
+
+def Night(p, i, c):                         # gym 8 city (Nightfall): deep blue dark, lamps and lit windows stay warm
+    if isinstance(c, Lit): return tuple(c)
+    h, s, v = colorsys.rgb_to_hsv(*(x / 255 for x in c)); h *= 360
+    if p == 1:                              # Pokemon Center / Mart / gym fronts: under their own lamps
+        s, v = s * .95, v * .86
+    elif s > .72 and v > .68 and (h < 32 or h > 345) or p > 6 and 28 < h < 64 and s > .45 and v > .80:
+        v *= .95                            # signal colours and warm windows
+    elif 185 <= h <= 245 and s > .45:       # sea: almost black, moonlit crests
+        h, s, v = 226, min(1, s * .85), .10 + v * .36
+    else:                                   # everything else: moonlight
+        m = .55 if 60 <= h <= 184 else .62  # how far towards blue
+        r, g, b = (x / 255 for x in c)
+        y = .30 * r + .55 * g + .15 * b
+        k = (y * .30 + .02, y * .40 + .035, y * .66 + .11)
+        r, g, b = (a * .52 * (1 - m) + q * m for a, q in zip((r, g, b), k))
+        return tuple(int(min(1, x) * 255) // 8 * 8 for x in (r, g, b))
+    r = colorsys.hsv_to_rgb(h / 360, min(1, s), min(1, v))
+    return tuple(int(x * 255) // 8 * 8 for x in r)
+
+
+ALL = {f.__name__: f for f in (Snow, Marsh, Canyon, Desert, Ash, Highland, Autumn, Night)}

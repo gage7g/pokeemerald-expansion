@@ -918,7 +918,7 @@ def poplar(g, x, y):
 
 
 DS = dict(keeper=(51, 40), clan=(33, 17), kid=(26, 40), smith=(17, 47), elder=(25, 18), scout=(12, 38), charm=(9, 13), ether=(49, 46), star=(48, 12), h1=(47, 40), h2=(10, 52), h3=(38, 19),
-          cut=(17, 14), boulder=(45, 14))
+          cut=(17, 14), boulder=(45, 14), gate=(31, 55))
 def drakeshire():
     W, H = 60, 58; S = DS
     g = Map(W, H, 10, seed=8); g.name = 'Drakeshire'
@@ -950,6 +950,7 @@ def drakeshire():
     # ---- roads
     pre = lambda pts, wd=2: g.road(pts, 'p', wd, 'g')
     pre([(8, 36), (9, 38), (19, 38)], 3); pre([(15, 46), (20, 46), (21, 41), (21, 39)]); pre([(38, 37), (40, 34), (42, 30), (46, 28)]); pre([(28, 46), (28, 48), (27, 48), (27, 50), (25, 50), (25, 51), (22, 51), (22, 52), (17, 52), (17, 51), (13, 51)])
+    g.rect(30, 46, 32, 57, 'p')                                      # south road to Dusk Road (gym 8), 3 wide at the map edge
     g.smooth('p', 'g')
     # ---- plank bridge to the shrine
     for x in (46,):
@@ -966,17 +967,21 @@ def drakeshire():
     # ---- hedges, poplars, fences, signs
     for x in (19, 40): poplar(g, x, 9)
     poplar(g, 22, 10); poplar(g, 36, 9)
+    pave(g, box(30, 53, 32, 57))
+    for x in (30, 32): g.block(x, 55, [[0x2c6]])
+    for y in (55, 56, 57): g.block(33, y, [[0x32]])                   # bushes close the gap to the trees
+    # gate posts, the guard stands between them until badge 7
     g.block(33, 13, [[0x4c]]); g.block(18, 36, [[0x5c], [0x64]]); g.block(49, 27, [[0x4b]]); g.reserve((48, 27), (49, 28), (50, 27), (49, 26))
     g.block(12, 47, [[0x66] * 3]); g.block(19, 41, [[0x32]]); g.block(38, 35, [[0x32]]); g.block(19, 35, [[0x32]])
     for x, y in [(38, 40), (38, 43)]: g.block(x, y, [[0x387]])
     g.barrier(17, 14, 0, 0x32)
     for x in (25, 31): g.block(x, 42, [[0x1c5, 0x1c6, 0x1c7]])          # benches on the plaza
     for x, y in ((21, 38), (36, 38), (24, 40), (34, 40)): g.block(x, y, [[0x2c6]])
-    g.forest(lambda x, y: any(abs(x - a) < 2.1 and abs(y - b) < 1.6 for a, b in [(32, 49), (25, 52), (17, 56), (11, 48), (38, 53)]))
-    lawn(g, 21, 18.4, 3, 2, 2); g.cells([(x, y) for y, c, e in ((52, 28, 31), (53, 28, 33), (54, 30, 33)) for x in range(c, e + 1)], 'l')
+    g.forest(lambda x, y: any(abs(x - a) < 2.1 and abs(y - b) < 1.6 for a, b in [(35, 49), (25, 53), (17, 56), (11, 48), (38, 53)]))
+    lawn(g, 21, 18.4, 3, 2, 2)
     for x, y in ((37, 12), (38, 12), (38, 13), (39, 13), (37, 14)): g.block(x, y, [[FLOWER]])
     # ---- golden woods
-    lines = [(near([(9, 37), (20, 39)]), 3), (near([(15, 46), (19, 46), (23, 42)]), 2.6), (near([(38, 38), (42, 31), (47, 28)]), 2.4), (near([(29, 46), (26, 50), (20, 52), (11, 51)]), 2.5), (near([(17, 14), (9, 13)]), 2.4)]
+    lines = [(near([(9, 37), (20, 39)]), 3), (near([(15, 46), (19, 46), (23, 42)]), 2.6), (near([(38, 38), (42, 31), (47, 28)]), 2.4), (near([(29, 46), (26, 50), (20, 52), (11, 51)]), 2.5), (near([(17, 14), (9, 13)]), 2.4), (near([(31, 47), (31, 58)]), 2.2)]
     rooms = [(29, 15, 10, 7), (37, 14, 6, 6), (29, 38, 11, 8), (36, 48, 4.6, 3), (14, 51, 5, 3.4), (30, 52, 5, 2.8), (9, 13.5, 4, 3.2), (15, 43, 4, 4), (19, 17, 4, 4), (45, 28, 3, 2)]
     lake = lambda x, y: ((x - 50) / 9.4) ** 2 + ((y - 39.5) / 12) ** 2 < 1
     def clear(x, y): return any(f(x, y) < r for f, r in lines) or any(((x - a) / c) ** 2 + ((y - b) / d) ** 2 < 1 for a, b, c, d in rooms)
@@ -992,6 +997,7 @@ def drakeshire_data():
     objs = [obj('OBJ_EVENT_GFX_OLD_MAN_1', *S['smith'], E + 'Smith', 'MOVEMENT_TYPE_FACE_DOWN'),
             obj('OBJ_EVENT_GFX_BLACK_BELT_FRLG', *S['elder'], E + 'Sparrer', 'MOVEMENT_TYPE_FACE_RIGHT'),
             obj('OBJ_EVENT_GFX_COOLTRAINER_M', *S['scout'], E + 'Traveler', 'MOVEMENT_TYPE_LOOK_AROUND'),
+            dict(obj('OBJ_EVENT_GFX_BLACK_BELT_FRLG', *S['gate'], E + 'GateGuard', 'MOVEMENT_TYPE_FACE_UP'), flag='FLAG_TEMP_11'),
             item_ball(*S['charm'], E + 'Charm', 'FLAG_DRAKESHIRE_CHARM'),
             item_ball(*S['ether'], E + 'ItemDracoPlate', 'FLAG_HIDDEN_ITEM_ROUTE23_MAX_ELIXIR'),
             item_ball(*S['star'], E + 'ItemRareCandy', 'FLAG_HIDDEN_ITEM_ROUTE23_ULTRA_BALL')]
@@ -1002,6 +1008,16 @@ def drakeshire_data():
     script = (npc_block(P, 'LakeSign', "SANCTUARY LAKE/No nets, no hooks, no HELIX.", 'MSGBOX_SIGN')
         + npc_block(P, 'Sparrer', "The great hall is five hundred/years old, like our clan.|Every statue on this avenue is/a dragon that kept us safe.")
         + npc_block(P, 'Traveler', "Red leaves, gold leaves… it is/never summer in DRAKESHIRE.|They say dragon breath keeps/the valley warm and dry.")
+        + npc_block(P, 'GateGuard', "This is the south gate. The road/behind it is dangerous now.|Only those who carry VENESSA's/badge may pass.")
+        + '''Drakeshire_OnTransition:
+	call_if_set FLAG_BADGE07_GET, Drakeshire_EventScript_OpenGate
+	end
+
+Drakeshire_EventScript_OpenGate:
+	setflag FLAG_TEMP_11 @ the guard at the south gate goes home
+	return
+
+'''
         + s_block(P, 'ItemDracoPlate', 'ITEM_DRACO_PLATE') + s_block(P, 'ItemRareCandy', 'ITEM_RARE_CANDY')
         + quest(P, 'Smith', 'Charm', 'FLAG_DRAKESHIRE_CHARM', 'FLAG_DRAKESHIRE_CHARM_DONE', 'ITEM_LEFTOVERS',
                 "I carve charms for the clan.|A gust blew my best SCALE CHARM/over the hedge in the hall's/west garden.|I'm too old to cut my way in.",
@@ -1014,7 +1030,10 @@ def drakeshire_data():
     clean(P, objs, 4, signs)
     b, bad = g4data.apply(P, g, biome='Autumn', at={E + 'Keeper': S['keeper'], E + 'ClanMember': S['clan'], E + 'Kid': S['kid']}, warps=[pc, ma, gym, ho],
                  signs={E + 'GymSign': (33, 13), E + 'TownSign': (18, 37)}, add_objects=objs + [cut_tree(*S['cut']), boulder(*S['boulder'])],
-                 add_warps=[warp(9, 35, 'MAP_DRAKES_PASS', 1)], add_signs=signs, add_script=script, connections=[])
+                 add_warps=[warp(9, 35, 'MAP_DRAKES_PASS', 1)], add_signs=signs, add_script=script,
+                 connections=[{'map': 'MAP_DUSK_ROAD', 'offset': 10, 'direction': 'down'}])
+    f = 'data/maps/Drakeshire/scripts.inc'; t = open(f, encoding='utf-8').read(); h = 'Drakeshire_MapScripts::\n'; l = '\tmap_script MAP_SCRIPT_ON_TRANSITION, Drakeshire_OnTransition\n'
+    if l not in t: assert h in t; open(f, 'w', encoding='utf-8').write(t.replace(h, h + l, 1))
     shmap.set_heal('HEAL_LOCATION_FUCHSIA_CITY', 'MAP_DRAKESHIRE', pc[0], pc[1] + 1, 'MAP_DRAKESHIRE_POKEMON_CENTER_1F')
     gates(P, b, (9, 36), [('garden behind the Cut tree', S['charm'], [S['cut']]), ('pocket behind the boulder', S['star'], [S['boulder']])])
     show(P)
