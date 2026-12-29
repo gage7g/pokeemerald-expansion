@@ -180,7 +180,7 @@ GlaciaCity_Gym_EventScript_DefeatedGideon::
 	setflag FLAG_BADGE03_GET
 	message GlaciaCity_Gym_Text_ReceivedBadge
 	waitmessage
-	playfanfare MUS_RG_OBTAIN_BADGE
+	playfanfare MUS_OBTAIN_BADGE
 	waitfanfare
 	goto GlaciaCity_Gym_EventScript_GiveTM
 

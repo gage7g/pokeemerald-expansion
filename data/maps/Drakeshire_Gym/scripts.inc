@@ -52,7 +52,7 @@ Drakeshire_Gym_EventScript_Defeated::
 	setflag FLAG_BADGE07_GET
 	message Drakeshire_Gym_Text_ReceivedBadge
 	waitmessage
-	playfanfare MUS_RG_OBTAIN_BADGE
+	playfanfare MUS_OBTAIN_BADGE
 	waitfanfare
 	goto Drakeshire_Gym_EventScript_GiveTM
 

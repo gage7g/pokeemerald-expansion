@@ -52,7 +52,7 @@ LumaraCity_Gym_EventScript_Defeated::
 	setflag FLAG_BADGE05_GET
 	message LumaraCity_Gym_Text_ReceivedBadge
 	waitmessage
-	playfanfare MUS_RG_OBTAIN_BADGE
+	playfanfare MUS_OBTAIN_BADGE
 	waitfanfare
 	goto LumaraCity_Gym_EventScript_GiveTM
 

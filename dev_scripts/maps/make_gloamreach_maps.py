@@ -13,7 +13,7 @@ def town_header(mid, name, layout, music, mtype, **kw):
     return h
 
 # ---------------------------------------------------------------- Duskmurk Town
-m = town_header('MAP_DUSKMURK_TOWN', 'DuskmurkTown', 'LAYOUT_DUSKMURK_TOWN', 'MUS_RG_VIRIDIAN', 'MAP_TYPE_TOWN', show=True, weather='WEATHER_FOG_HORIZONTAL')
+m = town_header('MAP_DUSKMURK_TOWN', 'DuskmurkTown', 'LAYOUT_DUSKMURK_TOWN', 'MUS_RG_LAVENDER', 'MAP_TYPE_TOWN', show=True, weather='WEATHER_FOG_HORIZONTAL')
 m['connections'] = [{'map': 'MAP_DUSKMURK_MARSH', 'offset': 2, 'direction': 'up'}]
 m['object_events'] = [
     obj('OBJ_EVENT_GFX_OLD_WOMAN', 20, 27, 'DuskmurkTown_EventScript_OldWoman', 'MOVEMENT_TYPE_FACE_DOWN'),

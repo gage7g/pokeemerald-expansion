@@ -290,7 +290,7 @@ def gym_map(prefix, mid, layout, w, h, town_map, town_warp, mapsec, leader, trai
 	setflag %(badge_flag)s
 	message %(p)s_Text_ReceivedBadge
 	waitmessage
-	playfanfare MUS_RG_OBTAIN_BADGE
+	playfanfare MUS_OBTAIN_BADGE
 	waitfanfare
 	goto %(p)s_EventScript_GiveTM
 
