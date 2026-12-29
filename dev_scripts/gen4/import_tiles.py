@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Put the Gen 4 tile pack into the game as new tile sets (the FireRed ones stay as they are).
+   gTileset_G4Main<Biome>  primary;   gTileset_G4<Set><Biome>  secondary.   Biome '' = normal colours.
+Tiles: see dev_scripts/gen4/CREDITS.txt. Run from the repo root; safe to run again."""
+import os, struct, sys
+sys.path.insert(0, 'dev_scripts/gen4')
+from PIL import Image
+import refs, biomes
+USED = [  # (secondary number, biome): keep in step with the maps
+    (61, ''), (1, ''), (5, 'Marsh'), (58, 'Marsh'), (3, 'Canyon'), (4, 'Snow'), (38, 'Snow'), (8, 'Desert'), (9, 'Desert'),
+    (11, ''), (4, ''), (3, 'Highland'), (2, 'Autumn'), (10, 'Autumn'), (9, 'Ash'), (3, ''), (2, ''), (6, ''), (7, '')]
+
+
+def pal(path, cols):
+    open(path, 'w', newline='\r\n').write('JASC-PAL\n0100\n16\n' + ''.join('%d %d %d\n' % c for c in cols))
+
+
+def tiles(path, ts):
+    n = len(ts.tiles)
+    im = Image.new('P', (128, n // 16 * 8))
+    im.putpalette(sum(([i * 17] * 3 for i in range(16)), []))
+    px = im.load()
+    for k, t in enumerate(ts.tiles):
+        for y in range(8):
+            for x in range(8):
+                px[k % 16 * 8 + x, k // 16 * 8 + y] = t[y][x]
+    im.save(path, bits=4)
+
+
+def main():
+    gfx, meta, hdr = (open('src/data/tilesets/%s.h' % f).read() for f in ('graphics', 'metatiles', 'headers'))
+    def shared(kind, folder, sym, ts):
+        nonlocal gfx, meta
+        d = 'data/tilesets/%s/%s' % (kind, folder)
+        os.makedirs(d, exist_ok=True)
+        tiles(d + '/tiles.png', ts)
+        open(d + '/metatiles.bin', 'wb').write(b''.join(struct.pack('<8H', *m) for m in ts.meta))
+        open(d + '/metatile_attributes.bin', 'wb').write(struct.pack('<%dI' % ts.count, *ts.attr))
+        if 'gTilesetTiles_%s[]' % sym not in gfx:
+            gfx += TILE % (sym, d)
+        if 'gMetatiles_%s[]' % sym not in meta:
+            meta += META % (sym, d, sym, d)
+    def one(kind, folder, sym, base, pals, second):
+        nonlocal gfx, hdr
+        d = 'data/tilesets/%s/%s/palettes' % (kind, folder)
+        os.makedirs(d, exist_ok=True)
+        for i in range(16):
+            pal('%s/%02d.pal' % (d, i), pals[i] if i < 13 else [(0, 0, 0)] * 16)
+        if 'gTilesetPalettes_%s[]' % sym not in gfx:
+            gfx += '\nconst u16 ALIGNED(4) gTilesetPalettes_%s[][16] =\n{\n%s};\n' % (sym, ''.join(
+                '    INCGFX_U16("%s/%02d.pal", ".gbapal"),\n' % (d, i) for i in range(16)))
+        if 'gTileset_%s =' % sym not in hdr:
+            hdr += HEAD % (sym, 'TRUE' if second else 'FALSE', base, sym, base, base)
+    shared('primary', 'g4_main', 'G4Main', refs.P)
+    for b in [''] + list(biomes.ALL):
+        f = biomes.ALL.get(b, lambda p, i, c: c)
+        one('primary', 'g4_main' + b.lower(), 'G4Main' + b, 'G4Main', [[f(p, i, c) for i, c in enumerate(r)] for p, r in enumerate(refs.P.pals)], False)
+    for n, b in USED:
+        name = refs.SECS[n]; f = biomes.ALL.get(b, lambda p, i, c: c); ts = refs.sec(n)
+        shared('secondary', 'g4_' + name.lower(), 'G4' + name, ts)
+        one('secondary', 'g4_' + name.lower() + b.lower(), 'G4' + name + b, 'G4' + name, [[f(p, i, c) for i, c in enumerate(r)] for p, r in enumerate(ts.pals)], True)
+    for f, s in (('graphics', gfx), ('metatiles', meta), ('headers', hdr)):
+        open('src/data/tilesets/%s.h' % f, 'w').write(s)
+
+
+g = open('src/data/tilesets/graphics.h').read()
+m = open('src/data/tilesets/metatiles.h').read()
+import re
+line = re.search(r'^const u32 (?:ALIGNED\(4\) )?gTilesetTiles_CeladonGym\[\].*$', g, re.M).group(0)
+TILE = '\n' + line.replace('gTilesetTiles_CeladonGym', 'gTilesetTiles_%s').replace(re.search(r'"([^"]+)/tiles\.png"', line).group(1), '%s') + '\n'
+a = re.search(r'^.*gMetatiles_General_Frlg\[\].*$', m, re.M).group(0)
+b = re.search(r'^.*gMetatileAttributes_General_Frlg\[\].*$', m, re.M).group(0)
+META = '\n' + a.replace('General_Frlg', '%s').replace('data/tilesets/primary/general_frlg', '%s') + '\n' + b.replace('General_Frlg', '%s').replace('data/tilesets/primary/general_frlg', '%s') + '\n'
+HEAD = '''
+const struct Tileset gTileset_%s =
+{
+    .isCompressed = TRUE,
+    .isSecondary = %s,
+    .tiles = gTilesetTiles_%s,
+    .palettes = gTilesetPalettes_%s,
+    .metatiles = gMetatiles_%s,
+    .metatileAttributes = gMetatileAttributes_%s,
+    .callback = NULL,
+};
+'''
+if __name__ == '__main__':
+    print(TILE, META); main()

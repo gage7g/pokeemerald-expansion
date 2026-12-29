@@ -1662,3 +1662,300 @@ const struct Tileset gTileset_CeladonGymEmber =
     .metatileAttributes = gMetatileAttributes_CeladonGym,
     .callback = InitTilesetAnim_CeladonGym,
 };
+
+const struct Tileset gTileset_G4Main =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_G4Main,
+    .palettes = gTilesetPalettes_G4Main,
+    .metatiles = gMetatiles_G4Main,
+    .metatileAttributes = gMetatileAttributes_G4Main,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4MainSnow =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_G4Main,
+    .palettes = gTilesetPalettes_G4MainSnow,
+    .metatiles = gMetatiles_G4Main,
+    .metatileAttributes = gMetatileAttributes_G4Main,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4MainMarsh =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_G4Main,
+    .palettes = gTilesetPalettes_G4MainMarsh,
+    .metatiles = gMetatiles_G4Main,
+    .metatileAttributes = gMetatileAttributes_G4Main,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4MainCanyon =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_G4Main,
+    .palettes = gTilesetPalettes_G4MainCanyon,
+    .metatiles = gMetatiles_G4Main,
+    .metatileAttributes = gMetatileAttributes_G4Main,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4MainDesert =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_G4Main,
+    .palettes = gTilesetPalettes_G4MainDesert,
+    .metatiles = gMetatiles_G4Main,
+    .metatileAttributes = gMetatileAttributes_G4Main,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4MainAsh =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_G4Main,
+    .palettes = gTilesetPalettes_G4MainAsh,
+    .metatiles = gMetatiles_G4Main,
+    .metatileAttributes = gMetatileAttributes_G4Main,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4MainHighland =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_G4Main,
+    .palettes = gTilesetPalettes_G4MainHighland,
+    .metatiles = gMetatiles_G4Main,
+    .metatileAttributes = gMetatileAttributes_G4Main,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4MainAutumn =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_G4Main,
+    .palettes = gTilesetPalettes_G4MainAutumn,
+    .metatiles = gMetatiles_G4Main,
+    .metatileAttributes = gMetatileAttributes_G4Main,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4SeviiIslands123 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4SeviiIslands123,
+    .palettes = gTilesetPalettes_G4SeviiIslands123,
+    .metatiles = gMetatiles_G4SeviiIslands123,
+    .metatileAttributes = gMetatileAttributes_G4SeviiIslands123,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4PalletTown =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4PalletTown,
+    .palettes = gTilesetPalettes_G4PalletTown,
+    .metatiles = gMetatiles_G4PalletTown,
+    .metatileAttributes = gMetatileAttributes_G4PalletTown,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4LavenderTownMarsh =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4LavenderTown,
+    .palettes = gTilesetPalettes_G4LavenderTownMarsh,
+    .metatiles = gMetatiles_G4LavenderTown,
+    .metatileAttributes = gMetatileAttributes_G4LavenderTown,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4BerryForestMarsh =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4BerryForest,
+    .palettes = gTilesetPalettes_G4BerryForestMarsh,
+    .metatiles = gMetatiles_G4BerryForest,
+    .metatileAttributes = gMetatileAttributes_G4BerryForest,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4PewterCityCanyon =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4PewterCity,
+    .palettes = gTilesetPalettes_G4PewterCityCanyon,
+    .metatiles = gMetatiles_G4PewterCity,
+    .metatileAttributes = gMetatileAttributes_G4PewterCity,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4CeruleanCitySnow =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4CeruleanCity,
+    .palettes = gTilesetPalettes_G4CeruleanCitySnow,
+    .metatiles = gMetatiles_G4CeruleanCity,
+    .metatileAttributes = gMetatileAttributes_G4CeruleanCity,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4SeafoamIslandsSnow =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4SeafoamIslands,
+    .palettes = gTilesetPalettes_G4SeafoamIslandsSnow,
+    .metatiles = gMetatiles_G4SeafoamIslands,
+    .metatileAttributes = gMetatileAttributes_G4SeafoamIslands,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4FuchsiaCityDesert =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4FuchsiaCity,
+    .palettes = gTilesetPalettes_G4FuchsiaCityDesert,
+    .metatiles = gMetatiles_G4FuchsiaCity,
+    .metatileAttributes = gMetatileAttributes_G4FuchsiaCity,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4CinnabarIslandDesert =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4CinnabarIsland,
+    .palettes = gTilesetPalettes_G4CinnabarIslandDesert,
+    .metatiles = gMetatiles_G4CinnabarIsland,
+    .metatileAttributes = gMetatileAttributes_G4CinnabarIsland,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4SaffronCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4SaffronCity,
+    .palettes = gTilesetPalettes_G4SaffronCity,
+    .metatiles = gMetatiles_G4SaffronCity,
+    .metatileAttributes = gMetatileAttributes_G4SaffronCity,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4CeruleanCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4CeruleanCity,
+    .palettes = gTilesetPalettes_G4CeruleanCity,
+    .metatiles = gMetatiles_G4CeruleanCity,
+    .metatileAttributes = gMetatileAttributes_G4CeruleanCity,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4PewterCityHighland =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4PewterCity,
+    .palettes = gTilesetPalettes_G4PewterCityHighland,
+    .metatiles = gMetatiles_G4PewterCity,
+    .metatileAttributes = gMetatileAttributes_G4PewterCity,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4ViridianCityAutumn =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4ViridianCity,
+    .palettes = gTilesetPalettes_G4ViridianCityAutumn,
+    .metatiles = gMetatiles_G4ViridianCity,
+    .metatileAttributes = gMetatileAttributes_G4ViridianCity,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4IndigoPlateauAutumn =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4IndigoPlateau,
+    .palettes = gTilesetPalettes_G4IndigoPlateauAutumn,
+    .metatiles = gMetatiles_G4IndigoPlateau,
+    .metatileAttributes = gMetatileAttributes_G4IndigoPlateau,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4CinnabarIslandAsh =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4CinnabarIsland,
+    .palettes = gTilesetPalettes_G4CinnabarIslandAsh,
+    .metatiles = gMetatiles_G4CinnabarIsland,
+    .metatileAttributes = gMetatileAttributes_G4CinnabarIsland,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4PewterCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4PewterCity,
+    .palettes = gTilesetPalettes_G4PewterCity,
+    .metatiles = gMetatiles_G4PewterCity,
+    .metatileAttributes = gMetatileAttributes_G4PewterCity,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4ViridianCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4ViridianCity,
+    .palettes = gTilesetPalettes_G4ViridianCity,
+    .metatiles = gMetatiles_G4ViridianCity,
+    .metatileAttributes = gMetatileAttributes_G4ViridianCity,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4VermilionCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4VermilionCity,
+    .palettes = gTilesetPalettes_G4VermilionCity,
+    .metatiles = gMetatiles_G4VermilionCity,
+    .metatileAttributes = gMetatileAttributes_G4VermilionCity,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_G4CeladonCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4CeladonCity,
+    .palettes = gTilesetPalettes_G4CeladonCity,
+    .metatiles = gMetatiles_G4CeladonCity,
+    .metatileAttributes = gMetatileAttributes_G4CeladonCity,
+    .callback = NULL,
+};

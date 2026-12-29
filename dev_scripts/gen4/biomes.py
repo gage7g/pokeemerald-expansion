@@ -1,0 +1,78 @@
+"""Colour versions of the Gen 4 tiles. Each function: (palette number, colour index, (r,g,b)) -> (r,g,b)."""
+import colorsys
+
+
+def _f(fn):
+    def go(p, i, c):
+        h, s, v = colorsys.rgb_to_hsv(*(x / 255 for x in c))
+        if s > .72 and v > .68 and (h * 360 < 32 or h * 360 > 345) and fn.__name__ != 'Ash':
+            return tuple(c)                 # signal colours (Pokemon Center roofs, gyms) stay
+        h, s, v = fn(h * 360, s, v)
+        r = colorsys.hsv_to_rgb((h % 360) / 360, min(1, max(0, s)), min(1, max(0, v)))
+        return tuple(int(x * 255) // 8 * 8 for x in r)
+    go.__name__ = fn.__name__
+    return go
+
+
+@_f
+def Snow(h, s, v):                         # Friskhold
+    if 60 <= h <= 184:                      # grass and leaves: frost, dark parts stay pine green
+        return (205, s * .22, min(1, v * 1.12 + .10)) if v > .55 else (170, s * .55, v * 1.05)
+    if 20 <= h < 60 and s > .15:            # sand and rock: cold stone
+        return 212, s * .35, min(1, v * 1.04)
+    return h, s, v
+
+
+@_f
+def Marsh(h, s, v):                        # Duskmurk: murky, dim
+    if 60 <= h <= 184:
+        return h - 22, s * .80, v * .78
+    if 185 <= h <= 245:
+        return 178, s * .62, v * .66
+    return h, s * .85, v * .84
+
+
+@_f
+def Canyon(h, s, v):                       # Hollowed Canyon: red rock, dry scrub
+    if 60 <= h <= 184:
+        return (24, s * .85, min(1, v * 1.02)) if v > .62 else (48, s * .75, v * .95)
+    if 5 <= h < 60:
+        return h * .55 + 2, min(1, s * 1.35), v * .95
+    return h, s, v
+
+
+@_f
+def Desert(h, s, v):                       # Dune Scar: pale sand, olive palms
+    if 60 <= h <= 184:
+        return (44, s * .62, min(1, v * 1.14)) if v > .62 else (h - 12, s * .85, v * 1.05)
+    return h, s, v
+
+
+@_f
+def Ash(h, s, v):                          # Magmaw: grey ash ground, burnt trees, glowing rock
+    if 60 <= h <= 184:
+        return (15, s * .18, v * .72) if v > .62 else (12, s * .40, v * .75)
+    if 5 <= h < 60:
+        return 10, min(1, s * .8), v * .72
+    if 185 <= h <= 245:                    # water turns to lava
+        return 14 + (v * 22), min(1, s * 1.1 + .1), min(1, v * 1.05)
+    return h, s, v
+
+
+@_f
+def Highland(h, s, v):                     # Cloud Ridge: cool blue-green mountain air
+    if 60 <= h <= 184:
+        return h + 14, s * .78, min(1, v * 1.02)
+    if 5 <= h < 60:
+        return 215 - (60 - h) * .3, s * .28, min(1, v * 1.02)
+    return h, s, v
+
+
+@_f
+def Autumn(h, s, v):                       # Drakeshire: red and gold leaves, warm grass
+    if 60 <= h <= 184:
+        return (74, s * .75, min(1, v * .98)) if v > .72 else (22 + v * 18, min(1, s * 1.1), min(1, v * 1.25))
+    return h, s, v
+
+
+ALL = {f.__name__: f for f in (Snow, Marsh, Canyon, Desert, Ash, Highland, Autumn)}

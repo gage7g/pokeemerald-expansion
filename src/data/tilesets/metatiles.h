@@ -408,3 +408,48 @@ const u16 gMetatiles_HallOfFame[] = INCBIN_U16("data/tilesets/secondary/hall_of_
 const u16 gMetatileAttributes_HallOfFame[] = INCBIN_U16("data/tilesets/secondary/hall_of_fame_frlg/metatile_attributes.bin");
 
 #endif // IS_FRLG
+
+const u16 gMetatiles_G4Main[] = INCBIN_U16("data/tilesets/primary/g4_main/metatiles.bin");
+const u16 gMetatileAttributes_G4Main[] = INCBIN_U16("data/tilesets/primary/g4_main/metatile_attributes.bin");
+
+const u16 gMetatiles_G4SeviiIslands123[] = INCBIN_U16("data/tilesets/secondary/g4_seviiislands123/metatiles.bin");
+const u16 gMetatileAttributes_G4SeviiIslands123[] = INCBIN_U16("data/tilesets/secondary/g4_seviiislands123/metatile_attributes.bin");
+
+const u16 gMetatiles_G4PalletTown[] = INCBIN_U16("data/tilesets/secondary/g4_pallettown/metatiles.bin");
+const u16 gMetatileAttributes_G4PalletTown[] = INCBIN_U16("data/tilesets/secondary/g4_pallettown/metatile_attributes.bin");
+
+const u16 gMetatiles_G4LavenderTown[] = INCBIN_U16("data/tilesets/secondary/g4_lavendertown/metatiles.bin");
+const u16 gMetatileAttributes_G4LavenderTown[] = INCBIN_U16("data/tilesets/secondary/g4_lavendertown/metatile_attributes.bin");
+
+const u16 gMetatiles_G4BerryForest[] = INCBIN_U16("data/tilesets/secondary/g4_berryforest/metatiles.bin");
+const u16 gMetatileAttributes_G4BerryForest[] = INCBIN_U16("data/tilesets/secondary/g4_berryforest/metatile_attributes.bin");
+
+const u16 gMetatiles_G4PewterCity[] = INCBIN_U16("data/tilesets/secondary/g4_pewtercity/metatiles.bin");
+const u16 gMetatileAttributes_G4PewterCity[] = INCBIN_U16("data/tilesets/secondary/g4_pewtercity/metatile_attributes.bin");
+
+const u16 gMetatiles_G4CeruleanCity[] = INCBIN_U16("data/tilesets/secondary/g4_ceruleancity/metatiles.bin");
+const u16 gMetatileAttributes_G4CeruleanCity[] = INCBIN_U16("data/tilesets/secondary/g4_ceruleancity/metatile_attributes.bin");
+
+const u16 gMetatiles_G4SeafoamIslands[] = INCBIN_U16("data/tilesets/secondary/g4_seafoamislands/metatiles.bin");
+const u16 gMetatileAttributes_G4SeafoamIslands[] = INCBIN_U16("data/tilesets/secondary/g4_seafoamislands/metatile_attributes.bin");
+
+const u16 gMetatiles_G4FuchsiaCity[] = INCBIN_U16("data/tilesets/secondary/g4_fuchsiacity/metatiles.bin");
+const u16 gMetatileAttributes_G4FuchsiaCity[] = INCBIN_U16("data/tilesets/secondary/g4_fuchsiacity/metatile_attributes.bin");
+
+const u16 gMetatiles_G4CinnabarIsland[] = INCBIN_U16("data/tilesets/secondary/g4_cinnabarisland/metatiles.bin");
+const u16 gMetatileAttributes_G4CinnabarIsland[] = INCBIN_U16("data/tilesets/secondary/g4_cinnabarisland/metatile_attributes.bin");
+
+const u16 gMetatiles_G4SaffronCity[] = INCBIN_U16("data/tilesets/secondary/g4_saffroncity/metatiles.bin");
+const u16 gMetatileAttributes_G4SaffronCity[] = INCBIN_U16("data/tilesets/secondary/g4_saffroncity/metatile_attributes.bin");
+
+const u16 gMetatiles_G4ViridianCity[] = INCBIN_U16("data/tilesets/secondary/g4_viridiancity/metatiles.bin");
+const u16 gMetatileAttributes_G4ViridianCity[] = INCBIN_U16("data/tilesets/secondary/g4_viridiancity/metatile_attributes.bin");
+
+const u16 gMetatiles_G4IndigoPlateau[] = INCBIN_U16("data/tilesets/secondary/g4_indigoplateau/metatiles.bin");
+const u16 gMetatileAttributes_G4IndigoPlateau[] = INCBIN_U16("data/tilesets/secondary/g4_indigoplateau/metatile_attributes.bin");
+
+const u16 gMetatiles_G4VermilionCity[] = INCBIN_U16("data/tilesets/secondary/g4_vermilioncity/metatiles.bin");
+const u16 gMetatileAttributes_G4VermilionCity[] = INCBIN_U16("data/tilesets/secondary/g4_vermilioncity/metatile_attributes.bin");
+
+const u16 gMetatiles_G4CeladonCity[] = INCBIN_U16("data/tilesets/secondary/g4_celadoncity/metatiles.bin");
+const u16 gMetatileAttributes_G4CeladonCity[] = INCBIN_U16("data/tilesets/secondary/g4_celadoncity/metatile_attributes.bin");
