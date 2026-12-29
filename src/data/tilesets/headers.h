@@ -2631,6 +2631,160 @@ const struct Tileset gTileset_G4NightRooms =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_GymTidemark =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_GymTidemark,
+    .palettes = gTilesetPalettes_GymTidemark,
+    .metatiles = gMetatiles_GymTidemark,
+    .metatileAttributes = gMetatileAttributes_GymTidemark,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_GymTidemarkTwo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GymTidemarkTwo,
+    .palettes = gTilesetPalettes_GymTidemarkTwo,
+    .metatiles = gMetatiles_GymTidemarkTwo,
+    .metatileAttributes = gMetatileAttributes_GymTidemarkTwo,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_GymDuskmurk =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_GymDuskmurk,
+    .palettes = gTilesetPalettes_GymDuskmurk,
+    .metatiles = gMetatiles_GymDuskmurk,
+    .metatileAttributes = gMetatileAttributes_GymDuskmurk,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_GymDuskmurkTwo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GymDuskmurkTwo,
+    .palettes = gTilesetPalettes_GymDuskmurkTwo,
+    .metatiles = gMetatiles_GymDuskmurkTwo,
+    .metatileAttributes = gMetatileAttributes_GymDuskmurkTwo,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_GymGlacia =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_GymGlacia,
+    .palettes = gTilesetPalettes_GymGlacia,
+    .metatiles = gMetatiles_GymGlacia,
+    .metatileAttributes = gMetatileAttributes_GymGlacia,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_GymGlaciaTwo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GymGlaciaTwo,
+    .palettes = gTilesetPalettes_GymGlaciaTwo,
+    .metatiles = gMetatiles_GymGlaciaTwo,
+    .metatileAttributes = gMetatileAttributes_GymGlaciaTwo,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_GymDuneScar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_GymDuneScar,
+    .palettes = gTilesetPalettes_GymDuneScar,
+    .metatiles = gMetatiles_GymDuneScar,
+    .metatileAttributes = gMetatileAttributes_GymDuneScar,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_GymDuneScarTwo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GymDuneScarTwo,
+    .palettes = gTilesetPalettes_GymDuneScarTwo,
+    .metatiles = gMetatiles_GymDuneScarTwo,
+    .metatileAttributes = gMetatileAttributes_GymDuneScarTwo,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_GymLumara =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_GymLumara,
+    .palettes = gTilesetPalettes_GymLumara,
+    .metatiles = gMetatiles_GymLumara,
+    .metatileAttributes = gMetatileAttributes_GymLumara,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_GymLumaraTwo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GymLumaraTwo,
+    .palettes = gTilesetPalettes_GymLumaraTwo,
+    .metatiles = gMetatiles_GymLumaraTwo,
+    .metatileAttributes = gMetatileAttributes_GymLumaraTwo,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_GymCloudRidge =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_GymCloudRidge,
+    .palettes = gTilesetPalettes_GymCloudRidge,
+    .metatiles = gMetatiles_GymCloudRidge,
+    .metatileAttributes = gMetatileAttributes_GymCloudRidge,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_GymCloudRidgeTwo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GymCloudRidgeTwo,
+    .palettes = gTilesetPalettes_GymCloudRidgeTwo,
+    .metatiles = gMetatiles_GymCloudRidgeTwo,
+    .metatileAttributes = gMetatileAttributes_GymCloudRidgeTwo,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_GymDrakeshire =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_GymDrakeshire,
+    .palettes = gTilesetPalettes_GymDrakeshire,
+    .metatiles = gMetatiles_GymDrakeshire,
+    .metatileAttributes = gMetatileAttributes_GymDrakeshire,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_GymDrakeshireTwo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GymDrakeshireTwo,
+    .palettes = gTilesetPalettes_GymDrakeshireTwo,
+    .metatiles = gMetatiles_GymDrakeshireTwo,
+    .metatileAttributes = gMetatileAttributes_GymDrakeshireTwo,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_CaveBIce =
 {
     .isCompressed = TRUE,
@@ -2714,6 +2868,292 @@ const struct Tileset gTileset_CaveBMagmawRock =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_CaveBMagmawRock,
     .palettes = gTilesetPalettes_CaveBMagmawRock,
+    .metatiles = gMetatiles_MtEmber,
+    .metatileAttributes = gMetatileAttributes_MtEmber,
+    .callback = InitTilesetAnim_MtEmber,
+};
+
+const struct Tileset gTileset_VOldChampion =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_VOldChampion,
+    .palettes = gTilesetPalettes_VOldChampion,
+    .metatiles = gMetatiles_VOldChampion,
+    .metatileAttributes = gMetatileAttributes_VOldChampion,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_VOldChampionTwo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_VOldChampionTwo,
+    .palettes = gTilesetPalettes_VOldChampionTwo,
+    .metatiles = gMetatiles_VOldChampionTwo,
+    .metatileAttributes = gMetatileAttributes_VOldChampionTwo,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_VLeaguePlaza =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_VLeaguePlaza,
+    .palettes = gTilesetPalettes_VLeaguePlaza,
+    .metatiles = gMetatiles_VLeaguePlaza,
+    .metatileAttributes = gMetatileAttributes_VLeaguePlaza,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_VLeaguePlazaTwo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_VLeaguePlazaTwo,
+    .palettes = gTilesetPalettes_VLeaguePlazaTwo,
+    .metatiles = gMetatiles_VLeaguePlazaTwo,
+    .metatileAttributes = gMetatileAttributes_VLeaguePlazaTwo,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_VLeagueLobby =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_VLeagueLobby,
+    .palettes = gTilesetPalettes_VLeagueLobby,
+    .metatiles = gMetatiles_VLeagueLobby,
+    .metatileAttributes = gMetatileAttributes_VLeagueLobby,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_VLeagueLobbyTwo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_VLeagueLobbyTwo,
+    .palettes = gTilesetPalettes_VLeagueLobbyTwo,
+    .metatiles = gMetatiles_VLeagueLobbyTwo,
+    .metatileAttributes = gMetatileAttributes_VLeagueLobbyTwo,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_VLeagueForge =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_VLeagueForge,
+    .palettes = gTilesetPalettes_VLeagueForge,
+    .metatiles = gMetatiles_VLeagueForge,
+    .metatileAttributes = gMetatileAttributes_VLeagueForge,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_VLeagueForgeTwo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_VLeagueForgeTwo,
+    .palettes = gTilesetPalettes_VLeagueForgeTwo,
+    .metatiles = gMetatiles_VLeagueForgeTwo,
+    .metatileAttributes = gMetatileAttributes_VLeagueForgeTwo,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_VLeagueSky =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_VLeagueSky,
+    .palettes = gTilesetPalettes_VLeagueSky,
+    .metatiles = gMetatiles_VLeagueSky,
+    .metatileAttributes = gMetatileAttributes_VLeagueSky,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_VLeagueSkyTwo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_VLeagueSkyTwo,
+    .palettes = gTilesetPalettes_VLeagueSkyTwo,
+    .metatiles = gMetatiles_VLeagueSkyTwo,
+    .metatileAttributes = gMetatileAttributes_VLeagueSkyTwo,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_VLeagueGarden =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_VLeagueGarden,
+    .palettes = gTilesetPalettes_VLeagueGarden,
+    .metatiles = gMetatiles_VLeagueGarden,
+    .metatileAttributes = gMetatileAttributes_VLeagueGarden,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_VLeagueGardenTwo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_VLeagueGardenTwo,
+    .palettes = gTilesetPalettes_VLeagueGardenTwo,
+    .metatiles = gMetatiles_VLeagueGardenTwo,
+    .metatileAttributes = gMetatileAttributes_VLeagueGardenTwo,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_VLeagueLibrary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_VLeagueLibrary,
+    .palettes = gTilesetPalettes_VLeagueLibrary,
+    .metatiles = gMetatiles_VLeagueLibrary,
+    .metatileAttributes = gMetatileAttributes_VLeagueLibrary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_VLeagueLibraryTwo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_VLeagueLibraryTwo,
+    .palettes = gTilesetPalettes_VLeagueLibraryTwo,
+    .metatiles = gMetatiles_VLeagueLibraryTwo,
+    .metatileAttributes = gMetatileAttributes_VLeagueLibraryTwo,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_VLeagueChampion =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_VLeagueChampion,
+    .palettes = gTilesetPalettes_VLeagueChampion,
+    .metatiles = gMetatiles_VLeagueChampion,
+    .metatileAttributes = gMetatileAttributes_VLeagueChampion,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_VLeagueChampionTwo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_VLeagueChampionTwo,
+    .palettes = gTilesetPalettes_VLeagueChampionTwo,
+    .metatiles = gMetatiles_VLeagueChampionTwo,
+    .metatileAttributes = gMetatileAttributes_VLeagueChampionTwo,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_VLeagueFame =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_VLeagueFame,
+    .palettes = gTilesetPalettes_VLeagueFame,
+    .metatiles = gMetatiles_VLeagueFame,
+    .metatileAttributes = gMetatileAttributes_VLeagueFame,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_VLeagueFameTwo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_VLeagueFameTwo,
+    .palettes = gTilesetPalettes_VLeagueFameTwo,
+    .metatiles = gMetatiles_VLeagueFameTwo,
+    .metatileAttributes = gMetatileAttributes_VLeagueFameTwo,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CaveVNew =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_CaveVNew,
+    .palettes = gTilesetPalettes_CaveVNew,
+    .metatiles = gMetatiles_CaveVNew,
+    .metatileAttributes = gMetatileAttributes_CaveVNew,
+    .callback = InitTilesetAnim_General_Frlg,
+};
+
+const struct Tileset gTileset_CaveVNewRock =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CaveVNewRock,
+    .palettes = gTilesetPalettes_CaveVNewRock,
+    .metatiles = gMetatiles_MtEmber,
+    .metatileAttributes = gMetatileAttributes_MtEmber,
+    .callback = InitTilesetAnim_MtEmber,
+};
+
+const struct Tileset gTileset_CaveVOld =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_CaveVOld,
+    .palettes = gTilesetPalettes_CaveVOld,
+    .metatiles = gMetatiles_CaveVOld,
+    .metatileAttributes = gMetatileAttributes_CaveVOld,
+    .callback = InitTilesetAnim_General_Frlg,
+};
+
+const struct Tileset gTileset_CaveVOldRock =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CaveVOldRock,
+    .palettes = gTilesetPalettes_CaveVOldRock,
+    .metatiles = gMetatiles_MtEmber,
+    .metatileAttributes = gMetatileAttributes_MtEmber,
+    .callback = InitTilesetAnim_MtEmber,
+};
+
+const struct Tileset gTileset_CaveVOldB =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_CaveVOldB,
+    .palettes = gTilesetPalettes_CaveVOldB,
+    .metatiles = gMetatiles_CaveVOldB,
+    .metatileAttributes = gMetatileAttributes_CaveVOldB,
+    .callback = InitTilesetAnim_General_Frlg,
+};
+
+const struct Tileset gTileset_CaveVOldBRock =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CaveVOldBRock,
+    .palettes = gTilesetPalettes_CaveVOldBRock,
+    .metatiles = gMetatiles_MtEmber,
+    .metatileAttributes = gMetatileAttributes_MtEmber,
+    .callback = InitTilesetAnim_MtEmber,
+};
+
+const struct Tileset gTileset_CaveVOldC =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_CaveVOldC,
+    .palettes = gTilesetPalettes_CaveVOldC,
+    .metatiles = gMetatiles_CaveVOldC,
+    .metatileAttributes = gMetatileAttributes_CaveVOldC,
+    .callback = InitTilesetAnim_General_Frlg,
+};
+
+const struct Tileset gTileset_CaveVOldCRock =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CaveVOldCRock,
+    .palettes = gTilesetPalettes_CaveVOldCRock,
     .metatiles = gMetatiles_MtEmber,
     .metatileAttributes = gMetatileAttributes_MtEmber,
     .callback = InitTilesetAnim_MtEmber,

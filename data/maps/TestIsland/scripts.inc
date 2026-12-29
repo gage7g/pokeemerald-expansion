@@ -8,7 +8,7 @@ TestIsland_EventScript_WarpIn::
 	end
 
 TestIsland_EventScript_WarpOut::
-	warp MAP_PALLET_TOWN, 5, 10
+	warp MAP_TIDEMARK_TOWN, 9, 11
 	waitstate
 	end
 

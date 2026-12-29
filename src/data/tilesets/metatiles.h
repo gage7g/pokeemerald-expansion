@@ -612,3 +612,111 @@ const u16 gMetatileAttributes_G4Nightfall[] = INCBIN_U16("data/tilesets/secondar
 
 const u16 gMetatiles_G4NightRooms[] = INCBIN_U16("data/tilesets/secondary/g4_nightrooms/metatiles.bin");
 const u16 gMetatileAttributes_G4NightRooms[] = INCBIN_U16("data/tilesets/secondary/g4_nightrooms/metatile_attributes.bin");
+
+const u16 gMetatiles_GymTidemark[] = INCBIN_U16("data/tilesets/primary/gym_tidemark/metatiles.bin");
+const u16 gMetatileAttributes_GymTidemark[] = INCBIN_U16("data/tilesets/primary/gym_tidemark/metatile_attributes.bin");
+
+const u16 gMetatiles_GymTidemarkTwo[] = INCBIN_U16("data/tilesets/secondary/gym_tidemark_two/metatiles.bin");
+const u16 gMetatileAttributes_GymTidemarkTwo[] = INCBIN_U16("data/tilesets/secondary/gym_tidemark_two/metatile_attributes.bin");
+
+const u16 gMetatiles_GymDuskmurk[] = INCBIN_U16("data/tilesets/primary/gym_duskmurk/metatiles.bin");
+const u16 gMetatileAttributes_GymDuskmurk[] = INCBIN_U16("data/tilesets/primary/gym_duskmurk/metatile_attributes.bin");
+
+const u16 gMetatiles_GymDuskmurkTwo[] = INCBIN_U16("data/tilesets/secondary/gym_duskmurk_two/metatiles.bin");
+const u16 gMetatileAttributes_GymDuskmurkTwo[] = INCBIN_U16("data/tilesets/secondary/gym_duskmurk_two/metatile_attributes.bin");
+
+const u16 gMetatiles_GymGlacia[] = INCBIN_U16("data/tilesets/primary/gym_glacia/metatiles.bin");
+const u16 gMetatileAttributes_GymGlacia[] = INCBIN_U16("data/tilesets/primary/gym_glacia/metatile_attributes.bin");
+
+const u16 gMetatiles_GymGlaciaTwo[] = INCBIN_U16("data/tilesets/secondary/gym_glacia_two/metatiles.bin");
+const u16 gMetatileAttributes_GymGlaciaTwo[] = INCBIN_U16("data/tilesets/secondary/gym_glacia_two/metatile_attributes.bin");
+
+const u16 gMetatiles_GymDuneScar[] = INCBIN_U16("data/tilesets/primary/gym_dune_scar/metatiles.bin");
+const u16 gMetatileAttributes_GymDuneScar[] = INCBIN_U16("data/tilesets/primary/gym_dune_scar/metatile_attributes.bin");
+
+const u16 gMetatiles_GymDuneScarTwo[] = INCBIN_U16("data/tilesets/secondary/gym_dune_scar_two/metatiles.bin");
+const u16 gMetatileAttributes_GymDuneScarTwo[] = INCBIN_U16("data/tilesets/secondary/gym_dune_scar_two/metatile_attributes.bin");
+
+const u16 gMetatiles_GymLumara[] = INCBIN_U16("data/tilesets/primary/gym_lumara/metatiles.bin");
+const u16 gMetatileAttributes_GymLumara[] = INCBIN_U16("data/tilesets/primary/gym_lumara/metatile_attributes.bin");
+
+const u16 gMetatiles_GymLumaraTwo[] = INCBIN_U16("data/tilesets/secondary/gym_lumara_two/metatiles.bin");
+const u16 gMetatileAttributes_GymLumaraTwo[] = INCBIN_U16("data/tilesets/secondary/gym_lumara_two/metatile_attributes.bin");
+
+const u16 gMetatiles_GymCloudRidge[] = INCBIN_U16("data/tilesets/primary/gym_cloud_ridge/metatiles.bin");
+const u16 gMetatileAttributes_GymCloudRidge[] = INCBIN_U16("data/tilesets/primary/gym_cloud_ridge/metatile_attributes.bin");
+
+const u16 gMetatiles_GymCloudRidgeTwo[] = INCBIN_U16("data/tilesets/secondary/gym_cloud_ridge_two/metatiles.bin");
+const u16 gMetatileAttributes_GymCloudRidgeTwo[] = INCBIN_U16("data/tilesets/secondary/gym_cloud_ridge_two/metatile_attributes.bin");
+
+const u16 gMetatiles_GymDrakeshire[] = INCBIN_U16("data/tilesets/primary/gym_drakeshire/metatiles.bin");
+const u16 gMetatileAttributes_GymDrakeshire[] = INCBIN_U16("data/tilesets/primary/gym_drakeshire/metatile_attributes.bin");
+
+const u16 gMetatiles_GymDrakeshireTwo[] = INCBIN_U16("data/tilesets/secondary/gym_drakeshire_two/metatiles.bin");
+const u16 gMetatileAttributes_GymDrakeshireTwo[] = INCBIN_U16("data/tilesets/secondary/gym_drakeshire_two/metatile_attributes.bin");
+
+const u16 gMetatiles_CaveVNew[] = INCBIN_U16("data/tilesets/primary/cave_v_new/metatiles.bin");
+const u16 gMetatileAttributes_CaveVNew[] = INCBIN_U16("data/tilesets/primary/cave_v_new/metatile_attributes.bin");
+
+const u16 gMetatiles_CaveVOld[] = INCBIN_U16("data/tilesets/primary/cave_v_old/metatiles.bin");
+const u16 gMetatileAttributes_CaveVOld[] = INCBIN_U16("data/tilesets/primary/cave_v_old/metatile_attributes.bin");
+
+const u16 gMetatiles_CaveVOldB[] = INCBIN_U16("data/tilesets/primary/cave_v_old_b/metatiles.bin");
+const u16 gMetatileAttributes_CaveVOldB[] = INCBIN_U16("data/tilesets/primary/cave_v_old_b/metatile_attributes.bin");
+
+const u16 gMetatiles_CaveVOldC[] = INCBIN_U16("data/tilesets/primary/cave_v_old_c/metatiles.bin");
+const u16 gMetatileAttributes_CaveVOldC[] = INCBIN_U16("data/tilesets/primary/cave_v_old_c/metatile_attributes.bin");
+
+const u16 gMetatiles_VOldChampion[] = INCBIN_U16("data/tilesets/primary/v_old_champion/metatiles.bin");
+const u16 gMetatileAttributes_VOldChampion[] = INCBIN_U16("data/tilesets/primary/v_old_champion/metatile_attributes.bin");
+
+const u16 gMetatiles_VOldChampionTwo[] = INCBIN_U16("data/tilesets/secondary/v_old_champion/metatiles.bin");
+const u16 gMetatileAttributes_VOldChampionTwo[] = INCBIN_U16("data/tilesets/secondary/v_old_champion/metatile_attributes.bin");
+
+const u16 gMetatiles_VLeaguePlaza[] = INCBIN_U16("data/tilesets/primary/v_league_plaza/metatiles.bin");
+const u16 gMetatileAttributes_VLeaguePlaza[] = INCBIN_U16("data/tilesets/primary/v_league_plaza/metatile_attributes.bin");
+
+const u16 gMetatiles_VLeaguePlazaTwo[] = INCBIN_U16("data/tilesets/secondary/v_league_plaza/metatiles.bin");
+const u16 gMetatileAttributes_VLeaguePlazaTwo[] = INCBIN_U16("data/tilesets/secondary/v_league_plaza/metatile_attributes.bin");
+
+const u16 gMetatiles_VLeagueLobby[] = INCBIN_U16("data/tilesets/primary/v_league_lobby/metatiles.bin");
+const u16 gMetatileAttributes_VLeagueLobby[] = INCBIN_U16("data/tilesets/primary/v_league_lobby/metatile_attributes.bin");
+
+const u16 gMetatiles_VLeagueLobbyTwo[] = INCBIN_U16("data/tilesets/secondary/v_league_lobby/metatiles.bin");
+const u16 gMetatileAttributes_VLeagueLobbyTwo[] = INCBIN_U16("data/tilesets/secondary/v_league_lobby/metatile_attributes.bin");
+
+const u16 gMetatiles_VLeagueForge[] = INCBIN_U16("data/tilesets/primary/v_league_forge/metatiles.bin");
+const u16 gMetatileAttributes_VLeagueForge[] = INCBIN_U16("data/tilesets/primary/v_league_forge/metatile_attributes.bin");
+
+const u16 gMetatiles_VLeagueForgeTwo[] = INCBIN_U16("data/tilesets/secondary/v_league_forge/metatiles.bin");
+const u16 gMetatileAttributes_VLeagueForgeTwo[] = INCBIN_U16("data/tilesets/secondary/v_league_forge/metatile_attributes.bin");
+
+const u16 gMetatiles_VLeagueSky[] = INCBIN_U16("data/tilesets/primary/v_league_sky/metatiles.bin");
+const u16 gMetatileAttributes_VLeagueSky[] = INCBIN_U16("data/tilesets/primary/v_league_sky/metatile_attributes.bin");
+
+const u16 gMetatiles_VLeagueSkyTwo[] = INCBIN_U16("data/tilesets/secondary/v_league_sky/metatiles.bin");
+const u16 gMetatileAttributes_VLeagueSkyTwo[] = INCBIN_U16("data/tilesets/secondary/v_league_sky/metatile_attributes.bin");
+
+const u16 gMetatiles_VLeagueGarden[] = INCBIN_U16("data/tilesets/primary/v_league_garden/metatiles.bin");
+const u16 gMetatileAttributes_VLeagueGarden[] = INCBIN_U16("data/tilesets/primary/v_league_garden/metatile_attributes.bin");
+
+const u16 gMetatiles_VLeagueGardenTwo[] = INCBIN_U16("data/tilesets/secondary/v_league_garden/metatiles.bin");
+const u16 gMetatileAttributes_VLeagueGardenTwo[] = INCBIN_U16("data/tilesets/secondary/v_league_garden/metatile_attributes.bin");
+
+const u16 gMetatiles_VLeagueLibrary[] = INCBIN_U16("data/tilesets/primary/v_league_library/metatiles.bin");
+const u16 gMetatileAttributes_VLeagueLibrary[] = INCBIN_U16("data/tilesets/primary/v_league_library/metatile_attributes.bin");
+
+const u16 gMetatiles_VLeagueLibraryTwo[] = INCBIN_U16("data/tilesets/secondary/v_league_library/metatiles.bin");
+const u16 gMetatileAttributes_VLeagueLibraryTwo[] = INCBIN_U16("data/tilesets/secondary/v_league_library/metatile_attributes.bin");
+
+const u16 gMetatiles_VLeagueChampion[] = INCBIN_U16("data/tilesets/primary/v_league_champion/metatiles.bin");
+const u16 gMetatileAttributes_VLeagueChampion[] = INCBIN_U16("data/tilesets/primary/v_league_champion/metatile_attributes.bin");
+
+const u16 gMetatiles_VLeagueChampionTwo[] = INCBIN_U16("data/tilesets/secondary/v_league_champion/metatiles.bin");
+const u16 gMetatileAttributes_VLeagueChampionTwo[] = INCBIN_U16("data/tilesets/secondary/v_league_champion/metatile_attributes.bin");
+
+const u16 gMetatiles_VLeagueFame[] = INCBIN_U16("data/tilesets/primary/v_league_fame/metatiles.bin");
+const u16 gMetatileAttributes_VLeagueFame[] = INCBIN_U16("data/tilesets/primary/v_league_fame/metatile_attributes.bin");
+
+const u16 gMetatiles_VLeagueFameTwo[] = INCBIN_U16("data/tilesets/secondary/v_league_fame/metatiles.bin");
+const u16 gMetatileAttributes_VLeagueFameTwo[] = INCBIN_U16("data/tilesets/secondary/v_league_fame/metatile_attributes.bin");

@@ -35,3 +35,11 @@ Original designs only: never reproduce a real Kanto/Sevii/other-game map or a bi
 - Finish with: python3 your script twice (second run clean), final pictures with picture() saved as /tmp/<you>/final_<Map>.png.
 - Report back SHORT: map sizes, connections/offsets, what is on each map to explore, any check() errors you left on purpose, shared-tool changes.
 - Building sets/biomes available in the game are listed in import_tiles.py USED. You may use another (set, biome) pair: just name it in your report and it will be imported.
+
+## Rebuild order (run from the repo root)
+import_tiles, maps_tidemark, maps_gloam, maps_frisk, maps_dune, maps_lumara, maps_drake, caves_a, caves_b, rooms, tower, maps_gym8, gyms,
+victory, link_victory, victory (again), walkers `--place`, hook_scenes, quests, tide_quests.
+Any script that is run again needs the ones after it to run again too.
+
+Before release: `link_victory.py --no-test` removes the test helper from Tidemark, and SH_TEST_ALWAYS_OBEY goes to FALSE.
+The owner rejected the battle picture touch-ups (Dec 29, 2026): keep graphics/trainers/front_pics and the Almond intro picture as they are.

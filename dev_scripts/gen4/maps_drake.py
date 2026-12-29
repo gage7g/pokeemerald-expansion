@@ -605,7 +605,8 @@ def magmaw():
     # ---- lava falls, stairs, cave mouths
     g.waterfall(29, 20, 21); g.waterfall(26, 33, 34); g.waterfall(19, 44, 45)
     g.stairs(40, 41, 42, 43); g.stairs(18, 19, 31, 32); g.stairs(21, 22, 19, 20)
-    g.cave(14, 32); g.cave(43, 20)
+    g.cave(14, 32); g.cave(43, 20); g.cave(22, 11)                    # hideout, Pyro Cave, new Victory Road (link_victory.py adds its warp)
+    g.reserve((22, 12), (22, 13), (21, 12), (23, 12))
     # ---- plank bridge on shelf 2 and the dock
     for x in range(23, 32):
         g.block(x, 28, [[0x37f], [0x387], [0x38f]], 0)

@@ -237,6 +237,22 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LighthouseB
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderBrooks;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RivalTyler;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ProfAlmond;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderGideon;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderRoyce;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderTobias;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderVenessa;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HelixVector;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HelixGruntM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HelixGruntF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HelixEliteA;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HelixEliteB;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HelixEliteC;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HelixEliteD;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ChampionKairi;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OscarKeef;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ChiefPike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RookieOfficer;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RenOkada;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HelixOctavian;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HelixCodon;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HelixGene;
@@ -654,6 +670,22 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_LEADER_BROOKS] = &gObjectEventGraphicsInfo_LeaderBrooks,
     [OBJ_EVENT_GFX_RIVAL_TYLER] = &gObjectEventGraphicsInfo_RivalTyler,
     [OBJ_EVENT_GFX_PROF_ALMOND] = &gObjectEventGraphicsInfo_ProfAlmond,
+    [OBJ_EVENT_GFX_LEADER_GIDEON] = &gObjectEventGraphicsInfo_LeaderGideon,
+    [OBJ_EVENT_GFX_LEADER_ROYCE] = &gObjectEventGraphicsInfo_LeaderRoyce,
+    [OBJ_EVENT_GFX_LEADER_TOBIAS] = &gObjectEventGraphicsInfo_LeaderTobias,
+    [OBJ_EVENT_GFX_LEADER_VENESSA] = &gObjectEventGraphicsInfo_LeaderVenessa,
+    [OBJ_EVENT_GFX_HELIX_VECTOR] = &gObjectEventGraphicsInfo_HelixVector,
+    [OBJ_EVENT_GFX_HELIX_GRUNT_M] = &gObjectEventGraphicsInfo_HelixGruntM,
+    [OBJ_EVENT_GFX_HELIX_GRUNT_F] = &gObjectEventGraphicsInfo_HelixGruntF,
+    [OBJ_EVENT_GFX_HELIX_ELITE_A] = &gObjectEventGraphicsInfo_HelixEliteA,
+    [OBJ_EVENT_GFX_HELIX_ELITE_B] = &gObjectEventGraphicsInfo_HelixEliteB,
+    [OBJ_EVENT_GFX_HELIX_ELITE_C] = &gObjectEventGraphicsInfo_HelixEliteC,
+    [OBJ_EVENT_GFX_HELIX_ELITE_D] = &gObjectEventGraphicsInfo_HelixEliteD,
+    [OBJ_EVENT_GFX_CHAMPION_KAIRI] = &gObjectEventGraphicsInfo_ChampionKairi,
+    [OBJ_EVENT_GFX_OSCAR_KEEF] = &gObjectEventGraphicsInfo_OscarKeef,
+    [OBJ_EVENT_GFX_CHIEF_PIKE] = &gObjectEventGraphicsInfo_ChiefPike,
+    [OBJ_EVENT_GFX_ROOKIE_OFFICER] = &gObjectEventGraphicsInfo_RookieOfficer,
+    [OBJ_EVENT_GFX_REN_OKADA] = &gObjectEventGraphicsInfo_RenOkada,
     [OBJ_EVENT_GFX_HELIX_OCTAVIAN] = &gObjectEventGraphicsInfo_HelixOctavian,
     [OBJ_EVENT_GFX_HELIX_CODON] = &gObjectEventGraphicsInfo_HelixCodon,
     [OBJ_EVENT_GFX_HELIX_GENE] = &gObjectEventGraphicsInfo_HelixGene,

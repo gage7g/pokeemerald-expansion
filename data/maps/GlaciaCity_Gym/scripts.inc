@@ -124,3 +124,23 @@ GlaciaCity_Gym_Text_NoRoom:
 GlaciaCity_Gym_Text_GideonPost:
 	.string "GIDEON: HELIX keeps something in\n"
 	.string "FROSTBITE CAVERN. Be careful.$"
+
+@ --- gym room (dev_scripts/gen4/gyms.py) ---
+GlaciaCity_Gym_EventScript_Statue::
+	goto_if_set FLAG_BADGE03_GET, GlaciaCity_Gym_EventScript_StatueWon
+	msgbox GlaciaCity_Gym_Text_Statue, MSGBOX_SIGN
+	end
+
+GlaciaCity_Gym_EventScript_StatueWon::
+	msgbox GlaciaCity_Gym_Text_StatueWon, MSGBOX_SIGN
+	end
+
+GlaciaCity_Gym_Text_Statue:
+	.string "GLACIA POKéMON GYM\n"
+	.string "LEADER: GIDEON$"
+
+GlaciaCity_Gym_Text_StatueWon:
+	.string "GLACIA POKéMON GYM\n"
+	.string "LEADER: GIDEON\p"
+	.string "WINNING TRAINERS: {PLAYER}$"
+@ --- end of gym room ---

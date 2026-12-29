@@ -30,7 +30,7 @@
     {
       "local_id": "LOCALID_LUMARA_TOWER_GUARD",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "graphics_id": "OBJ_EVENT_GFX_HELIX_GRUNT_M",
       "x": 36,
       "y": 27,
       "elevation": 3,
@@ -54,7 +54,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "LumaraCity_EventScript_RoadGuard",
-      "flag": "0"
+      "flag": "FLAG_OLD_VICTORY_ROAD_OPEN"
     },
     {
       "type": "object",
@@ -114,7 +114,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "graphics_id": "OBJ_EVENT_GFX_HELIX_GRUNT_M",
       "x": 34,
       "y": 8,
       "elevation": 3,
@@ -128,7 +128,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ROCKET_F",
+      "graphics_id": "OBJ_EVENT_GFX_HELIX_GRUNT_F",
       "x": 37,
       "y": 8,
       "elevation": 3,
@@ -448,6 +448,13 @@
       "y": 26,
       "elevation": 3,
       "dest_map": "MAP_HELIX_TOWER_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 12,
+      "y": 11,
+      "elevation": 3,
+      "dest_map": "MAP_OLD_VICTORY_ROAD_1F",
       "dest_warp_id": "0"
     }
   ],

@@ -127,3 +127,23 @@ DuneScar_Gym_Text_NoRoom:
 DuneScar_Gym_Text_ApolloPost:
 	.string "APOLLO: The ferry can take you to\n"
 	.string "the mainland now. LUMARA awaits.$"
+
+@ --- gym room (dev_scripts/gen4/gyms.py) ---
+DuneScar_Gym_EventScript_Statue::
+	goto_if_set FLAG_BADGE04_GET, DuneScar_Gym_EventScript_StatueWon
+	msgbox DuneScar_Gym_Text_Statue, MSGBOX_SIGN
+	end
+
+DuneScar_Gym_EventScript_StatueWon::
+	msgbox DuneScar_Gym_Text_StatueWon, MSGBOX_SIGN
+	end
+
+DuneScar_Gym_Text_Statue:
+	.string "DUNE SCAR POKéMON GYM\n"
+	.string "LEADER: APOLLO$"
+
+DuneScar_Gym_Text_StatueWon:
+	.string "DUNE SCAR POKéMON GYM\n"
+	.string "LEADER: APOLLO\p"
+	.string "WINNING TRAINERS: {PLAYER}$"
+@ --- end of gym room ---

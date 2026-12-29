@@ -40455,6 +40455,204 @@
           }
         },
         {
+          "map": "MAP_DUSK_ROAD",
+          "base_label": "sDuskRoad_FireRed",
+          "land_mons": {
+            "encounter_rate": 18,
+            "mons": [
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_MIGHTYENA"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_WEEZING"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_LIEPARD"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_SKUNTANK"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_THIEVUL"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GRAFAIAI"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HOUNDOOM"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_SCRAFTY"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_ABSOL"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_HONCHKROW"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 52,
+                "max_level": 56,
+                "species": "SPECIES_WINGULL"
+              },
+              {
+                "min_level": 52,
+                "max_level": 56,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 55,
+                "max_level": 59,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 55,
+                "max_level": 59,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 57,
+                "max_level": 60,
+                "species": "SPECIES_SHARPEDO"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_DUSK_ROAD",
+          "base_label": "sDuskRoad_LeafGreen",
+          "land_mons": {
+            "encounter_rate": 18,
+            "mons": [
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_MIGHTYENA"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_WEEZING"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_LIEPARD"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_SKUNTANK"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_THIEVUL"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GRAFAIAI"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HOUNDOOM"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_SCRAFTY"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_ABSOL"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_HONCHKROW"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 52,
+                "max_level": 56,
+                "species": "SPECIES_WINGULL"
+              },
+              {
+                "min_level": 52,
+                "max_level": 56,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 55,
+                "max_level": 59,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 55,
+                "max_level": 59,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 57,
+                "max_level": 60,
+                "species": "SPECIES_SHARPEDO"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_DRAKESHIRE",
           "base_label": "sDrakeshire_FireRed",
           "land_mons": {
@@ -42273,169 +42471,208 @@
           }
         },
         {
-          "map": "MAP_DUSK_ROAD",
-          "base_label": "sDuskRoad_FireRed",
+          "map": "MAP_NEW_VICTORY_ROAD_1F",
+          "base_label": "sNewVictoryRoad1F_FireRed",
           "land_mons": {
-            "encounter_rate": 18,
+            "encounter_rate": 7,
             "mons": [
               {
-                "min_level": 56,
-                "max_level": 58,
-                "species": "SPECIES_MIGHTYENA"
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 56,
-                "max_level": 58,
-                "species": "SPECIES_WEEZING"
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
               },
               {
-                "min_level": 56,
-                "max_level": 58,
-                "species": "SPECIES_MURKROW"
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_CARKOL"
               },
               {
-                "min_level": 56,
-                "max_level": 58,
-                "species": "SPECIES_LIEPARD"
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGMAR"
               },
               {
-                "min_level": 57,
-                "max_level": 59,
-                "species": "SPECIES_SKUNTANK"
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
               },
               {
-                "min_level": 57,
-                "max_level": 59,
-                "species": "SPECIES_GOLBAT"
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_LAMPENT"
               },
               {
-                "min_level": 57,
-                "max_level": 59,
-                "species": "SPECIES_THIEVUL"
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_HEATMOR"
               },
               {
-                "min_level": 57,
-                "max_level": 59,
-                "species": "SPECIES_GRAFAIAI"
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_SALAZZLE"
               },
               {
-                "min_level": 58,
-                "max_level": 60,
-                "species": "SPECIES_HOUNDOOM"
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_DURANT"
               },
               {
-                "min_level": 58,
-                "max_level": 60,
-                "species": "SPECIES_SCRAFTY"
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_COALOSSAL"
               },
               {
-                "min_level": 59,
-                "max_level": 61,
-                "species": "SPECIES_ABSOL"
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_LARVESTA"
               },
               {
-                "min_level": 59,
-                "max_level": 61,
-                "species": "SPECIES_HONCHKROW"
-              }
-            ]
-          },
-          "water_mons": {
-            "encounter_rate": 4,
-            "mons": [
-              {
-                "min_level": 52,
-                "max_level": 56,
-                "species": "SPECIES_WINGULL"
-              },
-              {
-                "min_level": 52,
-                "max_level": 56,
-                "species": "SPECIES_TENTACOOL"
-              },
-              {
-                "min_level": 55,
-                "max_level": 59,
-                "species": "SPECIES_PELIPPER"
-              },
-              {
-                "min_level": 55,
-                "max_level": 59,
-                "species": "SPECIES_TENTACRUEL"
-              },
-              {
-                "min_level": 57,
-                "max_level": 60,
-                "species": "SPECIES_SHARPEDO"
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_TURTONATOR"
               }
             ]
           }
         },
         {
-          "map": "MAP_DUSK_ROAD",
-          "base_label": "sDuskRoad_LeafGreen",
+          "map": "MAP_NEW_VICTORY_ROAD_1F",
+          "base_label": "sNewVictoryRoad1F_LeafGreen",
           "land_mons": {
-            "encounter_rate": 18,
+            "encounter_rate": 7,
             "mons": [
               {
-                "min_level": 56,
-                "max_level": 58,
-                "species": "SPECIES_MIGHTYENA"
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 56,
-                "max_level": 58,
-                "species": "SPECIES_WEEZING"
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
               },
               {
-                "min_level": 56,
-                "max_level": 58,
-                "species": "SPECIES_MURKROW"
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_CARKOL"
               },
               {
-                "min_level": 56,
-                "max_level": 58,
-                "species": "SPECIES_LIEPARD"
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGMAR"
               },
               {
-                "min_level": 57,
-                "max_level": 59,
-                "species": "SPECIES_SKUNTANK"
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
               },
               {
-                "min_level": 57,
-                "max_level": 59,
-                "species": "SPECIES_GOLBAT"
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_LAMPENT"
               },
               {
-                "min_level": 57,
-                "max_level": 59,
-                "species": "SPECIES_THIEVUL"
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_HEATMOR"
               },
               {
-                "min_level": 57,
-                "max_level": 59,
-                "species": "SPECIES_GRAFAIAI"
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_SALAZZLE"
               },
               {
-                "min_level": 58,
-                "max_level": 60,
-                "species": "SPECIES_HOUNDOOM"
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_DURANT"
               },
               {
-                "min_level": 58,
-                "max_level": 60,
-                "species": "SPECIES_SCRAFTY"
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_COALOSSAL"
               },
               {
-                "min_level": 59,
-                "max_level": 61,
-                "species": "SPECIES_ABSOL"
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_LARVESTA"
               },
               {
-                "min_level": 59,
-                "max_level": 61,
-                "species": "SPECIES_HONCHKROW"
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_TURTONATOR"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NEW_VICTORY_ROAD_2F",
+          "base_label": "sNewVictoryRoad2F_FireRed",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_MEDICHAM"
+              },
+              {
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_CARBINK"
+              },
+              {
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_LAMPENT"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_HARIYAMA"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_BRONZONG"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_SALAZZLE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_DRUDDIGON"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_MAWILE"
               }
             ]
           },
@@ -42443,29 +42680,800 @@
             "encounter_rate": 4,
             "mons": [
               {
-                "min_level": 52,
-                "max_level": 56,
-                "species": "SPECIES_WINGULL"
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_GOLDUCK"
               },
               {
-                "min_level": 52,
-                "max_level": 56,
-                "species": "SPECIES_TENTACOOL"
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_SLOWBRO"
               },
               {
-                "min_level": 55,
-                "max_level": 59,
-                "species": "SPECIES_PELIPPER"
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_SWANNA"
               },
               {
-                "min_level": 55,
-                "max_level": 59,
-                "species": "SPECIES_TENTACRUEL"
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_MILOTIC"
               },
               {
-                "min_level": 57,
-                "max_level": 60,
-                "species": "SPECIES_SHARPEDO"
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_GYARADOS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NEW_VICTORY_ROAD_2F",
+          "base_label": "sNewVictoryRoad2F_LeafGreen",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_MEDICHAM"
+              },
+              {
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_CARBINK"
+              },
+              {
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_LAMPENT"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_HARIYAMA"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_BRONZONG"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_SALAZZLE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_DRUDDIGON"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_MAWILE"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_GOLDUCK"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_SLOWBRO"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_SWANNA"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_MILOTIC"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_GYARADOS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NEW_VICTORY_ROAD_3F",
+          "base_label": "sNewVictoryRoad3F_FireRed",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_COALOSSAL"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGMORTAR"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_CHANDELURE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_DRUDDIGON"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_TURTONATOR"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_AGGRON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_VOLCARONA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_DEINO"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NEW_VICTORY_ROAD_3F",
+          "base_label": "sNewVictoryRoad3F_LeafGreen",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_COALOSSAL"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGMORTAR"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_CHANDELURE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_DRUDDIGON"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_TURTONATOR"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_AGGRON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_VOLCARONA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_DEINO"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_OLD_VICTORY_ROAD_1F",
+          "base_label": "sOldVictoryRoad1F_FireRed",
+          "land_mons": {
+            "encounter_rate": 6,
+            "mons": [
+              {
+                "min_level": 70,
+                "max_level": 72,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 70,
+                "max_level": 72,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 70,
+                "max_level": 72,
+                "species": "SPECIES_BOLDORE"
+              },
+              {
+                "min_level": 70,
+                "max_level": 72,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 70,
+                "max_level": 72,
+                "species": "SPECIES_NOSEPASS"
+              },
+              {
+                "min_level": 70,
+                "max_level": 72,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_CARBINK"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_GOLURK"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_BRONZONG"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_MAWILE"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_SABLEYE"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 65,
+                "max_level": 70,
+                "species": "SPECIES_GOLDEEN"
+              },
+              {
+                "min_level": 68,
+                "max_level": 72,
+                "species": "SPECIES_BASCULIN"
+              },
+              {
+                "min_level": 70,
+                "max_level": 74,
+                "species": "SPECIES_WHISCASH"
+              },
+              {
+                "min_level": 70,
+                "max_level": 74,
+                "species": "SPECIES_LUMINEON"
+              },
+              {
+                "min_level": 72,
+                "max_level": 75,
+                "species": "SPECIES_LANTURN"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_OLD_VICTORY_ROAD_1F",
+          "base_label": "sOldVictoryRoad1F_LeafGreen",
+          "land_mons": {
+            "encounter_rate": 6,
+            "mons": [
+              {
+                "min_level": 70,
+                "max_level": 72,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 70,
+                "max_level": 72,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 70,
+                "max_level": 72,
+                "species": "SPECIES_BOLDORE"
+              },
+              {
+                "min_level": 70,
+                "max_level": 72,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 70,
+                "max_level": 72,
+                "species": "SPECIES_NOSEPASS"
+              },
+              {
+                "min_level": 70,
+                "max_level": 72,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_CARBINK"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_GOLURK"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_BRONZONG"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_MAWILE"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_SABLEYE"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 65,
+                "max_level": 70,
+                "species": "SPECIES_GOLDEEN"
+              },
+              {
+                "min_level": 68,
+                "max_level": 72,
+                "species": "SPECIES_BASCULIN"
+              },
+              {
+                "min_level": 70,
+                "max_level": 74,
+                "species": "SPECIES_WHISCASH"
+              },
+              {
+                "min_level": 70,
+                "max_level": 74,
+                "species": "SPECIES_LUMINEON"
+              },
+              {
+                "min_level": 72,
+                "max_level": 75,
+                "species": "SPECIES_LANTURN"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_OLD_VICTORY_ROAD_2F",
+          "base_label": "sOldVictoryRoad2F_FireRed",
+          "land_mons": {
+            "encounter_rate": 6,
+            "mons": [
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_BANETTE"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_CLAYDOL"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_CHANDELURE"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_GOLURK"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_COFAGRIGUS"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_AEGISLASH"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_MISMAGIUS"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_PORYGON2"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_PORYGON2"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_OLD_VICTORY_ROAD_2F",
+          "base_label": "sOldVictoryRoad2F_LeafGreen",
+          "land_mons": {
+            "encounter_rate": 6,
+            "mons": [
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_BANETTE"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_CLAYDOL"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_CHANDELURE"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_GOLURK"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_COFAGRIGUS"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_AEGISLASH"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_MISMAGIUS"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_PORYGON2"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_PORYGON2"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_OLD_VICTORY_ROAD_3F",
+          "base_label": "sOldVictoryRoad3F_FireRed",
+          "land_mons": {
+            "encounter_rate": 6,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_GOLURK"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_KLINKLANG"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_PORYGON2"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_DUSKNOIR"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_AEGISLASH"
+              },
+              {
+                "min_level": 74,
+                "max_level": 76,
+                "species": "SPECIES_MAGNEZONE"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_METANG"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_DURANT"
+              },
+              {
+                "min_level": 74,
+                "max_level": 76,
+                "species": "SPECIES_PORYGON_Z"
+              },
+              {
+                "min_level": 75,
+                "max_level": 77,
+                "species": "SPECIES_METAGROSS"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 65,
+                "max_level": 70,
+                "species": "SPECIES_GOLDEEN"
+              },
+              {
+                "min_level": 68,
+                "max_level": 72,
+                "species": "SPECIES_BASCULIN"
+              },
+              {
+                "min_level": 70,
+                "max_level": 74,
+                "species": "SPECIES_WHISCASH"
+              },
+              {
+                "min_level": 70,
+                "max_level": 74,
+                "species": "SPECIES_LUMINEON"
+              },
+              {
+                "min_level": 72,
+                "max_level": 75,
+                "species": "SPECIES_LANTURN"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_OLD_VICTORY_ROAD_3F",
+          "base_label": "sOldVictoryRoad3F_LeafGreen",
+          "land_mons": {
+            "encounter_rate": 6,
+            "mons": [
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_GOLURK"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_KLINKLANG"
+              },
+              {
+                "min_level": 72,
+                "max_level": 74,
+                "species": "SPECIES_PORYGON2"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_DUSKNOIR"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_AEGISLASH"
+              },
+              {
+                "min_level": 74,
+                "max_level": 76,
+                "species": "SPECIES_MAGNEZONE"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_METANG"
+              },
+              {
+                "min_level": 73,
+                "max_level": 75,
+                "species": "SPECIES_DURANT"
+              },
+              {
+                "min_level": 74,
+                "max_level": 76,
+                "species": "SPECIES_PORYGON_Z"
+              },
+              {
+                "min_level": 75,
+                "max_level": 77,
+                "species": "SPECIES_METAGROSS"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 65,
+                "max_level": 70,
+                "species": "SPECIES_GOLDEEN"
+              },
+              {
+                "min_level": 68,
+                "max_level": 72,
+                "species": "SPECIES_BASCULIN"
+              },
+              {
+                "min_level": 70,
+                "max_level": 74,
+                "species": "SPECIES_WHISCASH"
+              },
+              {
+                "min_level": 70,
+                "max_level": 74,
+                "species": "SPECIES_LUMINEON"
+              },
+              {
+                "min_level": 72,
+                "max_level": 75,
+                "species": "SPECIES_LANTURN"
               }
             ]
           }

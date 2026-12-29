@@ -894,8 +894,8 @@
 #define FLAG_TIDE_ROD_CATCH_1    0x38A // Shining Helix side quests (tide_quests.py)
 #define FLAG_TIDE_ROD_CATCH_2    0x38B // Shining Helix side quests (tide_quests.py)
 #define FLAG_TIDE_ROD_CATCH_4    0x38C // Shining Helix side quests (tide_quests.py)
-#define FLAG_0x38D               0x38D
-#define FLAG_0x38E               0x38E
+#define FLAG_OLD_VICTORY_ROAD_OPEN 0x38D // the guard at its entrance is gone (link_victory.py)
+#define FLAG_NEW_VICTORY_ROAD_OPEN 0x38E // the guard at its entrance is gone (link_victory.py)
 #define FLAG_0x38F               0x38F
 
 #define DAILY_FLAGS_START                           (FLAG_0x38F + (8 - FLAG_0x38F % 8))
@@ -2721,5 +2721,18 @@
 #define FLAG_ITEM_NIGHTFALL_GYM                  FLAG_0x377
 // Shining Helix
 #include "constants/flags_helix.h"
+
+// Shining Helix oldvr
+#define FLAG_HIDE_OLD_VICTORY_GENESECT               FLAG_0x378
+#define FLAG_HIDE_OLD_VICTORY_HELIX                  FLAG_0x379
+#define FLAG_OLD_VICTORY_SCENE_DONE                  FLAG_0x37A
+#define FLAG_ITEM_OLD_VICTORY_1                      FLAG_0x37B
+#define FLAG_ITEM_OLD_VICTORY_2                      FLAG_0x37C
+#define FLAG_ITEM_OLD_VICTORY_3                      FLAG_0x37D
+#define FLAG_ITEM_NEW_VICTORY_1                      FLAG_0x37E
+#define FLAG_ITEM_NEW_VICTORY_2                      FLAG_0x37F
+#define FLAG_ITEM_NEW_VICTORY_3                      FLAG_0x380
+#define FLAG_ITEM_NEW_VICTORY_4                      FLAG_0x381
+// end oldvr
 
 #endif // GUARD_CONSTANTS_FLAGS_H

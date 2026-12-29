@@ -17,7 +17,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "graphics_id": "OBJ_EVENT_GFX_HELIX_GRUNT_M",
       "x": 43,
       "y": 21,
       "elevation": 3,
@@ -224,6 +224,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EventScript_StrengthBoulder",
       "flag": "FLAG_TEMP_12"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 22,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Magmaw_EventScript_CraterGuard",
+      "flag": "FLAG_NEW_VICTORY_ROAD_OPEN"
     }
   ],
   "warp_events": [
@@ -239,6 +253,13 @@
       "y": 20,
       "elevation": 3,
       "dest_map": "MAP_MAGMAW_HIDEOUT",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 22,
+      "y": 11,
+      "elevation": 3,
+      "dest_map": "MAP_NEW_VICTORY_ROAD_1F",
       "dest_warp_id": "0"
     }
   ],

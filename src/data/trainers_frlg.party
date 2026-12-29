@@ -3264,23 +3264,62 @@ Pic: Psychic M Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices
 
-Kadabra
-Level: 31
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Bronzong @ Leftovers
+Level: 67
+Ability: Levitate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Nature: Sassy
+- Trick Room
+- Gyro Ball
+- Hypnosis
+- Earthquake
 
-Slowpoke
-Level: 31
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Reuniclus @ Life Orb
+Level: 67
+Ability: Magic Guard
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 4 Def / 252 SpA
+Nature: Quiet
+- Psychic
+- Focus Blast
+- Shadow Ball
+- Recover
 
-Mr Mime
-Level: 31
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Slowking @ Sitrus Berry
+Level: 67
+Ability: Regenerator
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 4 Def / 252 SpA
+Nature: Quiet
+- Scald
+- Psychic
+- Nasty Plot
+- Slack Off
 
-Kadabra
-Level: 31
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Hatterene @ Babiri Berry
+Level: 68
+Ability: Magic Bounce
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 4 Def / 252 SpA
+Nature: Quiet
+- Dazzling Gleam
+- Psychic
+- Mystical Fire
+- Calm Mind
+
+Gallade @ Galladite
+Level: 68
+Ability: Steadfast
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 Def / 252 Spe
+Nature: Adamant
+- Close Combat
+- Zen Headbutt
+- Leaf Blade
+- Swords Dance
 
 === TRAINER_PSYCHIC_TYRON ===
 Name: TYRON
@@ -3651,27 +3690,62 @@ Pic: Bird Keeper Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices
 
-Spearow
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Pelipper @ Damp Rock
+Level: 68
+Ability: Drizzle
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Modest
+- Scald
+- Hurricane
+- U-turn
+- Roost
 
-Pidgey
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Swellow @ Choice Band
+Level: 68
+Ability: Guts
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Brave Bird
+- U-turn
+- Facade
+- Quick Attack
 
-Pidgey
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Staraptor @ Choice Scarf
+Level: 68
+Ability: Intimidate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Brave Bird
+- Close Combat
+- U-turn
+- Double-Edge
 
-Spearow
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Crobat @ Black Sludge
+Level: 69
+Ability: Infiltrator
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Brave Bird
+- Cross Poison
+- Taunt
+- Roost
 
-Spearow
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Pidgeot @ Pidgeotite
+Level: 69
+Ability: Keen Eye
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Hurricane
+- Heat Wave
+- U-turn
+- Roost
 
 === TRAINER_BIRD_KEEPER_ROBERT ===
 Name: ROBERT
@@ -5465,49 +5539,63 @@ Class: Cooltrainer Frlg
 Pic: Cooltrainer M Frlg
 Gender: Male
 Music: Serious
-Items: Super Potion
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices
 
-Sandslash
-Level: 37
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Slash
-- Swift
-- Sand Attack
-- Poison Sting
+Aggron @ Aggronite
+Level: 66
+Ability: Rock Head
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Adamant
+- Heavy Slam
+- Head Smash
+- Earthquake
+- Stealth Rock
 
-Sandslash
-Level: 37
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Slash
-- Swift
-- Sand Attack
-- Poison Sting
+Arcanine @ Sitrus Berry
+Level: 66
+Ability: Intimidate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
+- Will-O-Wisp
 
-Rhyhorn
-Level: 38
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Take Down
-- Rock Blast
-- Fury Attack
-- Scary Face
+Rhyperior @ Leftovers
+Level: 66
+Ability: Solid Rock
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Nature: Adamant
+- Earthquake
+- Rock Slide
+- Megahorn
+- Ice Punch
 
-Nidorino
-Level: 39
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Fury Attack
-- Horn Attack
-- Poison Sting
-- Double Kick
+Gyarados @ Wacan Berry
+Level: 67
+Ability: Intimidate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Waterfall
+- Dragon Dance
+- Crunch
+- Ice Fang
 
-Nidoking
-Level: 39
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Thrash
-- Double Kick
-- Poison Sting
-- Focus Energy
+Electivire @ Expert Belt
+Level: 67
+Ability: Motor Drive
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpA / 252 Spe
+Nature: Jolly
+- Wild Charge
+- Ice Punch
+- Cross Chop
+- Earthquake
 
 === TRAINER_COOLTRAINER_GEORGE ===
 Name: GEORGE
@@ -5547,49 +5635,74 @@ Class: Cooltrainer Frlg
 Pic: Cooltrainer M Frlg
 Gender: Male
 Music: Serious
-Items: Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices
 
-Slowpoke
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Headbutt
-- Confusion
-- Water Gun
-- Disable
+Aerodactyl @ Focus Sash
+Level: 75
+Ability: Unnerve
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Stealth Rock
+- Stone Edge
+- Earthquake
+- Taunt
 
-Shellder
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Aurora Beam
-- Clamp
-- Supersonic
-- Leer
+Excadrill @ Life Orb
+Level: 75
+Ability: Mold Breaker
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Earthquake
+- Iron Head
+- Rock Slide
+- Swords Dance
 
-Kingler
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Guillotine
-- Stomp
-- Mud Shot
-- Bubble
+Gigalith @ Leftovers
+Level: 75
+Ability: Sand Stream
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Nature: Adamant
+- Stone Edge
+- Earthquake
+- Body Press
+- Stealth Rock
 
-Starmie
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Bubble Beam
-- Swift
+Weavile @ Choice Band
+Level: 75
+Ability: Pressure
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Knock Off
+- Icicle Crash
+- Ice Shard
+- Low Kick
+
+Krookodile @ Black Glasses
+Level: 76
+Ability: Intimidate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Earthquake
+- Knock Off
+- Close Combat
+- Gunk Shot
+
+Sableye @ Sablenite
+Level: 76
+Ability: Prankster
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Nature: Calm
+- Foul Play
+- Will-O-Wisp
 - Recover
-- Rapid Spin
-
-Golduck
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Confusion
-- Scratch
-- Screech
-- Disable
+- Calm Mind
 
 === TRAINER_COOLTRAINER_ROLANDO ===
 Name: ROLANDO
@@ -5597,49 +5710,63 @@ Class: Cooltrainer Frlg
 Pic: Cooltrainer M Frlg
 Gender: Male
 Music: Serious
-Items: Hyper Potion
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices
 
-Raticate
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Super Fang
-- Pursuit
-- Scary Face
-- Quick Attack
+Tyrantrum @ Choice Band
+Level: 69
+Ability: Rock Head
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Head Smash
+- Outrage
+- Earthquake
+- Crunch
 
-Ivysaur
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Razor Leaf
-- Sleep Powder
-- Sweet Scent
-- Synthesis
+Magnezone @ Leftovers
+Level: 69
+Ability: Magnet Pull
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Modest
+- Flash Cannon
+- Thunderbolt
+- Volt Switch
+- Body Press
 
-Wartortle
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Water Gun
-- Bite
-- Rapid Spin
-- Tail Whip
-
-Charmeleon
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Hydreigon @ Life Orb
+Level: 69
+Ability: Levitate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Dark Pulse
+- Draco Meteor
 - Flamethrower
-- Slash
-- Smokescreen
-- Scary Face
+- U-turn
 
-Charizard
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Flamethrower
-- Wing Attack
-- Smokescreen
-- Scary Face
+Breloom @ Focus Sash
+Level: 69
+Ability: Technician
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Spore
+- Mach Punch
+- Bullet Seed
+- Rock Tomb
+
+Heracross @ Heracronite
+Level: 70
+Ability: Moxie
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 Def / 252 Spe
+Nature: Adamant
+- Close Combat
+- Pin Missile
+- Rock Blast
+- Swords Dance
 
 === TRAINER_COOLTRAINER_GILBERT ===
 Name: GILBERT
@@ -5666,49 +5793,74 @@ Class: Cooltrainer Frlg
 Pic: Cooltrainer M Frlg
 Gender: Male
 Music: Serious
-Items: Hyper Potion
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices
 
-Nidorino
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Scratch
-- Poison Sting
-- Double Kick
-- Bite
+Torkoal @ Heat Rock
+Level: 70
+Ability: Drought
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+- Lava Plume
+- Stealth Rock
+- Yawn
+- Rapid Spin
 
-Nidorina
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Horn Attack
-- Poison Sting
-- Double Kick
-- Leer
+Venusaur @ Life Orb
+Level: 70
+Ability: Chlorophyll
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Modest
+- Sludge Bomb
+- Giga Drain
+- Earth Power
+- Growth
 
-Raticate
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Super Fang
-- Pursuit
-- Scary Face
-- Quick Attack
+Dugtrio @ Focus Sash
+Level: 70
+Ability: Arena Trap
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Earthquake
+- Stone Edge
+- Sucker Punch
+- Stealth Rock
 
-Sandslash
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Fury Swipes
-- Swift
-- Slash
-- Poison Sting
+Lucario @ Expert Belt
+Level: 70
+Ability: Inner Focus
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Aura Sphere
+- Flash Cannon
+- Vacuum Wave
+- Nasty Plot
 
-Rhyhorn
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Rock Blast
-- Scary Face
-- Stomp
-- Tail Whip
+Snorlax @ Leftovers
+Level: 71
+Ability: Thick Fat
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 4 Atk / 252 SpD
+Nature: Careful
+- Body Slam
+- Curse
+- Rest
+- Crunch
+
+Charizard @ Charizardite Y
+Level: 71
+Ability: Blaze
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Flamethrower
+- Solar Beam
+- Air Slash
+- Focus Blast
 
 === TRAINER_COOLTRAINER_BERKE ===
 Name: BERKE
@@ -5732,49 +5884,74 @@ Class: Cooltrainer Frlg
 Pic: Cooltrainer M Frlg
 Gender: Male
 Music: Serious
-Items: Hyper Potion
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices
 
-Sandslash
-Level: 38
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Slash
-- Swift
-- Sand Attack
-- Poison Sting
+Gliscor @ Toxic Orb
+Level: 73
+Ability: Poison Heal
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Impish
+- Earthquake
+- Knock Off
+- Toxic
+- Protect
 
-Graveler
-Level: 38
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Rock Blast
-- Magnitude
-- Mud Sport
-- Defense Curl
+Rotom-Wash @ Leftovers
+Level: 73
+Ability: Levitate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+- Hydro Pump
+- Volt Switch
+- Will-O-Wisp
+- Pain Split
 
-Onix
-Level: 38
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Dragon Breath
-- Sandstorm
-- Rock Throw
-- Bind
+Bisharp @ Black Glasses
+Level: 73
+Ability: Defiant
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Knock Off
+- Iron Head
+- Sucker Punch
+- Swords Dance
 
-Graveler
-Level: 38
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Rock Blast
-- Magnitude
-- Rollout
-- Defense Curl
+Clefable @ Life Orb
+Level: 73
+Ability: Magic Guard
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Nature: Calm
+- Moonblast
+- Flamethrower
+- Calm Mind
+- Soft-Boiled
 
-Marowak
-Level: 38
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Bonemerang
-- Headbutt
-- Leer
-- Growl
+Infernape @ Expert Belt
+Level: 74
+Ability: Blaze
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Close Combat
+- Flare Blitz
+- Mach Punch
+- U-turn
+
+Sceptile @ Sceptilite
+Level: 74
+Ability: Overgrow
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Leaf Storm
+- Dragon Pulse
+- Focus Blast
+- Substitute
 
 === TRAINER_COOLTRAINER_WARREN ===
 Name: WARREN
@@ -5801,49 +5978,74 @@ Class: Cooltrainer Frlg
 Pic: Cooltrainer F Frlg
 Gender: Male
 Music: Serious
-Items: Super Potion
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices
 
-Bellsprout
-Level: 22
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Wrap
+Ribombee @ Focus Sash
+Level: 76
+Ability: Shield Dust
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Sticky Web
+- Moonblast
+- Bug Buzz
 - Stun Spore
-- Poison Powder
-- Growth
 
-Oddish
-Level: 22
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Poison Powder
-- Stun Spore
-- Absorb
-- Sweet Scent
+Dracovish @ Choice Band
+Level: 76
+Ability: Strong Jaw
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Fishious Rend
+- Outrage
+- Crunch
+- Psychic Fangs
 
-Weepinbell
-Level: 22
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Vine Whip
-- Stun Spore
-- Poison Powder
-- Growth
+Haxorus @ Life Orb
+Level: 76
+Ability: Mold Breaker
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Dragon Claw
+- Earthquake
+- Close Combat
+- Dragon Dance
 
-Gloom
-Level: 22
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Absorb
-- Stun Spore
-- Poison Powder
-- Sweet Scent
-
-Ivysaur
-Level: 22
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Razor Leaf
+Vileplume @ Black Sludge
+Level: 76
+Ability: Effect Spore
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+- Giga Drain
+- Sludge Bomb
+- Strength Sap
 - Sleep Powder
-- Vine Whip
-- Leech Seed
+
+Kingambit @ Leftovers
+Level: 77
+Ability: Defiant
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Nature: Adamant
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Swords Dance
+
+Manectric @ Manectite
+Level: 77
+Ability: Lightning Rod
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Thunderbolt
+- Flamethrower
+- Volt Switch
+- Overheat
 
 === TRAINER_COOLTRAINER_CAROLINE ===
 Name: CAROLINE
@@ -5851,49 +6053,63 @@ Class: Cooltrainer Frlg
 Pic: Cooltrainer F Frlg
 Gender: Male
 Music: Serious
-Items: Hyper Potion
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices
 
-Bellsprout
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Razor Leaf
-- Acid
-- Stun Spore
-- Poison Powder
+Ludicolo @ Life Orb
+Level: 68
+Ability: Swift Swim
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Modest
+- Hydro Pump
+- Giga Drain
+- Ice Beam
+- Rain Dance
 
-Weepinbell
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Razor Leaf
-- Acid
-- Sleep Powder
-- Poison Powder
+Lanturn @ Leftovers
+Level: 68
+Ability: Volt Absorb
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Nature: Calm
+- Scald
+- Thunderbolt
+- Ice Beam
+- Thunder Wave
 
-Victreebel
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Razor Leaf
-- Acid
-- Stun Spore
-- Sleep Powder
+Golduck @ Mystic Water
+Level: 68
+Ability: Cloud Nine
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Hydro Pump
+- Ice Beam
+- Psychic
+- Calm Mind
 
-Paras
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Growth
-- Slash
-- Leech Life
-- Stun Spore
+Walrein @ Sitrus Berry
+Level: 69
+Ability: Thick Fat
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+- Surf
+- Ice Beam
+- Toxic
+- Protect
 
-Parasect
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Spore
-- Slash
-- Leech Life
-- Poison Powder
+Swampert @ Swampertite
+Level: 69
+Ability: Torrent
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Waterfall
+- Earthquake
+- Ice Punch
+- Rain Dance
 
 === TRAINER_COOLTRAINER_ALEXA ===
 Name: ALEXA
@@ -5920,49 +6136,63 @@ Class: Cooltrainer Frlg
 Pic: Cooltrainer F Frlg
 Gender: Male
 Music: Serious
-Items: Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices
 
-Beedrill
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Pin Missile
-- Twineedle
-- Agility
-- Pursuit
+Mienshao @ Life Orb
+Level: 66
+Ability: Regenerator
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- High Jump Kick
+- U-turn
+- Stone Edge
+- Fake Out
 
-Butterfree
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Safeguard
-- Psybeam
-- Gust
-- Supersonic
+Roserade @ Focus Sash
+Level: 66
+Ability: Natural Cure
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Sludge Bomb
+- Giga Drain
+- Sleep Powder
+- Spikes
 
-Parasect
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Spore
-- Leech Life
-- Slash
-- Growth
+Starmie @ Expert Belt
+Level: 67
+Ability: Natural Cure
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Hydro Pump
+- Ice Beam
+- Thunderbolt
+- Psychic
 
-Venonat
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Psybeam
-- Stun Spore
-- Leech Life
-- Disable
+Mamoswine @ Never-Melt Ice
+Level: 67
+Ability: Thick Fat
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Icicle Crash
+- Earthquake
+- Ice Shard
+- Rock Slide
 
-Venomoth
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Psybeam
-- Gust
-- Supersonic
-- Leech Life
+Altaria @ Altarianite
+Level: 67
+Ability: Natural Cure
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Dragon Dance
+- Return
+- Earthquake
+- Roost
 
 === TRAINER_COOLTRAINER_NAOMI ===
 Name: NAOMI
@@ -5989,49 +6219,74 @@ Class: Cooltrainer Frlg
 Pic: Cooltrainer F Frlg
 Gender: Male
 Music: Serious
-Items: Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices
 
-Tangela
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Slam
-- Bind
-- Mega Drain
-- Ingrain
+Alakazam @ Focus Sash
+Level: 71
+Ability: Magic Guard
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Psychic
+- Focus Blast
+- Shadow Ball
+- Nasty Plot
 
-Gloom
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Acid
-- Moonlight
-- Sleep Powder
-- Stun Spore
+Azumarill @ Sitrus Berry
+Level: 71
+Ability: Huge Power
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Nature: Adamant
+- Aqua Jet
+- Play Rough
+- Belly Drum
+- Knock Off
 
-Vileplume
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Mega Drain
-- Acid
-- Stun Spore
-- Aromatherapy
-
-Ivysaur
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Razor Leaf
-- Sweet Scent
-- Growl
+Ferrothorn @ Leftovers
+Level: 71
+Ability: Iron Barbs
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Relaxed
+- Power Whip
+- Gyro Ball
 - Leech Seed
+- Spikes
 
-Venusaur
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Razor Leaf
-- Growth
-- Sleep Powder
-- Poison Powder
+Chandelure @ Choice Scarf
+Level: 71
+Ability: Flash Fire
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Modest
+- Shadow Ball
+- Fire Blast
+- Energy Ball
+- Trick
+
+Garchomp @ Rocky Helmet
+Level: 72
+Ability: Rough Skin
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Earthquake
+- Dragon Claw
+- Swords Dance
+- Stone Edge
+
+Lopunny @ Lopunnite
+Level: 72
+Ability: Limber
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- High Jump Kick
+- Return
+- Fake Out
+- Ice Punch
 
 === TRAINER_COOLTRAINER_AUSTINA ===
 Name: AUSTINA
@@ -7796,23 +8051,62 @@ Pic: Cool Couple Frlg
 Gender: Male
 Music: Serious
 Double Battle: Yes
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices
 
-Nidoqueen
-Level: 45
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Superpower
-- Body Slam
-- Double Kick
-- Poison Sting
+Nidoking @ Life Orb
+Level: 73
+Ability: Sheer Force
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Earth Power
+- Sludge Wave
+- Ice Beam
+- Thunderbolt
 
-Nidoking
-Level: 45
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Megahorn
-- Thrash
-- Double Kick
-- Poison Sting
+Nidoqueen @ Black Sludge
+Level: 73
+Ability: Sheer Force
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Modest
+- Earth Power
+- Sludge Wave
+- Ice Beam
+- Flamethrower
+
+Whimsicott @ Focus Sash
+Level: 73
+Ability: Prankster
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Nature: Timid
+- Tailwind
+- Moonblast
+- Helping Hand
+- Encore
+
+Dragonite @ Weakness Policy
+Level: 74
+Ability: Multiscale
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Dragon Claw
+- Extreme Speed
+- Fire Punch
+- Dragon Dance
+
+Tyranitar @ Tyranitarite
+Level: 74
+Ability: Sand Stream
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Nature: Adamant
+- Rock Slide
+- Crunch
+- Low Kick
+- Dragon Dance
 
 === TRAINER_YOUNG_COUPLE_GIA_JES ===
 Name: GIA & JES
@@ -8187,31 +8481,73 @@ Pic: Psychic F Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices
 
-Natu
-Level: 48
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Night Shade
-- Confuse Ray
-- Future Sight
-- Wish
-
-Slowbro
-Level: 48
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Psychic
-- Headbutt
-- Amnesia
-- Yawn
-
-Kadabra
-Level: 49
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Psychic
-- Future Sight
-- Recover
+Espeon @ Light Clay
+Level: 72
+Ability: Magic Bounce
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 4 SpA / 252 Spe
+Nature: Timid
 - Reflect
+- Light Screen
+- Psychic
+- Dazzling Gleam
+
+Metagross @ Assault Vest
+Level: 72
+Ability: Clear Body
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Nature: Adamant
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Earthquake
+
+Gengar @ Black Sludge
+Level: 72
+Ability: Cursed Body
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Shadow Ball
+- Sludge Wave
+- Focus Blast
+- Nasty Plot
+
+Mimikyu @ Life Orb
+Level: 72
+Ability: Disguise
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Play Rough
+- Shadow Claw
+- Shadow Sneak
+- Swords Dance
+
+Slowbro @ Leftovers
+Level: 72
+Ability: Regenerator
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+- Scald
+- Psychic
+- Calm Mind
+- Slack Off
+
+Gardevoir @ Gardevoirite
+Level: 73
+Ability: Trace
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Hyper Voice
+- Psychic
+- Focus Blast
+- Calm Mind
 
 === TRAINER_CRUSH_GIRL_SHARON ===
 Name: SHARON
@@ -9531,31 +9867,73 @@ Pic: Psychic F Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices
 
-Natu
-Level: 48
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Night Shade
-- Confuse Ray
-- Wish
-- Future Sight
-
-Drowzee
-Level: 48
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Claydol @ Leftovers
+Level: 76
+Ability: Levitate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+- Earth Power
 - Psychic
-- Disable
-- Psych Up
-- Future Sight
+- Rapid Spin
+- Stealth Rock
 
-Hypno
-Level: 50
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Froslass @ Focus Sash
+Level: 76
+Ability: Cursed Body
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Spikes
+- Shadow Ball
+- Ice Beam
+- Destiny Bond
+
+Sigilyph @ Flame Orb
+Level: 76
+Ability: Magic Guard
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 4 SpA / 252 Spe
+Nature: Timid
+- Stored Power
+- Cosmic Power
+- Roost
+- Heat Wave
+
+Cofagrigus @ Rocky Helmet
+Level: 76
+Ability: Mummy
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+- Shadow Ball
+- Will-O-Wisp
+- Nasty Plot
+- Body Press
+
+Gothitelle @ Choice Scarf
+Level: 77
+Ability: Shadow Tag
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Modest
 - Psychic
-- Hypnosis
-- Psych Up
-- Future Sight
+- Thunderbolt
+- Shadow Ball
+- Trick
+
+Banette @ Banettite
+Level: 77
+Ability: Frisk
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Nature: Adamant
+- Shadow Claw
+- Knock Off
+- Destiny Bond
+- Will-O-Wisp
 
 === TRAINER_AROMA_LADY_MIAH ===
 Name: MIAH
@@ -9833,49 +10211,74 @@ Class: Cooltrainer Frlg
 Pic: Cooltrainer F Frlg
 Gender: Male
 Music: Serious
-Items: Hyper Potion
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices
 
-Persian
-Level: 47
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Slash
-- Screech
-- Faint Attack
-- Bite
+Skeledirge @ Leftovers
+Level: 77
+Ability: Unaware
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Modest
+- Torch Song
+- Shadow Ball
+- Slack Off
+- Will-O-Wisp
 
-Dewgong
-Level: 47
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Ice Beam
-- Take Down
-- Icy Wind
-- Growl
+Baxcalibur @ Loaded Dice
+Level: 77
+Ability: Thermal Exchange
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Icicle Spear
+- Dragon Claw
+- Earthquake
+- Dragon Dance
 
-Ninetales
-Level: 48
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Flamethrower
-- Confuse Ray
-- Will O Wisp
-- Grudge
+Meowscarada @ Expert Belt
+Level: 77
+Ability: Protean
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Flower Trick
+- Knock Off
+- Play Rough
+- U-turn
 
-Rapidash
-Level: 48
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Bounce
-- Agility
-- Fire Spin
-- Take Down
+Garganacl @ Leftovers
+Level: 77
+Ability: Purifying Salt
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Nature: Careful
+- Salt Cure
+- Recover
+- Protect
+- Body Press
 
-Girafarig
-Level: 50
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Crunch
-- Psybeam
-- Stomp
-- Odor Sleuth
+Dondozo @ Chesto Berry
+Level: 77
+Ability: Unaware
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 4 Atk / 252 Def
+Nature: Impish
+- Wave Crash
+- Curse
+- Rest
+- Body Press
+
+Absol @ Absolite
+Level: 78
+Ability: Super Luck
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Knock Off
+- Play Rough
+- Sucker Punch
+- Swords Dance
 
 === TRAINER_COOL_COUPLE_LEX_NYA ===
 Name: LEX & NYA

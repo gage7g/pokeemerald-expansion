@@ -188,3 +188,13 @@ Magmaw_Text_DataLog:
 	.string "You found a scorched DATA LOG!\p"
 	.string "It says: Subject D is awake\n"
 	.string "again. It wants more shinies.$"
+
+Magmaw_EventScript_CraterGuard::
+	msgbox Magmaw_Text_CraterGuard, MSGBOX_NPC
+	end
+
+Magmaw_Text_CraterGuard:
+	.string "This tunnel goes right through the\n"
+	.string "heart of the volcano.\p"
+	.string "It's far too hot in there. Maybe in\n"
+	.string "a year, when MAGMAW calms down.$"

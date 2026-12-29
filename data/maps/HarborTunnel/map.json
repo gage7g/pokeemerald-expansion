@@ -60,7 +60,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "graphics_id": "OBJ_EVENT_GFX_HELIX_GRUNT_M",
       "x": 33,
       "y": 18,
       "elevation": 3,
