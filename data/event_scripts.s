@@ -827,6 +827,7 @@ gStdScripts_End::
 	.include "data/maps/DuneScar_Gym/scripts.inc"
 	.include "data/maps/DuneScarDesert/scripts.inc"
 	.include "data/maps/AegisRuins/scripts.inc"
+	.include "data/maps/WhisperingHollow/scripts.inc"
 	.include "data/maps/LumaraCity/scripts.inc"
 	.include "data/maps/LumaraCity_PokemonCenter_1F/scripts.inc"
 	.include "data/maps/LumaraCity_Mart/scripts.inc"

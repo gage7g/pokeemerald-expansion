@@ -1427,37 +1427,11 @@ Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Voltorb
-Level: 20
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Sonic Boom
-- Screech
-- Tackle
-- Charge
+Magneton
+Level: 32
 
-Koffing
-Level: 20
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Sludge
-- Smog
-- Tackle
-- Poison Gas
-
-Voltorb
-Level: 20
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Sonic Boom
-- Screech
-- Tackle
-- Charge
-
-Magnemite
-Level: 20
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Sonic Boom
-- Supersonic
-- Thunder Shock
-- Tackle
+Sandslash
+Level: 33
 
 === TRAINER_SUPER_NERD_GLENN ===
 Name: GLENN
@@ -3814,13 +3788,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Pidgey
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Vibrava
+Level: 33
 
-Pidgeotto
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Swellow
+Level: 33
 
 === TRAINER_BIRD_KEEPER_PERRY ===
 Name: PERRY
@@ -8962,17 +8934,14 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Graveler
-Level: 48
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Baltoy
+Level: 32
 
-Onix
-Level: 48
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Nosepass
+Level: 32
 
-Graveler
-Level: 48
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Yamask
+Level: 33
 
 === TRAINER_LADY_JACKI ===
 Name: JACKI
@@ -10107,9 +10076,14 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Golem
-Level: 50
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Golett
+Level: 33
+
+Onix
+Level: 33
+
+Bronzor
+Level: 34
 
 === TRAINER_RUIN_MANIAC_LARRY ===
 Name: LARRY

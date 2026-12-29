@@ -1275,6 +1275,12 @@
 #define FLAG_ITEM_MAGMAW_FIRE_STONE FLAG_UNUSED_0x4C7 // Shining Helix
 #define FLAG_ITEM_PYRO_CAVE_CHARCOAL FLAG_UNUSED_0x4C8 // Shining Helix
 #define FLAG_ITEM_PYRO_CAVE_MAGMARIZER FLAG_UNUSED_0x4C9 // Shining Helix
+#define FLAG_ITEM_DUNE_SCAR_SUN_STONE FLAG_UNUSED_0x4DC // Shining Helix
+#define FLAG_ITEM_DUNE_SCAR_DESERT_WATER_STONE FLAG_UNUSED_0x4DD // Shining Helix
+#define FLAG_DUNE_SCAR_DESERT_GAVE_WATER FLAG_UNUSED_0x4DE // Shining Helix
+#define FLAG_ITEM_WHISPERING_HOLLOW_LIFE_ORB FLAG_UNUSED_0x4DF // Shining Helix
+#define FLAG_FOUND_DUNE_SCAR_LENS FLAG_UNUSED_0x4E0 // Shining Helix
+#define FLAG_DUNE_SCAR_RETURNED_LENS FLAG_UNUSED_0x4E1 // Shining Helix
 #define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
 #define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
 #define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag

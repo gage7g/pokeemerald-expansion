@@ -217,8 +217,8 @@
     {
       "id": "HEAL_LOCATION_CERULEAN_CITY",
       "map": "MAP_DUNE_SCAR",
-      "x": 16,
-      "y": 16,
+      "x": 37,
+      "y": 14,
       "respawn_map": "MAP_DUNE_SCAR_POKEMON_CENTER_1F",
       "respawn_npc": "0"
     },
