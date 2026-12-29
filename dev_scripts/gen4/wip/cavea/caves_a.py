@@ -19,12 +19,12 @@ def mixer(tab, v):
     return tuple(int(a[j] + (b[j] - a[j]) * t) for j in range(3))
 
 
-def tint(floor, rock, other=lambda c, p, i: c, stairs=False):
+def tint(floor, rock, other=lambda c, p, i: c, stairs=False, tones=4):
     """New colours for a FRLG cave set: its floor and its rock."""
     def go(c, p, i):
         v = max(c) / 255
         if c == (255, 0, 255) or max(c) < 10: return c
-        if p in (8, 10, 11, 12) and i <= 4: return mixer(floor, v)
+        if p in (8, 10, 11, 12) and i <= tones: return mixer(floor, v)
         if p == 8 or (p == 10 and i >= 9): return mixer(rock, v)
         if p == 10 and stairs: return mixer([(50, .28, 1.0), (45, .40, .90), (36, .48, .66), (28, .5, .42)], v)      # steps and daylight
         return other(c, p, i)
@@ -32,74 +32,112 @@ def tint(floor, rock, other=lambda c, p, i: c, stairs=False):
 
 
 # ================================================================== tile sets
-STONE = [(56, 48, 56), (232, 224, 200), (200, 184, 152), (160, 144, 112), (112, 96, 80)]
-WOOD = [(64, 48, 40), (224, 176, 112), (184, 128, 72), (128, 80, 48), (232, 216, 176)]
-BONE = [(72, 56, 48), (248, 240, 216), (216, 200, 168), (160, 136, 112)]
-BLUE = [(40, 72, 136), (72, 120, 200), (168, 216, 248)]
-FIRE = [(216, 88, 40), (248, 176, 56), (255, 248, 176)]
-def uniq(*ls): return list(dict.fromkeys(tuple(c) for l in ls for c in l))
+STONE = [(72, 56, 56), (112, 88, 72), (152, 128, 104), (184, 160, 128), (208, 192, 160), (240, 232, 208)]
+WOOD = [(72, 48, 40), (112, 72, 48), (160, 104, 64), (192, 136, 80), (232, 184, 120)]
+BONE = [(80, 56, 48), (152, 128, 104), (200, 176, 144), (232, 216, 184), (248, 240, 216)]
+BLUE = [(48, 72, 128), (80, 120, 184), (168, 208, 240)]
+FIRE = [(200, 72, 40), (240, 136, 48), (248, 200, 80), (248, 248, 192)]
+STEEL = [(56, 56, 72), (96, 104, 120), (136, 144, 160), (176, 184, 200), (224, 232, 240)]
+LAKE = [(48, 88, 176), (72, 128, 224), (120, 176, 240), (200, 232, 248)]                 # deep, mid, light, glint: near FRLG's water
+SHADE = (56, 96, 192)
+
+
+def ramp(t, n=6):
+    """The rock colours of a set, dark to light."""
+    c = sorted({v for v in t.pals[8][5:] if v != (248, 0, 248)}, key=sum); return [c[round(i * (len(c) - 1) / (n - 1))] for i in range(n)]
+
+
+def common(t, sun, wood=WOOD, step=None):
+    K = ramp(t, 5); fl = t.pic(FLOOR)
+    t.props.update({'ladder': (ladder(wood), ['#', '.']), 'hole': (hole(K), ['#']), 'mouth': (mouth(K), ['#']), 'arch': (arch(K), ['#']), 'steps': (steps(step or ramp(t, 6)), ['####']), 'opening': (opening(fl, K, sun), solid(3, 2)), 'sign': (signpost(wood), ['#'])})
+    t.props.update(rock_props(t.view)); return K
+
+
+def moss_floor():
+    """Quiet stone floor for the mossy tunnel: numbers 1-4, light to dark."""
+    r = random.Random(4); g = [[2] * 16 for _ in range(16)]
+    for x, y, w in ((1, 2, 5), (9, 6, 5), (3, 11, 4), (11, 14, 4)):
+        for i in range(w): g[y][(x + i) % 16] = 3
+        for i in range(w - 1): g[(y + 1) % 16][(x + i + 1) % 16] = 1
+    for x, y in ((14, 2), (6, 7), (1, 14), (13, 10)): g[y][x] = 3
+    return g
 
 
 def sets():
+    """One set per map (the two floors of a place share their look, not their tiles, so each has room for detail)."""
+    for name in ('CaveTide', 'CaveTideRoom'): set_tide(name)
+    for name in ('CaveGloam', 'CaveGloamLow'): set_gloam(name)
+    for name in ('CaveDig', 'CaveDigLab'): set_dig(name)
+    for name in ('CaveAegis', 'CaveAegisLow', 'CaveAegisShrine'): set_aegis(name)
+    set_hollow('CaveHollow')
+
+
+def set_tide(name):
     # -- Tidemark: warm sandy grotto, bright water
-    coralc = [(104, 48, 72), (248, 168, 168), (232, 96, 120), (255, 232, 232)]
-    def tide(c, p, i):
-        h, s, v = hsv(c)
-        if p == 11 and 60 < h < 110: return rgb(74, s * .9 + .06, v * .93)
-        if p == 9: return c
-        return c
-    t = CaveSet('CaveTide', 'gTileset_SeafoamIslands', tint([(46, .16, 1.0), (43, .28, .97), (36, .38, .80), (30, .40, .6)], [(28, .22, .90), (24, .32, .80), (16, .40, .64), (350, .38, .44), (320, .36, .28), (290, .4, .18)], tide, True),
-                uniq(coralc, BLUE, WOOD[:4], [(232, 208, 160), (152, 120, 96)]), {
-        'pool': (tidepool(BLUE[::-1], [(232, 208, 160), (152, 120, 96)], 0), ['#']),
-        'bigpool': (tidepool(BLUE[::-1], [(232, 208, 160), (152, 120, 96)], 0, True, (coralc[2], coralc[1])), solid(2, 2)),
-        'coral': (coral(coralc), ['#']), 'coral2': (coral(coralc, 1), ['#']), 'shell': (shell(coralc), ['.']),
-        'boat': (rowboat(WOOD), solid(3, 2)), 'planks': (planks(WOOD, 'v'), ['.']), 'slab': (slab(STONE, 'wave'), ['#'])})
-    t.keep(BASE)
+    rockt = [(28, .20, .92), (24, .32, .80), (16, .42, .62), (350, .40, .44), (320, .38, .30), (290, .4, .2)]
+    t = CaveSet(name, 'gTileset_SeafoamIslands', tint([(46, .16, 1.0), (43, .28, .97), (36, .38, .80), (30, .40, .6)], rockt, stairs=True), {})
+    K = common(t, [(255, 255, 224), (248, 240, 176), (240, 216, 136)])
+    cor = [(120, 48, 72), (176, 64, 96), (224, 96, 120), (240, 144, 152), (255, 216, 208)]; yel = [(120, 72, 48), (176, 112, 56), (216, 152, 72), (240, 192, 104), (248, 232, 168)]
+    earth = [K[0], K[1], (184, 152, 120), (208, 176, 136), (232, 208, 160)]
+    weed = [(88, 120, 88), (120, 152, 96), (152, 184, 112), (184, 208, 136)]; t.bank = shore(earth, SHADE, (216, 240, 248)); t.ground = algae(weed)
+    t.props.update({'pool*': [(tidepool(K, LAKE, earth, t.view, 1, s), ['#']) for s in (1, 4)], 'bigpool*': [(tidepool(K, LAKE, earth, t.view, 2, s, weed, cor), solid(2, 2)) for s in (2, 7)],
+                    'coral*': [(coral(cor), ['#']), (coral(cor, 3), ['#']), (coral(cor, 2), ['#'])], 'coral2*': [(coral(yel, 1), ['#']), (coral(yel, 2), ['#']), (coral(yel), ['#'])],
+                    'shell*': [(shell(cor), ['.']), (shell(yel, 1), ['.'])], 'boat': (rowboat(WOOD), solid(3, 2)), 'slab': (slab(STONE, 'wave'), ['#'])})
+
+
+def set_gloam(name):
     # -- Gloamreach: mossy, dark, damp
-    glow = [(48, 40, 72), (176, 248, 240), (80, 208, 216), (32, 120, 152), (224, 224, 216), (152, 152, 168)]
-    mud = [(120, 160, 184), (80, 120, 152), (56, 88, 120), (56, 64, 88)]
-    t = CaveSet('CaveGloam', 'gTileset_CeruleanCave', tint([(225, .14, .74), (228, .20, .60), (232, .27, .46), (240, .3, .36)], [(110, .34, .66), (135, .36, .56), (155, .44, .44), (172, .54, .32), (195, .55, .22), (225, .5, .17)]),
-                uniq(glow, mud, WOOD[:4], [(96, 88, 112)]), {
-        'shroom': (mushrooms(glow), ['#']), 'shroom2': (mushrooms(glow, 1), ['#']), 'shroom3': (mushrooms(glow, 2), ['#']), 'bigshroom': (big_mushroom(glow), solid(2, 2)),
-        'spike': (spike([glow[0], glow[4], glow[5], (96, 88, 112), mud[3]]), solid(1, 2)), 'bridge': (planks(WOOD), ['.']), 'bridgev': (planks(WOOD, 'v'), ['.']),
-        'post': (pillar([glow[0], glow[4], glow[5], (96, 88, 112), mud[3]]).crop((0, 0, 16, 32)), solid(1, 2)), 'slab': (slab([glow[0], glow[4], glow[5], (96, 88, 112), mud[3]], 'wave'), ['#']), 'trickle': (trickle(BLUE), ['##', '..'])},
-        stair=0x91, ground=patch_family(None, mud, 5))
-    t.keep(BASE - {0x284, 0x2f3, 0x2f4, 0x2f5, 0x2f8, 0x2f9, 0x2fb, 0x2fc, 0x2fd, 0x300, 0x301, 0x303, 0x304, 0x305})
-    # -- the dig site: red canyon earth, steel and wood
-    steel = [(56, 56, 72), (216, 224, 232), (144, 152, 168), (128, 80, 48), (88, 56, 48)]
-    def dig(c, p, i):
-        h, s, v = hsv(c)
-        return rgb(20, .52, v * .58) if p == 11 else c
-    t = CaveSet('CaveDig', 'gTileset_Cave_Frlg', tint([(32, .30, .98), (27, .40, .84), (22, .48, .66), (18, .5, .5)], [(24, .30, .92), (18, .42, .82), (12, .54, .66), (4, .60, .44), (350, .52, .28), (330, .45, .18)], dig),
-                uniq(WOOD[:4], BONE[1:], steel[:3], FIRE[1:], [(72, 176, 200), (72, 152, 88), (200, 56, 48)]), {
-        'giant': fitted(skeleton([WOOD[0]] + BONE[1:])), 'crater': fitted(crater([(64, 48, 40), WOOD[1], WOOD[2], WOOD[3], (72, 176, 200)])), 'scaffold': (scaffold(WOOD), solid(3, 3)), 'fence': (fence(WOOD), ['#']), 'fencev': (fence(WOOD, 'v'), ['#']), 'post': (fence(WOOD, 'p'), ['#']),
-        'railh': (rails(steel, 'h'), ['.']), 'railv': (rails(steel, 'v'), ['.']), 'cart': (cart(steel, [WOOD[2], BONE[2], BONE[1]]), ['#']), 'lamp': (lamp(steel, FIRE[1:]), solid(1, 2)),
-        'ammonite': (ammonite([WOOD[0]] + BONE[1:]), ['.']), 'bones': (bones([WOOD[0]] + BONE[1:]), ['.']), 'crates': (crates(WOOD), solid(2, 2)), 'crate': (crates(WOOD, 1), solid(1, 2)), 'heap': (heap(WOOD), ['##']),
-        'console': (console(steel, (72, 176, 200), (72, 152, 88), (200, 56, 48)), solid(3, 2)), 'tank': (tank(steel, (72, 176, 200), BONE), solid(2, 3)),
-        'banner': (banner(steel, (200, 56, 48)), ['#']), 'gate': (shutter(steel, FIRE[1], True), solid(1, 2)), 'tent': (small_tent(((240, 232, 208), BONE[2], BONE[3]), WOOD[0]), solid(3, 2))})
-    t.keep(BASE - {0x28e, 0x296, 0x28b, 0x294, 0x2fe, 0x2ff, 0x2fa, 0x285, 0x286})
-    # -- Aegis: pale desert temple
-    def aeg(c, p, i):
-        h, s, v = hsv(c)
-        return mixer([(42, .10, 1.0), (40, .18, .90), (34, .28, .72), (28, .34, .5)], v) if p == 11 else c
-    mos = [(56, 48, 56), (216, 200, 160), (176, 160, 120), BLUE[1], BLUE[0], (224, 176, 64), (240, 240, 232)]
-    t = CaveSet('CaveAegis', 'gTileset_NavelRock_Frlg', tint([(40, .24, .96), (36, .34, .82), (30, .40, .64), (26, .42, .48)], [(42, .20, .93), (38, .30, .84), (32, .42, .68), (24, .48, .48), (16, .48, .32), (5, .4, .2)], aeg, True),
-                uniq(STONE, mos[3:6], [mos[6]], [(216, 200, 160), (255, 248, 176)], [FIRE[0]], [(56, 72, 88), (72, 200, 184)]), {
-        'pillar': (pillar(STONE), solid(1, 3)), 'broken': (pillar(STONE, 2, True), solid(1, 2)), 'stump': (pillar(STONE, 1, True, 4), ['#']), 'post': (pillar(STONE).crop((0, 0, 16, 32)), solid(1, 2)), 'guardian': (guardian(STONE, BLUE), solid(2, 3)),
-        'shieldfloor': (shield_floor(mos), ['.....'] * 5), 'brazier': (brazier(STONE, [FIRE[0], mos[5], (255, 248, 176)]), solid(1, 2)), 'altar': (altar(STONE, BLUE), solid(3, 2)), 'slab': (slab(STONE), ['#']), 'slab2': (slab(STONE, 'wing'), ['#']), 'slab3': (slab(STONE, 'wave'), ['#']),
-        'console': (console([(56, 72, 88), mos[6], STONE[2], 0, 0], (72, 200, 184), mos[5], FIRE[0]), solid(3, 2)), 'crack': (crack(STONE), ['.']), 'door': (stone_door(STONE, BLUE), ['###'])})
-    t.keep(BASE)
+    t = CaveSet(name, 'gTileset_CeruleanCave', tint([(225, .14, .70), (228, .17, .60), (230, .20, .51), (236, .25, .40)], [(110, .34, .66), (135, .36, .56), (155, .44, .44), (172, .54, .32), (195, .55, .22), (225, .5, .17)], tones=5), {}, floor=moss_floor(), stair=0x91, tones=5)
+    gst = [(48, 48, 72), (80, 80, 104), (112, 112, 136), (144, 144, 168), (184, 184, 200), (216, 216, 224)]; K = common(t, [(248, 248, 216), (224, 232, 176), (168, 192, 144)], step=gst)
+    cap = [(32, 64, 96), (40, 112, 144), (64, 168, 184), (112, 216, 216), (200, 248, 232)]; stem = [(72, 72, 96), (120, 128, 144), (176, 184, 184), (224, 224, 208)]
+    earth = [(40, 56, 64), (56, 80, 80), (72, 104, 88), (96, 136, 96), (128, 168, 112)]
+    t.bank = shore(earth, SHADE, (176, 216, 240)); t.ground = puddle([(64, 64, 88), (168, 176, 192)], [(56, 88, 128), (72, 112, 152), (96, 144, 176), (184, 216, 232)])
+    W = [tuple(c) for c in WOOD] + [SHADE]
+    t.props.update({'shroom*': [(mushrooms(cap, stem, 0), ['#']), (mushrooms(cap, stem, 3), ['#'])], 'shroom2*': [(mushrooms(cap, stem, 1), ['#']), (mushrooms(cap, stem, 0), ['#'])], 'shroom3*': [(mushrooms(cap, stem, 2), ['#']), (mushrooms(cap, stem, 3), ['#'])],
+                    'bigshroom*': [(big_mushroom(cap, stem, 0), solid(2, 2)), (big_mushroom(cap, stem, 1), solid(2, 2))], 'spike*': [(spike(gst, 2, s), solid(1, 2)) for s in (0, 2)], 'deck': (deck(W), solid(2, 3)), 'deckl': (deck(W, 'l'), solid(1, 3)), 'deckr': (deck(W, 'r'), solid(1, 3)),
+                    'post': (pillar(gst, 3).crop((0, 0, 16, 32)), solid(1, 2)), 'slab': (slab(gst, 'wave'), ['#']), 'trickle': (trickle(K, LAKE), ['##', '..'])})
+    m = [(56, 88, 80), (72, 112, 88), (96, 144, 96)]
+    for i in range(4): t.props['moss%d' % i] = (moss(m, i), ['.'])
+
+
+def set_dig(name):
+    # -- the dig site: red canyon earth, steel and wood. The lab below has its own set.
+    red, soil = (200, 56, 48), [(80, 48, 40), (112, 64, 48), (144, 88, 56), (168, 112, 72), (232, 184, 120)]
+    grime = soil
+    if True:
+        t = CaveSet(name, 'gTileset_Cave_Frlg', tint([(32, .30, .98), (27, .40, .84), (22, .48, .66), (18, .5, .5)], [(24, .30, .92), (18, .42, .82), (12, .54, .66), (4, .60, .44), (350, .52, .28), (330, .45, .18)]), {}, stack=True)
+        K = common(t, [(255, 248, 208), (248, 224, 144), (240, 184, 104)]); t.ground = dirt(soil)
+        glowc = (255, 232, 136)
+        t.props.update({'heap*': [(heap(grime, k), ['##']) for k in (0, 1, 2)], 'bones*': [(bones(BONE), ['.']), (bones(BONE, 1), ['.'])], 'ammonite': (ammonite(BONE), ['.']), 'cart': (cart(STEEL, grime, WOOD), ['#']),
+                        'crates*': [(crates(WOOD, k), solid(2, 2)) for k in (0, 1, 2, 3)], 'crate*': [(crates(WOOD, 1, 1), solid(1, 2)), (crates(WOOD, 0, 1), solid(1, 2))], 'railh': (rails(STEEL, WOOD), ['.']), 'raill': (rails(STEEL, WOOD, 'l'), ['#']), 'railr': (rails(STEEL, WOOD, 'r'), ['#']),
+                        'lamp': (lamp(STEEL, FIRE[1:]), solid(1, 2)), 'console': (console(STEEL, [(40, 64, 80), (112, 216, 216)], [(88, 200, 104), red, FIRE[2]]), solid(3, 2)), 'banner': (banner(STEEL, red), ['#']), 'glow': {'lamp': (8, 29, 21, 12, glowc)}, 'noshadow': ('railh', 'crater', 'giant', 'gate')})
+        if name == 'CaveDig':
+            t.props.update({'giant': fitted(fossil(BONE, soil)), 'scaffold': (scaffold(WOOD, STEEL), solid(3, 3)), 'fence': (fence(WOOD), ['#']), 'fencel': (fence(WOOD, 'l'), ['#']), 'fencer': (fence(WOOD, 'r'), ['#']), 'fencev': (fence(WOOD, 'v'), ['#']),
+                            'gate': (shutter(STEEL, FIRE[2]), solid(1, 2)), 'tent': (tent(BONE), solid(3, 2))})
+        else: t.props.update({'crater': fitted(crater(soil, [(48, 128, 136), (128, 232, 224)])), 'tank': (tank(STEEL, [(48, 128, 160), (72, 168, 192), (120, 208, 216), (216, 248, 240)], BONE), solid(2, 3))})
+
+
+def set_aegis(name):
+    # -- Aegis: pale desert temple; the two lower floors share a set
+    flag = [(120, 96, 80), (168, 144, 112), (200, 176, 144), (216, 200, 168), (232, 216, 184), (248, 240, 216)]
+    if True:
+        t = CaveSet(name, 'gTileset_NavelRock_Frlg', tint([(40, .27, .93), (36, .35, .82), (31, .42, .66), (26, .44, .5)], [(42, .20, .93), (38, .30, .84), (32, .42, .68), (24, .48, .48), (16, .48, .32), (5, .4, .2)], stairs=True), {})
+        K = common(t, [(255, 255, 224), (248, 240, 184), (248, 216, 144)]); t.ground = flags(flag, flag[2])
+        warm = (255, 200, 104)
+        t.props.update({'pillar': (pillar(STONE), solid(1, 3)), 'broken*': [(pillar(STONE, 2, True, s), solid(1, 2)) for s in (1,)], 'stump': (pillar(STONE, 1, True, 4), ['#']), 'post': (pillar(STONE).crop((0, 0, 16, 32)), solid(1, 2)), 'guardian': (guardian(STONE, BLUE), solid(2, 3)),
+                        'brazier': (brazier(STONE, FIRE), solid(1, 2)), 'altar': (altar(STONE, BLUE), solid(3, 2)), 'slab': (slab(STONE), ['#']), 'slab2': (slab(STONE, 'wing'), ['#']), 'slab3': (slab(STONE, 'wave'), ['#']),
+                        'console': (console(STEEL, [(40, 64, 80), (112, 216, 216)], [(88, 200, 104), FIRE[0], FIRE[2]]), solid(3, 2)), 'crack*': [(crack([K[1], K[4]], s), ['.']) for s in (0, 1)],
+                        'glow': {'brazier': (8, 27, 24, 15, warm)}, 'noshadow': ('crack', 'shieldfloor', 'door')})
+        if name != 'CaveAegis': t.props.update({'door': (stone_door(STONE, BLUE), ['###']), 'shieldfloor': (shield_floor([(80, 64, 72), (216, 200, 168), (184, 160, 128), BLUE[1], BLUE[0], (224, 176, 80), (240, 232, 208), (184, 128, 64)]), ['.....'] * 5)})
+
+
+def set_hollow(name):
     # -- Whispering Hollow: mauve rock, gold sand
-    def hol(c, p, i):
-        h, s, v = hsv(c)
-        return mixer([(44, .30, 1.0), (40, .44, .92), (32, .5, .74), (26, .5, .56)], v + .16) if p == 11 else c
-    sto = [(64, 40, 64), (232, 208, 216), (184, 152, 168), (136, 104, 128), (96, 64, 96)]
-    t = CaveSet('CaveHollow', 'gTileset_RockTunnel', tint([(38, .28, .98), (34, .36, .84), (28, .42, .66), (22, .42, .5)], [(345, .18, .82), (335, .24, .72), (325, .30, .58), (310, .36, .42), (290, .42, .30), (275, .45, .2)], hol, True),
-                uniq(sto, BONE[1:], [(248, 232, 168), (200, 152, 88), (40, 24, 48), (168, 232, 232)]), stack=False, props={
-        'eye': (stele(sto, 3, MARKS['eye'], 1), solid(1, 3)), 'wing': (stele(sto, 3, MARKS['wing'], 2), solid(1, 3)), 'shield': (stele(sto, 3, MARKS['shield'], 3), solid(1, 3)), 'wave': (stele(sto, 3, MARKS['wave'], 5), solid(1, 3)),
-        'stone': (stele(sto, 2, None, 6), solid(1, 2)), 'spike': (spike(sto), solid(1, 2)), 'spikes': (spike(sto, 1), ['#']), 'bones': (bones([sto[0]] + BONE[1:]), ['.']), 'wind': (ripples(((248, 232, 168), (200, 152, 88)), 3, 2, 3), ['...', '...']),
-        'wind2': (ripples(((248, 232, 168), (200, 152, 88)), 2, 1, 8), ['..']), 'gap': (windgap(sto, (40, 24, 48), (168, 232, 232)), solid(1, 1))})
-    t.keep(BASE)
+    t = CaveSet(name, 'gTileset_RockTunnel', tint([(38, .28, .98), (34, .36, .84), (28, .42, .66), (22, .42, .5)], [(345, .18, .82), (335, .24, .72), (325, .30, .58), (310, .36, .42), (290, .42, .30), (275, .45, .2)], stairs=True), {})
+    K = common(t, [(255, 248, 216), (248, 232, 160), (240, 200, 136)]); sto = [(64, 40, 72), (96, 64, 104), (136, 104, 136), (168, 136, 160), (200, 168, 184), (232, 208, 216)]
+    gold = [(168, 120, 80), (208, 160, 96), (224, 184, 112), (232, 200, 128), (248, 224, 160)]; t.ground = sandy(gold)
+    t.props.update({**{k: (stele(sto, 3, k, i), solid(1, 3)) for i, k in enumerate(('eye', 'wing', 'shield', 'wave'))}, 'stone*': [(stele(sto, 2, None, s), solid(1, 2)) for s in (6, 8)], 'spike*': [(spike(sto, 2, s), solid(1, 2)) for s in (0, 2)], 'spikes*': [(spike(sto, 1, s), ['#']) for s in (1, 4)],
+                    'bones*': [(bones(BONE), ['.']), (bones(BONE, 1), ['.'])], 'wind': (ripples((gold[4], gold[0]), 3, 2, 3), ['...', '...']), 'wind2': (ripples((gold[4], gold[0]), 2, 1, 8), ['..']), 'gap': (rift(ramp(t, 5), (208, 232, 240)), ['#']), 'noshadow': ('wind', 'wind2')})
 
 
 # ================================================================== floor plans
@@ -129,12 +167,13 @@ def tide_main():
     c.terraces(); c.draw()
     c.post(*c.at['sign']); c.prop('boat', 19, 23); c.prop('bigpool', 35, 23); c.prop('pool', 7, 26); c.prop('bigpool', 14, 23); c.prop('pool', 40, 16)
     for n, x, y in (('coral', 33, 23), ('coral2', 37, 22), ('coral', 15, 19), ('coral2', 9, 27), ('shell', 24, 23), ('shell', 11, 23), ('shell', 36, 16), ('coral', 24, 26), ('coral2', 14, 9), ('shell', 41, 5), ('coral', 32, 11), ('coral2', 13, 25)): c.prop(n, x, y)
+    c.bits.append((['pebbles'], 9, 3))
     c.rubble(.5, extra={'coral': .06, 'coral2': .06})
     return c
 
 
 def tide_secret():
-    c = Cave(28, 24, CaveSet.ALL['CaveTide'], seed=5, tall=(1, 2))
+    c = Cave(28, 24, CaveSet.ALL['CaveTideRoom'], seed=5, tall=(1, 2))
     c.exit(13, 18)
     c.blob(13, 12, 9, 6, 1, rough=.15); c.rect(11, 14, 15, 18, 1)
     c.blob(18, 10, 4, 3, 0, rough=.12); c.rect(16, 7, 20, 9, 0, only=(1, 9)); c.waterfall(17, 4, 2, 4)
@@ -166,15 +205,16 @@ def gloam_main():
     spots(c, down=(47, 9), up2=(29, 23), hiker=(12, 30), rope=(5, 21), t1=(29, 7), t2=(45, 22), t3=(39, 23), nook=(4, 10), boulder=(6, 16), h1=(26, 30), h2=(12, 11), h3=(51, 29), item2=(25, 30), sign1=(10, 33), sign2=(45, 33), item3=(38, 9))
     c.downs += [c.at['down'], c.at['up2']]
     c.terraces(); c.draw()
-    c.post(*c.at['sign1']); c.post(*c.at['sign2']); c.bridge('bridge', [(x, 23) for x in range(18, 40) if c.lv[23][x] == 0])
-    for n, x, y in (('bigshroom', 24, 6), ('bigshroom', 13, 22), ('bigshroom', 48, 23), ('spike', 20, 9), ('spike', 33, 10), ('spike', 39, 6), ('spike', 21, 10), ('spike', 51, 26), ('spike', 5, 28), ('shroom3', 26, 7), ('shroom', 15, 23), ('shroom2', 12, 23), ('shroom', 48, 25), ('shroom2', 51, 25), ('shroom3', 19, 21), ('shroom', 37, 26), ('shroom', 7, 10), ('shroom2', 27, 29), ('shroom3', 31, 22)): c.prop(n, x, y)
+    c.post(*c.at['sign1']); c.post(*c.at['sign2']); c.bridge([(x, 23) for x in range(18, 40) if c.lv[23][x] == 0])
+    for n, x, y in (('bigshroom', 24, 6), ('bigshroom', 13, 22), ('bigshroom', 48, 23), ('spike', 20, 9), ('spike', 33, 10), ('spike', 39, 6), ('spike', 21, 10), ('spike', 51, 26), ('spike', 5, 28), ('shroom3', 26, 7), ('shroom', 15, 23), ('shroom2', 12, 23), ('shroom', 48, 25), ('shroom2', 51, 25), ('shroom3', 19, 21), ('shroom', 37, 26), ('shroom', 7, 10), ('shroom2', 27, 29), ('shroom3', 30, 24)): c.prop(n, x, y)
     c.on_walls('trickle', 5)
+    c.bits.append((['moss0', 'moss1', 'moss2', 'moss3'], 34, 3))
     c.rubble(.6, extra={'shroom': .07, 'shroom2': .07, 'shroom3': .05})
     return c
 
 
 def gloam_low():
-    c = Cave(48, 38, CaveSet.ALL['CaveGloam'], seed=33, tall=(1, 2))
+    c = Cave(48, 38, CaveSet.ALL['CaveGloamLow'], seed=33, tall=(1, 2))
     c.blob(39, 10, 6, 4); c.path([(39, 10), (38, 21)], 5); c.blob(36, 23, 8, 6)
     c.blob(18, 22, 13, 9, 1, rough=.18); c.path([(36, 23), (21, 23)], 6)                          # the glowing garden
     c.blob(12, 9, 6, 4); c.path([(12, 9), (14, 17)], 4)
@@ -187,9 +227,10 @@ def gloam_low():
     c.stairs(9, 24, 2); c.stairs(37, 28, 2); c.settle()
     spots(c, rock=(22, 8), nook=(29, 7), t1=(36, 19), old=(15, 18), item1=(7, 19), item2=(41, 24), h1=(29, 28), h2=(9, 8), h3=(33, 29), slab=(12, 7))
     c.terraces(); c.draw()
-    for n, x, y in (('bigshroom', 15, 13), ('bigshroom', 26, 19), ('bigshroom', 30, 21), ('bigshroom', 6, 25), ('bigshroom', 28, 5), ('bigshroom', 9, 17), ('spike', 42, 11), ('spike', 10, 10), ('spike', 38, 22), ('shroom3', 17, 14), ('shroom2', 28, 20), ('shroom3', 32, 22), ('shroom2', 8, 26), ('shroom3', 30, 6), ('shroom', 27, 6), ('shroom3', 16, 9), ('shroom', 8, 18), ('shroom2', 21, 24)): c.prop(n, x, y)
+    for n, x, y in (('bigshroom', 15, 13), ('bigshroom', 27, 18), ('bigshroom', 30, 21), ('bigshroom', 6, 25), ('bigshroom', 28, 5), ('bigshroom', 9, 17), ('spike', 42, 11), ('spike', 10, 10), ('spike', 38, 22), ('shroom3', 17, 14), ('shroom2', 28, 20), ('shroom3', 32, 22), ('shroom2', 8, 26), ('shroom3', 30, 6), ('shroom', 27, 6), ('shroom3', 16, 9), ('shroom', 8, 18), ('shroom2', 21, 24)): c.prop(n, x, y)
     c.ladder_post(*c.free[0]); c.prop('slab', *c.at['slab'])
     c.on_walls('trickle', 4)
+    c.bits.append((['moss0', 'moss1', 'moss2', 'moss3'], 26, 3))
     c.rubble(.55, extra={'shroom': .14, 'shroom2': .14, 'shroom3': .1})
     return c
 
@@ -209,23 +250,24 @@ def dig_main():
     spots(c, down=(28, 7), down2=(8, 34), g1=(20, 30), g2=(36, 29), g4=(12, 24), g5=(44, 25), g6=(21, 10), g7=(36, 10), rev=(5, 15), nug=(51, 14), item3=(49, 34), h1=(49, 23), h2=(8, 24), h3=(11, 36), gate=(16, 34), sign=(30, 34), worker=(37, 20), rock=(50, 30), item4=(5, 34))
     c.downs += [c.at['down'], c.at['down2']]
     c.terraces(); c.draw()
-    c.post(*c.at['sign']); c.prop('giant', 25, 20); c.prop('scaffold', 20, 14); c.prop('scaffold', 33, 14); c.prop('scaffold', 32, 24)
-    for x in (18, 19, 20, 21, 22, 23, 24, 32, 33, 34, 35, 36, 37, 38): c.prop('fence', x, 28)
+    c.nop |= {(x, 30) for x in range(20, 27)} | {(x, 29) for x in range(30, 37)}; c.post(*c.at['sign']); c.prop('giant', 24, 19); c.prop('scaffold', 20, 14); c.prop('scaffold', 33, 14); c.prop('scaffold', 32, 24)
+    for x in (18, 19, 20, 21, 22, 23, 24, 32, 33, 34, 35, 36, 37, 38): c.prop('fencel' if x in (18, 32) else 'fencer' if x in (24, 38) else 'fence', x, 28)
     for y in (19, 20, 21, 22, 23, 24): c.prop('fencev', 15, y); c.prop('fencev', 41, y)
-    for x in range(22, 36): c.prop('railh', x, 31)
+    for x in range(22, 36): c.prop('raill' if x == 22 else 'railr' if x == 35 else 'railh', x, 31)
     c.prop('cart', 33, 31, force=True); c.prop('cart', 24, 31, force=True)
-    for x in range(22, 34): c.prop('railh', x, 6) if x not in (27, 28, 29) else 0
+    for x in range(22, 34): c.prop('raill' if x in (22, 30) else 'railr' if x in (26, 33) else 'railh', x, 6) if x not in (27, 28, 29) else 0
     c.prop('cart', 25, 6, force=True)
     for n, x, y in (('lamp', 23, 18), ('lamp', 32, 18), ('lamp', 18, 24), ('lamp', 38, 24), ('lamp', 25, 33), ('lamp', 25, 10), ('lamp', 31, 10), ('heap', 17, 20), ('heap', 36, 21), ('heap', 28, 26), ('heap', 9, 26), ('heap', 47, 13), ('bones', 21, 24), ('bones', 35, 19), ('ammonite', 22, 21), ('ammonite', 34, 23), ('ammonite', 30, 18), ('ammonite', 46, 14), ('ammonite', 10, 25),
                     ('crates', 39, 17), ('crate', 38, 18), ('crate', 46, 23), ('crates', 8, 11), ('crates', 6, 11), ('crate', 10, 11), ('crates', 48, 10), ('crates', 32, 33), ('crate', 34, 33), ('tent', 9, 16), ('tent', 45, 17), ('banner', 26, 33), ('banner', 30, 12 - 2), ('crates', 11, 33), ('crates', 6, 35), ('crate', 5, 35), ('crates', 48, 35), ('bones', 52, 35), ('ammonite', 52, 33), ('gate', 16, 34), ('desk', 34, 7)):
         if n == 'desk': n = 'console'
         c.prop(n, x, y)
+    c.bits.append((['pebbles'], 16, 3))
     c.rubble(.4)
     return c
 
 
 def dig_low():
-    c = Cave(50, 42, CaveSet.ALL['CaveDig'], seed=52, tall=(1, 2))
+    c = Cave(50, 42, CaveSet.ALL['CaveDigLab'], seed=52, tall=(1, 2))
     c.rect(19, 31, 32, 36, 1); c.up(26, 32)                                                      # landing
     c.rect(4, 23, 18, 32, 1); c.rect(32, 23, 46, 32, 1); c.path([(19, 34), (12, 30)], 4); c.path([(32, 34), (39, 30)], 4)     # labs left and right
     c.rect(6, 15, 44, 21, 1); c.rect(9, 21, 13, 24, 1); c.rect(37, 21, 41, 24, 1); c.rect(17, 6, 34, 16, 1)
@@ -239,8 +281,9 @@ def dig_low():
     c.prop('crater', 23, 7)
     for n, x, y in (('tank', 5, 23), ('tank', 7, 23), ('tank', 12, 22), ('console', 11, 27), ('console', 5, 27), ('tank', 36, 22), ('tank', 41, 23), ('tank', 43, 23), ('console', 41, 27), ('crates', 37, 30), ('crates', 39, 30), ('crate', 41, 30),
                     ('crates', 22, 22), ('crates', 24, 21), ('crates', 28, 22), ('crates', 22, 24), ('crate', 27, 21), ('crate', 29, 24), ('crates', 7, 16), ('crates', 9, 16), ('crate', 43, 16), ('crates', 41, 16), ('console', 18, 7), ('console', 29, 7), ('tank', 16, 9), ('lamp', 21, 9), ('lamp', 28, 9), ('lamp', 22, 16), ('lamp', 28, 16),
-                    ('banner', 23, 32), ('banner', 28, 32), ('banner', 22, 18), ('banner', 28, 18), ('console', 38, 8), ('heap', 21, 6), ('bones', 28, 7), ('ammonite', 10, 30), ('ammonite', 5, 7), ('bones', 9, 8), ('cart', 31, 33), ('railh', 30, 33), ('railh', 29, 33), ('crates', 16, 17), ('crates', 33, 17), ('lamp', 14, 16), ('lamp', 36, 16)):
+                    ('banner', 23, 32), ('banner', 28, 32), ('banner', 22, 18), ('banner', 28, 18), ('console', 38, 8), ('heap', 21, 6), ('bones', 28, 7), ('ammonite', 10, 30), ('ammonite', 5, 7), ('bones', 9, 8), ('cart', 31, 33), ('railh', 30, 33), ('raill', 29, 33), ('crates', 16, 17), ('crates', 33, 17), ('lamp', 14, 16), ('lamp', 36, 16)):
         c.prop(n, x, y)
+    c.bits.append((['pebbles'], 12, 3))
     c.rubble(.35)
     return c
 
@@ -276,7 +319,7 @@ def aegis_main():
 
 
 def aegis_low():
-    c = Cave(47, 45, CaveSet.ALL['CaveAegis'], seed=71, tall=(1, 2)); m = 23
+    c = Cave(47, 45, CaveSet.ALL['CaveAegisLow'], seed=71, tall=(1, 2)); m = 23
     c.rect(m - 6, 27, m + 6, 32, 1); c.up(m + 8, 24)
     c.rect(m - 18, 24, m + 18, 28, 1); c.rect(m - 18, 6, m - 14, 25, 1); c.rect(m + 14, 6, m + 18, 25, 1); c.rect(m - 18, 6, m + 18, 9, 1)   # square gallery
     c.rect(m - 9, 13, m + 9, 20, 1); c.rect(m - 9, 13, m + 9, 16, 2); c.rect(m - 1, 20, m + 1, 24, 1)                                         # the inner hall
@@ -298,7 +341,7 @@ def aegis_low():
 
 
 def aegis_shrine():
-    c = Cave(37, 37, CaveSet.ALL['CaveAegis'], seed=81, tall=(1, 2)); m = 18
+    c = Cave(37, 37, CaveSet.ALL['CaveAegisShrine'], seed=81, tall=(1, 2)); m = 18
     c.rect(m - 7, 24, m + 7, 31, 1); c.rect(m - 11, 18, m + 11, 25, 1); c.rect(m - 11, 8, m + 11, 19, 2); c.rect(m - 7, 5, m + 7, 9, 2); c.rect(m - 7, 24, m + 7, 31, 1)
     c.up(m - 5, 28, free=True)
     c.patch |= {(x, y) for y in range(21, 31) for x in range(m - 1, m + 2)}
@@ -334,6 +377,7 @@ def hollow():
     c.prop('wind', 20, 20); c.prop('wind2', 25, 18); c.prop('wind2', 24, 23); c.prop('wind', 13, 31); c.prop('wind2', 31, 35); c.prop('bones', 16, 18); c.prop('bones', 36, 20); c.prop('bones', 28, 33); c.prop('bones', 45, 37)
     for n, x, y in (('spike', 13, 28), ('spike', 33, 23), ('spike', 21, 5), ('spike', 41, 30), ('spikes', 14, 29), ('spikes', 32, 25), ('spike', 9, 34)): c.prop(n, x, y)
     c.at['gap'] = (c.on_walls('gap', 1, (17, 9, 23, 15)) or [(0, 0)])[0]; c.on_walls('gap', 3, seed=2)
+    c.bits.append((['pebbles'], 14, 3))
     c.rubble(.5, extra={'spikes': .12})
     return c
 
@@ -400,7 +444,7 @@ def place(name, c, at=None, warps=(), people=(), signs=(), script='', onload='',
     for o in m['object_events'] + [b for b in m['bg_events'] if b['type'] == 'hidden_item']: o['elevation'] = c.el[o['y']][o['x']]
     d = 'data/layouts/' + name; os.makedirs(d, exist_ok=True)
     maptool.write_blocks(d + '/map.bin', c.blocks()); maptool.write_blocks(d + '/border.bin', [[0x291 | 0x400] * 2] * 2)
-    shmap.add_layout(lid, name + '_Layout', c.w, c.h, name, secondary=c.ts.sym)
+    shmap.add_layout(lid, name + '_Layout', c.w, c.h, name, primary=c.ts.primary, secondary=c.ts.sym)
     shmap.save_map(name, m, old + ('\n' + MARK + '\n' + script.strip('\n') + '\n' if script else ''))
     if parent: shmap.add_to_group(name, INDOOR); shmap.add_script_include(name, parent)
     if enc: shmap.set_encounters('MAP_' + maptool_id(name), 's' + name.replace('_', ''), **enc)
@@ -470,7 +514,7 @@ def water(mapid, *rows):
 def main():
     shmap.add_flag('FLAG_DIG_SITE_GATE_OPEN', 'FLAG_UNUSED_0x4EE'); shmap.add_flag('FLAG_AEGIS_DOOR_OPEN', 'FLAG_UNUSED_0x4EF')
     sets(); C = {n: f() for n, f in PLANS.items()}
-    for t in CaveSet.ALL.values(): t.write(); print('%-12s %d of 384 tiles, %d of 384 blocks' % (t.name, sum(v is not None for v in t.t), sum(v is not None for v in t.meta)))
+    for t in CaveSet.ALL.values(): t.finish([c for c in C.values() if c.ts is t]); BAD.extend(t.log); t.write()
 
     # -------------------------------------------------------------- Tidemark: the sea grotto
     p, c = 'TidemarkWoods_Cave', C['TidemarkWoods_Cave']; a = c.at; e = p + '_EventScript_'
