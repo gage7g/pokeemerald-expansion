@@ -465,3 +465,135 @@ const u16 gMetatileAttributes_CaveBPyro[] = INCBIN_U16("data/tilesets/primary/ca
 
 const u16 gMetatiles_CaveBMagmaw[] = INCBIN_U16("data/tilesets/primary/cave_b_magmaw/metatiles.bin");
 const u16 gMetatileAttributes_CaveBMagmaw[] = INCBIN_U16("data/tilesets/primary/cave_b_magmaw/metatile_attributes.bin");
+
+const u16 gMetatiles_CaveTide[] = INCBIN_U16("data/tilesets/secondary/cave_tide/metatiles.bin");
+const u16 gMetatileAttributes_CaveTide[] = INCBIN_U16("data/tilesets/secondary/cave_tide/metatile_attributes.bin");
+
+const u16 gMetatiles_CaveTideRoom[] = INCBIN_U16("data/tilesets/secondary/cave_tide_room/metatiles.bin");
+const u16 gMetatileAttributes_CaveTideRoom[] = INCBIN_U16("data/tilesets/secondary/cave_tide_room/metatile_attributes.bin");
+
+const u16 gMetatiles_CaveGloam[] = INCBIN_U16("data/tilesets/secondary/cave_gloam/metatiles.bin");
+const u16 gMetatileAttributes_CaveGloam[] = INCBIN_U16("data/tilesets/secondary/cave_gloam/metatile_attributes.bin");
+
+const u16 gMetatiles_CaveGloamLow[] = INCBIN_U16("data/tilesets/secondary/cave_gloam_low/metatiles.bin");
+const u16 gMetatileAttributes_CaveGloamLow[] = INCBIN_U16("data/tilesets/secondary/cave_gloam_low/metatile_attributes.bin");
+
+const u16 gMetatiles_CaveDig[] = INCBIN_U16("data/tilesets/secondary/cave_dig/metatiles.bin");
+const u16 gMetatileAttributes_CaveDig[] = INCBIN_U16("data/tilesets/secondary/cave_dig/metatile_attributes.bin");
+
+const u16 gMetatiles_CaveDigLab[] = INCBIN_U16("data/tilesets/secondary/cave_dig_lab/metatiles.bin");
+const u16 gMetatileAttributes_CaveDigLab[] = INCBIN_U16("data/tilesets/secondary/cave_dig_lab/metatile_attributes.bin");
+
+const u16 gMetatiles_CaveAegis[] = INCBIN_U16("data/tilesets/secondary/cave_aegis/metatiles.bin");
+const u16 gMetatileAttributes_CaveAegis[] = INCBIN_U16("data/tilesets/secondary/cave_aegis/metatile_attributes.bin");
+
+const u16 gMetatiles_CaveAegisLow[] = INCBIN_U16("data/tilesets/secondary/cave_aegis_low/metatiles.bin");
+const u16 gMetatileAttributes_CaveAegisLow[] = INCBIN_U16("data/tilesets/secondary/cave_aegis_low/metatile_attributes.bin");
+
+const u16 gMetatiles_CaveAegisShrine[] = INCBIN_U16("data/tilesets/secondary/cave_aegis_shrine/metatiles.bin");
+const u16 gMetatileAttributes_CaveAegisShrine[] = INCBIN_U16("data/tilesets/secondary/cave_aegis_shrine/metatile_attributes.bin");
+
+const u16 gMetatiles_CaveHollow[] = INCBIN_U16("data/tilesets/secondary/cave_hollow/metatiles.bin");
+const u16 gMetatileAttributes_CaveHollow[] = INCBIN_U16("data/tilesets/secondary/cave_hollow/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomTidemarkTownHouse[] = INCBIN_U16("data/tilesets/secondary/room_tidemark_house/metatiles.bin");
+const u16 gMetatileAttributes_RoomTidemarkTownHouse[] = INCBIN_U16("data/tilesets/secondary/room_tidemark_house/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomTidemarkTownShellHouse[] = INCBIN_U16("data/tilesets/secondary/room_tidemark_shellhouse/metatiles.bin");
+const u16 gMetatileAttributes_RoomTidemarkTownShellHouse[] = INCBIN_U16("data/tilesets/secondary/room_tidemark_shellhouse/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomDuskmurkTownHouse1[] = INCBIN_U16("data/tilesets/secondary/room_duskmurk_house1/metatiles.bin");
+const u16 gMetatileAttributes_RoomDuskmurkTownHouse1[] = INCBIN_U16("data/tilesets/secondary/room_duskmurk_house1/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomDuskmurkTownHouse2[] = INCBIN_U16("data/tilesets/secondary/room_duskmurk_house2/metatiles.bin");
+const u16 gMetatileAttributes_RoomDuskmurkTownHouse2[] = INCBIN_U16("data/tilesets/secondary/room_duskmurk_house2/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomGlaciaCityHouse1[] = INCBIN_U16("data/tilesets/secondary/room_glacia_house1/metatiles.bin");
+const u16 gMetatileAttributes_RoomGlaciaCityHouse1[] = INCBIN_U16("data/tilesets/secondary/room_glacia_house1/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomGlaciaCityHouse2[] = INCBIN_U16("data/tilesets/secondary/room_glacia_house2/metatiles.bin");
+const u16 gMetatileAttributes_RoomGlaciaCityHouse2[] = INCBIN_U16("data/tilesets/secondary/room_glacia_house2/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomGlaciaCityHouse3[] = INCBIN_U16("data/tilesets/secondary/room_glacia_house3/metatiles.bin");
+const u16 gMetatileAttributes_RoomGlaciaCityHouse3[] = INCBIN_U16("data/tilesets/secondary/room_glacia_house3/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomDuneScarHouse1[] = INCBIN_U16("data/tilesets/secondary/room_dunescar_house1/metatiles.bin");
+const u16 gMetatileAttributes_RoomDuneScarHouse1[] = INCBIN_U16("data/tilesets/secondary/room_dunescar_house1/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomDuneScarHouse2[] = INCBIN_U16("data/tilesets/secondary/room_dunescar_house2/metatiles.bin");
+const u16 gMetatileAttributes_RoomDuneScarHouse2[] = INCBIN_U16("data/tilesets/secondary/room_dunescar_house2/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomLumaraCityHouse1[] = INCBIN_U16("data/tilesets/secondary/room_lumara_house1/metatiles.bin");
+const u16 gMetatileAttributes_RoomLumaraCityHouse1[] = INCBIN_U16("data/tilesets/secondary/room_lumara_house1/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomLumaraCityHouse2[] = INCBIN_U16("data/tilesets/secondary/room_lumara_house2/metatiles.bin");
+const u16 gMetatileAttributes_RoomLumaraCityHouse2[] = INCBIN_U16("data/tilesets/secondary/room_lumara_house2/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomCloudRidgeHouse1[] = INCBIN_U16("data/tilesets/secondary/room_cloudridge_house1/metatiles.bin");
+const u16 gMetatileAttributes_RoomCloudRidgeHouse1[] = INCBIN_U16("data/tilesets/secondary/room_cloudridge_house1/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomCloudRidgeHouse2[] = INCBIN_U16("data/tilesets/secondary/room_cloudridge_house2/metatiles.bin");
+const u16 gMetatileAttributes_RoomCloudRidgeHouse2[] = INCBIN_U16("data/tilesets/secondary/room_cloudridge_house2/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomDrakeshireHouse1[] = INCBIN_U16("data/tilesets/secondary/room_drakeshire_house1/metatiles.bin");
+const u16 gMetatileAttributes_RoomDrakeshireHouse1[] = INCBIN_U16("data/tilesets/secondary/room_drakeshire_house1/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomPlayersHouse[] = INCBIN_U16("data/tilesets/secondary/room_players_house/metatiles.bin");
+const u16 gMetatileAttributes_RoomPlayersHouse[] = INCBIN_U16("data/tilesets/secondary/room_players_house/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomAlmondsLab[] = INCBIN_U16("data/tilesets/secondary/room_almonds_lab/metatiles.bin");
+const u16 gMetatileAttributes_RoomAlmondsLab[] = INCBIN_U16("data/tilesets/secondary/room_almonds_lab/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomCenterTidemark[] = INCBIN_U16("data/tilesets/secondary/room_center_tidemark/metatiles.bin");
+const u16 gMetatileAttributes_RoomCenterTidemark[] = INCBIN_U16("data/tilesets/secondary/room_center_tidemark/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomCenterDuskmurk[] = INCBIN_U16("data/tilesets/secondary/room_center_duskmurk/metatiles.bin");
+const u16 gMetatileAttributes_RoomCenterDuskmurk[] = INCBIN_U16("data/tilesets/secondary/room_center_duskmurk/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomCenterGlacia[] = INCBIN_U16("data/tilesets/secondary/room_center_glacia/metatiles.bin");
+const u16 gMetatileAttributes_RoomCenterGlacia[] = INCBIN_U16("data/tilesets/secondary/room_center_glacia/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomCenterDuneScar[] = INCBIN_U16("data/tilesets/secondary/room_center_dunescar/metatiles.bin");
+const u16 gMetatileAttributes_RoomCenterDuneScar[] = INCBIN_U16("data/tilesets/secondary/room_center_dunescar/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomCenterLumara[] = INCBIN_U16("data/tilesets/secondary/room_center_lumara/metatiles.bin");
+const u16 gMetatileAttributes_RoomCenterLumara[] = INCBIN_U16("data/tilesets/secondary/room_center_lumara/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomCenterCloudRidge[] = INCBIN_U16("data/tilesets/secondary/room_center_cloudridge/metatiles.bin");
+const u16 gMetatileAttributes_RoomCenterCloudRidge[] = INCBIN_U16("data/tilesets/secondary/room_center_cloudridge/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomCenterDrakeshire[] = INCBIN_U16("data/tilesets/secondary/room_center_drakeshire/metatiles.bin");
+const u16 gMetatileAttributes_RoomCenterDrakeshire[] = INCBIN_U16("data/tilesets/secondary/room_center_drakeshire/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomMartTidemark[] = INCBIN_U16("data/tilesets/secondary/room_mart_tidemark/metatiles.bin");
+const u16 gMetatileAttributes_RoomMartTidemark[] = INCBIN_U16("data/tilesets/secondary/room_mart_tidemark/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomMartDuskmurk[] = INCBIN_U16("data/tilesets/secondary/room_mart_duskmurk/metatiles.bin");
+const u16 gMetatileAttributes_RoomMartDuskmurk[] = INCBIN_U16("data/tilesets/secondary/room_mart_duskmurk/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomMartGlacia[] = INCBIN_U16("data/tilesets/secondary/room_mart_glacia/metatiles.bin");
+const u16 gMetatileAttributes_RoomMartGlacia[] = INCBIN_U16("data/tilesets/secondary/room_mart_glacia/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomMartDuneScar[] = INCBIN_U16("data/tilesets/secondary/room_mart_dunescar/metatiles.bin");
+const u16 gMetatileAttributes_RoomMartDuneScar[] = INCBIN_U16("data/tilesets/secondary/room_mart_dunescar/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomMartLumara[] = INCBIN_U16("data/tilesets/secondary/room_mart_lumara/metatiles.bin");
+const u16 gMetatileAttributes_RoomMartLumara[] = INCBIN_U16("data/tilesets/secondary/room_mart_lumara/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomMartCloudRidge[] = INCBIN_U16("data/tilesets/secondary/room_mart_cloudridge/metatiles.bin");
+const u16 gMetatileAttributes_RoomMartCloudRidge[] = INCBIN_U16("data/tilesets/secondary/room_mart_cloudridge/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomMartDrakeshire[] = INCBIN_U16("data/tilesets/secondary/room_mart_drakeshire/metatiles.bin");
+const u16 gMetatileAttributes_RoomMartDrakeshire[] = INCBIN_U16("data/tilesets/secondary/room_mart_drakeshire/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomHarborTidemark[] = INCBIN_U16("data/tilesets/secondary/room_harbor_tidemark/metatiles.bin");
+const u16 gMetatileAttributes_RoomHarborTidemark[] = INCBIN_U16("data/tilesets/secondary/room_harbor_tidemark/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomHarborDuskmurk[] = INCBIN_U16("data/tilesets/secondary/room_harbor_duskmurk/metatiles.bin");
+const u16 gMetatileAttributes_RoomHarborDuskmurk[] = INCBIN_U16("data/tilesets/secondary/room_harbor_duskmurk/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomHarborGlacia[] = INCBIN_U16("data/tilesets/secondary/room_harbor_glacia/metatiles.bin");
+const u16 gMetatileAttributes_RoomHarborGlacia[] = INCBIN_U16("data/tilesets/secondary/room_harbor_glacia/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomHarborDuneScar[] = INCBIN_U16("data/tilesets/secondary/room_harbor_dunescar/metatiles.bin");
+const u16 gMetatileAttributes_RoomHarborDuneScar[] = INCBIN_U16("data/tilesets/secondary/room_harbor_dunescar/metatile_attributes.bin");

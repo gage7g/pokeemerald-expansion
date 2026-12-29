@@ -1,7 +1,7 @@
 {
   "id": "MAP_LUMARA_CITY_HOUSE1",
   "name": "LumaraCity_House1",
-  "layout": "LAYOUT_HOUSE3_FRLG",
+  "layout": "LAYOUT_ROOM_LUMARA_HOUSE1",
   "music": "MUS_RG_SEVII_123",
   "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_CELADON_CITY",
@@ -18,7 +18,7 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
-      "x": 4,
+      "x": 8,
       "y": 4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -32,8 +32,8 @@
   ],
   "warp_events": [
     {
-      "x": 4,
-      "y": 7,
+      "x": 7,
+      "y": 9,
       "elevation": 3,
       "dest_map": "MAP_LUMARA_CITY",
       "dest_warp_id": "3"

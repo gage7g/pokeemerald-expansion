@@ -1,7 +1,7 @@
 {
   "id": "MAP_LUMARA_CITY_MART",
   "name": "LumaraCity_Mart",
-  "layout": "LAYOUT_MART_FRLG",
+  "layout": "LAYOUT_ROOM_MART_LUMARA",
   "music": "MUS_RG_POKE_CENTER",
   "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_CELADON_CITY",
@@ -32,8 +32,8 @@
   ],
   "warp_events": [
     {
-      "x": 4,
-      "y": 7,
+      "x": 9,
+      "y": 8,
       "elevation": 3,
       "dest_map": "MAP_LUMARA_CITY",
       "dest_warp_id": "1"

@@ -1,7 +1,7 @@
 {
   "id": "MAP_GLACIA_CITY_POKEMON_CENTER_1F",
   "name": "GlaciaCity_PokemonCenter_1F",
-  "layout": "LAYOUT_POKEMON_CENTER_1F_FRLG",
+  "layout": "LAYOUT_ROOM_CENTER_GLACIA",
   "music": "MUS_RG_POKE_CENTER",
   "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_PEWTER_CITY",
@@ -33,7 +33,7 @@
   "warp_events": [
     {
       "x": 7,
-      "y": 8,
+      "y": 11,
       "elevation": 3,
       "dest_map": "MAP_GLACIA_CITY",
       "dest_warp_id": "0"

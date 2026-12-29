@@ -1314,6 +1314,8 @@
 #define FLAG_ITEM_FROSTBITE_CAVERN_NEVER_MELT_ICE FLAG_UNUSED_0x4FA // Shining Helix
 #define FLAG_ITEM_FROSTBITE_CAVERN_WATER_STONE FLAG_UNUSED_0x4FF // Shining Helix
 #define FLAG_MAGMAW_PRISONER_WATER FLAG_UNUSED_0x4F9 // Shining Helix
+#define FLAG_DIG_SITE_GATE_OPEN FLAG_UNUSED_0x4EE // Shining Helix
+#define FLAG_AEGIS_DOOR_OPEN FLAG_UNUSED_0x4EF // Shining Helix
 #define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
 #define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
 #define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag

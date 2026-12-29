@@ -68,3 +68,85 @@ AegisRuins_Text_VectorAfter:
 	.string "VECTOR: The shrine data is already\n"
 	.string "uploaded to the tower in LUMARA.\p"
 	.string "CODON will finish what I started.$"
+
+@ --- caves_a additions ---
+AegisRuins_EventScript_Grunt4::
+	trainerbattle_single TRAINER_TEAM_ROCKET_GRUNT_19, AegisRuins_Text_Grunt4Intro, AegisRuins_Text_Grunt4Defeat
+	msgbox AegisRuins_Text_Grunt4Post, MSGBOX_AUTOCLOSE
+	end
+
+AegisRuins_Text_Grunt4Intro:
+	.string "Stop right there! This hall has\n"
+	.string "been closed for a thousand years!$"
+
+AegisRuins_Text_Grunt4Defeat:
+	.string "And it is still too open…$"
+
+AegisRuins_Text_Grunt4Post:
+	.string "VECTOR is two floors down, in the\n"
+	.string "shrine. It never sleeps.$"
+
+AegisRuins_EventScript_Larry::
+	trainerbattle_single TRAINER_RUIN_MANIAC_LARRY, AegisRuins_Text_LarryIntro, AegisRuins_Text_LarryDefeat
+	msgbox AegisRuins_Text_LarryPost, MSGBOX_AUTOCLOSE
+	end
+
+AegisRuins_Text_LarryIntro:
+	.string "HELIX nails cables into these\n"
+	.string "walls! Are you one of them?$"
+
+AegisRuins_Text_LarryDefeat:
+	.string "You fight too fair to be HELIX.$"
+
+AegisRuins_Text_LarryPost:
+	.string "Read the stones, all of them. The\n"
+	.string "keeper below will ask you things.$"
+
+AegisRuins_EventScript_Stone1::
+	msgbox AegisRuins_Text_Stone1, MSGBOX_SIGN
+	end
+
+AegisRuins_Text_Stone1:
+	.string "“AEGIS is our word for shield.\n"
+	.string "Walk softly. It is sleeping.”$"
+
+AegisRuins_EventScript_Stone2::
+	msgbox AegisRuins_Text_Stone2, MSGBOX_SIGN
+	end
+
+AegisRuins_Text_Stone2:
+	.string "“Stone keeps the door. Wings keep\n"
+	.string "the sea. You keep the promise.”$"
+
+AegisRuins_EventScript_Guardian::
+	msgbox AegisRuins_Text_Guardian, MSGBOX_SIGN
+	end
+
+AegisRuins_Text_Guardian:
+	.string "A stone keeper with a round shield.\n"
+	.string "The eyes seem to follow you.$"
+
+AegisRuins_EventScript_Console::
+	msgbox AegisRuins_Text_Console, MSGBOX_SIGN
+	end
+
+AegisRuins_Text_Console:
+	.string "HELIX FIELD COMPUTER\p"
+	.string "“Hall mapped. Keepers: no power\n"
+	.string "source found. They still turn.”$"
+
+AegisRuins_EventScript_Altar::
+	msgbox AegisRuins_Text_Altar, MSGBOX_SIGN
+	end
+
+AegisRuins_Text_Altar:
+	.string "A blue glass orb. Something moves\n"
+	.string "inside, slow as a tide.$"
+
+AegisRuins_EventScript_ItemKingsRock::
+	finditem ITEM_KINGS_ROCK
+	end
+
+AegisRuins_EventScript_ItemProtector::
+	finditem ITEM_PROTECTOR
+	end

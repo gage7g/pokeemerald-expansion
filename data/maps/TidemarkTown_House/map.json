@@ -1,7 +1,7 @@
 {
   "id": "MAP_TIDEMARK_TOWN_HOUSE",
   "name": "TidemarkTown_House",
-  "layout": "LAYOUT_THREE_ISLAND_HOUSE1",
+  "layout": "LAYOUT_ROOM_TIDEMARK_HOUSE",
   "music": "MUS_RG_SEVII_123",
   "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_PALLET_TOWN",
@@ -18,7 +18,7 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_2_FRLG",
-      "x": 4,
+      "x": 9,
       "y": 4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -32,8 +32,8 @@
   ],
   "warp_events": [
     {
-      "x": 4,
-      "y": 7,
+      "x": 6,
+      "y": 8,
       "elevation": 3,
       "dest_map": "MAP_TIDEMARK_TOWN",
       "dest_warp_id": "2"

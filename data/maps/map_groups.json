@@ -1237,6 +1237,11 @@
     "FrostbiteCavern_B2F",
     "PyroCave_B1F",
     "Magmaw_Hideout_B1F",
-    "Magmaw_Hideout_B2F"
+    "Magmaw_Hideout_B2F",
+    "TidemarkWoods_CaveSecret",
+    "GloamreachTunnel_B1F",
+    "HollowedCanyon_DigSite_B1F",
+    "AegisRuins_B1F",
+    "AegisRuins_Shrine"
   ]
 }

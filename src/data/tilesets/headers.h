@@ -2080,3 +2080,564 @@ const struct Tileset gTileset_CaveBMagmawRock =
     .metatileAttributes = gMetatileAttributes_MtEmber,
     .callback = InitTilesetAnim_MtEmber,
 };
+
+const struct Tileset gTileset_CaveTideMain =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_CaveTideMain,
+    .palettes = gTilesetPalettes_General_Frlg,
+    .metatiles = gMetatiles_General_Frlg,
+    .metatileAttributes = gMetatileAttributes_General_Frlg,
+    .callback = InitTilesetAnim_General_Frlg,
+};
+
+const struct Tileset gTileset_CaveTide =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CaveTide,
+    .palettes = gTilesetPalettes_CaveTide,
+    .metatiles = gMetatiles_CaveTide,
+    .metatileAttributes = gMetatileAttributes_CaveTide,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CaveTideRoom =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CaveTideRoom,
+    .palettes = gTilesetPalettes_CaveTideRoom,
+    .metatiles = gMetatiles_CaveTideRoom,
+    .metatileAttributes = gMetatileAttributes_CaveTideRoom,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CaveGloamMain =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_CaveGloamMain,
+    .palettes = gTilesetPalettes_General_Frlg,
+    .metatiles = gMetatiles_General_Frlg,
+    .metatileAttributes = gMetatileAttributes_General_Frlg,
+    .callback = InitTilesetAnim_General_Frlg,
+};
+
+const struct Tileset gTileset_CaveGloam =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CaveGloam,
+    .palettes = gTilesetPalettes_CaveGloam,
+    .metatiles = gMetatiles_CaveGloam,
+    .metatileAttributes = gMetatileAttributes_CaveGloam,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CaveGloamLow =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CaveGloamLow,
+    .palettes = gTilesetPalettes_CaveGloamLow,
+    .metatiles = gMetatiles_CaveGloamLow,
+    .metatileAttributes = gMetatileAttributes_CaveGloamLow,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CaveDigMain =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_CaveDigMain,
+    .palettes = gTilesetPalettes_General_Frlg,
+    .metatiles = gMetatiles_General_Frlg,
+    .metatileAttributes = gMetatileAttributes_General_Frlg,
+    .callback = InitTilesetAnim_General_Frlg,
+};
+
+const struct Tileset gTileset_CaveDig =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CaveDig,
+    .palettes = gTilesetPalettes_CaveDig,
+    .metatiles = gMetatiles_CaveDig,
+    .metatileAttributes = gMetatileAttributes_CaveDig,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CaveDigLabMain =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_CaveDigLabMain,
+    .palettes = gTilesetPalettes_General_Frlg,
+    .metatiles = gMetatiles_General_Frlg,
+    .metatileAttributes = gMetatileAttributes_General_Frlg,
+    .callback = InitTilesetAnim_General_Frlg,
+};
+
+const struct Tileset gTileset_CaveDigLab =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CaveDigLab,
+    .palettes = gTilesetPalettes_CaveDigLab,
+    .metatiles = gMetatiles_CaveDigLab,
+    .metatileAttributes = gMetatileAttributes_CaveDigLab,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CaveAegisMain =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_CaveAegisMain,
+    .palettes = gTilesetPalettes_General_Frlg,
+    .metatiles = gMetatiles_General_Frlg,
+    .metatileAttributes = gMetatileAttributes_General_Frlg,
+    .callback = InitTilesetAnim_General_Frlg,
+};
+
+const struct Tileset gTileset_CaveAegis =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CaveAegis,
+    .palettes = gTilesetPalettes_CaveAegis,
+    .metatiles = gMetatiles_CaveAegis,
+    .metatileAttributes = gMetatileAttributes_CaveAegis,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CaveAegisLowMain =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_CaveAegisLowMain,
+    .palettes = gTilesetPalettes_General_Frlg,
+    .metatiles = gMetatiles_General_Frlg,
+    .metatileAttributes = gMetatileAttributes_General_Frlg,
+    .callback = InitTilesetAnim_General_Frlg,
+};
+
+const struct Tileset gTileset_CaveAegisLow =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CaveAegisLow,
+    .palettes = gTilesetPalettes_CaveAegisLow,
+    .metatiles = gMetatiles_CaveAegisLow,
+    .metatileAttributes = gMetatileAttributes_CaveAegisLow,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CaveAegisShrineMain =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_CaveAegisShrineMain,
+    .palettes = gTilesetPalettes_General_Frlg,
+    .metatiles = gMetatiles_General_Frlg,
+    .metatileAttributes = gMetatileAttributes_General_Frlg,
+    .callback = InitTilesetAnim_General_Frlg,
+};
+
+const struct Tileset gTileset_CaveAegisShrine =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CaveAegisShrine,
+    .palettes = gTilesetPalettes_CaveAegisShrine,
+    .metatiles = gMetatiles_CaveAegisShrine,
+    .metatileAttributes = gMetatileAttributes_CaveAegisShrine,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CaveHollow =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CaveHollow,
+    .palettes = gTilesetPalettes_CaveHollow,
+    .metatiles = gMetatiles_CaveHollow,
+    .metatileAttributes = gMetatileAttributes_CaveHollow,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomTidemarkTownHouse =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomTidemarkTownHouse,
+    .palettes = gTilesetPalettes_RoomTidemarkTownHouse,
+    .metatiles = gMetatiles_RoomTidemarkTownHouse,
+    .metatileAttributes = gMetatileAttributes_RoomTidemarkTownHouse,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomTidemarkTownShellHouse =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomTidemarkTownShellHouse,
+    .palettes = gTilesetPalettes_RoomTidemarkTownShellHouse,
+    .metatiles = gMetatiles_RoomTidemarkTownShellHouse,
+    .metatileAttributes = gMetatileAttributes_RoomTidemarkTownShellHouse,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomDuskmurkTownHouse1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomDuskmurkTownHouse1,
+    .palettes = gTilesetPalettes_RoomDuskmurkTownHouse1,
+    .metatiles = gMetatiles_RoomDuskmurkTownHouse1,
+    .metatileAttributes = gMetatileAttributes_RoomDuskmurkTownHouse1,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomDuskmurkTownHouse2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomDuskmurkTownHouse2,
+    .palettes = gTilesetPalettes_RoomDuskmurkTownHouse2,
+    .metatiles = gMetatiles_RoomDuskmurkTownHouse2,
+    .metatileAttributes = gMetatileAttributes_RoomDuskmurkTownHouse2,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomGlaciaCityHouse1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomGlaciaCityHouse1,
+    .palettes = gTilesetPalettes_RoomGlaciaCityHouse1,
+    .metatiles = gMetatiles_RoomGlaciaCityHouse1,
+    .metatileAttributes = gMetatileAttributes_RoomGlaciaCityHouse1,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomGlaciaCityHouse2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomGlaciaCityHouse2,
+    .palettes = gTilesetPalettes_RoomGlaciaCityHouse2,
+    .metatiles = gMetatiles_RoomGlaciaCityHouse2,
+    .metatileAttributes = gMetatileAttributes_RoomGlaciaCityHouse2,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomGlaciaCityHouse3 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomGlaciaCityHouse3,
+    .palettes = gTilesetPalettes_RoomGlaciaCityHouse3,
+    .metatiles = gMetatiles_RoomGlaciaCityHouse3,
+    .metatileAttributes = gMetatileAttributes_RoomGlaciaCityHouse3,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomDuneScarHouse1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomDuneScarHouse1,
+    .palettes = gTilesetPalettes_RoomDuneScarHouse1,
+    .metatiles = gMetatiles_RoomDuneScarHouse1,
+    .metatileAttributes = gMetatileAttributes_RoomDuneScarHouse1,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomDuneScarHouse2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomDuneScarHouse2,
+    .palettes = gTilesetPalettes_RoomDuneScarHouse2,
+    .metatiles = gMetatiles_RoomDuneScarHouse2,
+    .metatileAttributes = gMetatileAttributes_RoomDuneScarHouse2,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomLumaraCityHouse1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomLumaraCityHouse1,
+    .palettes = gTilesetPalettes_RoomLumaraCityHouse1,
+    .metatiles = gMetatiles_RoomLumaraCityHouse1,
+    .metatileAttributes = gMetatileAttributes_RoomLumaraCityHouse1,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomLumaraCityHouse2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomLumaraCityHouse2,
+    .palettes = gTilesetPalettes_RoomLumaraCityHouse2,
+    .metatiles = gMetatiles_RoomLumaraCityHouse2,
+    .metatileAttributes = gMetatileAttributes_RoomLumaraCityHouse2,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomCloudRidgeHouse1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomCloudRidgeHouse1,
+    .palettes = gTilesetPalettes_RoomCloudRidgeHouse1,
+    .metatiles = gMetatiles_RoomCloudRidgeHouse1,
+    .metatileAttributes = gMetatileAttributes_RoomCloudRidgeHouse1,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomCloudRidgeHouse2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomCloudRidgeHouse2,
+    .palettes = gTilesetPalettes_RoomCloudRidgeHouse2,
+    .metatiles = gMetatiles_RoomCloudRidgeHouse2,
+    .metatileAttributes = gMetatileAttributes_RoomCloudRidgeHouse2,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomDrakeshireHouse1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomDrakeshireHouse1,
+    .palettes = gTilesetPalettes_RoomDrakeshireHouse1,
+    .metatiles = gMetatiles_RoomDrakeshireHouse1,
+    .metatileAttributes = gMetatileAttributes_RoomDrakeshireHouse1,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomPlayersHouse =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomPlayersHouse,
+    .palettes = gTilesetPalettes_RoomPlayersHouse,
+    .metatiles = gMetatiles_RoomPlayersHouse,
+    .metatileAttributes = gMetatileAttributes_RoomPlayersHouse,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomAlmondsLab =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomAlmondsLab,
+    .palettes = gTilesetPalettes_RoomAlmondsLab,
+    .metatiles = gMetatiles_RoomAlmondsLab,
+    .metatileAttributes = gMetatileAttributes_RoomAlmondsLab,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomCenterTidemark =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomCenterTidemark,
+    .palettes = gTilesetPalettes_RoomCenterTidemark,
+    .metatiles = gMetatiles_RoomCenterTidemark,
+    .metatileAttributes = gMetatileAttributes_RoomCenterTidemark,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomCenterDuskmurk =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomCenterDuskmurk,
+    .palettes = gTilesetPalettes_RoomCenterDuskmurk,
+    .metatiles = gMetatiles_RoomCenterDuskmurk,
+    .metatileAttributes = gMetatileAttributes_RoomCenterDuskmurk,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomCenterGlacia =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomCenterGlacia,
+    .palettes = gTilesetPalettes_RoomCenterGlacia,
+    .metatiles = gMetatiles_RoomCenterGlacia,
+    .metatileAttributes = gMetatileAttributes_RoomCenterGlacia,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomCenterDuneScar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomCenterDuneScar,
+    .palettes = gTilesetPalettes_RoomCenterDuneScar,
+    .metatiles = gMetatiles_RoomCenterDuneScar,
+    .metatileAttributes = gMetatileAttributes_RoomCenterDuneScar,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomCenterLumara =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomCenterLumara,
+    .palettes = gTilesetPalettes_RoomCenterLumara,
+    .metatiles = gMetatiles_RoomCenterLumara,
+    .metatileAttributes = gMetatileAttributes_RoomCenterLumara,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomCenterCloudRidge =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomCenterCloudRidge,
+    .palettes = gTilesetPalettes_RoomCenterCloudRidge,
+    .metatiles = gMetatiles_RoomCenterCloudRidge,
+    .metatileAttributes = gMetatileAttributes_RoomCenterCloudRidge,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomCenterDrakeshire =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomCenterDrakeshire,
+    .palettes = gTilesetPalettes_RoomCenterDrakeshire,
+    .metatiles = gMetatiles_RoomCenterDrakeshire,
+    .metatileAttributes = gMetatileAttributes_RoomCenterDrakeshire,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomMartTidemark =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomMartTidemark,
+    .palettes = gTilesetPalettes_RoomMartTidemark,
+    .metatiles = gMetatiles_RoomMartTidemark,
+    .metatileAttributes = gMetatileAttributes_RoomMartTidemark,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomMartDuskmurk =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomMartDuskmurk,
+    .palettes = gTilesetPalettes_RoomMartDuskmurk,
+    .metatiles = gMetatiles_RoomMartDuskmurk,
+    .metatileAttributes = gMetatileAttributes_RoomMartDuskmurk,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomMartGlacia =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomMartGlacia,
+    .palettes = gTilesetPalettes_RoomMartGlacia,
+    .metatiles = gMetatiles_RoomMartGlacia,
+    .metatileAttributes = gMetatileAttributes_RoomMartGlacia,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomMartDuneScar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomMartDuneScar,
+    .palettes = gTilesetPalettes_RoomMartDuneScar,
+    .metatiles = gMetatiles_RoomMartDuneScar,
+    .metatileAttributes = gMetatileAttributes_RoomMartDuneScar,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomMartLumara =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomMartLumara,
+    .palettes = gTilesetPalettes_RoomMartLumara,
+    .metatiles = gMetatiles_RoomMartLumara,
+    .metatileAttributes = gMetatileAttributes_RoomMartLumara,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomMartCloudRidge =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomMartCloudRidge,
+    .palettes = gTilesetPalettes_RoomMartCloudRidge,
+    .metatiles = gMetatiles_RoomMartCloudRidge,
+    .metatileAttributes = gMetatileAttributes_RoomMartCloudRidge,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomMartDrakeshire =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomMartDrakeshire,
+    .palettes = gTilesetPalettes_RoomMartDrakeshire,
+    .metatiles = gMetatiles_RoomMartDrakeshire,
+    .metatileAttributes = gMetatileAttributes_RoomMartDrakeshire,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomHarborTidemark =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomHarborTidemark,
+    .palettes = gTilesetPalettes_RoomHarborTidemark,
+    .metatiles = gMetatiles_RoomHarborTidemark,
+    .metatileAttributes = gMetatileAttributes_RoomHarborTidemark,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomHarborDuskmurk =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomHarborDuskmurk,
+    .palettes = gTilesetPalettes_RoomHarborDuskmurk,
+    .metatiles = gMetatiles_RoomHarborDuskmurk,
+    .metatileAttributes = gMetatileAttributes_RoomHarborDuskmurk,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomHarborGlacia =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomHarborGlacia,
+    .palettes = gTilesetPalettes_RoomHarborGlacia,
+    .metatiles = gMetatiles_RoomHarborGlacia,
+    .metatileAttributes = gMetatileAttributes_RoomHarborGlacia,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomHarborDuneScar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomHarborDuneScar,
+    .palettes = gTilesetPalettes_RoomHarborDuneScar,
+    .metatiles = gMetatiles_RoomHarborDuneScar,
+    .metatileAttributes = gMetatileAttributes_RoomHarborDuneScar,
+    .callback = NULL,
+};
