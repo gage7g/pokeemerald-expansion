@@ -250,6 +250,7 @@ LumaraCity_EventScript_Locket::
 	waitfanfare
 	msgbox LumaraCity_Text_Locket2
 	setflag FLAG_LUMARA_FOUND_LOCKET
+	questready QUEST_LOST_LOCKET	@ quest book
 	releaseall
 	end
 
@@ -274,6 +275,7 @@ LumaraCity_EventScript_Fisher::
 	goto_if_set FLAG_LUMARA_LOCKET_DONE, LumaraCity_EventScript_FisherDone
 	goto_if_set FLAG_LUMARA_FOUND_LOCKET, LumaraCity_EventScript_FisherGive
 	msgbox LumaraCity_Text_FisherAsk
+	startquest QUEST_LOST_LOCKET	@ quest book
 	release
 	end
 
@@ -283,6 +285,7 @@ LumaraCity_EventScript_FisherGive::
 	goto_if_eq VAR_RESULT, FALSE, LumaraCity_EventScript_FisherFull
 	giveitem ITEM_EXPERT_BELT
 	setflag FLAG_LUMARA_LOCKET_DONE
+	completequest QUEST_LOST_LOCKET	@ quest book
 	release
 	end
 

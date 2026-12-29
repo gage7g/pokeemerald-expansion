@@ -87,16 +87,19 @@ TidemarkWoods_EventScript_Camper::
 	msgbox TidemarkWoods_Text_CamperThanks
 	giveitem ITEM_NET_BALL, 5
 	setflag FLAG_TIDEMARK_WOODS_QUEST_DONE
+	completequest QUEST_WOODS_PAINTING	@ quest book
 	msgbox TidemarkWoods_Text_CamperDone
 	release
 	end
 
 TidemarkWoods_EventScript_CamperAsk::
+	startquest QUEST_WOODS_PAINTING	@ quest book
 	msgbox TidemarkWoods_Text_CamperAsk
 	release
 	end
 
 TidemarkWoods_EventScript_CamperNo::
+	startquest QUEST_WOODS_PAINTING	@ quest book
 	msgbox TidemarkWoods_Text_CamperNo
 	release
 	end

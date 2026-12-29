@@ -151,6 +151,7 @@ FrostbiteRoute_EventScript_Bell::
 	playfanfare MUS_RG_OBTAIN_KEY_ITEM
 	waitfanfare
 	setflag FLAG_FOUND_GLACIA_BELL
+	questready QUEST_SILVER_BELL	@ quest book
 	releaseall
 	end
 

@@ -32,7 +32,7 @@ DuneScar_Text_TownSign:
 DuneScar_Text_GymSign:
 	.string "DUNE SCAR POKéMON GYM\n"
 	.string "LEADER: APOLLO\l"
-	.string "The scientist of scorching sand!$"
+	.string "The master of scorching sand!$"
 
 DuneScar_Text_OldWoman:
 	.string "This oasis has never dried up,\n"
@@ -182,11 +182,13 @@ DuneScar_EventScript_Digger::
 	goto_if_eq VAR_RESULT, FALSE, DuneScar_EventScript_DiggerFull
 	giveitem ITEM_EXPERT_BELT
 	setflag FLAG_DUNE_SCAR_RETURNED_LENS
+	completequest QUEST_DIGGERS_LENS	@ quest book
 	msgbox DuneScar_Text_DiggerDone
 	release
 	end
 
 DuneScar_EventScript_DiggerNo::
+	startquest QUEST_DIGGERS_LENS	@ quest book
 	msgbox DuneScar_Text_DiggerAsk
 	release
 	end

@@ -141,6 +141,7 @@ HollowedCanyon_EventScript_Prospector::
 	checkitem ITEM_RED_SHARD
 	goto_if_eq VAR_RESULT, TRUE, HollowedCanyon_EventScript_ProspectorHave
 	msgbox HollowedCanyon_Text_ProspectorAsk
+	startquest QUEST_LUCKY_SHARD	@ quest book
 	release
 	end
 
@@ -153,10 +154,12 @@ HollowedCanyon_EventScript_ProspectorHave::
 	msgbox HollowedCanyon_Text_ProspectorThanks
 	giveitem ITEM_HARD_STONE, 1
 	setflag FLAG_HOLLOWED_CANYON_PROSPECTOR_QUEST
+	completequest QUEST_LUCKY_SHARD	@ quest book
 	release
 	end
 
 HollowedCanyon_EventScript_ProspectorNo::
+	startquest QUEST_LUCKY_SHARD	@ quest book
 	msgbox HollowedCanyon_Text_ProspectorAsk
 	release
 	end

@@ -376,11 +376,11 @@ PalletTown_ProfessorOaksLab_EventScript_EndRivalBattle::
 	playse SE_EXIT
 	fadedefaultbgm
 	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 4
-	setflag FLAG_BEAT_RIVAL_IN_OAKS_LAB
 	delay 20
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
-	msgbox PalletTown_ProfessorOaksLab_Text_OakCallsPlayerBack
+	setflag FLAG_BEAT_RIVAL_IN_OAKS_LAB
+	call SH_EventScript_StarterKit	@ quest book
 	closemessage
 	releaseall
 	end
@@ -479,6 +479,7 @@ PalletTown_ProfessorOaksLab_EventScript_RivalChoseStarter::
 PalletTown_ProfessorOaksLab_EventScript_ProfOak::
 	lock
 	faceplayer
+	call SH_EventScript_AlmondQuests	@ quest book
 	goto_if_set SHOWED_OAK_COMPLETE_DEX, PalletTown_ProfessorOaksLab_EventScript_OakJustShownCompleteDex
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 9, PalletTown_ProfessorOaksLab_EventScript_RatePokedex
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 8, PalletTown_ProfessorOaksLab_EventScript_MonsAroundWorldWait
@@ -1306,10 +1307,6 @@ PalletTown_ProfessorOaksLab_Text_OakHaveSomethingForYou::
 	.string "You and your POKéMON already work\n"
 	.string "well together.\p"
 	.string "Now, before you go…$"
-
-PalletTown_ProfessorOaksLab_Text_OakCallsPlayerBack::
-	.string "ALMOND: {PLAYER}, don't leave yet!\n"
-	.string "I have something for you.$"
 
 PalletTown_ProfessorOaksLab_Text_OakHaveRequestForYouTwo::
 	.string "ALMOND: Oh, right!\n"

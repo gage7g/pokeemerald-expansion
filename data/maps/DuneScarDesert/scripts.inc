@@ -204,16 +204,19 @@ DuneScarDesert_EventScript_Traveler::
 	removeitem ITEM_FRESH_WATER
 	giveitem ITEM_SAFETY_GOGGLES
 	setflag FLAG_DUNE_SCAR_DESERT_GAVE_WATER
+	completequest QUEST_THIRSTY_TRAVELER	@ quest book
 	msgbox DuneScarDesert_Text_TravelerDone
 	release
 	end
 
 DuneScarDesert_EventScript_TravelerNo::
+	startquest QUEST_THIRSTY_TRAVELER	@ quest book
 	msgbox DuneScarDesert_Text_TravelerAsk
 	release
 	end
 
 DuneScarDesert_EventScript_TravelerFull::
+	startquest QUEST_THIRSTY_TRAVELER	@ quest book
 	msgbox DuneScarDesert_Text_TravelerFull
 	release
 	end
@@ -251,6 +254,7 @@ DuneScarDesert_EventScript_Lens::
 	playse SE_SUCCESS
 	waitse
 	setflag FLAG_FOUND_DUNE_SCAR_LENS
+	questready QUEST_DIGGERS_LENS	@ quest book
 	removeobject VAR_LAST_TALKED
 	release
 	end

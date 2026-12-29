@@ -23,7 +23,7 @@ DuskmurkTown_EventScript_Fisher::
 
 DuskmurkTown_Text_TownSign:
 	.string "DUSKMURK TOWN\n"
-	.string "The light is low, but the hearts are warm.$"
+	.string "Low light, warm hearts.$"
 
 DuskmurkTown_Text_OldWoman:
 	.string "The marsh up north swallows the\n"
@@ -49,6 +49,7 @@ DuskmurkTown_EventScript_Herbalist::
 	checkitem ITEM_TINY_MUSHROOM
 	goto_if_eq VAR_RESULT, TRUE, DuskmurkTown_EventScript_HerbalistHave
 	msgbox DuskmurkTown_Text_HerbalistAsk
+	startquest QUEST_FOG_TEA	@ quest book
 	release
 	end
 
@@ -61,10 +62,12 @@ DuskmurkTown_EventScript_HerbalistHave::
 	msgbox DuskmurkTown_Text_HerbalistThanks
 	giveitem ITEM_MIRACLE_SEED, 1
 	setflag FLAG_DUSKMURK_HERBALIST_QUEST
+	completequest QUEST_FOG_TEA	@ quest book
 	release
 	end
 
 DuskmurkTown_EventScript_HerbalistNo::
+	startquest QUEST_FOG_TEA	@ quest book
 	msgbox DuskmurkTown_Text_HerbalistAsk
 	release
 	end

@@ -7,6 +7,7 @@ GlaciaCity_House3_EventScript_OldWoman::
 	goto_if_set FLAG_GOT_GLACIA_BELL_REWARD, GlaciaCity_House3_EventScript_Done
 	goto_if_set FLAG_FOUND_GLACIA_BELL, GlaciaCity_House3_EventScript_Give
 	msgbox GlaciaCity_House3_Text_Quest
+	startquest QUEST_SILVER_BELL	@ quest book
 	release
 	end
 
@@ -15,6 +16,7 @@ GlaciaCity_House3_EventScript_Give::
 	giveitem ITEM_SHELL_BELL
 	goto_if_eq VAR_RESULT, FALSE, GlaciaCity_House3_EventScript_NoRoom
 	setflag FLAG_GOT_GLACIA_BELL_REWARD
+	completequest QUEST_SILVER_BELL	@ quest book
 GlaciaCity_House3_EventScript_Done::
 	msgbox GlaciaCity_House3_Text_Done
 	release

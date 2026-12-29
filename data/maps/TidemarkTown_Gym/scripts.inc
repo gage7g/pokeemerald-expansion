@@ -115,8 +115,8 @@ TidemarkTown_Gym_Text_GymGuyWon:
 	.string "You beat BROOKS! That was awesome!$"
 
 TidemarkTown_Gym_Text_BrooksIntro:
-	.string "BROOKS: Hey, little buddy! Thanks for\n"
-	.string "helping me with those PYUKUMUKU.\p"
+	.string "BROOKS: Hey, little buddy! Thanks\n"
+	.string "for helping me with those PYUKUMUKU.\p"
 	.string "But don't think I'll go easy on you.\n"
 	.string "The tide's coming in, and it's\l"
 	.string "bringing the rain with it!$"

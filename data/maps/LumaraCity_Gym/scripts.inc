@@ -44,6 +44,7 @@ LumaraCity_Gym_EventScript_GymGuyWon::
 LumaraCity_Gym_EventScript_Leader::
 	trainerbattle_single TRAINER_LEADER_ROYCE, LumaraCity_Gym_Text_LeaderIntro, LumaraCity_Gym_Text_LeaderDefeat, LumaraCity_Gym_EventScript_Defeated, NO_MUSIC
 	goto_if_unset FLAG_GOT_TM_FROM_ROYCE, LumaraCity_Gym_EventScript_GiveTM
+	call SH_EventScript_GiveHmSurf	@ quest book
 	msgbox LumaraCity_Gym_Text_LeaderPost
 	release
 	end
@@ -63,6 +64,7 @@ LumaraCity_Gym_EventScript_GiveTM::
 	giveitem ITEM_TM_SHOCK_WAVE
 	setflag FLAG_GOT_TM_FROM_ROYCE
 	msgbox LumaraCity_Gym_Text_ExplainTM
+	call SH_EventScript_GiveHmSurf	@ quest book
 	release
 	end
 

@@ -90,8 +90,8 @@ GlaciaCity_Gym_Text_LoriPost:
 
 GlaciaCity_Gym_Text_GymGuy:
 	.string "Hey, champ in the making!\p"
-	.string "GIDEON calls down HAIL, so your\n"
-	.string "POKéMON will be chipped every turn.\p"
+	.string "GIDEON battles in falling SNOW. It\n"
+	.string "makes his ICE types much tougher!\p"
 	.string "FIRE, FIGHTING, ROCK and STEEL\n"
 	.string "hit his team hard!$"
 

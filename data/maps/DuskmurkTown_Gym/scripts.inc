@@ -61,6 +61,7 @@ DuskmurkTown_Gym_EventScript_GymGuyWon::
 DuskmurkTown_Gym_EventScript_Marley::
 	trainerbattle_single TRAINER_LEADER_MARLEY, DuskmurkTown_Gym_Text_MarleyIntro, DuskmurkTown_Gym_Text_MarleyDefeat, DuskmurkTown_Gym_EventScript_DefeatedMarley, NO_MUSIC
 	goto_if_unset FLAG_GOT_TM_FROM_MARLEY, DuskmurkTown_Gym_EventScript_GiveTM
+	call SH_EventScript_GiveHmCut	@ quest book
 	msgbox DuskmurkTown_Gym_Text_MarleyPostBattle
 	release
 	end
@@ -81,6 +82,7 @@ DuskmurkTown_Gym_EventScript_GiveTM::
 	giveitem ITEM_TM_GIGA_DRAIN
 	setflag FLAG_GOT_TM_FROM_MARLEY
 	msgbox DuskmurkTown_Gym_Text_ExplainTM
+	call SH_EventScript_GiveHmCut	@ quest book
 	release
 	end
 
@@ -91,9 +93,10 @@ DuskmurkTown_Gym_EventScript_NoRoom::
 
 DuskmurkTown_Gym_Text_GymGuy:
 	.string "Hey, champ in the making!\p"
-	.string "MARLEY's team loves the damp and the\n"
-	.string "dark. The whole field turns to swamp,\l"
-	.string "so your POKéMON will slow down!\p"
+	.string "MARLEY's team loves the damp and\n"
+	.string "the dark.\p"
+	.string "The whole field turns to swamp, so\n"
+	.string "your POKéMON will slow down!\p"
 	.string "Hit hard and hit fast!$"
 
 DuskmurkTown_Gym_Text_GymGuyWon:

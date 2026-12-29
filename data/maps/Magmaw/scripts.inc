@@ -125,6 +125,7 @@ Magmaw_EventScript_Deserter::
 	goto_if_set FLAG_MAGMAW_DESERTER_DONE, Magmaw_EventScript_DeserterAfter
 	goto_if_set FLAG_MAGMAW_DATA_LOG, Magmaw_EventScript_DeserterThanks
 	msgbox Magmaw_Text_DeserterAsk
+	startquest QUEST_DATA_LOG	@ quest book
 	release
 	end
 
@@ -133,6 +134,7 @@ Magmaw_EventScript_DeserterThanks::
 	giveitem ITEM_LIFE_ORB
 	goto_if_eq VAR_RESULT, FALSE, Magmaw_EventScript_DeserterNoRoom
 	setflag FLAG_MAGMAW_DESERTER_DONE
+	completequest QUEST_DATA_LOG	@ quest book
 	msgbox Magmaw_Text_DeserterAfter
 	release
 	end
@@ -157,6 +159,7 @@ Magmaw_EventScript_DataLog::
 	closemessage
 	removeobject VAR_LAST_TALKED
 	setflag FLAG_MAGMAW_DATA_LOG
+	questready QUEST_DATA_LOG	@ quest book
 	release
 	end
 

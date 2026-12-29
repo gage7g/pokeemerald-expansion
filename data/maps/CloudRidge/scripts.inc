@@ -155,6 +155,7 @@ CloudRidge_EventScript_Keeper::
 	checkitem ITEM_BIG_PEARL
 	goto_if_eq VAR_RESULT, TRUE, CloudRidge_EventScript_KeeperGive
 	msgbox CloudRidge_Text_KeeperAsk
+	startquest QUEST_SHRINE_OFFERING	@ quest book
 	release
 	end
 
@@ -165,10 +166,12 @@ CloudRidge_EventScript_KeeperGive::
 	removeitem ITEM_BIG_PEARL
 	giveitem ITEM_MYSTIC_WATER
 	setflag FLAG_CLOUD_RIDGE_OFFERING
+	completequest QUEST_SHRINE_OFFERING	@ quest book
 	release
 	end
 
 CloudRidge_EventScript_KeeperFull::
+	startquest QUEST_SHRINE_OFFERING	@ quest book
 	msgbox CloudRidge_Text_KeeperFull
 	release
 	end

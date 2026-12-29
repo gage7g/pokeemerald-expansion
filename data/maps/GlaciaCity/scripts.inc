@@ -116,8 +116,8 @@ GlaciaCity_EventScript_LockedGym::
 	end
 
 GlaciaCity_Text_LockedGym:
-	.string "It's locked. A note says:\n"
-	.string "“Training on the lake. GIDEON.”$"
+	.string "GIDEON's house. A note says:\n"
+	.string "“I am at the GYM. Dress warm.”$"
 
 GlaciaCity_EventScript_LockedBank::
 	msgbox GlaciaCity_Text_LockedBank, MSGBOX_SIGN

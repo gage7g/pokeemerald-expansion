@@ -152,6 +152,7 @@ LumaraEastRoad_EventScript_Girl::
 	goto_if_set FLAG_LUMARA_EAST_BELL_DONE, LumaraEastRoad_EventScript_GirlAfter
 	goto_if_set FLAG_LUMARA_EAST_BELL, LumaraEastRoad_EventScript_GirlThanks
 	msgbox LumaraEastRoad_Text_GirlAsk
+	startquest QUEST_ALTARIAS_BELL	@ quest book
 	release
 	end
 
@@ -160,6 +161,7 @@ LumaraEastRoad_EventScript_GirlThanks::
 	giveitem ITEM_SOOTHE_BELL
 	goto_if_eq VAR_RESULT, FALSE, LumaraEastRoad_EventScript_GirlNoRoom
 	setflag FLAG_LUMARA_EAST_BELL_DONE
+	completequest QUEST_ALTARIAS_BELL	@ quest book
 	msgbox LumaraEastRoad_Text_GirlAfter
 	release
 	end
@@ -184,6 +186,7 @@ LumaraEastRoad_EventScript_Bell::
 	closemessage
 	removeobject VAR_LAST_TALKED
 	setflag FLAG_LUMARA_EAST_BELL
+	questready QUEST_ALTARIAS_BELL	@ quest book
 	release
 	end
 

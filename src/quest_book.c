@@ -3,12 +3,18 @@
 #include "global.h"
 #include "event_data.h"
 #include "list_menu.h"
+#include "item.h"
 #include "malloc.h"
+#include "pokedex.h"
+#include "pokemon.h"
 #include "quest_book.h"
 #include "script_menu.h"
 #include "string_util.h"
 #include "strings.h"
+#include "constants/flags.h"
+#include "constants/items.h"
 #include "constants/quests.h"
+#include "constants/species.h"
 #include "constants/vars.h"
 
 #include "data/quests.h"
@@ -60,15 +66,69 @@ u32 GetCompletedQuestCount(void)
     return count;
 }
 
-// VAR_0x8004 = quest, VAR_0x8005 = state
+static bool32 PartyHasSpecies(u32 species)
+{
+    u32 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG) == species)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Quests that ask for something you can find anywhere: started ones turn ready (or active again) by themselves.
+static void RefreshQuest(u32 questId)
+{
+    u32 state = GetQuestState(questId);
+    bool32 ready;
+
+    if (state != QUEST_STATE_ACTIVE && state != QUEST_STATE_READY)
+        return;
+
+    switch (questId)
+    {
+    case QUEST_FIRST_ENTRIES:
+        ready = GetNationalPokedexCount(FLAG_GET_CAUGHT) >= 5;
+        break;
+    case QUEST_SHELL_HOUSE_PEARL:
+        ready = CheckBagHasItem(ITEM_PEARL, 1);
+        break;
+    case QUEST_WOODS_PAINTING:
+        ready = PartyHasSpecies(SPECIES_CUTIEFLY);
+        break;
+    case QUEST_FOG_TEA:
+        ready = CheckBagHasItem(ITEM_TINY_MUSHROOM, 1);
+        break;
+    case QUEST_LUCKY_SHARD:
+        ready = CheckBagHasItem(ITEM_RED_SHARD, 1);
+        break;
+    case QUEST_THIRSTY_TRAVELER:
+        ready = CheckBagHasItem(ITEM_FRESH_WATER, 1);
+        break;
+    case QUEST_SHRINE_OFFERING:
+        ready = CheckBagHasItem(ITEM_BIG_PEARL, 1);
+        break;
+    default: // the scripts mark the others
+        return;
+    }
+    SetQuestState(questId, ready ? QUEST_STATE_READY : QUEST_STATE_ACTIVE);
+}
+
+// VAR_0x8004 = quest, VAR_0x8005 = state.
+// Never steps back (talking to someone again can't restart a finished quest), except to QUEST_STATE_HIDDEN.
 void Quest_SetState(void)
 {
+    if (gSpecialVar_0x8005 != QUEST_STATE_HIDDEN && gSpecialVar_0x8005 <= GetQuestState(gSpecialVar_0x8004))
+        return;
     SetQuestState(gSpecialVar_0x8004, gSpecialVar_0x8005);
 }
 
 // VAR_0x8004 = quest; VAR_RESULT = its state
 void Quest_GetState(void)
 {
+    RefreshQuest(gSpecialVar_0x8004);
     gSpecialVar_Result = GetQuestState(gSpecialVar_0x8004);
 }
 
@@ -85,14 +145,34 @@ void QuestBook_BufferDoneCount(void)
     ConvertIntToDecimalStringN(gStringVar1, GetCompletedQuestCount(), STR_CONV_MODE_LEFT_ALIGN, 3);
 }
 
+// The first step (up to gym 8) whose flag is not set yet. A Helix base you walked past is shown until you clear it.
+static u32 GetMainQuestStepFromFlags(void)
+{
+    u32 step;
+
+    for (step = 0; step < MAIN_QUEST_RAID; step++)
+    {
+        if (sMainQuest[step].done != 0 && !FlagGet(sMainQuest[step].done))
+            break;
+    }
+    return step;
+}
+
 // gStringVar4 = current main quest step
 void QuestBook_BufferMainQuest(void)
 {
     u32 step = VarGet(VAR_MAIN_QUEST);
+    u32 fromFlags = GetMainQuestStepFromFlags();
+
+    if (step < fromFlags)
+    {
+        step = fromFlags;
+        VarSet(VAR_MAIN_QUEST, step);
+    }
     if (step >= MAIN_QUEST_COUNT)
         step = MAIN_QUEST_COUNT - 1;
     StringCopy(gStringVar4, sMainQuest[step].title);
-    StringAppend(gStringVar4, sText_NewLine);
+    StringAppend(gStringVar4, sText_NewPage);
     StringAppend(gStringVar4, sMainQuest[step].where);
 }
 
@@ -116,6 +196,9 @@ static void PushListItem(const u8 *prefix, const u8 *name, u32 id)
 void QuestBook_PushSideQuests(void)
 {
     u32 i, count = 0;
+
+    for (i = 0; i < QUEST_COUNT; i++)
+        RefreshQuest(i);
 
     for (i = 0; i < QUEST_COUNT; i++)
     {

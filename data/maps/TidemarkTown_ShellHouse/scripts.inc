@@ -15,16 +15,19 @@ TidemarkTown_ShellHouse_EventScript_Collector::
 	msgbox TidemarkTown_ShellHouse_Text_CollectorThanks
 	giveitem ITEM_SHELL_BELL, 1
 	setflag FLAG_TIDEMARK_SHELL_QUEST_DONE
+	completequest QUEST_SHELL_HOUSE_PEARL	@ quest book
 	msgbox TidemarkTown_ShellHouse_Text_CollectorDone
 	release
 	end
 
 TidemarkTown_ShellHouse_EventScript_CollectorAsk::
+	startquest QUEST_SHELL_HOUSE_PEARL	@ quest book
 	msgbox TidemarkTown_ShellHouse_Text_CollectorAsk
 	release
 	end
 
 TidemarkTown_ShellHouse_EventScript_CollectorNo::
+	startquest QUEST_SHELL_HOUSE_PEARL	@ quest book
 	msgbox TidemarkTown_ShellHouse_Text_CollectorNo
 	release
 	end

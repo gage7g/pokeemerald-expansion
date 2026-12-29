@@ -111,7 +111,7 @@
       "y": 3,
       "elevation": 3,
       "item": "ITEM_HARD_STONE",
-      "flag": "FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL_ETHER",
+      "flag": "FLAG_HIDDEN_ITEM_NAVEL_ROCK_SUMMIT_SACRED_ASH",
       "quantity": 1,
       "underfoot": false
     },

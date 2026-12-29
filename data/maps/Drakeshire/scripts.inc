@@ -88,6 +88,7 @@ Drakeshire_EventScript_Smith::
 	goto_if_set FLAG_DRAKESHIRE_CHARM_DONE, Drakeshire_EventScript_SmithAfter
 	goto_if_set FLAG_DRAKESHIRE_CHARM, Drakeshire_EventScript_SmithThanks
 	msgbox Drakeshire_Text_SmithAsk
+	startquest QUEST_SCALE_CHARM	@ quest book
 	release
 	end
 
@@ -96,6 +97,7 @@ Drakeshire_EventScript_SmithThanks::
 	giveitem ITEM_LEFTOVERS
 	goto_if_eq VAR_RESULT, FALSE, Drakeshire_EventScript_SmithNoRoom
 	setflag FLAG_DRAKESHIRE_CHARM_DONE
+	completequest QUEST_SCALE_CHARM	@ quest book
 	msgbox Drakeshire_Text_SmithAfter
 	release
 	end
@@ -120,6 +122,7 @@ Drakeshire_EventScript_Charm::
 	closemessage
 	removeobject VAR_LAST_TALKED
 	setflag FLAG_DRAKESHIRE_CHARM
+	questready QUEST_SCALE_CHARM	@ quest book
 	release
 	end
 
