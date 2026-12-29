@@ -1242,6 +1242,12 @@
     "GloamreachTunnel_B1F",
     "HollowedCanyon_DigSite_B1F",
     "AegisRuins_B1F",
-    "AegisRuins_Shrine"
+    "AegisRuins_Shrine",
+    "HelixTower_1F",
+    "HelixTower_2F",
+    "HelixTower_3F",
+    "HelixTower_4F",
+    "HelixTower_B4F",
+    "HelixTower_Elevator"
   ]
 }

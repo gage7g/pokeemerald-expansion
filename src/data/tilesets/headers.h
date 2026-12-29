@@ -2641,3 +2641,47 @@ const struct Tileset gTileset_RoomHarborDuneScar =
     .metatileAttributes = gMetatileAttributes_RoomHarborDuneScar,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_HelixBuilding =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Building_Frlg,
+    .palettes = gTilesetPalettes_HelixBuilding,
+    .metatiles = gMetatiles_Building_Frlg,
+    .metatileAttributes = gMetatileAttributes_Building_Frlg,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HelixTower =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HelixTower,
+    .palettes = gTilesetPalettes_HelixTower,
+    .metatiles = gMetatiles_HelixTower,
+    .metatileAttributes = gMetatileAttributes_HelixTower,
+    .callback = InitTilesetAnim_SilphCo,
+};
+
+const struct Tileset gTileset_HelixOffice =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HelixOffice,
+    .palettes = gTilesetPalettes_HelixOffice,
+    .metatiles = gMetatiles_HelixOffice,
+    .metatileAttributes = gMetatileAttributes_HelixOffice,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HelixLab =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HelixLab,
+    .palettes = gTilesetPalettes_HelixLab,
+    .metatiles = gMetatiles_HelixLab,
+    .metatileAttributes = gMetatileAttributes_HelixLab,
+    .callback = NULL,
+};

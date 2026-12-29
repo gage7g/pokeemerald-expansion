@@ -10337,6 +10337,84 @@
       "border_filepath": "data/layouts/Room_HarborDunescar_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/Room_HarborDunescar_Frlg/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_HELIX_TOWER_1F",
+      "name": "HelixTower_1F_Layout",
+      "width": 37,
+      "height": 27,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HelixBuilding",
+      "secondary_tileset": "gTileset_HelixTower",
+      "border_filepath": "data/layouts/HelixTower_1F/border.bin",
+      "blockdata_filepath": "data/layouts/HelixTower_1F/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_HELIX_TOWER_2F",
+      "name": "HelixTower_2F_Layout",
+      "width": 36,
+      "height": 25,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HelixBuilding",
+      "secondary_tileset": "gTileset_HelixOffice",
+      "border_filepath": "data/layouts/HelixTower_2F/border.bin",
+      "blockdata_filepath": "data/layouts/HelixTower_2F/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_HELIX_TOWER_3F",
+      "name": "HelixTower_3F_Layout",
+      "width": 36,
+      "height": 25,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HelixBuilding",
+      "secondary_tileset": "gTileset_HelixOffice",
+      "border_filepath": "data/layouts/HelixTower_3F/border.bin",
+      "blockdata_filepath": "data/layouts/HelixTower_3F/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_HELIX_TOWER_4F",
+      "name": "HelixTower_4F_Layout",
+      "width": 34,
+      "height": 24,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HelixBuilding",
+      "secondary_tileset": "gTileset_HelixTower",
+      "border_filepath": "data/layouts/HelixTower_4F/border.bin",
+      "blockdata_filepath": "data/layouts/HelixTower_4F/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_HELIX_TOWER_B4F",
+      "name": "HelixTower_B4F_Layout",
+      "width": 43,
+      "height": 40,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HelixBuilding",
+      "secondary_tileset": "gTileset_HelixLab",
+      "border_filepath": "data/layouts/HelixTower_B4F/border.bin",
+      "blockdata_filepath": "data/layouts/HelixTower_B4F/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_HELIX_TOWER_ELEVATOR",
+      "name": "HelixTower_Elevator_Layout",
+      "width": 5,
+      "height": 7,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HelixBuilding",
+      "secondary_tileset": "gTileset_HelixTower",
+      "border_filepath": "data/layouts/HelixTower_Elevator/border.bin",
+      "blockdata_filepath": "data/layouts/HelixTower_Elevator/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }

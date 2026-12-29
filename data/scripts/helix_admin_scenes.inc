@@ -175,6 +175,9 @@ HelixScene_EventScript_Vector::
 	delay 40
 	applymovement LOCALID_PLAYER, Common_Movement_QuestionMark
 	waitmovement 0
+	msgbox HelixScene_Text_VectorCard, MSGBOX_DEFAULT
+	giveitem ITEM_CARD_KEY @ opens the lab floor of the Helix tower in Lumara
+	closemessage
 	fadeinbgm 1
 	release
 	end
@@ -394,3 +397,9 @@ HelixScene_Text_Vector5:
 	.string "shrine data is already uploaded\l"
 	.string "to the tower in LUMARA.\p"
 	.string "CODON will finish what I started.$"
+
+HelixScene_Text_VectorCard::
+	.string "Something black is lying where\n"
+	.string "VECTOR stood.\p"
+	.string "It's a card with the HELIX logo.\n"
+	.string "“LUMARA TOWER. LIFT ACCESS.”$"

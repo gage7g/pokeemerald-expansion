@@ -1,4 +1,5 @@
 LumaraCity_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, LumaraCity_OnTransition
 	.byte 0
 
 LumaraCity_EventScript_Sailor::
@@ -33,6 +34,7 @@ LumaraCity_Text_GymSign:
 	.string "The current that never stops!$"
 
 LumaraCity_EventScript_TowerGuard::
+	goto_if_set FLAG_BADGE05_GET, LumaraCity_EventScript_TowerOpen
 	msgbox LumaraCity_Text_TowerGuard, MSGBOX_NPC
 	end
 
@@ -79,6 +81,27 @@ LumaraCity_EventScript_Kid::
 LumaraCity_Text_Kid:
 	.string "ROYCE's gym is full of sparks!\n"
 	.string "My hair stood straight up!$"
+
+@ --- helix tower ---
+LumaraCity_OnTransition:
+	call_if_set FLAG_BADGE05_GET, LumaraCity_EventScript_TowerGuardAside
+	end
+
+LumaraCity_EventScript_TowerOpen::
+	msgbox LumaraCity_Text_TowerOpen, MSGBOX_NPC
+	end
+
+LumaraCity_Text_TowerOpen:
+	.string "Oh! The SPARK BADGE!\p"
+	.string "Champions of the GYM are welcome\n"
+	.string "in the showroom. Orders from the\l"
+	.string "VICE PRESIDENT.\p"
+	.string "“Let the kid in,” CODON said.\n"
+	.string "Lucky you!$"
+
+LumaraCity_EventScript_TowerGuardAside::
+	setobjectxyperm LOCALID_LUMARA_TOWER_GUARD, 35, 27
+	return
 
 @ --- gen4 additions ---
 LumaraCity_EventScript_Loader::

@@ -277,6 +277,10 @@ def make_art():
     for x in range(3, 46, 6): a.l(x, 8, x, 37, 6, True); a.l(x + 1, 8, x + 1, 37, 4, True)
     a.r(1, 8, 46, 9, 5, True); a.l(1, 10, 46, 10, 1, True); a.r(1, 36, 46, 37, 5, True); a.r(21, 20, 28, 27, 1, True); a.r(22, 21, 27, 26, 9, True); a.r(22, 21, 27, 22, 8, True); a.r(24, 23, 25, 25, 1, True)
 
+    b = Art('cage_o', 3, 3, PC); b.d.rectangle((0, 0, 47, 47), fill=0); b.back.paste(a.back); b.over = ()       # the same with its door slid open
+    for x in (3, 9, 12, 33, 36, 39, 45): b.l(x, 8, x, 37, 6, True); b.l(x + 1, 8, x + 1, 37, 4, True)
+    b.r(1, 8, 46, 9, 5, True); b.l(1, 10, 46, 10, 1, True); b.r(1, 36, 14, 37, 5, True); b.r(33, 36, 46, 37, 5, True)
+
     a = Art('server', 1, 2, PC)
     a.r(0, 0, 15, 31, 1); a.r(1, 1, 14, 29, 3); a.r(1, 1, 14, 3, 5); a.l(1, 1, 14, 1, 6)
     for k, y in enumerate(range(5, 28, 4)):
@@ -403,9 +407,9 @@ class Sheet:
         assert pal not in (4, 5, 6) or t in (0, 0x10), 'palette %d is ours' % pal
         if t < 640: return pal << 12 | fl | t if t else 0
         px = unflip(S_T[t - 640], e).astype(int)
-        if pal == self.fp and q < 4 and set(np.unique(px)) <= {self.dk, self.md, self.lt}:
-            L = self.lit[q]
-            sh = (px == self.dk) | ((px == self.md) & (L == self.lt))
+        rank = {2: 0, self.dk: 1, self.md: 2, self.lt: 3} if self.style == 'H' else {self.dk: 1, self.md: 2, self.lt: 3}
+        if pal == self.fp and q < 4 and set(np.unique(px)) <= set(rank):
+            v = np.vectorize(rank.get); sh = v(px) < v(self.lit[q])
             px = np.array([[self.floor_px(q % 2 * 8 + x, q // 2 * 8 + y, sh[y][x]) for x in range(8)] for y in range(8)])
         return pal << 12 | self.tile(px)
 
@@ -548,6 +552,7 @@ class Floor:
         self.f = np.zeros((h, w), bool)
         self.cell = {}                                          # (x, y) -> (descriptor maker, blocked)
         self.shade = np.zeros((h, w), bool)                     # things that throw a shadow
+        self.swaps = []
         self.rug = {}                                           # carpet under furniture
         self.full = set()                                       # floor cells without the dark lower edge (doorways)
 
@@ -642,6 +647,7 @@ class Floor:
         self.grid = [[self.desc(x, y) for x in range(self.w)] for y in range(self.h)]
         for r_ in self.grid:
             for d, _ in r_: self.s.id(d)
+        for s in self.swaps: s.collect()
 
     def blocks(self):
         return np.array([[self.s.need[d] | (0x400 if b else 0x3000) for d, b in r_] for r_ in self.grid])
@@ -793,7 +799,7 @@ def colour():
     # R4 storeroom of rejects
     m.art('cage', 5, 14); m.art('cage', 1, 18); m.art('cage', 7, 19)
     m.stamp('SILPH_CO_4F', 7, 5, 7, 7, 10, 15); paint(m, 9, 12, 'phone')
-    m.art('pad_o', 5, 20)
+    m.art('pad_o', 5, 20); m.art('pad_r', 9, 17)
     # R5 research desks
     machine(m, 13, 12, 'cdc'); m.art('chart', 19, 12, wall=True)
     desk_row(m, 14, 16); m.art('tank_v0', 20, 15); m.art('tank_v', 18, 19); m.plant(22, 21); m.plant(22, 14)
@@ -831,49 +837,62 @@ def executive():
     return m
 
 
+class Swap:                                                     # one art that turns into another of the same size
+    def __init__(self, m, x, y, a, b):
+        self.m, self.x, self.y = m, x, y
+        A = Art.ALL[b]
+        self.d = {(i, j): ('c', b, i, j, 'floor', None) for j in range(A.h) for i in range(A.w)}
+        self.solid = A.solid; m.art(a, x, y); m.swaps.append(self)
+
+    def collect(self):
+        for (i, j), d in self.d.items():
+            self.d[(i, j)] = self.m.s.id(d[:4] + (self.m.mask(self.x + i, self.y + j), None))
+
+    def asm(self):
+        return ''.join('\tsetmetatile %d, %d, 0x%X, %d\n' % (self.x + i, self.y + j, self.m.num(d), self.solid[j][i] == '#') for (i, j), d in sorted(self.d.items(), key=lambda q: q[0][::-1]))
+
+
 def hidden_lab():
-    m = Floor(43, 36, LAB)
-    m.room(2, 27, 10, 33)                                       # lift room
-    m.room(11, 30, 13, 31)
-    m.room(14, 17, 29, 33)                                      # tank hall
-    m.room(2, 14, 10, 22); m.room(11, 19, 13, 20)               # cages
-    m.room(33, 15, 40, 32); m.room(30, 24, 32, 25)              # servers
-    m.room(20, 13, 23, 16)                                      # way north, laser gate in its middle
-    m.room(9, 3, 34, 11); m.room(21, 12, 22, 14)
-    m.wall(20, 13, 20, 14); m.wall(23, 13, 23, 14)
-    m.wall(9, 3, 11, 4); m.wall(32, 3, 34, 4); m.wall(9, 10, 12, 11); m.wall(31, 10, 34, 11)
-    m.wall(14, 17, 15, 18); m.wall(28, 17, 29, 18); m.wall(14, 32, 17, 33); m.wall(38, 15, 40, 16); m.wall(2, 22, 3, 22); m.wall(33, 31, 34, 32)
-    m.D = {'L': Door(m, 21, 13, 'barrier', True)}
+    m = Floor(43, 40, LAB)
+    m.room(2, 31, 10, 37); m.room(11, 34, 13, 35)               # lift room
+    m.room(14, 21, 29, 37)                                      # tank hall
+    m.room(2, 18, 10, 26); m.room(11, 23, 13, 24)               # cages
+    m.room(33, 19, 40, 36); m.room(30, 28, 32, 29)              # servers
+    m.room(20, 19, 23, 20); m.room(21, 16, 22, 18)              # way north with the laser gate
+    m.room(9, 3, 34, 10); m.room(12, 11, 31, 12); m.room(16, 13, 27, 15)      # core chamber
+    m.wall(9, 3, 11, 4); m.wall(32, 3, 34, 4)
+    m.wall(14, 21, 15, 22); m.wall(28, 21, 29, 22); m.wall(14, 36, 17, 37); m.wall(38, 19, 40, 20); m.wall(2, 26, 3, 26); m.wall(33, 35, 34, 36)
+    m.D = {'L': Door(m, 21, 17, 'barrier', True)}
     # lift room
-    elevator(m, 5, 25, lab=True); m.art('heal', 8, 27); m.tile(3, 25, 0x28b); m.tile(3, 26, 0x293)
-    m.stamp('ROCKET_HIDEOUT_B1F', 7, 13, 7, 14, 10, 32 - 1); m.plant(2, 32) ; m.stamp('ROCKET_HIDEOUT_B4F', 21, 13, 22, 15, 2, 28)
+    elevator(m, 5, 29, lab=True); m.art('heal', 8, 31); m.tile(3, 29, 0x28b); m.tile(3, 30, 0x293)
+    m.stamp('ROCKET_HIDEOUT_B1F', 7, 13, 7, 14, 2, 35); m.plant(10, 36); m.stamp('ROCKET_HIDEOUT_B4F', 21, 13, 22, 15, 2, 32)
     # tank hall
-    for x in (16, 19, 23, 26): m.art({16: 'tank_g', 19: 'tank_v', 23: 'tank_v0', 26: 'tank_g2'}[x], x, 20)
-    for x in (16, 19, 23, 26): m.art({16: 'tank_v', 19: 'tank_g2', 23: 'tank_g', 26: 'tank_v0'}[x], x, 26)
-    for y in range(18, 32):
+    for x, a, b in ((16, 'tank_g', 'tank_v'), (19, 'tank_v', 'tank_g2'), (23, 'tank_v0', 'tank_g'), (26, 'tank_g2', 'tank_v0')):
+        m.art(a, x, 24); m.art(b, x, 30)
+    for y in range(22, 36):
         for x in (21, 22): m.piece('grate', 0, 0, x, y)
     for x in range(16, 28):
-        if x not in (21, 22): m.piece('hazard', 0, 0, x, 24)
-    m.art('server', 17, 15 + 1) if False else None
-    m.art('screen', 16, 15, wall=True); m.art('screen', 24, 15, wall=True)
+        if x not in (21, 22): m.piece('hazard', 0, 0, x, 28)
+    m.art('screen', 16, 19, wall=True); m.art('screen', 24, 19, wall=True)
+    m.stamp('ROCKET_HIDEOUT_B1F', 7, 13, 7, 14, 29, 35); m.art('server', 14, 27); m.art('server', 29, 23)
     # cages
-    m.art('cage', 3, 15); m.art('cage', 7, 15); m.art('cage', 7, 20 - 1) if False else m.art('cage', 4, 19)
-    m.tile(6, 12, 0x28a); m.tile(6, 13, 0x292); m.stamp('ROCKET_HIDEOUT_B1F', 7, 13, 7, 14, 10, 21 - 1) if False else None
+    m.C = [Swap(m, x, y, 'cage', 'cage_o') for x, y in ((3, 19), (7, 19), (5, 23))]
+    m.tile(6, 16, 0x28a); m.tile(6, 17, 0x292); m.lever = switch(m, 10, 16, 'sw_g_off')
+    m.stamp('ROCKET_HIDEOUT_B1F', 7, 13, 7, 14, 2, 23)
     # server room
-    for x in (33, 34, 35, 36): m.art('server', x, 14) if False else None
-    for y in (18, 22, 28):
+    for y in (22, 26, 32):
         for x in (36, 37, 38): m.art('server', x, y)
-    m.stamp('ROCKET_HIDEOUT_B4F', 5, 21, 7, 24, 37, 24 - 0) if False else None
-    m.stamp('ROCKET_HIDEOUT_B4F', 5, 19, 7, 20, 34, 14)
+    m.stamp('ROCKET_HIDEOUT_B4F', 5, 19, 7, 20, 34, 18); m.gate = switch(m, 39, 19, 'sw_v_off')
     # core chamber
-    m.art('core', 20, 3); m.art('shard', 15, 5); m.art('shard', 27, 5) if False else m.art('tank_v0', 27, 5)
+    m.art('core', 20, 3); m.art('shard', 15, 4); m.art('tank_v0', 27, 4)
     m.art('screen', 13, 1, wall=True); m.art('screen', 25, 1, wall=True)
-    m.stamp('ROCKET_HIDEOUT_B4F', 1, 18, 3, 20, 29 + 1, 1 + 2 - 0) if False else None
-    for x in (9, 10): m.art('server', x, 5)
-    for x in (33, 34): m.art('server', x, 5)
+    for x in (9, 10, 33, 34): m.art('server', x, 5)
     for x in range(19, 25): m.piece('hazard', 0, 0, x, 8)
-    for y in (9, 10, 11, 12):
-        for x in (21, 22): m.piece('grate', 0, 0, x, y)
+    for y in range(9, 19):
+        for x in (21, 22):
+            if y not in (17, 18): m.piece('grate', 0, 0, x, y)
+    m.stamp('ROCKET_HIDEOUT_B4F', 2, 12, 6, 15, 12, 8); m.stamp('ROCKET_HIDEOUT_B4F', 2, 12, 6, 15, 27, 8)
+    m.art('tank_g', 17, 11); m.art('tank_v', 25, 11)
     return m
 
 
@@ -934,15 +953,877 @@ def _init(self, name):                                          # maptool, but w
 maptool.Tileset.__init__ = _init
 
 
-FLOORS = [('HelixTower_1F', lobby, 'HelixTower'), ('HelixTower_2F', sales, 'HelixOffice'), ('HelixTower_3F', colour, 'HelixOffice'), ('HelixTower_4F', executive, 'HelixTower'), ('HelixTower_B4F', hidden_lab, 'HelixLab'), ('HelixTower_Elevator', lift, 'HelixTower')]
 LID = lambda n: 'LAYOUT_' + re.sub(r'(?<=[a-z])(?=[A-Z])', '_', n).upper()
+MID = lambda n: 'MAP_' + LID(n)[7:]
+ELEV = 'MAP_HELIX_TOWER_ELEVATOR'
+
+FLAGS = {  # own range 0x364-0x36F
+    'FLAG_HELIX_TOWER_SHUTTERS': 0x364,        # 2F: set = gold shutters open, violet ones shut
+    'FLAG_HELIX_TOWER_LIFT_UNLOCKED': 0x366,   # Codon's desk computer released the lower level
+    'FLAG_HELIX_TOWER_GATE_OPEN': 0x367,       # hidden lab: laser gate off
+    'FLAG_HELIX_TOWER_CODON_BEATEN': 0x368,    # quest step MAIN_QUEST_HELIX_TOWER is done
+    'FLAG_ITEM_HELIX_TOWER_2F_ARCHIVE': 0x369, 'FLAG_ITEM_HELIX_TOWER_2F_MANAGER': 0x36A, 'FLAG_ITEM_HELIX_TOWER_3F': 0x36B,
+    'FLAG_ITEM_HELIX_TOWER_4F_TROPHY': 0x36C, 'FLAG_ITEM_HELIX_TOWER_4F_OFFICE': 0x36D, 'FLAG_ITEM_HELIX_TOWER_LAB': 0x36E,
+    'FLAG_HELIX_TOWER_FREED_CAGES': 0x36F}
+G = lambda n: 'TRAINER_TEAM_ROCKET_GRUNT_%d' % n
+N = lambda n: 'TRAINER_SUPER_NERD_' + n
+UPW, DN, LF, RT = ('MOVEMENT_TYPE_FACE_' + k for k in ('UP', 'DOWN', 'LEFT', 'RIGHT'))
+HF = 'FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_'
 
 
-if __name__ == '__main__':
+def hid(x, y, item, flag): return {'type': 'hidden_item', 'x': x, 'y': y, 'elevation': 3, 'item': item, 'flag': HF + flag, 'quantity': 1, 'underfoot': False}
+
+
+class Map:
+    """collects people, signs, warps and script of one floor"""
+    def __init__(self, name, floor_no, music='MUS_RG_SILPH'):
+        self.name, self.no, self.music = name, floor_no, music
+        self.objs, self.warps, self.signs, self.coords, self.s = [], [], [], [], ''
+        self.transition, self.load, self.trainers = '', '', []
+
+    def e(self, l): return '%s_EventScript_%s' % (self.name, l)
+    def npc(self, l, gfx, x, y, move, text): self.objs.append(obj('OBJ_EVENT_GFX_' + gfx, x, y, self.e(l), move)); self.s += npc_block(self.name, l, text)
+
+    def foe(self, l, gfx, x, y, move, sight, tid, team, intro, lose, post, kind='grunt', name=None):
+        self.objs.append(trainer('OBJ_EVENT_GFX_' + gfx, x, y, self.e(l), move, sight)); self.trainers.append(tid)
+        self.s += trainer_block(self.name, l, tid, intro, lose, post); party(tid, team, kind, name)
+
+    def mon(self, x, y, sp, text, flag='0', lid=None):          # a shiny in the case or cage whose top left tile is (x, y)
+        self.objs.append(obj(MONS(sp), x + 1, y + 1, self.e('Mon' + sp.title()), 'MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_DOWN', local_id=lid, flag=flag))
+        self.note(x + 1, y + 2, 'Mon' + sp.title(), text)
+
+    def note(self, x, y, l, text):
+        self.signs.append(sign(x, y, self.e(l))); self.s += npc_block(self.name, l, text, 'MSGBOX_SIGN')
+
+    def ball(self, x, y, l, item, flag):
+        self.objs.append(obj('OBJ_EVENT_GFX_ITEM_BALL', x, y, self.e(l), flag=flag)); self.s += '%s::\n\tfinditem %s\n\tend\n\n' % (self.e(l), item)
+
+    def lift(self, x, y): self.warps.append(warp(x, y, ELEV, 0))
+
+    def save(self, after):
+        h = shmap.header(MID(self.name), self.name, LID(self.name), self.music, 'MAP_TYPE_INDOOR', mapsec='MAPSEC_CELADON_CITY')
+        h['allow_running'] = True; h['connections'] = None
+        h.update(object_events=self.objs, warp_events=self.warps, coord_events=self.coords, bg_events=self.signs)
+        n = self.name
+        head = n + '_MapScripts::\n' + ('\tmap_script MAP_SCRIPT_ON_LOAD, %s_OnLoad\n' % n if self.load else '')
+        tr = ('\tsetvar VAR_ELEVATOR_FLOOR, %d\n' % self.no if self.no is not None else '') + self.transition
+        head += ('\tmap_script MAP_SCRIPT_ON_TRANSITION, %s_OnTransition\n' % n if tr else '') + '\t.byte 0\n\n'
+        if self.load: head += '%s_OnLoad:\n%s\tend\n\n' % (n, self.load)
+        if tr: head += '%s_OnTransition:\n%s\tend\n\n' % (n, tr)
+        shmap.save_map(n, h, head + self.s.rstrip('\n') + '\n')
+        shmap.add_to_group(n, 'gMapGroup_IndoorTidemark'); shmap.add_script_include(n, after)
+        return h
+
+
+HEADS = {'grunt': {'Class': 'Helix Grunt'}, 'lab': {'Class': 'Scientist Frlg', 'Pic': 'Scientist Frlg'}, 'other': {}}
+
+
+def party(tid, team, kind, name=None):
+    """team rows: (species, level) or (species, level, 'S') for a synthetic shiny"""
+    p = 'src/data/trainers_frlg.party'
+    t = open(p).read()
+    a = t.index('=== %s ===' % tid); b = t.index('\n=== ', a + 5)
+    new = dict(HEADS[kind], AI='Check Bad Move / Try To Faint / Check Viability')
+    if name: new['Name'] = name
+    head = '\n'.join('%s: %s' % (l.split(':')[0], new[l.split(':')[0]]) if l.split(':')[0] in new else l for l in t[a:b].split('\n\n')[0].split('\n'))
+    ev = '20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe'
+    t = t[:a] + head + '\n\n' + '\n\n'.join('%s\nLevel: %d\nIVs: %s%s' % (m[0], m[1], ev, '\nShiny: Synthetic' if len(m) > 2 else '') for m in team) + '\n' + t[b:]
+    open(p, 'w').write(t)
+
+
+def map_1f(m):
+    M = Map('HelixTower_1F', 4)
+    M.warps = [warp(18, 25, 'MAP_LUMARA_CITY', 0)]; M.lift(26, 2)          # the city door number is filled in by hook_city()
+    M.npc('Reception1', 'LINK_RECEPTIONIST', 17, 5, DN, 'Welcome to HELIX CORPORATION!/A brighter future, by design.|The showroom is on your left,/the shop is on your right.|The elevator? Staff only, dear.')
+    M.npc('Reception2', 'LINK_RECEPTIONIST', 19, 5, DN, 'Our Vice President CODON has/the corner office on 4F.|I have never seen CODON take the/elevator up in the morning.|Always down. But there is no/floor below this one…')
+    M.objs.append(obj('OBJ_EVENT_GFX_CLERK', 29, 7, M.e('Clerk')))
+    M.s += '''HelixTower_1F_EventScript_Clerk::
+	lock
+	faceplayer
+	message gText_HowMayIServeYou
+	waitmessage
+	pokemart HelixTower_1F_Mart_Items
+	msgbox gText_PleaseComeAgain
+	release
+	end
+
+	.align 2
+HelixTower_1F_Mart_Items::
+	.2byte ITEM_ULTRA_BALL
+	.2byte ITEM_LUXURY_BALL
+	.2byte ITEM_HYPER_POTION
+	.2byte ITEM_FULL_HEAL
+	.2byte ITEM_REVIVE
+	.2byte ITEM_MAX_REPEL
+	.2byte ITEM_NONE
+	release
+	end
+
+'''
+    M.npc('Buyer', 'GENTLEMAN_FRLG', 6, 12, LF, 'Two million for a STARYU?/I will take three.|My last one lost its color after/a month. They said that is/normal.')
+    M.npc('Beauty', 'BEAUTY_FRLG', 6, 18, LF, 'They all glow so beautifully!|…But not one of them has blinked/since I came in.')
+    M.npc('Boy', 'LITTLE_BOY_FRLG', 10, 9, UPW, 'Mom says a real shiny is just/luck.|HELIX says luck is for people/without money.')
+    M.npc('Waiting', 'BALDING_MAN', 30, 17, LF, 'I sold them my MAREEP so that/they could “improve” it.|I want to see it again. I have/been waiting for nine days.')
+    M.npc('Worker', 'WORKER_M', 22, 23, LF, 'I polish the golden helix twice/a day.|Funny. It is warm. And at night/it hums.')
+    M.foe('Guard', 'ROCKET_M', 28, 3, LF, 3, G(36), [('Golbat', 46), ('Drapion', 47)], 'Hold it! The lift is for staff./You are that kid from the/islands!', 'You are not on the guest list…', 'Fine, ride up. The real security/is waiting on 2F.')
+    M.foe('Randall', 'ROCKER', 12, 23, RT, 3, 'TRAINER_ROCKER_RANDALL', [('Electrode', 46), ('Toxtricity', 47)], 'They pay me to play happy tunes/here. Want a loud one?', 'Unplugged!', 'Between songs I hear thumping./From under the floor, man.', 'other')
+    M.mon(2, 7, 'MAREEP', 'SHINY MAREEP|“Wool that never needs washing.”/Price: 900,000')
+    M.mon(7, 5, 'STARYU', 'SHINY STARYU|“The jewel of any living room.”/Price: 2,000,000')
+    M.mon(2, 13, 'RIOLU', 'SHINY RIOLU|“Loyal from day one. Guaranteed.”/Price: 3,500,000')
+    M.mon(7, 11, 'ARON', 'SHINY ARON|“Factory fresh.”/…Someone crossed out FACTORY.')
+    M.mon(2, 19, 'MAWILE', 'SHINY MAWILE|“Do not tap the glass.”|Somebody tapped the glass./There is a bite mark in it.')
+    M.note(18, 13, 'Statue', 'THE GOLDEN HELIX|“We found the future in the sky/and brought it down to MAREA.”/OCTAVIAN, founder')
+    M.note(30, 2, 'Chart', 'SALES THIS YEAR|The line goes straight up./A tiny note says: “WHO CARES?/SEND IT ALL TO PROJECT APEX.”')
+    M.note(10, 2, 'Map', 'A map of MAREA. HELIX offices/are marked with golden pins.|There is a pin on every island/and a tiny black one in the/volcano MAGMAW.')
+    M.signs += [hid(24, 23, 'ITEM_PP_UP', 'EAST_WEST_TUNNEL_AWAKENING'), hid(1, 17, 'ITEM_NUGGET', 'EAST_WEST_TUNNEL_PARALYZE_HEAL')]
+    return M
+
+
+def map_2f(m):
+    M = Map('HelixTower_2F', 5); n = M.name
+    M.lift(30, 2)
+    M.load = '\tcall_if_set FLAG_HELIX_TOWER_SHUTTERS, %s_EventScript_GoldOpen\n' % n
+    vio, gold = ('V1', 'V2'), ('G1', 'G2')
+    look = lambda open_, shut, k: ''.join(m.D[d].asm(False) for d in open_) + ''.join(m.D[d].asm(True) for d in shut) + m.S['B'](k) + m.S['C'](k)
+    M.s += '''%(n)s_EventScript_GoldOpen::
+%(g)s	return
+
+%(n)s_EventScript_VioletOpen::
+%(v)s	return
+
+%(n)s_EventScript_Switch::
+	lockall
+	msgbox %(n)s_Text_Switch, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, %(n)s_EventScript_SwitchLeave
+	closemessage
+	playse SE_SWITCH
+	goto_if_set FLAG_HELIX_TOWER_SHUTTERS, %(n)s_EventScript_SwitchToViolet
+	setflag FLAG_HELIX_TOWER_SHUTTERS
+	call %(n)s_EventScript_GoldOpen
+	special DrawWholeMapView
+	playse SE_UNLOCK
+	waitse
+	msgbox %(n)s_Text_GoldOpen
+	releaseall
+	end
+
+%(n)s_EventScript_SwitchToViolet::
+	clearflag FLAG_HELIX_TOWER_SHUTTERS
+	call %(n)s_EventScript_VioletOpen
+	special DrawWholeMapView
+	playse SE_UNLOCK
+	waitse
+	msgbox %(n)s_Text_VioletOpen
+	releaseall
+	end
+
+%(n)s_EventScript_SwitchLeave::
+	closemessage
+	releaseall
+	end
+
+%(n)s_Text_Switch:
+	.string "A shutter switch, violet on one\\n"
+	.string "side and gold on the other.\\p"
+	.string "Flip it?$"
+
+%(n)s_Text_GoldOpen:
+	.string "The GOLD shutters roll up.\\n"
+	.string "The VIOLET ones slam shut!$"
+
+%(n)s_Text_VioletOpen:
+	.string "The VIOLET shutters roll up.\\n"
+	.string "The GOLD ones slam shut!$"
+
+''' % dict(n=n, g=look(gold, vio, 'sw_g_on'), v=look(vio, gold, 'sw_v_on'))
+    M.signs += [sign(7, 10, M.e('Switch')), sign(12, 2, M.e('Switch'))]
+    M.foe('Grunt1', 'ROCKET_M', 17, 20, RT, 4, G(37), [('Houndoom', 46), ('Swalot', 46), ('Golbat', 47)], 'Sales floor! No walk-ins, no/refunds and no heroes!', 'I want a refund!', 'Violet or gold. One pair opens,/the other pair shuts. Security!')
+    M.foe('Grunt2', 'ROCKET_F', 3, 13, DN, 3, G(42), [('Skuntank', 47, 'S'), ('Cacturne', 47)], 'The archive is off limits!/These files do not exist!', 'File this under accidents…', 'I read one of the files. Now I/sleep with the light on.')
+    M.foe('Glenn', 'SCIENTIST', 15, 5, DN, 3, N('GLENN'), [('Magneton', 46, 'S'), ('Porygon2', 47), ('Electrode', 46)], 'Numbers are up 300 percent!/Do not make them go down!', 'My quarterly report!', 'The manager signs every guest/pass. The door is right behind/the violet shutter.', 'lab')
+    M.foe('Zac', 'SCIENTIST', 16, 14, UPW, 3, N('ZAC'), [('Klang', 47), ('Bronzong', 48), ('Magnezone', 48, 'S')], 'I manage this floor! Nobody gets/an upstairs pass unless I sign/it!', 'Fine! I will sign, I will sign!', 'There. The elevator will take you/to 3F now.|The COLOR LAB. Do not touch the/pads in the wrong order.', 'lab')
+    M.npc('Clerk', 'WOMAN_2_FRLG', 7, 3, DN, 'We call buyers all day long.|“Yes, it is healthy. No, it does/not need to sleep.”|I stopped asking who writes/these lines.')
+    M.npc('Trainee', 'MAN_3', 29, 7, RT, 'My first day! I got a desk, a/laptop and a paper to sign.|It said I may never talk about/the space rock.|Oh no.')
+    M.note(27, 2, 'Floors', 'HELIX TOWER|1F SHOWROOM   2F SALES/3F COLOR LAB  4F EXECUTIVES|Someone scratched a small arrow/below 1F. It points down.')
+    M.note(6, 2, 'Chart', 'A sales chart. “Synthetic shinies/fade after 30 days.”|“Tell buyers it is the light in/their house.”')
+    M.note(1, 13, 'Files', 'Boxes full of letters.|“Dear HELIX, my shiny KOFFING/does not know me anymore.”|All of them are stamped/NO ANSWER.')
+    M.note(11, 10, 'Ledger', 'THE MANAGER\'S LEDGER|Shiny income: 90 million a month./Paid to PROJECT APEX: all of it.|“The shops are only the wallet./Never forget what we feed.”')
+    M.ball(1, 15, 'ItemArchive', 'ITEM_MAX_ELIXIR', 'FLAG_ITEM_HELIX_TOWER_2F_ARCHIVE')
+    M.ball(17, 15, 'ItemManager', 'ITEM_EXPERT_BELT', 'FLAG_ITEM_HELIX_TOWER_2F_MANAGER')
+    M.signs += [hid(34, 21, 'ITEM_FULL_HEAL', 'EAST_WEST_TUNNEL_ICE_HEAL')]
+    return M
+
+
+def map_3f(m):
+    M = Map('HelixTower_3F', 6)
+    M.lift(29, 2)
+    for x, y, d in ((26, 7, 2), (14, 9, 1), (30, 9, 4), (2, 9, 3), (33, 7, 6), (16, 21, 5), (21, 6, 8), (5, 20, 7), (9, 17, 10), (30, 20, 9), (21, 19, 5)):
+        M.warps.append(warp(x, y, 'MAP_HELIX_TOWER_3F', d))     # 11: the red pad of the desks leads back to the lift hall
+    M.foe('Erik', 'SCIENTIST', 17, 9, LF, 3, N('ERIK'), [('Starmie', 47, 'S'), ('Raichu', 47)], 'Smile! This is the photo studio./You are ruining the shot!', 'Delete that picture!', 'We photograph them on day one./On day thirty nobody wants to/look at them.', 'lab')
+    M.foe('Avery', 'SCIENTIST', 6, 8, LF, 3, N('AVERY'), [('Muk', 47), ('Weezing', 48, 'S')], 'Careful! One wrong drop and your/hair turns lime green!', 'I spilled the blue one…', 'The color is only paint. What it/does inside is not my job.', 'lab')
+    M.foe('Grunt', 'ROCKET_M', 9, 15, DN, 3, G(39), [('Scrafty', 48), ('Bisharp', 49)], 'These are the rejects. Wrong/colors. Nobody will miss them.|Nobody will miss you either!', 'Even the rejects laugh at me…', 'They go down to the lab at night./I only push the cart.')
+    M.foe('Derek', 'SCIENTIST', 15, 20, RT, 2, N('DEREK'), [('Alakazam', 48), ('Claydol', 48, 'S')], 'Did you take teal? Ha! Everybody/takes teal first!', 'Back to the hall with me.', 'The red pad here only brings you/back to the lift. Read the dye/order in the kitchen!', 'lab')
+    M.foe('Leslie', 'SCIENTIST', 28, 20, RT, 2, N('LESLIE'), [('Porygon-Z', 49, 'S'), ('Reuniclus', 49), ('Metang', 49, 'S')], 'You solved the dye order? Then/you are clever enough to be/dangerous!', 'My perfect formula, spoiled!', 'I cleared you for 4F. Go and ask/CODON yourself.|Ask what the colors are FOR.', 'lab')
+    M.mon(16, 4, 'SCYTHER', 'It holds a pose for the camera./Its eyes follow you.')
+    M.mon(5, 14, 'KOFFING', 'REJECT 77: “Smells wrong.”/It bumps softly against the bars.')
+    M.mon(1, 18, 'BALTOY', 'REJECT 81: “Will not stop/spinning.”|It is spinning very slowly now.')
+    M.mon(7, 19, 'ZUBAT', 'REJECT 90: “Too real.”|This one was born shiny. HELIX/threw it away.')
+    M.note(26, 2, 'Pads', 'COLOR LAB PADS|Follow the dye order from the/lift to the CHIEF\'s office.|New staff: the order hangs in/the dye kitchen. GOLD pad.')
+    M.note(7, 2, 'Order', 'DYE ORDER FOR A PERFECT SHINY|First VIOLET. Then ORANGE./Then RED.|TEAL is never used. TEAL is a/waste of time.')
+    M.note(1, 7, 'Tank', 'SAMPLE G: “Before color.”|A shadow floats inside. It opens/one eye.')
+    M.note(13, 13, 'Computer', 'RESEARCH MAIL|“The sample from the star does/not only change the color.”|“Each shiny sends something back./Like an echo. Like an ear.”')
+    M.note(25, 13, 'Chief', 'THE CHIEF\'S SCREEN|“Request 114: more POKéMON, more/kinds, faster.”|Sent by: PROJECT APEX.|There is no person\'s name on it.')
+    M.ball(10, 8, 'Item', 'ITEM_ASSAULT_VEST', 'FLAG_ITEM_HELIX_TOWER_3F')
+    M.signs += [hid(21, 22, 'ITEM_RARE_CANDY', 'NORTH_SOUTH_TUNNEL_ANTIDOTE'), hid(3, 16, 'ITEM_FULL_RESTORE', 'NORTH_SOUTH_TUNNEL_AWAKENING')]
+    return M
+
+
+def map_4f(m):
+    M = Map('HelixTower_4F', 7); n = M.name
+    M.lift(27, 2)
+    M.foe('Grunt1', 'ROCKET_M', 27, 7, UPW, 3, G(40), [('Honchkrow', 49), ('Houndoom', 49), ('Drapion', 49)], 'You came up HERE? This carpet/costs more than your house!', 'Not on the carpet…', 'The VICE PRESIDENT is out. Down,/I mean. I mean OUT!')
+    M.foe('Grunt2', 'ROCKET_M', 18, 10, RT, 2, G(41), [('Crobat', 50, 'S'), ('Krookodile', 50)], 'This is CODON\'s private office!', 'Please do not tell CODON.', 'Do not sit in the chair. Do not/touch the computer. Do not!')
+    M.foe('Miguel', 'SCIENTIST', 5, 10, RT, 3, N('MIGUEL'), [('Aegislash', 50, 'S'), ('Metang', 49), ('Bronzong', 50)], 'I am the secretary. CODON has no/free time until next spring.', 'I will… move the meeting.', 'The computer on the desk frees/the lower level.|You also need the black keycard./You do not have one. Do you?', 'lab')
+    M.foe('Grunt3', 'ROCKET_M', 11, 21, RT, 3, G(43), [('Machamp', 50), ('Skuntank', 49, 'S')], 'These three won prizes! Hands/off the VICE PRESIDENT\'s pets!', 'You win a prize…', 'CODON never visits them. They/wait at the glass anyway.')
+    M.mon(5, 15, 'BELDUM', 'FIRST PRIZE, HEAVIEST SHINY|It is pulled toward the floor, as/if something below was calling.')
+    M.mon(10, 15, 'HONEDGE', 'FIRST PRIZE, SHARPEST SHINY|The cloth keeps reaching for the/lock.')
+    M.mon(15, 15, 'LARVITAR', 'FIRST PRIZE, RAREST SHINY|It is crying without a sound.')
+    M.signs.append(sign(9, 6, M.e('Desk')))
+    M.s += '''%(n)s_EventScript_Desk::
+	lockall
+	goto_if_set FLAG_HELIX_TOWER_LIFT_UNLOCKED, %(n)s_EventScript_DeskDone
+	msgbox %(n)s_Text_Desk
+	msgbox %(n)s_Text_DeskAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, %(n)s_EventScript_DeskLeave
+	setflag FLAG_HELIX_TOWER_LIFT_UNLOCKED
+	playse SE_PC_ON
+	waitse
+	msgbox %(n)s_Text_DeskFree
+	releaseall
+	end
+
+%(n)s_EventScript_DeskDone::
+	msgbox %(n)s_Text_DeskFree
+	releaseall
+	end
+
+%(n)s_EventScript_DeskLeave::
+	closemessage
+	releaseall
+	end
+
+%(n)s_Text_Desk:
+%(a)s
+
+%(n)s_Text_DeskAsk:
+	.string "LOWER LEVEL: LOCKED\\n"
+	.string "Release the elevator?$"
+
+%(n)s_Text_DeskFree:
+%(b)s
+
+''' % dict(n=n, a=s_('CODON\'s mail is still open.|“OCTAVIAN, the buyers suspect/nothing. They pay for paint.”|“But the thing in MAGMAW wants/more every week. I wonder which/of us is the owner now.”'),
+           b=s_('LOWER LEVEL: RELEASED|“Put the keycard in the slot in/the elevator.”'))
+    M.note(1, 4, 'Computer', 'STAFF LIST|GENE, the canyon. LOCUS, the ice./VECTOR, the ruins.|Next to VECTOR someone typed:/“status: person?”')
+    M.note(8, 14, 'Painting', 'A painting of an empty night/sky.|One star is painted much too big./It looks like an eye.')
+    M.note(17, 9, 'Statue', 'A golden helix. The plate says:/“One of us will be perfect.”')
+    M.ball(2, 20, 'ItemTrophy', 'ITEM_BIG_NUGGET', 'FLAG_ITEM_HELIX_TOWER_4F_TROPHY')
+    M.ball(2, 11, 'ItemOffice', 'ITEM_RARE_CANDY', 'FLAG_ITEM_HELIX_TOWER_4F_OFFICE')
+    M.signs += [hid(31, 22, 'ITEM_STAR_PIECE', 'NORTH_SOUTH_TUNNEL_BURN_HEAL')]
+    return M
+
+
+def map_lab(m):
+    M = Map('HelixTower_B4F', 0, 'MUS_RG_ROCKET_HIDEOUT'); n = M.name
+    M.lift(6, 30)
+    M.load = '\tcall_if_set FLAG_HELIX_TOWER_GATE_OPEN, {0}_EventScript_GateOff\n\tcall_if_set FLAG_HELIX_TOWER_FREED_CAGES, {0}_EventScript_CagesOpen\n'.format(n)
+    M.transition = '\tcall_if_set FLAG_HELIX_TOWER_CODON_BEATEN, %s_EventScript_NoCodonScene\n' % n
+    M.objs.append(obj('OBJ_EVENT_GFX_HELIX_CODON', 21, 9, M.e('Codon'), UPW, local_id='LOCALID_HELIX_TOWER_CODON'))
+    M.coords = [{'type': 'trigger', 'x': x, 'y': 15, 'elevation': 3, 'var': 'VAR_TEMP_1', 'var_value': '0', 'script': M.e('Meet' + k)} for x, k in ((20, 'FarLeft'), (21, 'Left'), (22, 'Right'), (23, 'FarRight'))]
+    for sp, x, y in (('POOCHYENA', 3, 19), ('MEDITITE', 7, 19), ('TRAPINCH', 5, 23)):
+        M.mon(x, y, sp, {'POOCHYENA': 'CAGE 1: “Volunteer.”/The tag was written in red ink.', 'MEDITITE': 'CAGE 2: “Volunteer.”|It sits very still and hums the/same note, over and over.',
+                         'TRAPINCH': 'CAGE 3: “Volunteer. Bites.”/Good for you, little one.'}[sp], 'FLAG_HELIX_TOWER_FREED_CAGES', 'LOCALID_HELIX_TOWER_' + sp)
+    T = dict(n=n, gate=m.D['L'].asm(False) + m.gate('sw_v_on'), cages=''.join(c.asm() for c in m.C) + m.lever('sw_g_on'))
+    M.s += '''%(n)s_EventScript_NoCodonScene::
+	setvar VAR_TEMP_1, 1
+	return
+
+@ ---------------------------------------------------------------- the laser gate
+%(n)s_EventScript_GateOff::
+%(gate)s	return
+
+%(n)s_EventScript_GateSwitch::
+	lockall
+	goto_if_set FLAG_HELIX_TOWER_GATE_OPEN, %(n)s_EventScript_GateIsOff
+	msgbox %(n)s_Text_GateSwitch, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, %(n)s_EventScript_Leave
+	closemessage
+	setflag FLAG_HELIX_TOWER_GATE_OPEN
+	playse SE_SWITCH
+	call %(n)s_EventScript_GateOff
+	special DrawWholeMapView
+	delay 30
+	playse SE_UNLOCK
+	waitse
+%(n)s_EventScript_GateIsOff::
+	msgbox %(n)s_Text_GateOff
+	releaseall
+	end
+
+%(n)s_EventScript_GateSign::
+	lockall
+	goto_if_set FLAG_HELIX_TOWER_GATE_OPEN, %(n)s_EventScript_Leave
+	msgbox %(n)s_Text_Gate
+	releaseall
+	end
+
+%(n)s_EventScript_Leave::
+	closemessage
+	releaseall
+	end
+
+%(n)s_Text_GateSwitch:
+	.string "LASER GATE, NORTH CORRIDOR\\n"
+	.string "Turn it off?$"
+
+%(n)s_Text_GateOff:
+	.string "The laser gate is off.$"
+
+%(n)s_Text_Gate:
+	.string "A wall of hot red light!\\n"
+	.string "The cable runs to the east.$"
+
+@ ---------------------------------------------------------------- the cages
+%(n)s_EventScript_CagesOpen::
+%(cages)s	return
+
+%(n)s_EventScript_Lever::
+	lockall
+	goto_if_set FLAG_HELIX_TOWER_FREED_CAGES, %(n)s_EventScript_CagesEmpty
+	msgbox %(n)s_Text_Lever, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, %(n)s_EventScript_Leave
+	checkitemspace ITEM_EVIOLITE
+	goto_if_eq VAR_RESULT, FALSE, %(n)s_EventScript_BagFull
+	closemessage
+	playse SE_SWITCH
+	waitse
+	fadescreen FADE_TO_BLACK
+	setflag FLAG_HELIX_TOWER_FREED_CAGES
+	call %(n)s_EventScript_CagesOpen
+	removeobject LOCALID_HELIX_TOWER_POOCHYENA
+	removeobject LOCALID_HELIX_TOWER_MEDITITE
+	removeobject LOCALID_HELIX_TOWER_TRAPINCH
+	special DrawWholeMapView
+	playse SE_UNLOCK
+	waitse
+	fadescreen FADE_FROM_BLACK
+	msgbox %(n)s_Text_Freed
+	giveitem ITEM_EVIOLITE
+	releaseall
+	end
+
+%(n)s_EventScript_BagFull::
+	msgbox %(n)s_Text_BagFull
+	releaseall
+	end
+
+%(n)s_EventScript_CagesEmpty::
+	msgbox %(n)s_Text_CagesEmpty
+	releaseall
+	end
+
+%(n)s_Text_Lever:
+	.string "A lever: OPEN ALL CAGES.\\n"
+	.string "Pull it?$"
+
+%(n)s_Text_Freed:
+	.string "The cages slide open! Three\\n"
+	.string "POKéMON run for the air vent.\\p"
+	.string "One of them turns around and\\n"
+	.string "leaves something for you.$"
+
+%(n)s_Text_BagFull:
+	.string "Your BAG is full. Make some room\\n"
+	.string "first, they may leave a gift.$"
+
+%(n)s_Text_CagesEmpty:
+	.string "The cages are empty. Good.$"
+
+@ ---------------------------------------------------------------- the recovery machine
+%(n)s_EventScript_Heal::
+	lockall
+	msgbox %(n)s_Text_Heal, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, %(n)s_EventScript_Leave
+	closemessage
+	call Common_EventScript_OutOfCenterPartyHeal
+	msgbox %(n)s_Text_Healed
+	releaseall
+	end
+
+%(n)s_Text_Heal:
+	.string "A staff recovery machine.\\n"
+	.string "Rest your POKéMON?$"
+
+%(n)s_Text_Healed:
+	.string "Your POKéMON are full of energy!$"
+
+@ ---------------------------------------------------------------- CODON
+%(n)s_EventScript_MeetFarLeft::
+	lockall
+	applymovement LOCALID_PLAYER, %(n)s_Movement_StepRight
+	waitmovement 0
+	goto %(n)s_EventScript_CodonScene
+
+%(n)s_EventScript_MeetFarRight::
+	lockall
+	applymovement LOCALID_PLAYER, %(n)s_Movement_StepLeft
+	waitmovement 0
+%(n)s_EventScript_MeetRight::
+	lockall
+	applymovement LOCALID_PLAYER, %(n)s_Movement_StepLeft
+	waitmovement 0
+%(n)s_EventScript_MeetLeft::
+	lockall
+%(n)s_EventScript_CodonScene::
+	setvar VAR_TEMP_1, 1
+	fadeoutbgm 4
+	applymovement LOCALID_PLAYER, %(n)s_Movement_WalkIn
+	waitmovement 0
+	delay 30
+	msgbox %(n)s_Text_Codon1
+	closemessage
+	applymovement LOCALID_HELIX_TOWER_CODON, %(n)s_Movement_Turn
+	waitmovement 0
+	playbgm MUS_RG_ENCOUNTER_ROCKET, FALSE
+	msgbox %(n)s_Text_Codon2
+	closemessage
+	trainerbattle_no_intro TRAINER_HELIX_ADMIN_CODON_1, %(n)s_Text_CodonDefeat
+	setflag FLAG_HELIX_TOWER_CODON_BEATEN
+	goto HelixTower_EventScript_AfterCodon
+
+@ ################################################################
+@ ###  HOOK: the capture scene starts here.                    ###
+@ ###  When it runs: Codon was just beaten, everything is      ###
+@ ###  locked, the player stands on (21, 11) facing up, Codon  ###
+@ ###  (LOCALID_HELIX_TOWER_CODON) on (21, 9) facing down.     ###
+@ ###  Tiles (20,9) to (23,15) are free floor for the others.  ###
+@ ###  Replace the lines below with:  goto <your scene>        ###
+@ ################################################################
+HelixTower_EventScript_AfterCodon::
+	msgbox %(n)s_Text_CodonAfter
+	closemessage
+	fadedefaultbgm
+	releaseall
+	end
+
+%(n)s_EventScript_Codon::
+	lock
+	faceplayer
+	msgbox %(n)s_Text_CodonAfter
+	release
+	end
+
+%(n)s_Movement_StepLeft:
+	walk_left
+	step_end
+
+%(n)s_Movement_StepRight:
+	walk_right
+	step_end
+
+%(n)s_Movement_WalkIn:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+%(n)s_Movement_Turn:
+	face_down
+	delay_16
+	step_end
+
+''' % T
+    for l, x in (('Codon1', 'CODON: No sign. No stairs. Not/on any plan of this tower.|And still you found the button.'),
+                 ('Codon2', 'CODON: You beat GENE. You beat/LOCUS. You made VECTOR restart.|Upstairs we sell a pretty color./It keeps the lights on.|Down here we grow what the money/is really for.|You have cost me three bases./I will not let you cost me this.'),
+                 ('CodonDefeat', 'CODON: …Interesting. So it was/right about you.'),
+                 ('CodonAfter', 'CODON: Do you know what my mind/keeps asking me?|If the shinies are only the bait,/what are we fishing for?')):
+        M.s += '%s_Text_%s:\n%s\n\n' % (n, l, s_(x))
+    M.signs += [sign(8, 32, M.e('Heal')), sign(9, 32, M.e('Heal')), sign(39, 20, M.e('GateSwitch')), sign(10, 17, M.e('Lever')), sign(21, 18, M.e('GateSign')), sign(22, 18, M.e('GateSign'))]
+    M.foe('Grunt1', 'ROCKET_M', 17, 34, LF, 3, G(44), [('Weezing', 50), ('Honchkrow', 50), ('Krookodile', 51)], 'How did you get a black keycard?/Those are for the admins!', 'Sound the alarm! Oh. No signal.', 'There is no signal down here. It/wants it quiet.')
+    M.foe('Otis', 'SCIENTIST', 18, 28, RT, 3, N('GLENN_2'), [('Alakazam', 51), ('Vikavolt', 50, 'S'), ('Magnezone', 51, 'S')], 'Do not wake the tanks! They dream/together, you know!', 'They felt that. All of them.', 'All the tanks dream the same/dream. A black triangle in space.', 'lab', 'OTIS')
+    M.foe('Grunt2', 'ROCKET_M', 9, 24, LF, 3, G(45), [('Drapion', 50), ('Machamp', 51)], 'Feeding time is over! Get away/from the cages!', 'I only hold the keys!', 'I count them every night. Every/night there is one less.')
+    M.foe('Grunt3', 'ROCKET_M', 35, 29, LF, 2, G(46), [('Bisharp', 51), ('Houndoom', 51), ('Swalot', 50)], 'These servers know every POKéMON/in MAREA. Yours too!', 'Database error!', 'Every shiny we sell reports back/here. What it eats. What it/fears.')
+    M.foe('Grunt4', 'ROCKET_M', 20, 20, RT, 3, G(47), [('Crobat', 51, 'S'), ('Scrafty', 51), ('Bisharp', 52)], 'CODON said nobody gets past/me. So nobody does!', 'CODON is going to be calm about/this. That is the worst part.', 'Go on, then. I have never seen/anyone come back out.')
+    M.note(17, 20, 'Screen1', 'TANK HALL|G tanks: normal POKéMON, waiting./V tanks: one drop of the star,/one flash of light.|“Success” means: new color./“Side effect” means: it listens.')
+    M.note(25, 20, 'Screen2', 'SPECIMEN D: DEOXYS|A virus from space that fell to/MAREA inside a meteorite.|“It can copy any POKéMON it has/tasted. It has tasted 412.”')
+    M.note(34, 20, 'Console', 'TRANSPORT LOG|SPECIMEN D was moved to MAGMAW./It is too strong for this lab.|“The tower stays open as a/decoy. Let the hero come here.”')
+    M.note(37, 27, 'Server', 'LIVE FEED: 9,731 SHINIES|Heartbeats, hunger, fear. Every/number runs to one address:/APEX.')
+    M.note(15, 6, 'Shard', 'A black shard of the meteorite./It turns slowly toward you.')
+    M.note(21, 7, 'Core', 'THE FIRST STRAND|Made from the DNA of DEOXYS.|“Shiny color is the side effect./Not the goal.”')
+    M.note(27, 6, 'EmptyTank', 'An empty tank with a fresh label:|“RESERVED FOR THE CHILD\'S/STRONGEST PARTNER.”')
+    M.ball(40, 35, 'Item', 'ITEM_MAX_REVIVE', 'FLAG_ITEM_HELIX_TOWER_LAB')
+    M.signs += [hid(3, 25, 'ITEM_ELIXIR', 'NORTH_SOUTH_TUNNEL_ICE_HEAL'), hid(31, 11, 'ITEM_FULL_RESTORE', 'NORTH_SOUTH_TUNNEL_PARALYZE_HEAL')]
+    return M
+
+
+DOORS = {'1F': (4, 26, 2, None), '2F': (5, 30, 2, None), '3F': (6, 29, 2, N('ZAC')), '4F': (7, 27, 2, N('LESLIE')), 'B4F': (0, 6, 30, None)}
+
+
+def map_lift(m):
+    M = Map('HelixTower_Elevator', None); n = M.name
+    M.warps = [warp(2, 5, 'MAP_DYNAMIC', 'WARP_ID_DYNAMIC')]
+    M.signs = [sign(0, 2, M.e('Panel'))]
+    ride = ''
+    for k, (no, x, y, need) in DOORS.items():
+        ride += '%s_EventScript_To%s::\n' % (n, k)
+        if need: ride += '\tgoto_if_not_defeated %s, %s_EventScript_NoPass%s\n' % (need, n, k)
+        if k == 'B4F':
+            ride += '''	goto_if_eq VAR_ELEVATOR_FLOOR, 0, %(n)s_EventScript_Exit
+	goto_if_unset FLAG_HELIX_TOWER_LIFT_UNLOCKED, %(n)s_EventScript_Locked
+	specialvar VAR_RESULT, CountPartyNonEggMons
+	goto_if_lt VAR_RESULT, 2, %(n)s_EventScript_TooFew
+	playse SE_CARD
+	waitse
+	msgbox %(n)s_Text_Card, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, %(n)s_EventScript_Exit
+''' % dict(n=n)
+        ride += '''	goto_if_eq VAR_ELEVATOR_FLOOR, %(no)d, %(n)s_EventScript_Exit
+	setdynamicwarp MAP_HELIX_TOWER_%(k)s, 255, %(x)d, %(y)d
+	setvar VAR_0x8006, %(no)d
+	call %(n)s_EventScript_Move
+	setvar VAR_ELEVATOR_FLOOR, %(no)d
+	goto %(n)s_EventScript_Exit
+
+''' % dict(n=n, k=k, no=no, x=x, y=y)
+    M.s = '''%(n)s_EventScript_Panel::
+	lockall
+	copyvar VAR_0x8005, VAR_ELEVATOR_FLOOR
+	special DrawElevatorCurrentFloorWindow
+	message gText_WantWhichFloor
+	waitmessage
+	dynmultipush %(n)s_Text_4F, 3
+	dynmultipush %(n)s_Text_3F, 2
+	dynmultipush %(n)s_Text_2F, 1
+	dynmultipush %(n)s_Text_1F, 0
+	checkitem ITEM_CARD_KEY
+	goto_if_eq VAR_RESULT, FALSE, %(n)s_EventScript_Menu
+	dynmultipush %(n)s_Text_B4F, 4
+%(n)s_EventScript_Menu::
+	dynmultipush %(n)s_Text_Exit, 5
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	copyvar VAR_TEMP_1, VAR_RESULT
+	special CloseElevatorCurrentFloorWindow
+	closemessage
+	switch VAR_TEMP_1
+	case 0, %(n)s_EventScript_To1F
+	case 1, %(n)s_EventScript_To2F
+	case 2, %(n)s_EventScript_To3F
+	case 3, %(n)s_EventScript_To4F
+	case 4, %(n)s_EventScript_ToB4F
+	goto %(n)s_EventScript_Exit
+
+%(ride)s%(n)s_EventScript_Move::
+	closemessage
+	copyvar VAR_0x8005, VAR_ELEVATOR_FLOOR
+	waitse
+	special AnimateElevator
+	waitstate
+	return
+
+%(n)s_EventScript_NoPass3F::
+	msgbox %(n)s_Text_NoPass3F
+	goto %(n)s_EventScript_Exit
+
+%(n)s_EventScript_NoPass4F::
+	msgbox %(n)s_Text_NoPass4F
+	goto %(n)s_EventScript_Exit
+
+%(n)s_EventScript_Locked::
+	playse SE_FAILURE
+	waitse
+	msgbox %(n)s_Text_Locked
+	goto %(n)s_EventScript_Exit
+
+%(n)s_EventScript_TooFew::
+	msgbox %(n)s_Text_TooFew
+	goto %(n)s_EventScript_Exit
+
+%(n)s_EventScript_Exit::
+	closemessage
+	releaseall
+	end
+
+%(n)s_Text_4F:
+	.string "4F EXECUTIVES$"
+
+%(n)s_Text_3F:
+	.string "3F COLOR LAB$"
+
+%(n)s_Text_2F:
+	.string "2F SALES$"
+
+%(n)s_Text_1F:
+	.string "1F SHOWROOM$"
+
+%(n)s_Text_B4F:
+	.string "KEYCARD SLOT$"
+
+%(n)s_Text_Exit:
+	.string "EXIT$"
+
+%(n)s_Text_NoPass3F:
+	.string "3F needs a pass from the manager\\n"
+	.string "of the sales floor.$"
+
+%(n)s_Text_NoPass4F:
+	.string "4F needs a pass from the chief\\n"
+	.string "of the color lab.$"
+
+%(n)s_Text_Locked:
+	.string "The keycard fits, but the panel\\n"
+	.string "flashes red:\\p"
+	.string "“LOWER LEVEL LOCKED FROM THE\\n"
+	.string "VICE PRESIDENT'S DESK.”$"
+
+%(n)s_Text_TooFew:
+	.string "Something down there makes your\\n"
+	.string "neck prickle.\\p"
+	.string "Better not go with fewer than\\n"
+	.string "two POKéMON.$"
+
+%(n)s_Text_Card:
+	.string "A button without a number lights\\n"
+	.string "up at the very bottom.\\p"
+	.string "Go down?$"
+''' % dict(n=n, ride=ride)
+    return M
+
+
+# ================================================================ 5. hooks in other files
+def put(path, old, new, done):
+    """one small edit, only if it is not there yet"""
+    t = open(path).read()
+    if done in t: return
+    assert t.count(old) == 1, (path, old, t.count(old))
+    open(path, 'w').write(t.replace(old, new))
+
+
+def hook_flags():
+    p = 'include/constants/flags_frlg.h'
+    t = open(p).read()
+    t = re.sub(r'// Shining Helix tower\n.*?// end of the tower\n\n', '', t, flags=re.S)
+    i = t.rindex('// Shining Helix\n')
+    t = t[:i] + '// Shining Helix tower\n' + ''.join('#define %-34s FLAG_0x%X\n' % kv for kv in FLAGS.items()) + '// end of the tower\n\n' + t[i:]
+    open(p, 'w').write(t)
+
+
+def hook_city():
+    """the guard steps aside after badge 5 and the door works. Returns the number of the city door."""
+    p = 'data/maps/LumaraCity/map.json'
+    m = json.load(open(p))
+    ids = [i for i, w in enumerate(m['warp_events']) if w['dest_map'] == 'MAP_HELIX_TOWER_1F']
+    if not ids: m['warp_events'].append(warp(36, 26, 'MAP_HELIX_TOWER_1F', 0)); ids = [len(m['warp_events']) - 1]
+    m['object_events'] = [{'local_id': 'LOCALID_LUMARA_TOWER_GUARD', **{k: v for k, v in o.items() if k != 'local_id'}} if o['script'] == 'LumaraCity_EventScript_TowerGuard' else o for o in m['object_events']]
+    shmap._dump(p, m)
+    p = 'data/maps/LumaraCity/scripts.inc'
+    t = open(p).read()
+    if 'LumaraCity_EventScript_TowerOpen' not in t:
+        t = t.replace('LumaraCity_EventScript_TowerGuard::\n', 'LumaraCity_EventScript_TowerGuard::\n\tgoto_if_set FLAG_BADGE05_GET, LumaraCity_EventScript_TowerOpen\n', 1)
+        own = '''@ --- helix tower ---
+LumaraCity_EventScript_TowerOpen::
+	msgbox LumaraCity_Text_TowerOpen, MSGBOX_NPC
+	end
+
+LumaraCity_Text_TowerOpen:
+%s
+
+LumaraCity_EventScript_TowerGuardAside::
+	setobjectxyperm LOCALID_LUMARA_TOWER_GUARD, 35, 27
+	return
+
+''' % s_('Oh! The SPARK BADGE!|Champions of the GYM are welcome/in the showroom. Orders from the/VICE PRESIDENT.|“Let the kid in,” CODON said./Lucky you!')
+        k = t.find('@ --- gen4 additions ---')
+        t = t[:k] + own + t[k:] if k >= 0 else t.rstrip('\n') + '\n\n' + own
+        call = '\tcall_if_set FLAG_BADGE05_GET, LumaraCity_EventScript_TowerGuardAside\n'
+        q = re.search(r'map_script MAP_SCRIPT_ON_TRANSITION, (\w+)', t)
+        if q: t = re.sub(r'(^%s::?[^\n]*\n)' % q.group(1), lambda z: z.group(1) + call, t, count=1, flags=re.M)
+        else:
+            t = t.replace('LumaraCity_MapScripts::\n', 'LumaraCity_MapScripts::\n\tmap_script MAP_SCRIPT_ON_TRANSITION, LumaraCity_OnTransition\n', 1)
+            t = t.replace('@ --- helix tower ---\n', '@ --- helix tower ---\nLumaraCity_OnTransition:\n' + call + '\tend\n\n', 1)
+        open(p, 'w').write(t)
+    return ids[0]
+
+
+def hook_rest():
+    entry = ''.join('''    {
+        .metatileNum = METATILE_SilphCo_%s,
+        .tileset = &gTileset_%s,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_%s,
+        .palettes = sDoorAnimPalettes_%s
+    },
+''' % q for q in (('ElevatorDoor', 'HelixTower', 'SilphCoElevator', 'SilphCoElevator'), ('ElevatorDoor', 'HelixOffice', 'SilphCoElevator', 'SilphCoElevator'), ('HideoutElevatorDoor', 'HelixLab', 'HideoutElevator', 'HideoutElevator')))
+    old = '    {\n        .metatileNum = METATILE_SilphCo_ElevatorDoor,\n        .tileset = &gTileset_SilphCo,\n'
+    put('src/field_door.c', old, entry + old, '&gTileset_HelixTower,')
+    put('src/data/items.h', '            "A card-type door\\n"\n            "key used in Silph\\n"\n            "Co\'s office."),', '            "A black HELIX\\n"\n            "card. It fits a\\n"\n            "slot in a lift."),', '"A black HELIX\\n"')
+
+
+# ================================================================ 6. checks and pictures
+def check(name, m, h, closed=(), opened=(), start=None):
+    """who can be reached; closed / opened = Door objects in the state to test"""
+    col = np.array([[b for _, b in r_] for r_ in m.grid]); col = col.copy(); err = []
+    for d, v in [(d, True) for d in closed] + [(d, False) for d in opened]: col[d.y:d.y + 2, d.x:d.x + 2] = v
+    ppl = {(o['x'], o['y']): o for o in h['object_events'] if 'SPECIES' not in o['graphics_id']}
+    W = [(w['x'], w['y']) for w in h['warp_events']]
+    for (x, y), o in ppl.items():
+        if y + 1 < m.h and m.base(x, y)[0][0] == 's' and h['id'][-4:] != 'ATOR': err.append('%s is half hidden by the lower wall edge %s' % (o['script'], (x, y)))
+        if col[y, x]: err.append('%s stands on something %s' % (o['script'], (x, y)))
+    seen, todo = set(), [start or W[0]]
+    while todo:
+        p = todo.pop()
+        if p in seen: continue
+        seen.add(p)
+        if p in W and h['warp_events'][W.index(p)]['dest_map'] == h['id'] and p != (start or W[0]): todo.append(W[int(h['warp_events'][W.index(p)]['dest_warp_id'])]) 
+        for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            q = (p[0] + i, p[1] + j)
+            if 0 <= q[0] < m.w and 0 <= q[1] < m.h and not col[q[1], q[0]] and q not in ppl: todo.append(q)
+    near = lambda x, y: any((x + i, y + j) in seen for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+    counter = lambda x, y: (x, y + 2) in seen                   # talk over a counter
+    for (x, y), o in ppl.items():
+        if not near(x, y) and not counter(x, y): err.append('cannot reach %s %s' % (o['script'].split('_')[-1], (x, y)))
+    for w in W:
+        if w not in seen and not near(*w): err.append('cannot reach warp %s' % (w,))
+    for s in h['bg_events']:
+        if (s['x'], s['y']) not in seen and not near(s['x'], s['y']): err.append('cannot reach sign %s %s' % (s.get('script', s.get('item')), (s['x'], s['y'])))
+        if s['type'] == 'hidden_item' and ((s['x'], s['y']) in ppl or col[s['y'], s['x']] and False): err.append('hidden item under someone')
+    for c in h['coord_events']:
+        if (c['x'], c['y']) not in seen: err.append('cannot reach trigger %s' % ((c['x'], c['y']),))
+    return err
+
+
+def puzzle(m, D, switches, start, goal):
+    """2F: walk through every (place, shutter state); the goal must be reachable and the lift again from everywhere"""
+    col = np.array([[b for _, b in r_] for r_ in m.grid])
+    def free(q, gold):
+        for k, d in D.items():
+            if d.x <= q[0] < d.x + 2 and d.y <= q[1] < d.y + 2: return (k[0] == 'G') == gold
+        return not col[q[1], q[0]]
+    def reach(s):
+        seen, todo = {}, [(s, 0)]
+        while todo:
+            c, n = todo.pop(0)
+            if c in seen: continue
+            seen[c] = n; p, g = c
+            if p in switches: todo.append(((p, not g), n + 1))
+            todo += [((q, g), n + 1) for q in ((p[0] + 1, p[1]), (p[0] - 1, p[1]), (p[0], p[1] + 1), (p[0], p[1] - 1)) if free(q, g)]
+        return seen
+    a = reach((start, False)); out = []
+    if not any(p == goal for p, _ in a): out.append('2F: the manager cannot be reached')
+    out += ['2F: stuck at %s' % (c,) for c in a if c[0] in switches + [goal] and not any(p == start for p, _ in reach(c))]
+    print('2F puzzle: %d steps to the manager' % min([n for (p, _), n in a.items() if p == goal] or [0]))
+    return out
+
+
+def script_check(names):
+    """every label, constant and line length in our scripts"""
+    err = []
+    inc = ' '.join(open(p).read() for p in ('include/constants/flags.h', 'include/constants/flags_frlg.h', 'include/constants/flags_helix.h', 'include/constants/items.h', 'include/constants/songs.h', 'include/constants/opponents_frlg.h',
+                   'include/constants/vars_frlg.h', 'include/constants/vars.h', 'include/constants/event_objects.h', 'include/constants/event_object_movement.h', 'include/constants/species.h', 'data/specials.inc'))
+    words = set(re.findall(r'\w+', inc))
+    data = open('data/event_scripts.s').read() + ''.join(open(os.path.join(r_, f)).read() for r_, _, fs in os.walk('data') for f in fs if f.endswith('.inc') and 'map_' not in f)
+    labels = re.findall(r'^(\w+)::?', data, re.M); have = set(labels)
+    for n in names:
+        s = open('data/maps/%s/scripts.inc' % n).read(); j = open('data/maps/%s/map.json' % n).read()
+        for l in re.findall(r'\.string "(.*?)"', s):
+            v = re.sub(r'\\.|\$', '', l)
+            if len(v) > 34: err.append('%s: %d letters: %s' % (n, len(v), v))
+        for w in set(re.findall(r'\b(?:FLAG|ITEM|MUS|SE|TRAINER|VAR|MOVEMENT|OBJ)_\w+', s + j)) | {'SPECIES_' + x for x in re.findall(r'SPECIES_SHINY\((\w+)\)', j)}:
+            if w not in words and w not in ('TRAINER_TYPE_NONE', 'TRAINER_TYPE_NORMAL', 'VAR_RESULT'): err.append('%s: unknown %s' % (n, w))
+        for w in set(re.findall(r'\b(?:HelixTower|LumaraCity)_\w+_(?:EventScript|Text|Movement)_\w+|\bHelixTower_EventScript_\w+|\bLumaraCity_(?:EventScript|Text)_\w+', s + j)):
+            if w not in have: err.append('%s: no label %s' % (n, w))
+            elif labels.count(w) > 1: err.append('%s: label twice %s' % (n, w))
+        for w in re.findall(r'special (\w+)|specialvar \w+, (\w+)', s):
+            if (w[0] or w[1]) not in words: err.append('%s: no special %s' % (n, w))
+    return err
+
+
+PICS = {'LINK_RECEPTIONIST': 'link_receptionist', 'CLERK': 'clerk', 'GENTLEMAN_FRLG': 'gentleman_frlg', 'BEAUTY_FRLG': 'beauty_frlg', 'LITTLE_BOY_FRLG': 'little_boy_frlg', 'BALDING_MAN': 'balding_man', 'WORKER_M': 'worker_m',
+        'ROCKET_M': 'rocket_m', 'ROCKET_F': 'rocket_f', 'ROCKER': 'rocker', 'SCIENTIST': 'scientist', 'WOMAN_2_FRLG': 'woman_2_frlg', 'MAN_3': 'man_3', 'HELIX_CODON': 'helix_codon', 'ITEM_BALL': '../misc/ball_poke'}
+
+
+def sprite(o):
+    g = o['graphics_id']; k = re.search(r'\((\w+)\)', g)
+    if k:
+        d = 'graphics/pokemon/%s/' % k.group(1).lower(); im = Image.open(d + 'overworld.png'); w = im.height
+        pal = maptool.read_pal(d + 'overworld_shiny.pal')
+    else:
+        im = Image.open('graphics/object_events/pics/people/%s.png' % PICS[g[14:]]); w = 32 if 'CODON' in g else 16
+        q = im.getpalette(); pal = [tuple(q[i * 3:i * 3 + 3]) for i in range(min(16, len(q) // 3))]
+    f = {'UP': 1, 'LEFT': 2, 'RIGHT': 2}.get(o['movement_type'].split('_')[-1], 0) if not k and 'BALL' not in g else 0
+    a = np.array(im.crop((f * w, 0, f * w + w, im.height))); out = np.zeros(a.shape + (4,), np.uint8)
+    for i, c in enumerate(pal[:16]): out[a == i] = tuple(c) + (255 * (i > 0),)
+    r_ = Image.fromarray(out)
+    return r_.transpose(Image.FLIP_LEFT_RIGHT) if o['movement_type'].endswith('RIGHT') else r_
+
+
+def picture(name, path, scale=2, marks=False, run=None, hide=()):
+    """preview as in the game: ground, people, then everything that is drawn over people"""
+    h = json.load(open('data/maps/%s/map.json' % name)); l = maptool.layouts()[h['layout']]
+    r_ = maptool.Renderer(l); b = maptool.read_blocks(l)
+    if run:                                                     # show the map after one of its scripts
+        s = open('data/maps/%s/scripts.inc' % name).read(); s = s[s.index(run + '::'):]
+        for x, y, v, c in re.findall(r'setmetatile (\d+), (\d+), 0x(\w+), (\d)', s[:s.index('\treturn')]): b[int(y)][int(x)] = int(v, 16) | int(c) << 10
+    im = maptool.render(l, b); h['object_events'] = [o for o in h['object_events'] if o['flag'] not in hide]
+    for o in sorted(h['object_events'], key=lambda o: o['y']):
+        s = sprite(o); im.alpha_composite(s, (o['x'] * 16 + 8 - s.width // 2, o['y'] * 16 + 16 - s.height))
+    for y, row in enumerate(b):
+        for x, v in enumerate(row):
+            t = v & 0x3ff; ts, i = (r_.p, t) if t < 640 else (r_.s, t - 640)
+            if i < len(ts.attrs) and not ts.attrs[i] >> 29 & 3:
+                for q in range(4):
+                    e = ts.metatiles[i][4 + q]; im.alpha_composite(r_.tile_img(e & 0x3ff, e >> 12, e & 0x400, e & 0x800), (x * 16 + q % 2 * 8, y * 16 + q // 2 * 8))
+    if marks:
+        d = ImageDraw.Draw(im)
+        for s in h['bg_events']: d.rectangle((s['x'] * 16 + 5, s['y'] * 16 + 5, s['x'] * 16 + 10, s['y'] * 16 + 10), outline='magenta' if s['type'] == 'hidden_item' else 'cyan', width=2)
+        for s in h['warp_events'] + h['coord_events']: d.rectangle((s['x'] * 16 + 1, s['y'] * 16 + 1, s['x'] * 16 + 14, s['y'] * 16 + 14), outline='lime')
+    im.convert('RGB').resize((im.width * scale, im.height * scale), Image.NEAREST).save(path)
+
+
+FLOORS = [('HelixTower_1F', lobby, 'HelixTower', map_1f), ('HelixTower_2F', sales, 'HelixOffice', map_2f), ('HelixTower_3F', colour, 'HelixOffice', map_3f),
+          ('HelixTower_4F', executive, 'HelixTower', map_4f), ('HelixTower_B4F', hidden_lab, 'HelixLab', map_lab), ('HelixTower_Elevator', lift, 'HelixTower', map_lift)]
+
+
+def main():
     make_art(); _swap()
-    fl = {n: f() for n, f, _ in FLOORS}
-    build_sets(fl.values())
-    maptool.TILESET_DIRS.clear()
-    for n, f, look_ in FLOORS:
+    fl = {n: f() for n, f, *_ in FLOORS}
+    build_sets(fl.values()); maptool.TILESET_DIRS.clear()
+    hook_flags(); door = hook_city(); hook_rest()
+    maps, after = {}, 'LumaraCity_House2'
+    for n, _, look_, people in FLOORS:
         save_layout(n, LID(n), fl[n], look_)
-        im = maptool.render(maptool.layouts()[LID(n)]); im.resize((im.width * 2, im.height * 2), Image.NEAREST).save('/tmp/tower/%s.png' % n)
+        M = people(fl[n])
+        if n == 'HelixTower_1F': M.warps[0]['dest_warp_id'] = str(door)
+        maps[n] = M.save(after); after = n
+    err = []
+    for n, m in fl.items():
+        cases = [()]
+        D = getattr(m, 'D', {})
+        if n == 'HelixTower_2F':
+            err += [n + ': ' + e for e in check(n, m, maps[n], [], D.values())] + puzzle(m, D, [(7, 11), (12, 3)], (30, 3), (15, 13))
+        elif n == 'HelixTower_B4F':
+            shut = check(n, m, maps[n], [D['L']])
+            assert any('Codon' in e for e in shut), 'gate does nothing'
+            if any('Switch' in e or 'Lever' in e for e in shut): err.append('lab: switch behind its own gate')
+            err += [n + ': ' + e for e in check(n, m, maps[n], [], [D['L']])]
+        else: err += [n + ': ' + e for e in check(n, m, maps[n])]
+    err += script_check(list(maps) + ['LumaraCity'])
+    print('ALL OK' if not err else '\n'.join(err))
+    if 'pictures' in sys.argv:
+        D_ = sys.argv[-1]
+        picture('HelixTower_2F', D_ + '/state_2F_gold.png', run='HelixTower_2F_EventScript_GoldOpen')
+        picture('HelixTower_B4F', D_ + '/state_B4F_open.png', run='HelixTower_B4F_EventScript_CagesOpen', hide=('FLAG_HELIX_TOWER_FREED_CAGES',))
+        for n in maps: picture(n, '%s/final_%s.png' % (sys.argv[-1], n)); picture(n, '%s/marks_%s.png' % (sys.argv[-1], n), marks=True)
+
+
+if __name__ == '__main__': main()

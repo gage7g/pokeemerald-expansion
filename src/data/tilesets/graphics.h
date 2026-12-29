@@ -5046,3 +5046,89 @@ const u16 ALIGNED(4) gTilesetPalettes_RoomHarborDuneScar[][16] =
     INCGFX_U16("data/tilesets/secondary/room_harbor_dunescar/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/room_harbor_dunescar/palettes/15.pal", ".gbapal"),
 };
+
+const u16 ALIGNED(4) gTilesetPalettes_HelixBuilding[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/helix_building/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/helix_building/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/helix_building/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/helix_building/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/helix_building/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/helix_building/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/helix_building/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/helix_building/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/helix_building/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/helix_building/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/helix_building/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/helix_building/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/helix_building/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/helix_building/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/helix_building/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/helix_building/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_HelixTower[] = INCGFX_U32("data/tilesets/secondary/helix_tower/tiles.png", ".4bpp.fastSmol");
+
+const u16 ALIGNED(4) gTilesetPalettes_HelixTower[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/helix_tower/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_tower/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_tower/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_tower/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_tower/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_tower/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_tower/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_tower/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_tower/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_tower/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_tower/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_tower/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_tower/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_tower/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_tower/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_tower/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_HelixOffice[] = INCGFX_U32("data/tilesets/secondary/helix_office/tiles.png", ".4bpp.fastSmol");
+
+const u16 ALIGNED(4) gTilesetPalettes_HelixOffice[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/helix_office/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_office/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_office/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_office/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_office/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_office/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_office/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_office/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_office/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_office/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_office/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_office/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_office/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_office/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_office/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_office/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_HelixLab[] = INCGFX_U32("data/tilesets/secondary/helix_lab/tiles.png", ".4bpp.fastSmol");
+
+const u16 ALIGNED(4) gTilesetPalettes_HelixLab[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/helix_lab/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_lab/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_lab/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_lab/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_lab/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_lab/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_lab/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_lab/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_lab/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_lab/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_lab/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_lab/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_lab/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_lab/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_lab/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/helix_lab/palettes/15.pal", ".gbapal"),
+};

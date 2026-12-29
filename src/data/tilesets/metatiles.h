@@ -597,3 +597,12 @@ const u16 gMetatileAttributes_RoomHarborGlacia[] = INCBIN_U16("data/tilesets/sec
 
 const u16 gMetatiles_RoomHarborDuneScar[] = INCBIN_U16("data/tilesets/secondary/room_harbor_dunescar/metatiles.bin");
 const u16 gMetatileAttributes_RoomHarborDuneScar[] = INCBIN_U16("data/tilesets/secondary/room_harbor_dunescar/metatile_attributes.bin");
+
+const u16 gMetatiles_HelixTower[] = INCBIN_U16("data/tilesets/secondary/helix_tower/metatiles.bin");
+const u16 gMetatileAttributes_HelixTower[] = INCBIN_U16("data/tilesets/secondary/helix_tower/metatile_attributes.bin");
+
+const u16 gMetatiles_HelixOffice[] = INCBIN_U16("data/tilesets/secondary/helix_office/metatiles.bin");
+const u16 gMetatileAttributes_HelixOffice[] = INCBIN_U16("data/tilesets/secondary/helix_office/metatile_attributes.bin");
+
+const u16 gMetatiles_HelixLab[] = INCBIN_U16("data/tilesets/secondary/helix_lab/metatiles.bin");
+const u16 gMetatileAttributes_HelixLab[] = INCBIN_U16("data/tilesets/secondary/helix_lab/metatile_attributes.bin");

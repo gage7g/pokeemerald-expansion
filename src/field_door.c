@@ -1027,6 +1027,30 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
     },
     {
         .metatileNum = METATILE_SilphCo_ElevatorDoor,
+        .tileset = &gTileset_HelixTower,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_SilphCoElevator,
+        .palettes = sDoorAnimPalettes_SilphCoElevator
+    },
+    {
+        .metatileNum = METATILE_SilphCo_ElevatorDoor,
+        .tileset = &gTileset_HelixOffice,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_SilphCoElevator,
+        .palettes = sDoorAnimPalettes_SilphCoElevator
+    },
+    {
+        .metatileNum = METATILE_SilphCo_HideoutElevatorDoor,
+        .tileset = &gTileset_HelixLab,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_HideoutElevator,
+        .palettes = sDoorAnimPalettes_HideoutElevator
+    },
+    {
+        .metatileNum = METATILE_SilphCo_ElevatorDoor,
         .tileset = &gTileset_SilphCo,
         .sound = DOOR_SOUND_SLIDING,
         .size = DOOR_SIZE_1x2,

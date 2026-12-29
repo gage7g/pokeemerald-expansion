@@ -153,8 +153,8 @@ static const struct QuestInfo sQuests[QUEST_COUNT] =
 };
 
 // Main quest: title, where to go, and the flag that ends the step. The book shows the first step whose flag is not set.
-// .done = 0: no flag yet. The tower and the escape are skipped until they are in the game: when they are, give them
-// their flag here. From the raid on, story scripts set the step with setmainquest.
+// .done = 0: no flag yet. The escape is skipped until it is in the game: when it is, give it
+// its flag here. From the raid on, story scripts set the step with setmainquest.
 struct MainQuestStep
 {
     const u8 *title;
@@ -228,7 +228,7 @@ static const struct MainQuestStep sMainQuest[MAIN_QUEST_COUNT] =
     {
         .title = COMPOUND_STRING("The Helix Tower"),
         .where = COMPOUND_STRING("Use the keycard in the\nelevator of the Helix tower\pin Lumara City."),
-        .done = 0,
+        .done = FLAG_HELIX_TOWER_CODON_BEATEN,
     },
     [MAIN_QUEST_ESCAPE] =
     {

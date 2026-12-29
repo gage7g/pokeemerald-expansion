@@ -28,6 +28,7 @@
   ],
   "object_events": [
     {
+      "local_id": "LOCALID_LUMARA_TOWER_GUARD",
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
       "x": 36,
@@ -440,6 +441,13 @@
       "y": 25,
       "elevation": 3,
       "dest_map": "MAP_LUMARA_CITY_HOUSE2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 36,
+      "y": 26,
+      "elevation": 3,
+      "dest_map": "MAP_HELIX_TOWER_1F",
       "dest_warp_id": "0"
     }
   ],
