@@ -9416,19 +9416,6 @@
       "layout_version": "frlg"
     },
     {
-      "id": "LAYOUT_FROSTBITE_CAVERN",
-      "name": "FrostbiteCavern_Layout",
-      "width": 32,
-      "height": 24,
-      "border_width": 2,
-      "border_height": 2,
-      "primary_tileset": "gTileset_General_Frlg",
-      "secondary_tileset": "gTileset_RockTunnelIce",
-      "border_filepath": "data/layouts/FrostbiteCavern/border.bin",
-      "blockdata_filepath": "data/layouts/FrostbiteCavern/map.bin",
-      "layout_version": "frlg"
-    },
-    {
       "id": "LAYOUT_DUNE_SCAR_GYM",
       "name": "DuneScar_Gym_Layout",
       "width": 17,
@@ -9491,32 +9478,6 @@
       "secondary_tileset": "gTileset_CeladonGymEmber",
       "border_filepath": "data/layouts/Drakeshire_Gym/border.bin",
       "blockdata_filepath": "data/layouts/Drakeshire_Gym/map.bin",
-      "layout_version": "frlg"
-    },
-    {
-      "id": "LAYOUT_PYRO_CAVE",
-      "name": "PyroCave_Layout",
-      "width": 28,
-      "height": 16,
-      "border_width": 2,
-      "border_height": 2,
-      "primary_tileset": "gTileset_General_Frlg",
-      "secondary_tileset": "gTileset_RockTunnelLava",
-      "border_filepath": "data/layouts/PyroCave/border.bin",
-      "blockdata_filepath": "data/layouts/PyroCave/map.bin",
-      "layout_version": "frlg"
-    },
-    {
-      "id": "LAYOUT_MAGMAW_HIDEOUT",
-      "name": "Magmaw_Hideout_Layout",
-      "width": 34,
-      "height": 19,
-      "border_width": 2,
-      "border_height": 2,
-      "primary_tileset": "gTileset_General_Frlg",
-      "secondary_tileset": "gTileset_RockTunnelLava",
-      "border_filepath": "data/layouts/Magmaw_Hideout/border.bin",
-      "blockdata_filepath": "data/layouts/Magmaw_Hideout/map.bin",
       "layout_version": "frlg"
     },
     {
@@ -9585,19 +9546,6 @@
       "layout_version": "frlg"
     },
     {
-      "id": "LAYOUT_SNOWMELT_GROTTO",
-      "name": "SnowmeltGrotto_Layout",
-      "width": 28,
-      "height": 23,
-      "border_width": 2,
-      "border_height": 2,
-      "primary_tileset": "gTileset_General_Frlg",
-      "secondary_tileset": "gTileset_RockTunnelIce",
-      "border_filepath": "data/layouts/SnowmeltGrotto/border.bin",
-      "blockdata_filepath": "data/layouts/SnowmeltGrotto/map.bin",
-      "layout_version": "frlg"
-    },
-    {
       "id": "LAYOUT_DUNE_SCAR",
       "name": "DuneScar_Layout",
       "width": 56,
@@ -9647,19 +9595,6 @@
       "secondary_tileset": "gTileset_G4BerryForest",
       "border_filepath": "data/layouts/LumaraEastRoad/border.bin",
       "blockdata_filepath": "data/layouts/LumaraEastRoad/map.bin",
-      "layout_version": "frlg"
-    },
-    {
-      "id": "LAYOUT_DRAKES_PASS",
-      "name": "DrakesPass_Layout",
-      "width": 30,
-      "height": 16,
-      "border_width": 2,
-      "border_height": 2,
-      "primary_tileset": "gTileset_General_Frlg",
-      "secondary_tileset": "gTileset_RockTunnel",
-      "border_filepath": "data/layouts/DrakesPass/border.bin",
-      "blockdata_filepath": "data/layouts/DrakesPass/map.bin",
       "layout_version": "frlg"
     },
     {
@@ -9790,6 +9725,136 @@
       "secondary_tileset": "gTileset_G4SeviiIslands123",
       "border_filepath": "data/layouts/CloudRidge/border.bin",
       "blockdata_filepath": "data/layouts/CloudRidge/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_FROSTBITE_CAVERN",
+      "name": "FrostbiteCavern_Layout",
+      "width": 52,
+      "height": 44,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_CaveBIce",
+      "secondary_tileset": "gTileset_CaveBIceRock",
+      "border_filepath": "data/layouts/FrostbiteCavern/border.bin",
+      "blockdata_filepath": "data/layouts/FrostbiteCavern/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_FROSTBITE_CAVERN_B1F",
+      "name": "FrostbiteCavern_B1F_Layout",
+      "width": 48,
+      "height": 40,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_CaveBIce",
+      "secondary_tileset": "gTileset_CaveBIceRock",
+      "border_filepath": "data/layouts/FrostbiteCavern_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/FrostbiteCavern_B1F/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_FROSTBITE_CAVERN_B2F",
+      "name": "FrostbiteCavern_B2F_Layout",
+      "width": 44,
+      "height": 42,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_CaveBIce",
+      "secondary_tileset": "gTileset_CaveBIceRock",
+      "border_filepath": "data/layouts/FrostbiteCavern_B2F/border.bin",
+      "blockdata_filepath": "data/layouts/FrostbiteCavern_B2F/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_SNOWMELT_GROTTO",
+      "name": "SnowmeltGrotto_Layout",
+      "width": 44,
+      "height": 40,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_CaveBIce",
+      "secondary_tileset": "gTileset_CaveBIceRock",
+      "border_filepath": "data/layouts/SnowmeltGrotto/border.bin",
+      "blockdata_filepath": "data/layouts/SnowmeltGrotto/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_DRAKES_PASS",
+      "name": "DrakesPass_Layout",
+      "width": 58,
+      "height": 42,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_CaveBDrake",
+      "secondary_tileset": "gTileset_CaveBDrakeRock",
+      "border_filepath": "data/layouts/DrakesPass/border.bin",
+      "blockdata_filepath": "data/layouts/DrakesPass/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_PYRO_CAVE",
+      "name": "PyroCave_Layout",
+      "width": 56,
+      "height": 46,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_CaveBPyro",
+      "secondary_tileset": "gTileset_CaveBPyroRock",
+      "border_filepath": "data/layouts/PyroCave/border.bin",
+      "blockdata_filepath": "data/layouts/PyroCave/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_PYRO_CAVE_B1F",
+      "name": "PyroCave_B1F_Layout",
+      "width": 54,
+      "height": 44,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_CaveBPyro",
+      "secondary_tileset": "gTileset_CaveBPyroRock",
+      "border_filepath": "data/layouts/PyroCave_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/PyroCave_B1F/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_MAGMAW_HIDEOUT",
+      "name": "Magmaw_Hideout_Layout",
+      "width": 60,
+      "height": 46,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_CaveBMagmaw",
+      "secondary_tileset": "gTileset_CaveBMagmawRock",
+      "border_filepath": "data/layouts/Magmaw_Hideout/border.bin",
+      "blockdata_filepath": "data/layouts/Magmaw_Hideout/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_MAGMAW_HIDEOUT_B1F",
+      "name": "Magmaw_Hideout_B1F_Layout",
+      "width": 62,
+      "height": 48,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_CaveBMagmaw",
+      "secondary_tileset": "gTileset_CaveBMagmawRock",
+      "border_filepath": "data/layouts/Magmaw_Hideout_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/Magmaw_Hideout_B1F/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_MAGMAW_HIDEOUT_B2F",
+      "name": "Magmaw_Hideout_B2F_Layout",
+      "width": 62,
+      "height": 48,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_CaveBMagmaw",
+      "secondary_tileset": "gTileset_CaveBMagmawRock",
+      "border_filepath": "data/layouts/Magmaw_Hideout_B2F/border.bin",
+      "blockdata_filepath": "data/layouts/Magmaw_Hideout_B2F/map.bin",
       "layout_version": "frlg"
     }
   ]

@@ -140,8 +140,72 @@ class Theme:
 
     # ---- props
     def prop(self, name, src, rows, floors=(), **kw):
-        self.props[name] = src if isinstance(src, Image.Image) else grab(src, rows, floors, **kw)
+        im = src if isinstance(src, Image.Image) else grab(src, rows, floors, **kw)
+        a = np.array(im.convert('RGBA')); a[(a[..., 3] > 0) & (a[..., :3].sum(2) < 100)] = (40, 36, 52, 255)       # soft dark outlines, never pure black
+        self.props[name] = Image.fromarray(a, 'RGBA')
         return self.props[name]
+
+    def raw(self, im, floor, layer=1, attr=0):
+        """metatile number for a 16 x 16 picture lying on the metatile `floor`"""
+        k = (im.tobytes(), floor, layer, attr)
+        if k not in self.ids:
+            self.ids[k] = i = self.nextid.pop(0); self.want.append((i, im, floor, layer, attr)); self.made[i] = self.want[-1]
+        return self.ids[k]
+
+    def attr(self, mid):
+        """behaviour + wild POKeMON bits, without the layer bits"""
+        if mid in self.made: return self.made[mid][4] & 0x1fffffff
+        a = self.base.a[0] if mid < 640 else self.base.a[1]
+        return a[mid if mid < 640 else mid - 640] & 0x1fffffff
+
+    # ---- soft edges: every patch, pool and ice sheet is drawn from which of a cell's four corners lie inside it
+    bank = ((80, 72, 96), (104, 96, 128), (240, 240, 248), None, None)       # dark, middle, light, glow, bright glow
+    step = ((240, 240, 248), (184, 192, 224), (96, 120, 168))                 # light, middle, dark
+    foam = ((248, 248, 248), (184, 216, 248))
+    shade = shade_m = (72, 80, 112)
+    def edge(self, kind, bits, land=0x281):
+        """overlay picture; bits = corners inside (top left, top right, bottom left, bottom right)"""
+        k = ('edge', kind, bits, land)
+        if k in self.imgs: return self.imgs[k]
+        a, b, c, d = bits; v, u = np.mgrid[0:16, 0:16]; u = (u + .5) / 16; v = (v + .5) / 16
+        w = 2 * math.pi
+        f = (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v + .022 * (np.sin(w * (u + v)) + .6 * np.sin(w * (2 * u - v)))
+        gx = (b - a) * (1 - v) + (d - c) * v; gy = (c - a) * (1 - u) + (d - b) * u; g = np.maximum(np.hypot(gx, gy), .35) / 16
+        e = (.30 - f) / g                                                        # pixels outside the edge (+) or inside (-)
+        o = Image.new('RGBA', (16, 16)); px = o.load(); D, M, L, G1, G2 = self.bank
+        full = {'w': None, 'd': 0x2fc, 'h': 0x291, 'i': 0x34b}[kind]
+        fl = self.picture(land).load(); pt = self.picture(full).load() if full else None
+        tones = sorted({pt[x, y][:3] for x in range(16) for y in range(16)}, key=sum) if full else None
+        for y in range(16):
+            for x in range(16):
+                q = e[y, x]; lit = gx[y, x] + gy[y, x]; col = None                      # lit > 0: this edge faces the light (top left)
+                if kind == 'w':
+                    if q <= 0:
+                        if G2 and q > -1: col = G2
+                    elif gy[y, x] > .45: col = D if q < 1 else M if q < 3 else L if q < 4 else 0
+                    elif q < 1: col = D
+                    elif q < 2: col = L if lit < 0 else M
+                    else: col = 0
+                    if col == 0: col = G1 if G1 and (q < 3 or q < 5.2 and (x + y) % 2) else fl[x, y][:3]
+                elif q <= 0:
+                    col = pt[x, y][:3]
+                    if kind == 'h' and lit < 0 and q > -1.3: col = self.base_shade
+                    if kind == 'i' and q > -1.3: col = tones[-1]
+                    if kind == 'd' and lit > 0 and q > -1: col = tones[0]
+                elif kind == 'd' and q < 1.6 and (x + y) % 2: col = pt[x, y][:3]
+                if col: px[x, y] = (*col, 255)
+        self.imgs[k] = o
+        return o
+
+    def stair(self, left, right):
+        """four broad steps; cheeks at the ends of the flight"""
+        L, M, D = self.step; o = Image.new('RGBA', (16, 16)); px = o.load()
+        for y in range(16):
+            for x in range(16): px[x, y] = (*((L, M, M, D)[y % 4]), 255)
+        for y in range(16):
+            for on, xs in ((left, (0, 1)), (right, (14, 15))):
+                if on: px[xs[0], y] = (*(L if xs[0] == 0 else D), 255); px[xs[1], y] = (*D, 255)
+        return o
 
     def tile(self, name, cx, cy, floor, layer=1, attr=0):
         """metatile number for cell (cx, cy) of a prop standing on the floor metatile `floor` (made when first asked for)"""
@@ -178,12 +242,15 @@ class Theme:
         tiles = self.base.t[0].copy()
         assert tiles.shape == (320, 128), tiles.shape
         # colours of every 8 x 8 bit
-        cells = {}
+        cells, ready = {}, {}
         for k in self.want:
             im = k[1]
             for q in range(4):
                 c = im.crop((q % 2 * 8, q // 2 * 8, q % 2 * 8 + 8, q // 2 * 8 + 8))
-                cells[k[0], q] = [snap(p[:3]) if p[3] else None for p in c.getdata()]
+                v = [snap(p[:3]) if p[3] else None for p in c.getdata()]; cs = {c for c in v if c}
+                h = next((p for p in range(13) if p not in self.free and cs and cs <= {snap(c) for c in self.pals[p][1:]}), None)
+                if h is None: cells[k[0], q] = v
+                else: ready[k[0], q] = (h, v)                              # has all its colours in a palette of the rock already
         remap = {}
         while True:
             sets = {frozenset(remap.get(c, c) for c in v if c) for v in cells.values()} - {frozenset()}
@@ -199,7 +266,8 @@ class Theme:
             if use[a] > use[b]: a, b = b, a
             remap = {k: (b if v == a else v) for k, v in remap.items()}; remap[a] = b
         self.colours = 'joined %d colours' % len(remap)
-        free = [t for t in range(1, 640) if t not in used]; known = {}
+        tiles2 = np.zeros((192, 128), tiles.dtype); n2 = self.base.t[1].shape[0]; tiles2[:n2] = self.base.t[1]
+        free = [t for t in range(1, 640) if t not in used] + list(range(640 + n2 * 2, 1024)); known = {}         # the rock set has some room left, too
         for p, cs in zip(self.free, pals): self.pals[p] = [(0, 0, 0)] + sorted(cs) + [(0, 0, 0)] * (15 - len(cs))
         def entry(v):
             v = [remap.get(c, c) if c else None for c in v]
@@ -207,15 +275,22 @@ class Theme:
             s = {c for c in v if c}
             p = next(f for f, cs in zip(self.free, pals) if s <= cs)
             idx = np.array([self.pals[p].index(c, 1) if c else 0 for c in v]).reshape(8, 8)
+            return store(idx, p)
+        def store(idx, p):
             for fl in range(4):
                 g = idx[:, ::-1] if fl & 1 else idx
                 g = g[::-1] if fl & 2 else g
                 if g.tobytes() in known: return known[g.tobytes()] | fl << 10 | p << 12
             t = free.pop(0); known[idx.tobytes()] = t
-            tiles[t // 16 * 8:t // 16 * 8 + 8, t % 16 * 8:t % 16 * 8 + 8] = idx
+            A, k = (tiles, t) if t < 640 else (tiles2, t - 640)
+            A[k // 16 * 8:k // 16 * 8 + 8, k % 16 * 8:k % 16 * 8 + 8] = idx
             return t | p << 12
+        def put(i, q):
+            if (i, q) not in ready: return entry(cells[i, q])
+            p, v = ready[i, q]; pal = [None] + [snap(c) for c in self.pals[p][1:]]
+            return store(np.array([pal.index(c) if c else 0 for c in v]).reshape(8, 8), p)
         for i, _, fl, layer, at in sorted(self.want, key=lambda k: (k[2] is not None, k[2] is not None and k[2] < 640 and k[2] in self.made, k[0])):
-            mine = tuple(entry(cells[i, q]) for q in range(4))
+            mine = tuple(put(i, q) for q in range(4))
             if fl is None: meta[i] = mine + (0,) * 4
             else:
                 low = meta[fl] if fl < 640 else self.base.m[1][fl - 640]
@@ -225,27 +300,31 @@ class Theme:
         self.stats = '%s: %d metatiles, %d prop tiles (%d left), %s' % (self.name, len(self.want), len(known), len(free), self.colours)
         d = 'data/tilesets/primary/' + re.sub(r'(?<!^)(?=[A-Z])', '_', self.name).lower()
         os.makedirs(d + '/palettes', exist_ok=True)
-        im = Image.fromarray(tiles.astype(np.uint8)).convert('P'); im = Image.fromarray(tiles.astype(np.uint8), 'P') if im.mode != 'P' else im
-        im.putpalette(sum(([i * 17] * 3 for i in range(16)), [])); im.frombytes(tiles.astype(np.uint8).tobytes()); im.save(d + '/tiles.png', bits=4)
+        def png(a, path):
+            im = Image.new('P', (128, a.shape[0])); im.putpalette(sum(([i * 17] * 3 for i in range(16)), [])); im.frombytes(a.astype(np.uint8).tobytes()); im.save(path, bits=4)
+        png(tiles, d + '/tiles.png')
         open(d + '/metatiles.bin', 'wb').write(b''.join(struct.pack('<8H', *m) for m in meta))
         open(d + '/metatile_attributes.bin', 'wb').write(struct.pack('<640I', *attr))
         d2 = 'data/tilesets/secondary/' + re.sub(r'(?<!^)(?=[A-Z])', '_', self.name).lower() + '_rock'
         os.makedirs(d2 + '/palettes', exist_ok=True)
+        png(tiles2, d2 + '/tiles.png')
         for dd in (d, d2):
             for i in range(16):
                 open('%s/palettes/%02d.pal' % (dd, i), 'w', newline='').write('JASC-PAL\r\n0100\r\n16\r\n' + ''.join('%d %d %d\r\n' % c for c in (self.pals[i] if i < 13 else [(0, 0, 0)] * 16)))
         gf, mf, hf, nf = 'src/data/tilesets/graphics.h', 'src/data/tilesets/metatiles.h', 'src/data/tilesets/headers.h', 'include/tilesets.h'
         g, m, h, inc = map(_read, (gf, mf, hf, nf)); n = self.name; s2 = _files(self.sec0)['sym']
         att = re.search(r'^const (u\d+) gMetatileAttributes_General_Frlg', m, re.M).group(1)
-        if 'gTilesetTiles_%s[]' % n not in g: g += '\nconst u32 gTilesetTiles_%s[] = INCGFX_U32("%s/tiles.png", ".4bpp.fastSmol");\n' % (n, d)
+        for sym, dd in ((n, d), (n + 'Rock', d2)):
+            if 'gTilesetTiles_%s[]' % sym not in g: g += '\nconst u32 gTilesetTiles_%s[] = INCGFX_U32("%s/tiles.png", ".4bpp.fastSmol");\n' % (sym, dd)
         for sym, dd in ((n, d), (n + 'Rock', d2)):
             if 'gTilesetPalettes_%s[]' % sym not in g:
                 g += '\nconst u16 ALIGNED(4) gTilesetPalettes_%s[][16] =\n{\n%s};\n' % (sym, ''.join('    INCGFX_U16("%s/palettes/%02d.pal", ".gbapal"),\n' % (dd, i) for i in range(16)))
         if 'gMetatiles_%s[]' % n not in m:
             m += '\nconst u16 gMetatiles_%s[] = INCBIN_U16("%s/metatiles.bin");\nconst %s gMetatileAttributes_%s[] = INCBIN_%s("%s/metatile_attributes.bin");\n' % (n, d, att, n, att.upper(), d)
         for sym, second, t, p, mm, aa, cb in ((n, 'FALSE', 'gTilesetTiles_' + n, 'gTilesetPalettes_' + n, 'gMetatiles_' + n, 'gMetatileAttributes_' + n, 'InitTilesetAnim_General_Frlg'),
-                                              (n + 'Rock', 'TRUE', s2['tiles'], 'gTilesetPalettes_%sRock' % n, s2['metatiles'], s2['metatileAttributes'], s2['callback'])):
-            if 'gTileset_%s =' % sym not in h:
+                                              (n + 'Rock', 'TRUE', 'gTilesetTiles_%sRock' % n, 'gTilesetPalettes_%sRock' % n, s2['metatiles'], s2['metatileAttributes'], s2['callback'])):
+            h = re.sub(r'\nconst struct Tileset gTileset_%s =\n\{.*?\n\};\n' % sym, '', h, flags=re.S)
+            if True:
                 h += '\nconst struct Tileset gTileset_%s =\n{\n    .isCompressed = TRUE,\n    .isSecondary = %s,\n    .tiles = %s,\n    .palettes = %s,\n    .metatiles = %s,\n    .metatileAttributes = %s,\n    .callback = %s,\n};\n' % (sym, second, t, p, mm, aa, cb)
             if 'gTileset_%s;' % sym not in inc:
                 a = 'extern const struct Tileset gTileset_General_Frlg;'; assert a in inc
@@ -353,6 +432,17 @@ class Cave:
                     if new is None: self.g[y, x] = 'f'; ch += 1
                     elif self.lev[y, x] > 0 and self.g[y, x] in 'fdhn': self.g[y, x] = next((self.g[y + j, x + i] for i, j in N4 if self.g[y + j, x + i] in 'ws'), 'w'); ch += 1
             if not ch: break
+        # patches keep one cell away from walls, water and other patches and are never thin
+        for _ in range(8):
+            ch = 0
+            for k in 'dhi':
+                m = (self.g == k) & (self.lev > 0)
+                for y, x in zip(*np.nonzero(m)):
+                    if any(H[y + j, x + i] != H[y, x] or self.g[y + j, x + i] not in k + 'fn' for i, j in N8 if 0 <= x + i < w and 0 <= y + j < h): self.g[y, x] = 'f'; ch += 1
+                m = (self.g == k) & (self.lev > 0); q = np.pad(m, 1); z = q[:-1, :-1] & q[1:, :-1] & q[:-1, 1:] & q[1:, 1:]
+                o = np.zeros_like(q); o[:-1, :-1] |= z; o[1:, :-1] |= z; o[:-1, 1:] |= z; o[1:, 1:] |= z
+                bad = m & ~o[1:-1, 1:-1]; self.g[bad] = 'f'; ch += int(bad.sum())
+            if not ch: break
         # 2. rock rises in steps away from the rooms
         d = np.where(self.lev != 0, 0, 99)
         for _ in range(16):
@@ -437,7 +527,7 @@ class Cave:
             return 0x2c4 if rk(0, 1) and self.r2(x, y) < .0 else 0x299
         if u and (l or r):
             c = o(-1 if l else 1, -1)
-            if (c == 'w') + (o(0, -1) == 'w') + (o(-1 if l else 1, 0) == 'w') > 1: return 0x2fe if l else 0x2ff
+            pass
             return (0x2a0 if l else 0x2a2) if c == '#' and o(0, -1) == '#' else (0x288 if l else 0x28a)
         if l: return 0x2c6 if rk(-1, 0) else 0x290
         if r: return 0x2c7 if rk(1, 0) else 0x292
@@ -453,13 +543,16 @@ class Cave:
 
     def _elev(self, x, y): return 4 if self.lev[y, x] == 2 else 3
 
+    def _bits(self, x, y, into):
+        """which corners of the cell have all four cells round them inside"""
+        t = [[into(x + i, y + j) for i in (-1, 0, 1)] for j in (-1, 0, 1)]
+        return tuple(int(t[j][i] and t[j][i + 1] and t[j + 1][i] and t[j + 1][i + 1]) for j in (0, 1) for i in (0, 1))
     def _shore(self, x, y):
-        c = self.g[y, x]; wet = lambda i, j: (self.at(min(max(x + i, 0), self.w - 1), min(max(y + j, 0), self.h - 1)) in 'ws') or (x + i, y + j) in self.falls
-        u, l, r = not wet(0, -1), not wet(-1, 0), not wet(1, 0)
-        if c == 'w':
-            t = (0x120 if l else 0x121 if r else 0x123) if u else ((0x12a if not wet(-1, -1) else 0x129) if l else (0x12c if not wet(1, -1) else 0x128) if r else 0x131 if not wet(-1, -1) else 0x130 if not wet(1, -1) else 0x12b)
-        else:
-            t = (0x1a3 if l else 0x1a4 if r else 0x1a6) if u else ((0x1ad if not wet(-1, -1) else 0x1ac) if l else (0x1af if not wet(1, -1) else 0x1ab) if r else 0x1b4 if not wet(-1, -1) else 0x1b3 if not wet(1, -1) else 0x1ae)
+        wet = lambda X, Y: self.at(min(max(X, 0), self.w - 1), min(max(Y, 0), self.h - 1)) in 'ws' or (X, Y) in self.falls
+        bits = self._bits(x, y, wet); land = 0x281
+        near = [(x + i, y + j) for i, j in N8 if self.at(x + i, y + j) == 'm']
+        if near: land = self.metal(x, y)
+        t = 0x12b if all(bits) else self.th.raw(self.th.edge('w', bits, land), 0x12b, 1, self.th.attr(0x12b))
         return 0x1000 | t | (SOLID if self.dry_water else 0)
     dry_water = False                                         # lava: nobody surfs on it
 
@@ -467,32 +560,18 @@ class Cave:
         c = self.g[y, x]; e = self._elev(x, y) << 12
         G = lambda i, j: self.at(x + i, y + j)
         if c in 'ws': return self._shore(x, y)
-        if c == 'i': return e | 0x34b
         if c == 'm': return e | self.metal(x, y)
-        if c == 'h': return e | (0x2df if self.low(x, y, 0, -1) or G(0, -1) in 'ws' else 0x291)
-        line = self.low(x, y, 0, -1) or G(0, -1) in 'ws'
+        if c in 'dhi':
+            bits = self._bits(x, y, lambda X, Y: self.at(X, Y) == c)
+            full = {'d': 0x2fc, 'h': 0x291, 'i': 0x34b}[c]
+            return e | (full if all(bits) else self.th.raw(self.th.edge(c, bits), 0x281, 1, self.th.attr(full)))
+        line = self.low(x, y, 0, -1)
         raised = self.lev[y, x] > 1
-        # frost fringe next to ice
-        if not line:
-            for (i, j), t in (((0, -1), 0x353), ((0, 1), 0x343), ((1, 0), 0x34a), ((-1, 0), 0x34c), ((1, 1), 0x360), ((-1, 1), 0x361), ((1, -1), 0x368), ((-1, -1), 0x369)):
-                if G(i, j) == 'i': return e | t
-        if c == 'd' and not line:
-            n = lambda i, j: G(i, j) == 'd' and not (self.low(x + i, y + j, 0, -1) if 0 <= x + i < self.w and 0 <= y + j < self.h else False)
-            U, D, l, r = not n(0, -1), not n(0, 1), not n(-1, 0), not n(1, 0)
-            if (U and D) or (l and r): pass
-            elif U: return e | (0x2f3 if l else 0x2f5 if r else 0x2f4)
-            elif D: return e | (0x303 if l else 0x305 if r else 0x304)
-            elif l or r: return e | (0x2fb if l else 0x2fd)
-            else:
-                for p, t in (((-1, -1), 0x2f8), ((1, -1), 0x2f9), ((-1, 1), 0x300), ((1, 1), 0x301)):
-                    if not n(*p): return e | t
-                return e | 0x2fc
         if raised or self.ring or line:
-            W = lambda i, j: G(i, j) in '#|h' and (x + i, y + j) not in self.stair
+            W = lambda i, j: G(i, j) in '#|' and (x + i, y + j) not in self.stair
             l, r, D = W(-1, 0), W(1, 0), W(0, 1)
             if raised or self.ring:
                 if line: return e | (0x2d0 if l else 0x2d2 if r else 0x2d1)
-                if G(0, -1) == 'h': return e | (0x2e3 if l else 0x2e5 if r else 0x2e4)
                 if D: return e | (0x2e0 if l else 0x2e2 if r else 0x2e1)
                 if l or r: return e | (0x2d8 if l else 0x2da)
                 for p, t in (((-1, -1), 0x2d3), ((1, -1), 0x2d4), ((-1, 1), 0x2db), ((1, 1), 0x2dc)):
@@ -503,8 +582,7 @@ class Cave:
 
     def metal(self, x, y):
         n = self.th.props['plate'].width // 16
-        wet = y > 0 and self.at(x, y - 1) in 'ws' and 'plateN' in self.th.props
-        return self.th.tile('plateN' if wet else 'plate', (x // 2 + y // 2) % n if n > 1 else 0, 0, None)
+        return self.th.tile('plate', (x // 2 + y // 2) % n if n > 1 else 0, 0, None)
 
     # ---- things that change the picture
     def stairs(self, x0, x1, y):
@@ -515,7 +593,7 @@ class Cave:
         self.steps = getattr(self, 'steps', []) + [(x0, x1, y)]
     def fall(self, x0, x1, y0, y1):
         for y in range(y0, y1 + 1):
-            for x in range(x0, x1 + 1): self.falls[x, y] = 0x1000 | (0x127 if y == y0 else 0x137 if y == y1 else 0x12f)
+            for x in range(x0, x1 + 1): self.falls[x, y] = 0x1000 | (0x127 if y == y0 else 0x12f); self.foam = getattr(self, 'foam', set()) | {(x0, x1, y1)}
     def exit(self, x, y, dest, wid):
         """south exit at the bottom floor row nearest to y (three cells of floor over three of rock)"""
         self.rect(x - 1, y - 3, x + 1, y); self.lev[y + 1:y + 3, x - 2:x + 3] = 0
@@ -545,7 +623,7 @@ class Cave:
         self._heights(); dx, dy = (1, 0) if across else (0, 1)
         for s in (-1, 1):
             X, Y = x + s * dx, y + s * dy; n = 0
-            while self.at(X, Y) not in '#|_ws' and n < 9: self.fix[X, Y] = SOLID | (t if (X + Y) % 3 else 0x283); self.busy.add((X, Y)); X += s * dx; Y += s * dy; n += 1
+            while self.at(X, Y) not in '#|_ws' and n < 9: self.fix[X, Y] = SOLID | (0x282, 0x283)[(n + (s > 0)) % 2]; self.busy.add((X, Y)); X += s * dx; Y += s * dy; n += 1
         self.keep = getattr(self, 'keep', set()) | {(x + i, y + j) for i in (-1, 0, 1) for j in (-1, 0, 1)}
     def ledge(self, x0, x1, y):
         """hop down southwards only; the row y must be floor between two walls"""
@@ -570,16 +648,18 @@ class Cave:
         for x, y in cand:
             if len(made) >= n: break
             if any(abs(x - a) + abs(y - b) < gap for a, b in made): continue
-            k = r.randint(*run); cl = [(x, y)]
+            k = r.randint(*run); cl = [(x, y)]; last = None
             for _ in range(k * 6):
                 if len(cl) >= k: break
                 a, b = r.choice(cl); i, j = r.choice(N4); q = (a + i, b + j)
-                if q not in cl and self._free(*q) and any(self.at(q[0] + s, q[1] + t) in '#|' for s, t in N8): cl.append(q)
+                if q not in cl and self._free(*q) and not (len(cl) > 1 and (all(p[1] == q[1] for p in cl[-2:]) or all(p[0] == q[0] for p in cl[-2:]))) and any(self.at(q[0] + s, q[1] + t) in '#|' for s, t in N8): cl.append(q)
             if any(len(self._walk(set(), q)) - len(self._walk(set(cl), q)) != len(set(cl) & self._walk(set(), q)) for q in self._seeds()): continue
             made.append((x, y))
             for a, b in cl:
                 t = r.choice(tiles)
                 if t == 'T': t = 0x283
+                near = [self.fix.get((a + i, b + j)) for i, j in N4]
+                if SOLID | t in near: t = 0x282 + 0x283 - t
                 if (a, b + 1) in cl and r.random() < .7 and (a, b) not in self.fix: self.fix[a, b] = SOLID | 0x29f; self.fix[a, b + 1] = SOLID | 0x2a7
                 elif (a, b) not in self.fix: self.fix[a, b] = SOLID | t
                 self.busy.add((a, b))
@@ -631,7 +711,7 @@ class Cave:
             y0 = y
             assert self.at(x0, y) in '#|', 'stairs %s: %s is no wall' % ((x0, x1, y), (x0, y))
             while y < h and self.at(x0, y) in '#|':
-                for x in range(x0, x1 + 1): b[y, x] = 0x284
+                for x in range(x0, x1 + 1): b[y, x] = self.th.raw(self.th.stair(x == x0, x == x1), None, 1, self.th.attr(0x284))
                 y += 1
             assert y - y0 <= 3 and (b[y, x0] & SOLID) == 0 and (b[y0 - 1, x0] & SOLID) == 0, 'stairs %s lead nowhere' % ((x0, x1, y0),)
         for x, y in getattr(self, 'exits', []):
@@ -665,20 +745,63 @@ class Cave:
                     for j, row in enumerate(rows):
                         for i, v in enumerate(row): b[y + j, x + i] = SOLID | v
                     done.append((x, y))
+        canvas = Image.new('RGBA', (w * 16, h * 16)); mask = np.zeros((h * 16, w * 16), bool); info = {}
+        for x0, x1, y1 in sorted(getattr(self, 'foam', set())):                      # rock beside the fall, foam at its foot
+            D, M, L = self.th.bank[:3]; F1, F2 = self.th.foam
+            y = y1
+            while (x0, y) in self.falls:
+                for v in range(16):
+                    for X, cs in ((x0 * 16, (D, M)), (x1 * 16 + 14, (M, D))):
+                        for i in (0, 1): canvas.putpixel((X + i, y * 16 + v), (*cs[i], 255))
+                for x in range(x0, x1 + 1): info[x, y] = (False, 0)
+                y -= 1
+            for px in range(x0 * 16, x1 * 16 + 16):
+                a = abs(math.sin(math.pi * (px - x0 * 16 + .5) / 8)); top = y1 * 16 + 11 - int(3 * a); bot = y1 * 16 + 17 + int(4 * a)
+                for py in range(top, bot + 1): canvas.putpixel((px, py), (*(F2 if py <= top + 1 or py >= bot - 1 or (px * 5 + py * 3) % 11 == 0 else F1), 255))
+            for x in range(x0, x1 + 1): info[x, y1 + 1] = (False, 0)
         for x, y, name, solid, layer, on, attr, cells in getattr(self, 'wait', []):
             im = self.th.props[name]; W, Hh = im.width // 16, im.height // 16
-            if name[:3] in ('gem', 'rub') and (self.at(x, y) not in 'fdnm' or (b[y, x] & SOLID) or b[y, x] == 0x284 or (x, y) in self.warpset or (x, y) in self._people()): self.log.append('no crystal at %d,%d' % (x, y)); continue
+            if name[:3] in ('gem', 'rub') and (self.at(x, y) not in 'fdnm' or (b[y, x] & SOLID) or (x, y) in self._stepcells() or (x, y) in self.warpset or (x, y) in self._people()): self.log.append('no crystal at %d,%d' % (x, y)); continue
+            flat = re.match('stripe|sun|glow|pw|wall|up$|down$|door|beam', name)
             for j in range(Hh):
                 for i in range(W):
                     if cells and (i, j) not in cells: continue
                     X, Y = x + i, y + j
-                    if not (0 <= X < w and 0 <= Y < h) or not im.crop((i * 16, j * 16, i * 16 + 16, j * 16 + 16)).getextrema()[3][1]: continue
-                    full = im.crop((i * 16, j * 16, i * 16 + 16, j * 16 + 16)).getextrema()[3][0]
-                    if 0x100 < (b[Y, X] & 0x3ff) < 0x280 and (b[Y, X] & 0x3ff) in self.th.KEEP: self.log.append('PROP %s ON WATER %d,%d' % (name, X, Y)); continue
-                    old = b[Y, X]; fl = None if full else on if on is not None else self._under(old & 0x3ff)
+                    if not (0 <= X < w and 0 <= Y < h): continue
+                    c = im.crop((i * 16, j * 16, i * 16 + 16, j * 16 + 16)); al = np.array(c)[..., 3] > 0
+                    if not al.any(): continue
+                    if self.at(X, Y) in 'ws': self.log.append('PROP %s ON WATER %d,%d' % (name, X, Y)); continue
+                    canvas.alpha_composite(c, (X * 16, Y * 16))
+                    if not flat: mask[Y * 16:Y * 16 + 16, X * 16:X * 16 + 16] |= al
                     hard = solid is True or (solid and j >= Hh - solid) if not callable(solid) else solid(i, j)
-                    a = attr if attr and (not hard or attr == 0x80) else self.th.behaviour(old & 0x3ff) if not hard else 0
-                    b[Y, X] = (old & 0xf000) | (SOLID if hard or (old & SOLID and not callable(solid) and solid is not False and not hard) else 0) | self.th.tile(name, i, j, fl, layer if hard or layer == 1 else 0, a)
+                    if not hard and not callable(solid) and solid is not False and b[Y, X] & SOLID: hard = True
+                    ph, pa = info.get((X, Y), (False, 0))
+                    info[X, Y] = (hard or (ph and not callable(solid)), attr if attr and (not hard or attr == 0x80) else pa)
+        # a soft contact shadow below and to the right of everything that stands on the floor
+        sh = np.zeros_like(mask)
+        for i, j in ((1, 1), (2, 1), (1, 2), (2, 2)): sh[j:, i:] |= mask[:-j, :-i]
+        sh &= ~(np.array(canvas)[..., 3] > 0); sc = {k: (*getattr(self.th, 'shade_m' if k else 'shade'), 255) for k in (0, 1)}
+        for Y in range(h):
+            for X in range(w):
+                part = sh[Y * 16:Y * 16 + 16, X * 16:X * 16 + 16]
+                if part.any() and self.at(X, Y) in 'fdnmhi' and ((X, Y) in info or not b[Y, X] & SOLID) and (X, Y) not in self._stepcells():
+                    for v, u in zip(*np.nonzero(part)): canvas.putpixel((X * 16 + int(u), Y * 16 + int(v)), sc[int(self.at(X, Y) == 'm')])
+                    info.setdefault((X, Y), None)
+        for (X, Y), k in sorted(info.items()):
+            old = int(b[Y, X]); t = old & 0x3ff; c = canvas.crop((X * 16, Y * 16, X * 16 + 16, Y * 16 + 16)); m = self.th.made.get(t)
+            fl = self._under(t)
+            if m and m[2] is not None: o = m[1].copy(); o.alpha_composite(c); c = o
+            elif t >= 640 and fl != t and self.at(X, Y) in 'fdnh':                    # keep the snow or line at the edge of the floor
+                o = self.th.picture(t).copy(); o.alpha_composite(c); f0 = self.th.picture(fl); q, r, z = o.load(), f0.load(), c.load()
+                for v in range(16):
+                    for u in range(16):
+                        if not z[u, v][3] and q[u, v] == r[u, v]: q[u, v] = (0, 0, 0, 0)
+                c = o
+            if c.getextrema()[3][0]: fl = None
+            hard, at = k if k else (bool(old & SOLID), 0)
+            if k and not hard and at == 0 and (X, Y) in self.falls: hard = bool(old & SOLID)
+            if self.at(X, Y) in 'ws': hard = bool(old & SOLID)
+            b[Y, X] = (old & 0xf000) | (SOLID if hard else 0) | self.th.raw(c, fl, 1, at or (0 if hard and self.at(X, Y) not in 'ws' and (X, Y) not in self.falls else self.th.attr(t)))
         self.b = b
         return b, self.pairs(b)
 
@@ -736,7 +859,8 @@ class Cave:
         """puts n boulders on the ice so that the item takes at least `want` slides and nobody gets stuck"""
         self._heights(); x0, y0, x1, y1 = area; ice0 = {(x, y) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1) if self.at(x, y) == 'i'}
         solid = {p for p, v in self.fix.items() if not isinstance(v, tuple) and v & SOLID} | self.busy | self._people()
-        free = sorted(ice0 - {item} - {(item[0] + i, item[1] + j) for i, j in N4})
+        inner = {p for p in ice0 if all(self._bits(*p, lambda X, Y: self.at(X, Y) == 'i'))}; assert item in inner, 'item too near the shore'
+        free = sorted(inner - {item} - {(item[0] + i, item[1] + j) for i, j in N4})
         for t in range(3000):
             r = random.Random((self.seed, seed, t).__repr__()); rk = set(r.sample(free, n)) | {item}
             hit = lambda p: p in rk or p in solid or self.at(*p) in '#|_ws'
@@ -763,7 +887,7 @@ class Cave:
 
     def slides(self, *goals):
         """ice puzzles: every goal can be stood next to after sliding, and no stop on the ice is a trap"""
-        ice = lambda p: (int(self.b[p[1], p[0]]) & 0x3ff) == 0x34b and p not in ppl; ppl = self._people()
+        ice = lambda p: self.th.behaviour(int(self.b[p[1], p[0]]) & 0x3ff) == 0x20 and p not in ppl; ppl = self._people()
         hit = lambda p: bool(self.b[p[1], p[0]] & 0xc00) or p in ppl
         S = [p for p in self.walk((self.warps[0]['x'], self.warps[0]['y'])) if not ice(p)]
         def go(p, d):
@@ -838,7 +962,9 @@ def draw(cave, scale=1, coords=False, marks=True):
 def disk(cave, scale=2, **kw):
     """the same picture, but from the files that go into the game"""
     p = Pair(cave.th.name, cave.th.name + 'Rock')
-    class T: picture = staticmethod(lambda m, c={}: c[m] if m in c else c.setdefault(m, p.image(m)))
+    class T:
+        behaviour = attr = staticmethod(lambda m: 0)
+        picture = staticmethod(lambda m, c={}: c[m] if m in c else c.setdefault(m, p.image(m)))
     keep, cave.th = cave.th, T
     im = draw(cave, scale, **kw); cave.th = keep
     return im

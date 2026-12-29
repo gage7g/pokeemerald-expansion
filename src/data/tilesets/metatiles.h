@@ -453,3 +453,15 @@ const u16 gMetatileAttributes_G4VermilionCity[] = INCBIN_U16("data/tilesets/seco
 
 const u16 gMetatiles_G4CeladonCity[] = INCBIN_U16("data/tilesets/secondary/g4_celadoncity/metatiles.bin");
 const u16 gMetatileAttributes_G4CeladonCity[] = INCBIN_U16("data/tilesets/secondary/g4_celadoncity/metatile_attributes.bin");
+
+const u16 gMetatiles_CaveBIce[] = INCBIN_U16("data/tilesets/primary/cave_b_ice/metatiles.bin");
+const u16 gMetatileAttributes_CaveBIce[] = INCBIN_U16("data/tilesets/primary/cave_b_ice/metatile_attributes.bin");
+
+const u16 gMetatiles_CaveBDrake[] = INCBIN_U16("data/tilesets/primary/cave_b_drake/metatiles.bin");
+const u16 gMetatileAttributes_CaveBDrake[] = INCBIN_U16("data/tilesets/primary/cave_b_drake/metatile_attributes.bin");
+
+const u16 gMetatiles_CaveBPyro[] = INCBIN_U16("data/tilesets/primary/cave_b_pyro/metatiles.bin");
+const u16 gMetatileAttributes_CaveBPyro[] = INCBIN_U16("data/tilesets/primary/cave_b_pyro/metatile_attributes.bin");
+
+const u16 gMetatiles_CaveBMagmaw[] = INCBIN_U16("data/tilesets/primary/cave_b_magmaw/metatiles.bin");
+const u16 gMetatileAttributes_CaveBMagmaw[] = INCBIN_U16("data/tilesets/primary/cave_b_magmaw/metatile_attributes.bin");

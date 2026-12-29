@@ -1311,6 +1311,9 @@
 #define FLAG_DRAKESHIRE_CHARM_DONE FLAG_UNUSED_0x4EB // Shining Helix
 #define FLAG_MAGMAW_DATA_LOG FLAG_UNUSED_0x4EC // Shining Helix
 #define FLAG_MAGMAW_DESERTER_DONE FLAG_UNUSED_0x4ED // Shining Helix
+#define FLAG_ITEM_FROSTBITE_CAVERN_NEVER_MELT_ICE FLAG_UNUSED_0x4FA // Shining Helix
+#define FLAG_ITEM_FROSTBITE_CAVERN_WATER_STONE FLAG_UNUSED_0x4FF // Shining Helix
+#define FLAG_MAGMAW_PRISONER_WATER FLAG_UNUSED_0x4F9 // Shining Helix
 #define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
 #define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
 #define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag

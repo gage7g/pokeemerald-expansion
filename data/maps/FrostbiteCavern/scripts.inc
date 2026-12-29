@@ -78,3 +78,35 @@ FrostbiteCavern_Text_LocusAfter:
 	.string "their way to DUNE SCAR.\p"
 	.string "VECTOR will not be as patient\n"
 	.string "as I was.$"
+
+@ --- cave b additions ---
+FrostbiteCavern_EventScript_Gilbert::
+	trainerbattle_single TRAINER_COOLTRAINER_GILBERT, FrostbiteCavern_Text_GilbertIntro, FrostbiteCavern_Text_GilbertDefeat
+	msgbox FrostbiteCavern_Text_GilbertPost, MSGBOX_AUTOCLOSE
+	end
+
+FrostbiteCavern_Text_GilbertIntro:
+	.string "My beard froze solid an hour ago.\p"
+	.string "A hot battle will thaw it!$"
+
+FrostbiteCavern_Text_GilbertDefeat:
+	.string "Now my pride is frozen, too.$"
+
+FrostbiteCavern_Text_GilbertPost:
+	.string "HELIX carries boxes up and down\n"
+	.string "that ladder all night long.\p"
+	.string "The boxes hum. Boxes should\n"
+	.string "not hum.$"
+
+FrostbiteCavern_EventScript_ItemNeverMeltIce::
+	finditem ITEM_NEVER_MELT_ICE
+	end
+
+FrostbiteCavern_EventScript_CrateNote::
+	msgbox FrostbiteCavern_Text_CrateNote, MSGBOX_SIGN
+	end
+
+FrostbiteCavern_Text_CrateNote:
+	.string "HELIX SAMPLE 12: ICE CORE\n"
+	.string "Keep below zero at all times.\p"
+	.string "Someone added: “So do we.”$"

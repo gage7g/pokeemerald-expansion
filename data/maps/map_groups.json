@@ -1232,6 +1232,11 @@
     "WhisperingHollow",
     "TidemarkTown_ShellHouse",
     "GlaciaCity_House3",
-    "SnowmeltGrotto"
+    "SnowmeltGrotto",
+    "FrostbiteCavern_B1F",
+    "FrostbiteCavern_B2F",
+    "PyroCave_B1F",
+    "Magmaw_Hideout_B1F",
+    "Magmaw_Hideout_B2F"
   ]
 }

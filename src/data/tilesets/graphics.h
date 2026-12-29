@@ -3888,3 +3888,179 @@ const u16 ALIGNED(4) gTilesetPalettes_G4BerryForest[][16] =
     INCGFX_U16("data/tilesets/secondary/g4_berryforest/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/g4_berryforest/palettes/15.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_CaveBIce[] = INCGFX_U32("data/tilesets/primary/cave_b_ice/tiles.png", ".4bpp.fastSmol");
+
+const u32 gTilesetTiles_CaveBIceRock[] = INCGFX_U32("data/tilesets/secondary/cave_b_ice_rock/tiles.png", ".4bpp.fastSmol");
+
+const u16 ALIGNED(4) gTilesetPalettes_CaveBIce[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/cave_b_ice/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_ice/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_ice/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_ice/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_ice/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_ice/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_ice/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_ice/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_ice/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_ice/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_ice/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_ice/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_ice/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_ice/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_ice/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_ice/palettes/15.pal", ".gbapal"),
+};
+
+const u16 ALIGNED(4) gTilesetPalettes_CaveBIceRock[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/cave_b_ice_rock/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_ice_rock/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_ice_rock/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_ice_rock/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_ice_rock/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_ice_rock/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_ice_rock/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_ice_rock/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_ice_rock/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_ice_rock/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_ice_rock/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_ice_rock/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_ice_rock/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_ice_rock/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_ice_rock/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_ice_rock/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_CaveBDrake[] = INCGFX_U32("data/tilesets/primary/cave_b_drake/tiles.png", ".4bpp.fastSmol");
+
+const u32 gTilesetTiles_CaveBDrakeRock[] = INCGFX_U32("data/tilesets/secondary/cave_b_drake_rock/tiles.png", ".4bpp.fastSmol");
+
+const u16 ALIGNED(4) gTilesetPalettes_CaveBDrake[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/cave_b_drake/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_drake/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_drake/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_drake/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_drake/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_drake/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_drake/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_drake/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_drake/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_drake/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_drake/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_drake/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_drake/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_drake/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_drake/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_drake/palettes/15.pal", ".gbapal"),
+};
+
+const u16 ALIGNED(4) gTilesetPalettes_CaveBDrakeRock[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/cave_b_drake_rock/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_drake_rock/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_drake_rock/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_drake_rock/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_drake_rock/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_drake_rock/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_drake_rock/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_drake_rock/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_drake_rock/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_drake_rock/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_drake_rock/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_drake_rock/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_drake_rock/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_drake_rock/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_drake_rock/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_drake_rock/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_CaveBPyro[] = INCGFX_U32("data/tilesets/primary/cave_b_pyro/tiles.png", ".4bpp.fastSmol");
+
+const u32 gTilesetTiles_CaveBPyroRock[] = INCGFX_U32("data/tilesets/secondary/cave_b_pyro_rock/tiles.png", ".4bpp.fastSmol");
+
+const u16 ALIGNED(4) gTilesetPalettes_CaveBPyro[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/cave_b_pyro/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_pyro/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_pyro/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_pyro/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_pyro/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_pyro/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_pyro/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_pyro/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_pyro/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_pyro/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_pyro/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_pyro/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_pyro/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_pyro/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_pyro/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_pyro/palettes/15.pal", ".gbapal"),
+};
+
+const u16 ALIGNED(4) gTilesetPalettes_CaveBPyroRock[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/cave_b_pyro_rock/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_pyro_rock/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_pyro_rock/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_pyro_rock/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_pyro_rock/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_pyro_rock/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_pyro_rock/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_pyro_rock/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_pyro_rock/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_pyro_rock/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_pyro_rock/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_pyro_rock/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_pyro_rock/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_pyro_rock/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_pyro_rock/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_pyro_rock/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_CaveBMagmaw[] = INCGFX_U32("data/tilesets/primary/cave_b_magmaw/tiles.png", ".4bpp.fastSmol");
+
+const u32 gTilesetTiles_CaveBMagmawRock[] = INCGFX_U32("data/tilesets/secondary/cave_b_magmaw_rock/tiles.png", ".4bpp.fastSmol");
+
+const u16 ALIGNED(4) gTilesetPalettes_CaveBMagmaw[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/cave_b_magmaw/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_magmaw/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_magmaw/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_magmaw/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_magmaw/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_magmaw/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_magmaw/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_magmaw/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_magmaw/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_magmaw/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_magmaw/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_magmaw/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_magmaw/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_magmaw/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_magmaw/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/cave_b_magmaw/palettes/15.pal", ".gbapal"),
+};
+
+const u16 ALIGNED(4) gTilesetPalettes_CaveBMagmawRock[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/cave_b_magmaw_rock/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_magmaw_rock/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_magmaw_rock/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_magmaw_rock/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_magmaw_rock/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_magmaw_rock/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_magmaw_rock/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_magmaw_rock/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_magmaw_rock/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_magmaw_rock/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_magmaw_rock/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_magmaw_rock/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_magmaw_rock/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_magmaw_rock/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_magmaw_rock/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cave_b_magmaw_rock/palettes/15.pal", ".gbapal"),
+};

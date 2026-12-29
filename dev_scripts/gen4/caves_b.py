@@ -112,11 +112,32 @@ def rails(w, h, kind='full'):
     return f
 
 
+def flip(im): return im.transpose(Image.FLIP_LEFT_RIGHT)
+def recolour(im, fn):
+    o = im.copy(); q = o.load()
+    for y in range(o.height):
+        for x in range(o.width):
+            if q[x, y][3]: q[x, y] = (*(min(255, max(0, int(v))) for v in fn(q[x, y][:3])), 255)
+    return o
+
+
+def glow(th, name, w, h, warm, k=.45):
+    """dithered pool of light on the floor, w x h cells"""
+    im = Image.new('RGBA', (w * 16, h * 16)); fp = th.picture(0x281).load()
+    for y in range(h * 16):
+        for x in range(w * 16):
+            d = ((x - w * 8 + .5) / (w * 8)) ** 2 + ((y - h * 8 + .5) / (h * 8)) ** 2
+            if d < .5 or d < .9 and (x + y) % 2 == 0:
+                q = min(.8, k * 1.5) if d < .16 or d < .26 and (x + y) % 2 == 0 else k; im.putpixel((x, y), (*(int(a * (1 - q) + b * q) for a, b in zip(fp[x % 16, y % 16], warm)), 255))
+    th.prop(name, im, None)
+
+
 def base_props(th):
     f = 'e:Facility'; F = (0x228, 0x229, 0x22a, 0x202, 0x203)
     p = th.prop
-    p('plate', f, [[0x2f0, 0x2f1]])
-    p('stripe', f, [[0x2f2, 0x2f3]])
+    pl = grab(f, [[0x2f1]]); m = np.array(pl)[..., :3].reshape(-1, 3).mean(0); calm = lambda c: [m[i] * .55 + (sum(c) / 3 if i != 2 else sum(c) / 3 + 8) * .45 for i in range(3)]
+    p('plate', recolour(pl, calm), None)
+    p('stripe', recolour(grab(f, [[0x2f2, 0x2f3]]), lambda c: c if c[0] > c[2] + 50 else calm(c)), None)
     p('reactor', grab_map('AQUA_HIDEOUT_B2F', 20, 0, 23, 5, F).crop((0, 0, 64, 96)), None)
     p('engine', grab_map('AQUA_HIDEOUT_B2F', 17, 6, 18, 8, F), None)
     p('server', grab_map('AQUA_HIDEOUT_B2F', 7, 11, 9, 12, F).crop((0, 0, 48, 24)), None)
@@ -125,6 +146,9 @@ def base_props(th):
     p('stool', grab_map('AQUA_HIDEOUT_B2F', 11, 7, 11, 7, F), None)
     p('bin', grab_map('AQUA_HIDEOUT_B2F', 13, 6, 13, 6, F), None)
     p('tank', grab_map('AQUA_HIDEOUT_B1F', 24, 18, 24, 19, F), None)
+    t = th.props['tank']; blue = lambda c: c[2] > c[0] + 56 and c[1] > c[0] + 20
+    p('tankG', flip(recolour(t, lambda c: (c[0], c[2] * .92, c[1] * .62) if blue(c) else c)), None)          # another cell line, seen from the other side
+    p('tank0', recolour(t, lambda c: [v * .45 + 20 for v in (sum(c) / 3,) * 3] if blue(c) else c), None)      # empty and dark
     p('wood', grab_map('AQUA_HIDEOUT_B1F', 21, 1, 22, 3, F), None)
     p('glass', grab_map('AQUA_HIDEOUT_B1F', 15, 7, 16, 8, F).crop((0, 0, 32, 30)), None)
     p('board', grab_map('AQUA_HIDEOUT_B1F', 17, 15, 18, 16, F), None)
@@ -150,7 +174,8 @@ def pad(im, w=None, h=None):
 
 def ice_theme():
     th = Theme('CaveBIce', 'SeafoamIslands', [2, 3, 5], sec7=True, pals={1: lambda c: (c[0] * .45 + 20, c[1] * .75 + 40, c[2] * .8 + 90)})
-    base_props(th)
+    th.bank = ((82, 98, 131), (98, 123, 172), (238, 238, 246), None, None); th.step = ((238, 238, 246), (189, 197, 230), (98, 123, 172)); th.shade = (98, 123, 172); th.shade_m = (96, 104, 120); th.base_shade = (172, 180, 213)
+    base_props(th); glow(th, 'glow', 3, 3, (248, 176, 88))
     f = 'e:Facility'
     th.prop('wall', f, [[0x2e0], [0x221]]); th.prop('wallA', f, [[0x2e0], [0x222]]); th.prop('wallB', f, [[0x2e0], [0x223]]); th.prop('wallC', f, [[0x2e0], [0x224]])
     crystals(th, 'gem', (0x31e, 0x31f), lambda r, g, b: b > r + 24 or b > 200 and g > 150)
@@ -160,7 +185,13 @@ def ice_theme():
 
 def wall(c, x0, x1, y, extra=()):
     """steel wall, two rows, y = the lower one; extra = {x: 'wallA'...}"""
-    for x in range(x0, x1 + 1): c.put(x, y - 1, dict(extra).get(x, 'wall'))
+    if 'wallL' not in c.th.props:
+        for n, px in (('wallL', (0, 1, 2, 3)), ('wallR', (15, 14, 13, 12))):
+            im = c.th.props['wall'].copy()
+            for v in range(3, 32):
+                for u, col in zip(px, ((72, 72, 96), (232, 232, 240), (168, 176, 192), (104, 112, 136))): im.putpixel((u, v), (*col, 255))
+            c.th.prop(n, im, None)
+    for x in range(x0, x1 + 1): c.put(x, y - 1, dict(extra).get(x, 'wallL' if x == x0 else 'wallR' if x == x1 else 'wall'))
 
 
 MUSIC = 'MUS_RG_ROCKET_HIDEOUT'
@@ -174,6 +205,7 @@ def gems(c, *pts, k='gem'):
 
 def frostbite(th):
     P = 'FrostbiteCavern'; o = old(P)
+    add_flag('FLAG_ITEM_FROSTBITE_CAVERN_NEVER_MELT_ICE', 'FLAG_UNUSED_0x4FA'); add_flag('FLAG_ITEM_FROSTBITE_CAVERN_WATER_STONE', 'FLAG_UNUSED_0x4FF')
     c = Floor(th, 52, 44, seed=7, ring=True).start(P, 'MAP_FROSTBITE_CAVERN', None, None, keep=o)
     c.blob(10, 36, 7, 4.5); c.rect(14, 34, 24, 38); c.tunnel([(10, 34), (9, 27), (13, 22)], 4)
     c.blob(25, 19, 14, 9.5, seed=4); c.rect(20, 5, 30, 12)
@@ -200,11 +232,11 @@ def frostbite(th):
               'HELIX carries boxes up and down/that ladder all night long.|The boxes hum. Boxes should/not hum.', [('Sealeo', 31), ('Beartic', 32), ('Sneasel', 32)])
     c.ball(6, 11, 'ULTRA_BALL', 'FLAG_ITEM_FROSTBITE_CAVERN_ULTRA_BALL'); c.plug(8, 14); c.gate('boulder', 8, 14)
     c.ball(44, 38, 'MAX_REVIVE', 'FLAG_ITEM_FROSTBITE_CAVERN_MAX_REVIVE'); c.plug(39, 37, False); c.gate('rock', 39, 37)
-    c.ball(26, 19, 'NEVER_MELT_ICE', HF + 'SILPH_CO_2F_ULTRA_BALL')
-    c.secret(5, 12, 'PP_UP', 'ROCKET_HIDEOUT_B1F_PP_UP'); c.secret(48, 29, 'ICE_STONE', 'SILPH_CO_5F_ELIXIR'); c.secret(23, 36, 'HYPER_POTION', 'SILPH_CO_3F_PROTEIN')
+    c.ball(26, 19, 'NEVER_MELT_ICE', 'FLAG_ITEM_FROSTBITE_CAVERN_NEVER_MELT_ICE')
+    c.secret(5, 12, 'PP_UP', 'ROCKET_HIDEOUT_B1F_PP_UP'); c.secret(48, 29, 'ICE_STONE', 'CERULEAN_CAVE_1F_ULTRA_BALL');
     c.note(37, 17, 'CrateNote', 'HELIX SAMPLE 12: ICE CORE/Keep below zero at all times.|Someone added: “So do we.”', (38, 17), (39, 17))
     gems(c, (5, 9), (9, 10), (40, 12), (48, 26), (36, 38), (22, 35), (33, 13), (13, 16))
-    c.heap(26, keep=[(x, y) for x in range(8, 13) for y in range(20, 40)]); c.ice_puzzle((26, 19), 20, 4, (12, 12, 38, 26)); c.top([0x2cf], 60); c.speckle([[[0x2d5, 0x2d6], [0x2dd, 0x2de]]] + PEB, 26)
+    c.heap(26, keep=[(x, y) for x in range(8, 13) for y in range(20, 40)]); c.ice_puzzle((26, 19), 16, 3, (12, 12, 38, 26), 3); c.top([0x2cf], 60); c.speckle([[[0x2d5, 0x2d6], [0x2dd, 0x2de]]] + PEB, 26)
     return c
 
 
@@ -228,7 +260,7 @@ def frostbite_b1(th):
     c.stairs(41, 42, 21)
     wall(c, 16, 34, 8, {22: 'wallB', 23: 'wallC', 27: 'wallA'})
     for x in range(16, 35, 2): c.put(x, 19, 'stripe', False, cells=[(0, 0)] if x == 34 else None)
-    for x in (18, 20, 22): c.put(x, 10, 'tank'); c.put(x, 15, 'tank')
+    for x, a, b in ((18, 'tank', 'tankG'), (20, 'tankG', 'tank0'), (22, 'tank0', 'tank')): c.put(x, 10, a); c.put(x, 15, b)
     c.put(26, 14, 'desk'); c.put(26, 16, 'stool', False); c.put(29, 14, 'desk'); c.put(29, 16, 'stool', False)
     c.put(29, 9, 'engine'); c.put(31, 9, 'engine'); c.put(33, 9, 'server', cells=[(0, 0), (0, 1), (1, 0), (1, 1)])
     c.put(24, 9, 'glass'); c.put(16, 9, 'board'); c.put(33, 16, 'ybox'); c.put(16, 17, 'bin')
@@ -237,8 +269,8 @@ def frostbite_b1(th):
               'We wake up sleeping cells and/copy the shine out of them.|GENE calls it progress. I just/call it cold.', [('Vanilluxe', 32), ('Magneton', 32), ('Porygon2', 33)])
     c.fighter(GRUNTF, 30, 29, 'Grunt4', 'TEAM_ROCKET_GRUNT_26', 5, L, 'You again? I mean… who are you?', 'I should have worn mittens.', 'My boots froze to the floor on/my first day here.', [('Weavile', 32), ('Weezing', 32)])
     c.fighter(GRUNTM, 40, 18, 'Grunt5', 'TEAM_ROCKET_GRUNT_27', 4, D, 'The ladder is for HELIX staff!/Show me your card!', 'You could have just lied…', 'LOCUS is on the floor below, by/the big freezer.', [('Crobat', 32), ('Mamoswine', 33)])
-    c.ball(8, 28, 'WATER_STONE', HF + 'SILPH_CO_4F_IRON'); c.ball(40, 35, 'ICE_HEAL', HF + 'SILPH_CO_5F_PP_UP', 'ItemIceHealB1'); c.ball(34, 18, 'FULL_HEAL', HF + 'SILPH_CO_6F_CARBOS')
-    c.secret(16, 28, 'NUGGET', 'SILPH_CO_7F_ZINC'); c.secret(44, 24, 'MAX_POTION', 'SILPH_CO_8F_NUGGET')
+    c.ball(8, 28, 'WATER_STONE', 'FLAG_ITEM_FROSTBITE_CAVERN_WATER_STONE'); c.ball(40, 35, 'ICE_HEAL', HF + 'ONE_ISLAND_TREASURE_BEACH_PEARL_2', 'ItemIceHealB1');
+    c.secret(16, 28, 'NUGGET', 'TWO_ISLAND_CAPE_BRINK_RARE_CANDY');
     c.plug(40, 31); c.gate('rock', 40, 31)
     c.note(16, 10, 'Board', 'Cells to wake: 40. Awake: 31./Shiny so far: 31.|Below it: “Colors still wrong.”', (17, 10))
     c.note(33, 10, 'Terminal', 'SHIPPING LIST: 12 crates, DUNE/SCAR. 9 crates, MAGMAW.|Note: MAGMAW wants them alive.', (34, 10))
@@ -253,7 +285,7 @@ def frostbite_b2(th):
     c.known = old('FrostbiteCavern')
     c.blob(35, 32, 5, 4.5); c.tunnel([(33, 33), (25, 31)], 4); c.blob(20, 28, 13, 6.5)
     c.rect(9, 8, 33, 21, 2, 'f'); c.rect(12, 8, 30, 18, 2, 'm')
-    c.blob(20, 29, 8, 3.6, None, 'i'); c.blob(8, 29, 2.4, 2, None, 'h'); c.blob(35, 32, 2.6, 1.8, None, 'h'); c.blob(28, 26, 2.6, 1.2, None, 'h')
+    c.blob(20, 28.5, 9.5, 4.8, None, 'i'); c.blob(8, 29, 2.4, 2, None, 'h'); c.blob(35, 32, 2.6, 1.8, None, 'h'); c.blob(28, 26, 2.6, 1.2, None, 'h')
     c.blob(9.5, 34, 4, 2.6); c.tunnel([(9, 31), (9, 34)], 3)
     c.extra[3:6, 8:35] = -1
     c.ladder_up(36, 30, 'MAP_FROSTBITE_CAVERN_B1F', 1, wall=False)
@@ -261,19 +293,20 @@ def frostbite_b2(th):
     c.stairs(20, 22, 21)
     wall(c, 9, 33, 7, {15: 'wallB', 16: 'wallC', 27: 'wallC', 28: 'wallB', 25: 'wallA'})
     c.put(19, 6, 'reactor'); c.put(15, 8, 'engine'); c.put(17, 8, 'engine', cells=[(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2)]); c.put(24, 8, 'engine'); c.put(26, 8, 'server'); c.put(29, 9, 'desk')
-    for x in list(range(9, 20)) + list(range(23, 34)): c.put(x, 14, 'tank')
+    row = ['tank', 'tankG', 'tank', 'tank0', 'tankG', 'tank', 'tank0']
+    for x in list(range(9, 20)) + list(range(23, 34)): c.put(x, 14, row[(x - 9 if x < 20 else x - 22) % 7])
     for x in (20, 22): c.put(x, 14, 'server', cells=[(0, 0), (0, 1)] if x == 20 else [(0, 0), (0, 1)])
     for x in range(12, 31, 2): c.put(x, 18, 'stripe', False, cells=None if x < 30 else [(0, 0)])
     c.person('OBJ_EVENT_GFX_HELIX_LOCUS', 21, 15, 'Locus', flag='FLAG_HIDE_FROSTBITE_LOCUS'); c.objects[-1]['script'] = Q + 'Locus'
-    c.fighter(GRUNTM, 25, 24, 'Grunt3', None, 4, L, script=Q + 'Grunt3')
+    c.fighter(GRUNTM, 24, 23, 'Grunt3', None, 4, L, script=Q + 'Grunt3')
     c.ball(16, 28, 'DAWN_STONE', HF + 'MT_EMBER_EXTERIOR_ULTRA_BALL')
-    c.ball(31, 10, 'RARE_CANDY', HF + 'SILPH_CO_9F_CALCIUM'); c.ball(8, 35, 'MAX_ETHER', HF + 'SILPH_CO_10F_HP_UP')
-    c.secret(32, 12, 'BIG_NUGGET', 'SILPH_CO_11F_REVIVE'); c.secret(32, 33, 'HYPER_POTION', 'SILPH_CO_9F_MAX_POTION')
+    c.ball(31, 10, 'RARE_CANDY', HF + 'FIVE_ISLAND_RESORT_GORGEOUS_NEST_BALL'); c.ball(8, 35, 'MAX_ETHER', HF + 'FIVE_ISLAND_RESORT_GORGEOUS_STARDUST')
+    c.secret(32, 12, 'BIG_NUGGET', 'FIVE_ISLAND_RESORT_GORGEOUS_STAR_PIECE');
     c.note(29, 10, 'Diary', 'LOCUS: The sleeper under the ice/did not wake for us.|It only opened one eye and/looked straight at the sky.', (30, 10))
     c.note(20, 11, 'Freezer', 'A giant freezer. Hundreds of/tiny tubes shine behind the glass.', (21, 11))
     c.put(33, 27, 'ybox') if 0 else None
     gems(c, (10, 19), (32, 19), (12, 24), (30, 29), (16, 33), (6, 28), (38, 34), (31, 34), (11, 36))
-    c.heap(20); c.ice_puzzle((16, 28), 18, 4, (8, 23, 33, 34)); c.top([0x2cf], 60); c.speckle([[[0x2d5, 0x2d6], [0x2dd, 0x2de]]] + PEB, 16)
+    c.heap(20); c.ice_puzzle((16, 28), 14, 3, (8, 23, 33, 34)); c.top([0x2cf], 60); c.speckle([[[0x2d5, 0x2d6], [0x2dd, 0x2de]]] + PEB, 16)
     return c
 
 
@@ -292,7 +325,7 @@ def snowmelt(th):
     for b in ((35, 21, 3, 2.4), (18, 30, 2, 1.8), (8, 9, 2.6, 1.6), (36, 8, 2.6, 1.6), (33, 30, 2.4, 1.2)): c.blob(*b, None, 'h')
     c.exit(21, 35, 'MAP_FROSTBITE_ROUTE', 1)
     c.fall(20, 23, 0, 4); c.stairs(34, 35, 27)
-    c.put(6, 23, 'fire'); c.put(4, 21, 'ybox'); c.put(9, 22, 'bin') if 0 else None
+    c.put(5, 22, 'glow', False); c.put(6, 23, 'fire'); c.put(4, 21, 'ybox'); c.put(9, 22, 'bin') if 0 else None
     c.person('OBJ_EVENT_GFX_OLD_MAN_2', 6, 22, 'Hermit')
     c.person('OBJ_EVENT_GFX_LITTLE_GIRL_FRLG', 27, 23, 'Pia', 'Grandpa says each crystal is a/drop of LUGIA\'s first song.|I counted ninety. Then I lost/count and started over.', 'MOVEMENT_TYPE_LOOK_AROUND')
     c.fighter('OBJ_EVENT_GFX_COOLTRAINER_F', 20, 27, 'Alexa', 'COOLTRAINER_ALEXA', 4, D, 'Not many people find the way/behind the ice fall. Impress me!', 'You climbed well. You battle/even better.',
@@ -334,6 +367,7 @@ def snowmelt(th):
 def drake_theme():
     warm = lambda c: (c[0] * 1.02, c[1] * .93, c[2] * .76)
     th = Theme('CaveBDrake', 'NavelRock_Frlg', [2, 3, 5], sec7=True, pals={1: lambda c: (c[0] * .9 + 20, c[1] * .95 + 14, c[2] * .8)}, pals2={8: warm, 11: lambda c: (c[0], c[1] * .95, c[2] * .82), 9: warm, 10: warm})
+    th.bank = ((96, 88, 64), (152, 144, 104), (248, 224, 176), None, None); th.step = ((248, 232, 192), (224, 200, 160), (152, 144, 104)); th.shade = (128, 136, 104); th.base_shade = (176, 176, 136)
     stone = lambda c: tuple(int(v * k) for v, k in zip((sum(c) / 3,) * 3, (1.12, 1.0, .84))) if not (c[0] > 150 and c[1] < 90) else c
     red = lambda im: im
     m = grab('b:PokemonMansion', [[0x34d], [0x31c]], (0x294, 0x295), tint=lambda c: c if c[0] > c[1] + 60 else stone(c)); th.prop('dragon', m, None)
@@ -363,11 +397,11 @@ def drake(th):
     c.blob(47, 14, 7.5, 6.5, 2, rough=.07); c.rect(43, 12, 51, 21, 2)
     c.tunnel([(46, 11), (47, 5)], 3, 2); c.blob(48, 5, 5, 2.6, 2)
     c.tunnel([(28, 27), (28, 33)], 3); c.blob(29, 35, 8.5, 3.6); c.blob(9, 8, 6, 3.6); c.tunnel([(9, 9), (9, 17)], 3)
-    c.rect(24, 5, 32, 9, 1, 'w'); c.blob(28, 14, 11, 6, None, 'w'); c.rect(25, 13, 31, 17, None, 'f')
-    c.tunnel([(8, 37), (8, 22), (11, 21), (17, 24), (42, 24), (49, 28), (49, 36)], 2, None, 'd', only='f')
+    c.rect(24, 5, 32, 9, 1, 'w'); c.blob(28, 14, 11, 6, None, 'w'); c.rect(21, 16, 34, 20, None, 'w'); c.rect(25, 13, 31, 17, None, 'f')
+    c.tunnel([(8, 37), (8, 20), (15, 19), (18, 24), (42, 24), (49, 28), (49, 36)], 3, None, 'd', only='f')
     c.rect(43, 14, 51, 16, None, 'd'); c.rect(46, 17, 48, 20, None, 'd')
     c.exit(8, 37, 'MAP_LUMARA_EAST_ROAD', 0); c.exit(49, 37, 'MAP_DRAKESHIRE', 4)
-    c.tunnel([(8, 33), (8, 40)], 2, None, 'd', only='f'); c.tunnel([(49, 32), (49, 40)], 2, None, 'd', only='f')
+    c.tunnel([(8, 33), (8, 40)], 3, None, 'd', only='f'); c.tunnel([(49, 32), (49, 40)], 3, None, 'd', only='f')
     c.fall(27, 29, 0, 4); c.stairs(46, 48, 21)
     c.put(25, 13, 'sun', False)
     for x in (18, 23, 33, 38): c.put(x, 21, 'dragon' if x in (23, 33) else 'beast')
@@ -402,8 +436,14 @@ def basalt(c): v = sum(c) / 3; return (v * .62 + 16, v * .42 + 6, v * .44 + 10)
 
 def ember_theme(name, free, rock, floor=None, **kw):
     pal8 = lambda c: rock(c); dark = lambda c: rock((c[0] * .86, min(c[1], c[0] * .5), min(c[2], c[0] * .5)))
+    hole = lambda c: rock(c) if c[2] > c[0] * .62 and sum(c) > 200 and abs(c[0] - c[1]) < 30 else c      # ladders stay bright, the floor round them does not
     door = lambda c: c if c[1] > c[2] + 50 else rock((c[0], c[1] * .8, c[2] * .8))
-    return Theme(name, 'MtEmber', free, pals={1: basalt, 4: to_lava, 6: to_lava}, pals2={8: pal8, 10: door, 11: lambda c: tuple(sum(c) / 3 * k for k in (.74, .68, .66)), **{k: dark for k in (7, 12) if k not in free}}, **kw)
+    lit = {5: (168, 80, 40), 6: (248, 176, 64), 7: (184, 160, 152), 8: (144, 120, 120)}                      # free colours of the rock palette: glow beside the lava, stone steps
+    th = Theme(name, 'MtEmber', free, pals={1: basalt, 4: to_lava, 6: to_lava}, pals2={8: pal8, 9: hole, 10: door, 11: lambda c: tuple(sum(c) / 3 * k for k in (.74, .68, .66)), **{k: dark for k in (7, 12) if k not in free}}, **kw)
+    p = th.pals[8]
+    for i, c in lit.items(): p[i] = cave4_b.snap(c)
+    th.bank = (p[13], p[12], p[11], p[5], p[6]); th.step = (p[7], p[8], p[15]); th.shade = th.base_shade = p[15]; th.foam = ((248, 232, 152), (248, 184, 80))
+    return th
 
 
 def no_red(im):
@@ -492,11 +532,10 @@ def magmaw_theme():
         return (r * .56 + 6, g * .5 + 4, b * .62 + 12)                                  # rock: black-violet basalt
     th = ember_theme('CaveBMagmaw', [0, 2, 3, 5, 12], rock, sec7=True)
     base_props(th)
-    for n in ('plate', 'stripe'): th.prop(n, dim(th.props[n], .62), None)
-    e = th.props['plate'].copy()
-    for x in range(e.width):
-        for y, v in enumerate(((24, 16, 24), (200, 104, 40), (96, 96, 104))): e.putpixel((x, y), (*v, 255))
-    th.prop('plateN', e, None)
+    q = [th.pals[8][i] for i in (15, 4, 3, 2, 1)]; lum = [sum(c) for _, c in sorted(((sum(c), c[:3]) for _, c in th.props['plate'].getcolors(256)))]
+    steel = lambda c: c if c[0] > c[2] + 50 else q[min(4, sum(sum(c) > t for t in np.linspace(lum[0], lum[-1], 5)[:-1] + 1))]      # the floor plates use the greys of the rock
+    for n in ('plate', 'stripe'): th.prop(n, recolour(th.props[n], steel), None)
+    th.shade_m = th.pals[8][15]
     for i in range(9): th.prop('pw%d' % i, grab_map('POWER_PLANT', 1 + i, 1, 1 + i, 2), None)
     th.prop('gen', 'b:PowerPlant', [[0x2f0, 0x2f1, 0x2f2], [0x2f8, 0x2f9, 0x2fa], [0x300, 0x301, 0x302]], (0x2c4, 0x2bb))
     im = th.props['gen']                                      # its body has the colour of the old floor: fill it in again
@@ -511,6 +550,8 @@ def magmaw_theme():
     th.prop('beam', 'b:VermilionGym', [[0x2c3, 0x2c4, 0x2c5, 0x2c6, 0x2c7]], (0x281, 0x282, 0x283, 0x284))
     th.prop('door', 'b:SilphCo', [[0x2a2, 0x2a3, 0x2a4], [0x2aa, 0x2ab, 0x2ac]])
     th.prop('bed', grab('b:SilphCo', [[0x39b, 0x39c], [0x3a3, 0x3a4]], (0x334, 0x335, 0x336, 0x33b)).crop((8, 0, 32, 32)).crop((0, 0, 32, 32)), None)
+    white = lambda c: min(c) > 190
+    th.prop('bedB', recolour(th.props['bed'], lambda c: (112, 128, 168) if min(c) > 240 else c), None); th.prop('bedR', recolour(th.props['bed'], lambda c: (160, 104, 104) if min(c) > 240 else c), None)
     th.prop('table', grab_map('ROCKET_HIDEOUT_B1F', 20, 14, 22, 17, (0x281, 0x282, 0x283)), None)
     f = 'e:Facility'
     th.prop('up', f, [[0x2b3, 0x2b4, 0x2b5], [0x2bb, 0x2bc, 0x2bd]]); th.prop('down', f, [[0x2c3, 0x2c4, 0x2c5], [0x2cb, 0x2cc, 0x2cd]])
@@ -572,7 +613,7 @@ def magmaw(th):
     c.fighter(GRUNTM, 52, 31, 'Grunt4', 'TEAM_ROCKET_GRUNT_28', 4, D, 'Nothing back here but broken/drills. So go away!', 'Fine! Look all you want!', 'We dig, the drills melt, we dig/again. The BOSS wants to reach/the heart of the mountain.', [('Drapion', 57), ('Seviper', 57)])
     c.note(24, 11, 'Panel', 'GATE CONTROL: Lava level normal./Visitors today: 1.|That must be you.', (24, 12), (25, 12)) if 0 else c.note(24, 12, 'Panel', 'GATE CONTROL: Lava level normal./Visitors today: 1.|That must be you.', (25, 12))
     c.note(35, 12, 'Orders', 'ORDERS: All staff to the lower/floors. Leave the gate to the/night guards.|Signed, CODON.', (36, 12))
-    c.ball(7, 27, 'FULL_RESTORE', HF + 'ROCKET_HIDEOUT_B3F_NUGGET'); c.ball(54, 40, 'PP_MAX', HF + 'ROCKET_HIDEOUT_B4F_NEST_BALL'); c.ball(26, 15, 'HYPER_POTION', HF + 'ROCKET_HIDEOUT_B4F_NET_BALL', 'ItemHyperPotion')
+    c.ball(7, 27, 'FULL_RESTORE', HF + 'FIVE_ISLAND_RESORT_GORGEOUS_STARDUST_2'); c.ball(54, 40, 'PP_MAX', HF + 'ROCKET_HIDEOUT_B4F_NET_BALL');
     c.secret(54, 24, 'RED_SHARD' if 0 else 'STAR_PIECE', 'FIVE_ISLAND_ROCKET_WAREHOUSE_NEST_BALL'); c.secret(16, 41, 'MAX_REVIVE', 'FIVE_ISLAND_ROCKET_WAREHOUSE_NET_BALL')
     c.plug(52, 34); c.gate('rock', 52, 34)
     gems(c, (5, 24), (5, 28), (55, 23), (56, 28), (36, 40), (49, 41), (38, 35), (28, 39), (20, 40), k='ruby')
@@ -597,16 +638,17 @@ def magmaw_b1(th):
     doorway(c, 8, 9, 'up', 'MAP_MAGMAW_HIDEOUT', 2); doorway(c, 53, 37, 'down', 'MAP_MAGMAW_HIDEOUT_B2F', 0)
     c.stairs(8, 10, 34)
     # the machine hall
-    for x in (22, 31, 40): c.put(x, 8, 'reactor')
+    for x in (22, 40): c.put(x, 8, 'reactor')
+    fill(c, ('cab', 31, 10), ('mach', 33, 10))
     fill(c, ('engine', 27, 10), ('engine', 29, 10), ('engine', 36, 10), ('engine', 38, 10), ('server', 44, 10))
     for x in (21, 24, 30, 34, 41, 44): c.put(x, 22, 'gen')
     for x in (27, 28, 37, 38): c.put(x, 26, 'drum')
     fill(c, ('drum', 20, 25), ('drum', 21, 25), ('scrap', 46, 23), ('scrap', 20, 15), ('cab', 14, 15), ('stack', 4, 15), ('wood', 12, 10), ('ybox', 14, 10), ('desk', 5, 11), ('stool', 5, 13))
     # the lab
-    for x in (51, 53, 55, 57): c.put(x, 17, 'tank'); c.put(x, 10, 'tank')
+    for x, a, b in ((51, 'tank', 'tankG'), (53, 'tankG', 'tank'), (55, 'tank0', 'tank0'), (57, 'tankG', 'tank')): c.put(x, 17, a); c.put(x, 10, b)
     fill(c, ('desk', 56, 13), ('stool', 56, 15), ('board', 51, 13), ('bin', 58, 16))
     # bunks
-    for x in (49, 51, 53, 55): c.put(x, 26, 'bed')
+    for x, n in ((49, 'bed'), (51, 'bedB'), (53, 'bedR'), (55, 'bed')): c.put(x, 26, n)
     fill(c, ('table', 52, 29), ('cab', 57, 29), ('stool', 51, 31), ('stool', 55, 31))
     fill(c, ('stack', 47, 41), ('cont', 57, 39), ('drum', 56, 40), ('drum', 48, 38), ('drum', 49, 38), ('drill', 22, 34), ('dozer', 13, 36), ('wood', 38, 40))
     c.fighter(SCI, 54, 14, 'Grunt3', None, 4, D, script='Magmaw_Hideout_EventScript_Grunt3')
@@ -645,7 +687,7 @@ def magmaw_b2(th):
     c.ladder_up(36, 32, 'MAP_MAGMAW_HIDEOUT', 1, wall=False)
     for i, x in enumerate(CELL):
         if i < 5: c.put(x, 19, 'beam', attr=0x80)
-        c.put(x, 13, 'bed')
+        c.put(x, 13, ('bed', 'bedR', 'bedB')[i % 3])
     # guard room, dig site, sealed door
     fill(c, ('table', 8, 31), ('stool', 7, 32), ('stool', 11, 32), ('cab', 5, 29), ('server', 13, 29), ('ybox', 17, 34), ('drum', 5, 34), ('bin', 16, 29), ('desk', 14, 33),
          ('drill', 32, 30), ('dozer', 20, 37), ('scrap', 31, 40), ('scrap', 32, 40), ('wood', 22, 30), ('ybox', 56, 21), ('drum', 4, 22), ('stack', 9, 10), ('drum', 46, 34), ('drum', 47, 34), ('drum', 55, 34), ('drum', 56, 34), ('mach', 48, 33), ('mach', 53, 33))
@@ -725,6 +767,10 @@ PYRO_B1 = [('MAGCARGO', 55, 57), ('TORKOAL', 55, 57), ('CARKOL', 55, 57), ('MAGM
 BASE = [('MAGNETON', 55, 57), ('WEEZING', 55, 57), ('MUK', 55, 57), ('GOLBAT', 55, 57), ('MAGCARGO', 55, 57), ('CARKOL', 55, 57), ('ELECTRODE', 56, 58), ('CROBAT', 56, 58), ('KLANG', 56, 58), ('DURANT', 56, 58), ('MAGNEZONE', 57, 59), ('SALAZZLE', 57, 59)]
 
 
+ZOOM = dict(FrostbiteCavern=(21, 2), FrostbiteCavern_B1F=(25, 7), FrostbiteCavern_B2F=(18, 6), SnowmeltGrotto=(3, 16), DrakesPass=(24, 12), PyroCave=(22, 14), PyroCave_B1F=(22, 15),
+            Magmaw_Hideout=(20, 9), Magmaw_Hideout_B1F=(30, 9), Magmaw_Hideout_B2F=(45, 31))
+
+
 def main():
     ok = True
     cells = [(17 + 7 * i, 18) for i in range(5)]
@@ -757,6 +803,9 @@ def main():
     n = [o['flag'] for c in FLOORS for o in c.objects + c.signs if not o.get('flag', '0').startswith(('0', 'FLAG_TEMP'))]
     assert len(n) == len(set(n)), 'flag used twice: %s' % {f for f in n if n.count(f) > 1}
     if OUT:
+        os.makedirs(OUT, exist_ok=True)
+        for c in FLOORS:
+            x, y = ZOOM[c.name]; cave4_b.disk(c, 4, marks=False).crop((x * 64, y * 64, x * 64 + 650, y * 64 + 650)).save('%s/zoom_%s.png' % (OUT, c.name))
         os.makedirs(OUT, exist_ok=True)
         for c in FLOORS: cave4_b.disk(c, 1).save('%s/final_%s.png' % (OUT, c.name)); cave4_b.disk(c, 2).save('%s/big_%s.png' % (OUT, c.name))
     print('ALL GOOD' if ok else 'PROBLEMS FOUND')
