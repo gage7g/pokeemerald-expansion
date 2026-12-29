@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Friskhold (island 3) in the Gen 4 look: Glacia City, Frostbite Route, Snowmelt Grotto (new, optional), Glacia house 3 (new).
 Run from the repo root; safe to run again."""
-import json, os, sys
+import json, math, os, random, sys
 sys.path[:0] = ['dev_scripts/gen4', 'dev_scripts/maps']
 import numpy as np
 import refs, shmap
@@ -13,7 +13,7 @@ from shmap import obj, trainer, warp, sign, npc_block, trainer_block, s_
 
 OUT = '/tmp/frisk'
 # props that stand on plain snow count as snow for their neighbours, so paths next to them keep their edges
-for _t in (0x32, 0x39, 0x38, 0x43, 0x4a, 0x4b, 0x52, 0x33e, 0x346, 0x34e, 0x309, 0x311, 0x312, 0x319, 0x31a, 0x31c, 0x321, 0x322, 0x327, 0x330, 0x331):
+for _t in (0x344, 0x34c, 0x32, 0x39, 0x38, 0x13, 0x1b, 0x23, 0x70, 0x6e, 0x72, 0x43, 0x4a, 0x4b, 0x52, 0x33e, 0x346, 0x34e, 0x309, 0x311, 0x312, 0x319, 0x31a, 0x31c, 0x321, 0x322, 0x327, 0x330, 0x331):
     gen4map.CL[_t] = 'g'
 
 
@@ -90,6 +90,91 @@ def grove(g, x0, y0, x1, y1, holes=()):
             if (x, y) not in holes: g.tree(x, y)
 
 
+def people(name):
+    """Where people, items, signs and doors of a map are: decoration keeps away from them."""
+    m = json.load(open('data/maps/%s/map.json' % name))
+    return {(o['x'], o['y']) for c in ('object_events', 'warp_events', 'bg_events', 'coord_events') for o in m[c]}
+
+
+def lawn(g, cx, cy, rx, ry, seed=0):
+    """Bright snow with a soft round outline (never thinner than 2 cells, so every edge tile exists)."""
+    n = random.Random(seed); a, c = n.uniform(0, 6.3), n.uniform(0, 6.3)
+    def inside(x, y):
+        if not (0 < x < g.w - 1 and 0 < y < g.h - 1) or any(g.g[y + j][x + i] not in 'gl' or (x + i, y + j) in g.fix or g.lv[y + j][x + i] for i in (-1, 0, 1) for j in (-1, 0, 1)): return False
+        t = math.atan2((y - cy) / ry, (x - cx) / rx)
+        return math.hypot((x - cx) / rx, (y - cy) / ry) < 1 + .14 * math.sin(2 * t + a) + .10 * math.sin(3 * t + c)
+    want = {(x, y) for y in range(g.h) for x in range(g.w) if inside(x, y)}
+    for _ in range(8):
+        keep = {q for q in want if any(all((q[0] + i + u, q[1] + j + v) in want for u in (0, 1) for v in (0, 1)) for i in (-1, 0) for j in (-1, 0))}
+        for x, y in list(keep):
+            for i in (-1, 1):
+                if (x + i, y + 1) in keep and (x + i, y) not in keep and (x, y + 1) not in keep: keep.discard((x + i, y + 1))
+        if keep == want: break
+        want = keep
+    g.cells(want, 'l')
+
+
+def ragged(g, seed, busy):
+    """Tall grass drawn as blocks gets a ragged outline: corners go, a few tufts step out."""
+    r = random.Random(seed)
+    G = lambda x, y: g.g[y][x] if 0 <= x < g.w and 0 <= y < g.h and (x, y) not in g.fix and not g.lv[y][x] else '#'
+    side = lambda x, y, c: [d for d in ((0, -1), (1, 0), (0, 1), (-1, 0)) if G(x + d[0], y + d[1]) == c]
+    cells = [(x, y) for y in range(1, g.h - 1) for x in range(1, g.w - 1)]
+    off = [q for q in cells if G(*q) == 't' and len(side(*q, 't')) == 2 and len(side(*q, 'g')) == 2 and side(*q, 'g')[0][0] != -side(*q, 'g')[1][0] and r.random() < .75]
+    on = [q for q in cells if G(*q) == 'g' and len(side(*q, 't')) == 1 and len(side(*q, 'g')) == 3 and r.random() < .3
+          and not any((q[0] + i, q[1] + j) in busy for i in (-1, 0, 1) for j in (-1, 0, 1))]
+    g.cells(off, 'g'); g.cells([q for q in on if side(*q, 't')], 't')
+
+
+FOOT, PINE = 0x3a, [(0, -1, 0x16), (1, -1, 0x17), (0, 0, 0x1e), (1, 0, 0x1f), (0, 1, 0x26), (1, 1, 0x27)]
+SNOWY = [[(0, 0, FOOT), (1, 0, FOOT), (0, 1, FOOT)], PINE, [(0, 0, 0x32), (1, 0, 0x32)], [(0, -1, 0x13), (0, 0, 0x1b), (0, 1, 0x23)], [(0, 0, 0x39), (1, 1, FOOT)], [(0, 0, 0x32), (-1, 1, FOOT), (0, 1, FOOT)]]
+
+
+def dress(g, seed, busy, kinds=SNOWY):
+    """Exact lawn edges, and something small in every stretch of snow that is still empty; solid things keep a free ring around them."""
+    old = g.build
+    def build(*a, **k):
+        b, bad = old(*a, **k)
+        for y in range(g.h):
+            for x in range(g.w):
+                if g.g[y][x] != 'l' or (x, y) in g.fix: continue
+                e = lambda i, j: g.g[min(max(y + j, 0), g.h - 1)][min(max(x + i, 0), g.w - 1)] != 'l'
+                u, d, l, q = e(0, -1), e(0, 1), e(-1, 0), e(1, 0)
+                t = (0xbb if l else 0xbd if q else 0xbc) if u else (0xcb if l else 0xcd if q else 0xcc) if d else 0xc3 if l else 0xc5 if q else \
+                    next((t for i, j, t in ((-1, -1, 0xb2), (1, -1, 0xc2), (-1, 1, 0xba), (1, 1, 0xca)) if e(i, j)), 0xc4)
+                b[y, x] = refs.full(t, g.sec)
+        G = lambda x, y: '#' if (x, y) in g.fix else g.g[min(max(y, 0), g.h - 1)][min(max(x, 0), g.w - 1)]
+        for y in range(1, g.h):                  # banks of the lake and the canal where the shore steps
+            for x in range(1, g.w - 1):
+                c, l, q, u, ul, ur = G(x, y), G(x - 1, y), G(x + 1, y), G(x, y - 1), G(x - 1, y - 1), G(x + 1, y - 1)
+                t = None
+                if u != 'w': continue
+                if c == 'w' and l == 'g' and q == 'w': t = 0x139 if ul == 'w' else 0x195
+                elif c == 'w' and q == 'g' and l == 'w': t = 0x138 if ur == 'w' else 0x197
+                elif c == 'g': t = 0x132 if ul != 'w' else 0x134 if ur != 'w' else 0x133
+                if t: b[y, x] = refs.full(t, g.sec)
+        r = random.Random(seed)
+        plain = np.isin(b & 0x3ff, (0, 1, 8, 0xa, 0xb, 0x2a)) & ((b >> 10 & 3) == 0)
+        spots = [(x, y) for y in range(2, g.h - 2) for x in range(2, g.w - 2)]
+        r.shuffle(spots); n = 0
+        for x, y in spots:
+            if not plain[y - 2:y + 3, x - 2:x + 3].all(): continue
+            kind = kinds[n % len(kinds)]
+            if any(max(abs(x - p), abs(y - q)) < 3 or (max(abs(x - p), abs(y - q)) < 8 and min(abs(x - p), abs(y - q)) < 2 and any(v != FOOT for _, _, v in kind)) for p, q in busy): continue
+            for i, j, v in kind: b[y + j, x + i] = refs.full(v, g.sec); plain[y + j, x + i] = False
+            n += 1
+        for x, y in spots:                      # narrower strips: a small pine or footprints
+            if plain[y - 1:y + 3, x - 1:x + 3].all() and not any(max(abs(x - p), abs(y - q)) < 3 for p, q in busy):
+                for i, j in ((0, 0), (1, 1)) if n % 2 else ((0, 1), (1, 0), (1, 1)): b[y + j, x + i] = refs.full(FOOT, g.sec); plain[y + j, x + i] = False
+                n += 1
+        return b, bad
+    g.build = build
+
+
+def bench(g, x, y):                             # 3 wide, (x, y) = left end
+    g.put(x, y, 0x70); g.put(x + 1, y, 0x6e, 1); g.put(x + 2, y, 0x72)
+
+
 PC = ('CERULEAN_CITY', 20, 15, 24, 19)          # door +2, +4
 MART = ('CERULEAN_CITY', 27, 25, 30, 28)        # door +2, +3
 GYM = ('CERULEAN_CITY', 28, 16, 34, 21)         # door +3, +5
@@ -127,12 +212,12 @@ def glacia():
         g.cliff(*a)
     g.cliff(0, 25, 4, 31); g.cliff(0, 26, 2, 29, 2); g.cliff(0, 54, 3, 66); g.cliff(0, 56, 1, 64, 2); g.cliff(54, 57, 57, 66); g.cliff(56, 59, 57, 64, 2)                   # the canal comes out from under this rock
     # ---- water: lake, canal, sea
-    R(8, 11, 15, 16, 'w'); R(10, 10, 14, 10, 'w'); R(6, 13, 16, 16, 'w')
+    R(8, 11, 15, 15, 'w'); R(10, 10, 14, 10, 'w'); R(6, 13, 16, 14, 'w'); R(7, 15, 16, 15, 'w'); R(9, 16, 14, 16, 'w')
     R(5, 27, 47, 29, 'w'); R(45, 27, 47, 58, 'w')
     R(0, 59, 57, 66, 'W'); R(0, 58, 8, 58, 'W'); R(55, 58, 57, 58, 'W'); R(0, 57, 6, 57, 'W'); R(0, 56, 3, 56, 'W')
     # ---- streets
     R(25, 0, 27, 25, 'p')
-    R(23, 5, 27, 7, 'p'); R(25, 9, 30, 11, 'p')                        # winding pass
+    R(25, 9, 31, 10, 'p')                                              # side path to the lookout behind the gym
     R(19, 13, 21, 20, 'p'); R(19, 13, 27, 14, 'p')                      # lake walk
     R(7, 18, 46, 20, 'p'); R(39, 17, 41, 18, 'p')
     R(8, 24, 23, 25, 'p'); R(30, 24, 43, 25, 'p'); R(19, 20, 21, 25, 'p'); R(42, 20, 44, 25, 'p'); R(23, 24, 30, 24, 'p')
@@ -145,17 +230,15 @@ def glacia():
     # ---- square: a snow garden with a basin and bright snow
     R(23, 37, 30, 43, 'g'); R(25, 39, 28, 41, 'w')
     # ---- bright snow patches
-    for a in [(18, 9, 21, 10), (32, 9, 35, 11), (45, 11, 48, 14), (49, 33, 52, 37), (50, 38, 52, 39), (36, 49, 38, 51), (48, 12, 50, 13)]:
-        R(*a, 'l')
     # ---- ledges: the terraces of the city
     R(8, 22, 17, 22, 'R'); R(31, 22, 40, 22, 'R')
     # ---- woods
     grove(g, 0, 9, 4, 24, holes={(2, 13), (2, 19)}); grove(g, 52, 10, 58, 27, holes={(52, 14), (52, 18), (52, 12)}); grove(g, 50, 20, 52, 29, holes={(50, 20)})
     grove(g, 0, 32, 4, 54, holes={(2, 38), (2, 44), (2, 50)}); grove(g, 54, 26, 58, 55, holes={(54, 36), (54, 38)}); grove(g, 52, 26, 54, 32)
     grove(g, 50, 42, 54, 47)
-    for x, y in ((49, 14), (5, 9), (52, 32)): g.tree(x, y)
+    for x, y in ((49, 14), (5, 9), (52, 32), (22, 15)): g.tree(x, y)
     # ---- the ice bridge, plank bridges, pier
-    bridge(g, 24, 25, 32)
+    bridge(g, 24, 25, 32); g.fix.pop((29, 25)); R(29, 25, 29, 25, 'p')      # the street runs right up to the bridge
     planks = [(45, 57, 58), (39, 27, 29), (23, 58, 61), (36, 58, 60)]
     for x, y0, y1 in planks:
         for y in range(y0, y1 + 1):
@@ -167,13 +250,16 @@ def glacia():
     for i, t in enumerate((0xc6, 0xd9, 0xd9, 0xc7)): g.put(30 + i, 55, t)
     put_at(g, SMALL, 49, 50)
     # ---- fences and gardens
-    hfence(g, 6, 16, 17); hfence(g, 8, 18, 37)
+    hfence(g, 8, 18, 37)
     hfence(g, 7, 9, 53); hfence(g, 13, 15, 53); hfence(g, 19, 21, 53)
     hfence(g, 27, 28, 53); hfence(g, 36, 39, 53)
-    hfence(g, 7, 17, 26); hfence(g, 31, 36, 26)
-    hfence(g, 8, 20, 31); hfence(g, 32, 36, 31)
+    hfence(g, 5, 22, 26); hfence(g, 31, 37, 26)
+    hfence(g, 5, 20, 31); hfence(g, 32, 37, 31)
     for y in range(34, 44): g.put(44, y, 0x319 if y < 43 else 0x31c)
     for y in range(47, 53): g.put(44, y, 0x319 if y < 52 else 0x31c)
+    # ---- bright snow patches
+    for i, a in enumerate(((36, 9.8, 3.6, 1.7), (47.5, 12.4, 3.2, 2.6), (50.4, 35.6, 2.4, 3), (37, 50, 2.6, 1.7), (20, 9.6, 2.6, 1.6))): lawn(g, *a, i + 3)
+    bench(g, 25, 38); bench(g, 11, 23); bench(g, 33, 23); bench(g, 49, 40); bench(g, 33, 33)
     # ---- lamps
     for x, y in ((23, 11), (30, 4), (18, 17), (5, 21), (23, 23), (30, 23), (36, 17), (45, 17), (23, 40), (30, 40),
                  (13, 41), (34, 41), (39, 41), (22, 52), (26, 52), (40, 52), (8, 52), (14, 52), (48, 54)):
@@ -181,13 +267,15 @@ def glacia():
     sign2(g, 30, 17); sign2(g, 27, 53) if 0 else None
     g.put(35, 54, 0x4c) if 0 else None
     # ---- snowy bushes, boulders, footprints
-    bush(g, (22, 1), (22, 2), (31, 1), (31, 7), (22, 9), (5, 12), (5, 13), (17, 11), (22, 16), (24, 16), (18, 22), (41, 22), (6, 22), (7, 22), (46, 22), (47, 23), (48, 23), (49, 23),
+    bush(g, (22, 1), (22, 2), (31, 1), (31, 7), (22, 9), (5, 12), (5, 13), (17, 11), (24, 17), (18, 22), (41, 22), (6, 22), (7, 22), (46, 22), (47, 23), (48, 23), (49, 23),
          (23, 37), (30, 37), (23, 43), (30, 43), (25, 43), (28, 43), (9, 43), (11, 43), (15, 43), (17, 43), (36, 43), (38, 43), (4, 48), (6, 50),
          (22, 48), (27, 48), (26, 48), (39, 48), (40, 48), (36, 48), (48, 45), (48, 49), (53, 55), (49, 41), (53, 41), (48, 31))
     rock(g, (20, 7), (33, 7), (16, 9), (34, 8), (51, 11), (5, 24), (6, 32), (48, 28), (48, 38), (5, 55), (8, 56))
-    for x, y in ((20, 12),  (24, 13), (12, 23), (35, 23), (49, 36), (12, 46), (51, 34)): g.put(x, y, 0x303a) if g.g[y][x] == 'g' else None
+    for x, y in ((20, 12),  (24, 13), (16, 23), (38, 23), (49, 36), (12, 46), (51, 34)): g.put(x, y, 0x303a) if g.g[y][x] == 'g' else None
     for x, y in ((7, 61), (13, 60), (33, 61), (41, 62), (50, 61), (18, 63), (29, 63)): sea_rock(g, x, y)
     for x, y in ((10, 63), (20, 60), (37, 64), (46, 63), (48, 64), (44, 60)): small_rock(g, x, y)
+    g.put(4, 57, 0x1ed); g.put(4, 58, 0x1d8)                            # shore corner beside the cliff
+    dress(g, 12, people('GlaciaCity'))
     return g
 
 
@@ -305,26 +393,26 @@ def route():
     U(51, 0, 57, 3, 7); U(19, 0, 25, 1, 7); U(0, 0, 2, 1, 7)
     # ================= ground of the shelves
     # first shelf: path west to the stairs, icy pond in the east, drifts
-    F(21, 33, 29, 37, 'f'); F(9, 33, 29, 35, 'f'); F(9, 28, 13, 35, 'f'); F(15, 29, 22, 35, 'f'); F(16, 30, 19, 31, 'd'); F(18, 31, 21, 32, 'd')
+    F(21, 33, 29, 37, 'f'); F(9, 33, 29, 35, 'f'); F(9, 28, 13, 35, 'f'); F(15, 29, 22, 35, 'f'); F(16, 30, 19, 31, 'd'); F(18, 31, 21, 32, 'd'); F(17, 32, 20, 33, 'd')
     F(7, 36, 14, 40, 'f'); F(8, 37, 11, 38, 'd'); F(10, 38, 13, 39, 'd'); F(9, 40, 12, 41, 'f')
-    F(28, 32, 31, 36, 'f'); F(31, 30, 44, 39, 'f'); F(43, 29, 48, 33, 'f'); F(45, 34, 49, 40, 'f'); F(46, 36, 48, 39, 'd'); F(47, 35, 48, 35, 'd'); F(32, 31, 43, 38, 'i')
+    F(28, 32, 31, 36, 'f'); F(30, 29, 45, 39, 'f'); F(33, 40, 45, 40, 'f'); F(43, 29, 48, 33, 'f'); F(45, 34, 49, 40, 'f'); F(46, 36, 48, 39, 'd'); F(47, 35, 48, 35, 'd'); F(32, 31, 43, 38, 'i')
     # middle shelf: path north, along the ridge, down into the hollow, east meadow with the pool
     F(9, 13, 13, 27, 'f'); F(9, 14, 41, 16, 'f'); F(35, 13, 41, 16, 'f'); F(18, 18, 30, 22, 'f')
-    F(35, 17, 41, 27, 'f'); F(36, 19, 39, 21, 'd'); F(37, 21, 40, 23, 'd'); F(40, 25, 48, 28, 'f'); F(46, 13, 49, 27, 'f')
+    F(35, 17, 41, 27, 'f'); F(36, 19, 38, 21, 'd'); F(37, 20, 40, 23, 'd'); F(36, 23, 38, 24, 'd'); F(40, 25, 48, 28, 'f'); F(46, 13, 49, 27, 'f')
     F(42, 11, 44, 19, 'W'); F(41, 14, 45, 19, 'W')
     F(41, 13, 41, 13, 's')
     # summit: path from the stairs to the cavern, frozen tarn, drifts
-    F(20, 6, 26, 11, 'f'); F(20, 7, 40, 11, 'f'); F(27, 8, 33, 10, 'i')
+    F(20, 6, 26, 11, 'f'); F(20, 7, 40, 11, 'f'); F(27, 9, 33, 10, 'i')
     z.stairs(23, 25, 38); z.stairs(10, 12, 27); z.stairs(45, 46, 28); z.stairs(21, 22, 17); z.stairs(37, 39, 12)
     z.mouth(22, 5); z.mouth(48, 12)
     # ice fall from the peak into the pool
     for y, r in ((10, (0x378, 0x379, 0x37a)), (11, (0x39e, 0x381, 0x39f)), (12, (0x39e, 0x381, 0x39f)), (13, (0x3a8, 0x3a9, 0x3aa))):
         for i, t in enumerate(r): z.fix[(42 + i, y)] = 0x1400 | t
     # rocks on the ice: the sliding puzzle (4 slides to the item, never a trap)
-    z.rocks(0x33f, *POND_ROCKS); z.rocks(0x33f, (29, 8), (32, 10))
-    z.rocks(0x2cf, (7, 28), (8, 29), (25, 30), (27, 29), (24, 27), (31, 28), (17, 20), (18, 39), (30, 37), (50, 33), (7, 34),
+    z.rocks(0x33f, *POND_ROCKS); z.rocks(0x33f, (29, 9), (32, 10))
+    z.rocks(0x2cf, (7, 28), (8, 29), (25, 30), (27, 29), (24, 27), (31, 28), (17, 20), (18, 39), (50, 33), (7, 34),
             (7, 22), (8, 24), (15, 13), (19, 13), (31, 13), (51, 22), (50, 29), (15, 26), (18, 25),
-            (12, 7), (13, 6), (13, 7), (13, 8), (13, 9), (13, 11), (16, 6), (18, 10), (15, 11), (31, 6), (36, 6), (39, 6), (41, 7), (28, 27), (46, 41), (15, 41), (35, 41), (40, 40))
+            (12, 7), (13, 6), (13, 7), (13, 8), (13, 9), (13, 11), (16, 6), (18, 10), (15, 11), (31, 6), (36, 6), (39, 6), (41, 7), (28, 27), (46, 41), (15, 41), (35, 41))
     z.rocks(0x282, (14, 34), (26, 34), (10, 18), (27, 18), (27, 19), (27, 21), (27, 22), (30, 15), (47, 16), (25, 7), (36, 8))
     z.rocks(0x283, (22, 36), (12, 23), (19, 21), (29, 18), (40, 24), (48, 23), (36, 11), (47, 31))
     # a ledge of packed snow down into the south-west pocket, and the HELIX sign at the cavern
@@ -338,7 +426,7 @@ def route():
         g.cliff(*a)
     R(25, 55, 27, 65, 'p'); R(14, 54, 27, 56, 'p'); R(14, 46, 16, 56, 'p'); R(14, 45, 25, 47, 'p'); R(23, 39, 25, 47, 'p')
     R(25, 56, 40, 57, 'p'); R(38, 47, 40, 57, 'p')
-    R(18, 49, 24, 52, 't'); R(20, 48, 23, 48, 't'); R(30, 55, 35, 55, 't'); R(29, 54, 33, 54, 't'); R(29, 44, 36, 47, 't'); R(27, 45, 30, 46, 't'); R(10, 48, 12, 51, 't'); R(42, 54, 45, 56, 't')
+    R(18, 49, 24, 52, 't'); R(20, 48, 23, 48, 't'); R(30, 55, 35, 55, 't'); R(29, 54, 33, 54, 't'); R(31, 44, 35, 47, 't'); R(29, 45, 37, 46, 't'); R(27, 45, 30, 46, 't'); R(10, 48, 12, 51, 't'); R(42, 54, 45, 56, 't')
     R(8, 57, 21, 57, 'g'); R(17, 58, 23, 58, 'R')
     grove(g, 0, 46, 8, 60, holes={(6, 52), (6, 54), (4, 54)}); grove(g, 8, 46, 10, 50); grove(g, 10, 55, 12, 60); grove(g, 44, 45, 46, 51)
     grove(g, 48, 45, 58, 60, holes={(48, 49), (48, 51), (48, 53)}); grove(g, 42, 45, 44, 49); grove(g, 46, 45, 48, 51); grove(g, 46, 53, 48, 60)
@@ -346,8 +434,8 @@ def route():
     sign2(g, 23, 62)
     rock(g, (22, 40), (28, 42), (21, 59), (30, 62), (12, 45), (36, 49), (42, 52), (9, 52))
     bush(g, (22, 61), (22, 60), (29, 60), (31, 59), (18, 48), (13, 53), (13, 44), (27, 43), (37, 54), (41, 50), (24, 49))
-    for x, y in ((21, 43), (28, 47), (43, 51), (12, 53)):
-        if g.g[y][x] == 'g': g.put(x, y, 0x303a)
+    bench(g, 38, 45)
+    ragged(g, 6, people('FrostbiteRoute')); dress(g, 13, people('FrostbiteRoute'))
     return g
 
 

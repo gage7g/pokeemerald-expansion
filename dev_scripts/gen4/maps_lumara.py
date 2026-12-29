@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """West mainland in the Gen 4 look: Lumara City, Lumara North Road (+ Ridge Hollow cave), Cloud Ridge.
 Run from the repo root; safe to run again. One map only: python3 dev_scripts/gen4/maps_lumara.py lumara|north|ridge"""
-import json, os, random, sys
+import json, math, os, random, sys
 sys.path.insert(0, 'dev_scripts/gen4'); sys.path.insert(0, 'dev_scripts/maps')
 import numpy as np
 import refs, g4data, shmap
@@ -70,6 +70,79 @@ def tidy(g, b, paved=lambda x, y: False):
                 t = EDGES[k].get(_key(same))
                 if t is not None: put(x, y, t)
     return b
+
+
+def level(g, x, y):
+    """Ground height of a cell, so nothing is painted across a rim."""
+    return (g.z[y][x], g.r[y][x]) if hasattr(g, 'z') else (g.lv[y][x], False)
+
+
+def people(name):
+    """Where people, items, signs and doors of a map are: decoration keeps away from them."""
+    m = json.load(open('data/maps/%s/map.json' % name))
+    return {(o['x'], o['y']) for c in ('object_events', 'warp_events', 'bg_events', 'coord_events') for o in m[c]}
+
+
+def lawn(g, cx, cy, rx, ry, seed=0):
+    """Light lawn with a soft round outline (never thinner than 2 cells, so every edge tile exists)."""
+    n = random.Random(seed); a, c = n.uniform(0, 6.3), n.uniform(0, 6.3)
+    def inside(x, y):
+        if not (0 < x < g.w - 1 and 0 < y < g.h - 1): return False
+        if any(g.g[y + j][x + i] not in 'gl' or (x + i, y + j) in g.fix or level(g, x + i, y + j) != level(g, x, y) for i in (-1, 0, 1) for j in (-1, 0, 1)): return False
+        t = math.atan2((y - cy) / ry, (x - cx) / rx)
+        return math.hypot((x - cx) / rx, (y - cy) / ry) < 1 + .14 * math.sin(2 * t + a) + .10 * math.sin(3 * t + c)
+    want = {(x, y) for y in range(g.h) for x in range(g.w) if inside(x, y)}
+    for _ in range(8):
+        keep = {q for q in want if any(all((q[0] + i + u, q[1] + j + v) in want for u in (0, 1) for v in (0, 1)) for i in (-1, 0) for j in (-1, 0))}
+        for x, y in list(keep):
+            for i in (-1, 1):
+                if (x + i, y + 1) in keep and (x + i, y) not in keep and (x, y + 1) not in keep: keep.discard((x + i, y + 1))
+        if keep == want: break
+        want = keep
+    g.cells(want, 'l')
+
+
+def ragged(g, seed, busy):
+    """Tall grass drawn as blocks gets a ragged outline: corners go, a few tufts step out."""
+    r = random.Random(seed)
+    G = lambda x, y: g.g[y][x] if 0 <= x < g.w and 0 <= y < g.h and (x, y) not in g.fix else '#'
+    side = lambda x, y, c: [d for d in ((0, -1), (1, 0), (0, 1), (-1, 0)) if G(x + d[0], y + d[1]) == c]
+    cells = [(x, y) for y in range(1, g.h - 1) for x in range(1, g.w - 1)]
+    off = [q for q in cells if G(*q) == 't' and len(side(*q, 't')) == 2 and len(side(*q, 'g')) == 2 and side(*q, 'g')[0][0] != -side(*q, 'g')[1][0] and r.random() < .75]
+    on = [q for q in cells if G(*q) == 'g' and len(side(*q, 't')) == 1 and len(side(*q, 'g')) == 3 and r.random() < .3
+          and all(level(g, q[0] + i, q[1] + j) == level(g, *q) for i in (-1, 0, 1) for j in (-1, 0, 1))
+          and not any((q[0] + i, q[1] + j) in busy for i in (-1, 0, 1) for j in (-1, 0, 1))]
+    g.cells(off, 'g'); g.cells([q for q in on if side(*q, 't')], 't')
+
+
+FLOWER = 0x3a
+PLANTS = [[(0, 0, FLOWER), (1, 0, FLOWER), (0, 1, FLOWER), (-1, 1, FLOWER), (1, -1, FLOWER)], [(0, 0, 0x32)], [(-1, 0, FLOWER), (0, 0, FLOWER), (0, -1, FLOWER), (1, 1, FLOWER)],
+          [(0, -1, 0x16), (1, -1, 0x17), (0, 0, 0x1e), (1, 0, 0x1f), (0, 1, 0x26), (1, 1, 0x27)], [(0, 0, 0x39), (1, 0, FLOWER), (-1, 1, FLOWER)],
+          [(0, -1, 0x13), (0, 0, 0x1b), (0, 1, 0x23)], [(0, 0, FLOWER), (1, 1, FLOWER), (-1, 0, FLOWER), (0, 1, FLOWER)], [(0, 0, 0x32), (1, 0, 0x32), (-1, 1, FLOWER)]]
+
+
+def dress(g, b, busy, seed, kinds=PLANTS):
+    """Something small in every stretch of lawn that is still empty; solid things keep a free ring around them."""
+    r = random.Random(seed)
+    plain = np.isin(b & 0x3ff, (0, 1, 8, 0xa, 0xb, 0x2a)) & ((b >> 10 & 3) == 0)
+    ring = plain | np.isin(b & 0x3ff, (6, 7))   # grass with the edge of a tree on it
+    spots = [(x, y) for y in range(2, g.h - 2) for x in range(2, g.w - 2)]
+    r.shuffle(spots); n = 0
+    for x, y in spots:
+        if not ring[y - 2:y + 3, x - 2:x + 3].all(): continue
+        kind = kinds[n % len(kinds)]
+        if not all(plain[y + j, x + i] for i, j, v in kind): continue
+        if any(max(abs(x - p), abs(y - q)) < 3 or (max(abs(x - p), abs(y - q)) < 8 and min(abs(x - p), abs(y - q)) < 2 and any(v != FLOWER for _, _, v in kind)) for p, q in busy): continue
+        for i, j, v in kind: b[y + j, x + i] = refs.full(v, g.sec); plain[y + j, x + i] = ring[y + j, x + i] = False
+        n += 1
+    for x, y in spots:                          # narrower strips: a few flowers only
+        if ring[y - 1:y + 3, x - 1:x + 3].all() and plain[y:y + 2, x:x + 2].all() and not any(max(abs(x - p), abs(y - q)) < 2 for p, q in busy):
+            for i, j in ((0, 0), (1, 1)) if n % 2 else ((0, 1), (1, 0), (1, 1)): b[y + j, x + i] = refs.full(FLOWER, g.sec); plain[y + j, x + i] = ring[y + j, x + i] = False
+            n += 1
+
+
+def bench(g, x, y):                             # 3 wide, (x, y) = left end
+    g.put(x, y, 0x70); g.put(x + 1, y, 0x6e, 1); g.put(x + 2, y, 0x72)
 
 
 class City(GMap):
@@ -142,6 +215,7 @@ class City(GMap):
         tidy(self, b, lambda x, y: 0 <= x < self.w and 0 <= y < self.h and self.c[y][x] in 'ST')
         for (x, y), t in over.items(): b[y, x] = refs.full(t, 11)
         for (x, y), t in self.over.items(): b[y, x] = 0x3000 | t           # walkable, bridge height
+        dress(self, b, people('LumaraCity'), 3)
         over.update(self.over)
         return b, [v for v in bad if (v[0], v[1]) not in over and (v[0] + (v[2] == 'right'), v[1] + (v[2] == 'below')) not in over]
 
@@ -313,6 +387,7 @@ class Mount(GMap):
         b, bad = super().build()
         tidy(self, b)
         for (x, y), t in self.over.items(): b[y, x] = 0x3000 | t
+        dress(self, b, people(self.name), 5)
         return b, [v for v in bad if (v[0], v[1]) not in self.over and (v[0] + (v[2] == 'right'), v[1] + (v[2] == 'below')) not in self.over]
 
 
@@ -350,17 +425,17 @@ def lumara_map():
     g.rect(0, 51, 7, 57, 'g'); g.rect(0, 58, 5, 58, 'g'); g.rect(8, 51, 8, 54, 'g')
     g.rect(9, 51, 25, 53, 's'); g.rect(9, 54, 21, 54, 's'); g.rect(9, 55, 17, 56, 's'); g.rect(8, 55, 13, 57, 's')
     g.rect(63, 51, 69, 53, 'g'); g.rect(65, 54, 69, 57, 'g')
-    g.rect(57, 58, 62, 61, 's')          # islet (Surf)
+    g.cells([(x, y) for y, a, c in ((57, 58, 60), (58, 57, 62), (59, 57, 63), (60, 58, 63), (61, 59, 62)) for x in range(a, c + 1)], 's')          # islet (Surf)
     # ---- cliff with old Victory Road
     g.green(0, 0, 21, 17)
     g.cliff(0, 0, 21, 9); g.cliff(0, 0, 18, 11); g.cliff(0, 0, 7, 13)
     g.cliff(0, 0, 19, 6, 2); g.cliff(0, 0, 15, 8, 2); g.cliff(0, 0, 5, 10, 2); g.cliff(0, 0, 12, 4, 3); g.cliff(0, 0, 17, 2, 3)
     cave_mouth(g, 11, 10, open_=False)
-    g.rect(11, 12, 13, 17, 'p'); g.rect(10, 13, 14, 14, 'p')
-    g.rect(16, 13, 20, 15, 'l'); g.rect(17, 12, 19, 12, 'l'); g.rect(18, 16, 20, 16, 'l')
+    g.rect(11, 13, 13, 17, 'p')
     for x, y in ((9, 12), (15, 12)): g.put(x, y, 0x39)
-    g.put(11, 12, 0x38); g.put(13, 12, 0x38)
-    g.put(15, 14, 0xfb); g.put(16, 16, 0x32); g.put(15, 16, 0x32); g.put(21, 11, 0x39)
+    g.put(11, 12, 0x39); g.put(13, 12, 0x39)
+    g.put(15, 14, 0xfb); g.put(16, 16, 0x32); g.put(15, 16, 0x32); g.put(21, 11, 0x39); bench(g, 17, 17)
+    lawn(g, 18.2, 14, 2.8, 2.6, 4)
     # ---- north gate and wall
     g.trees(22, 0, 45, 6); g.trees(52, 0, 69, 6)
     g.rect(46, 0, 51, 6, 'g'); g.rect(47, 0, 50, 6, 'p')
@@ -371,9 +446,9 @@ def lumara_map():
             g.put(x, 6, 0x3c5 if x == a else 0x3f2 if x == b else 0x3e4 if x % 5 == 2 else 0x3e3)
     # ---- woods: west (with the hidden garden) and east
     g.trees(0, 14, 9, 24); g.trees(0, 24, 1, 34); g.trees(8, 24, 9, 26); g.trees(8, 30, 9, 34); g.trees(0, 34, 9, 50)
-    g.rect(3, 28, 6, 31, 'l'); g.rect(4, 27, 5, 32, 'l')
     g.put(8, 27, 0x32); g.put(9, 27, 0x32); g.put(8, 28, 0x32); g.put(9, 28, 0x32); g.put(8, 30, 0x16, 1); g.put(9, 30, 0x17, 1)
     g.put(3, 26, 0x32); g.put(6, 26, 0x32); g.put(2, 31, 0x39)
+    lawn(g, 4.6, 29.4, 2.4, 2.9, 7)
     g.trees(66, 6, 69, 26); g.trees(66, 32, 69, 50)
     g.rect(67, 28, 69, 31, 'p'); g.pave(66, 28, 66, 31)
     for x in range(66, 70): g.put(x, 32, 0x16 + x % 2, 1); g.put(x, 27, 0x32)
@@ -424,7 +499,8 @@ def lumara_map():
     g.trees(28, 40, 31, 42); g.trees(41, 44, 44, 46); g.tree(43, 40)
     g.rect(31, 43, 36, 45, 'w'); g.rect(32, 42, 35, 42, 'w')
     g.rect(37, 40, 38, 43, 'p'); g.rect(38, 42, 39, 46, 'p')
-    g.rect(40, 40, 42, 42, 'l'); g.rect(41, 43, 42, 43, 'g')
+    for x, y in ((40, 40), (41, 40), (40, 41), (42, 40), (41, 43), (30, 43), (29, 43), (30, 46)): g.put(x, y, FLOWER)
+    bench(g, 40, 42)
     for x, y in ((28, 45), (29, 46), (40, 44), (33, 41)): g.put(x, y, 0x32)
     g.put(36, 40, 0x5c, 1); g.put(36, 41, 0x64)
     # gym block
@@ -448,7 +524,9 @@ def lumara_map():
     for y in (59, 60, 61):
         for x in range(44, 54): g.over[(x, y)] = 0x1c5 if x == 44 else 0x1c7 if x == 53 else 0x1c6
     for x, y in ((27, 56), (33, 54), (39, 59), (54, 54), (3, 61), (20, 60), (65, 60)): big_rock(g, x, y)
-    for x, y in ((30, 59), (43, 54), (57, 63), (24, 57), (10, 61), (62, 55), (36, 62), (60, 56)): small_rock(g, x, y)
+    for x, y in ((30, 59), (43, 54), (57, 63), (24, 57), (10, 61), (62, 55), (36, 62), (60, 55)): small_rock(g, x, y)
+    for x, y in ((8, 51), (8, 52)): g.put(x, y, 0x32)
+    for x, y in ((12, 52), (13, 53), (23, 52), (10, 56)): g.put(x, y, 0x83)
     return g
 
 
@@ -468,7 +546,7 @@ def rocks(g, pts, t=0x356):
 
 
 def north_map():
-    g = Mount(54, 64, seed=5)
+    g = Mount(54, 64, seed=5); g.name = 'LumaraNorthRoad'
     rims(g, 1, [(0, 9, 47), (10, 20, 45), (21, 27, 47), (28, 38, 44), (39, 53, 42)])
     rims(g, 2, [(0, 14, 30), (15, 25, 32), (26, 33, 29), (34, 43, 31), (44, 53, 28)])
     rims(g, 3, [(0, 16, 15), (17, 27, 17), (28, 38, 14), (39, 53, 11)])
@@ -496,17 +574,15 @@ def north_map():
     for x in range(9, 13): g.put(x, 55, 0x16 + (x + 1) % 2, 1)
     g.rect(3, 51, 6, 54, 't'); g.rect(4, 55, 6, 56, 't'); g.rect(7, 50, 8, 52, 't')
     g.rect(20, 50, 24, 52, 't'); g.rect(22, 53, 25, 54, 't'); g.rect(21, 49, 23, 49, 't')
-    g.rect(28, 59, 33, 60, 'l'); g.rect(30, 58, 32, 58, 'l'); g.rect(45, 46, 48, 50, 'l'); g.rect(46, 45, 48, 45, 'l')
     g.rect(45, 53, 49, 56, 't'); g.rect(46, 57, 48, 58, 't')
-    g.rect(37, 52, 40, 53, 'g')                          # islet (Surf)
+    g.rect(37, 52, 40, 53, 'g'); g.rect(38, 51, 40, 51, 'g'); g.rect(36, 53, 36, 53, 'W')     # islet (Surf)
     g.tree(48, 57); g.tree(41, 44); g.tree(43, 45); g.tree(24, 49)
     rocks(g, [(28, 57), (45, 51), (40, 46), (19, 48), (26, 55), (12, 48)])
     small_rock(g, 32, 52); big_rock(g, 40, 55); small_rock(g, 34, 47)
     # ---- ground 1: meadow and the hollow
     g.rect(5, 34, 10, 37, 't'); g.rect(4, 38, 8, 40, 't'); g.rect(10, 35, 12, 36, 't')
     g.rect(33, 41, 36, 43, 't'); g.rect(36, 40, 42, 41, 't'); g.rect(40, 38, 43, 39, 't')
-    g.rect(21, 41, 25, 44, 'l'); g.rect(23, 40, 26, 42, 'l')
-    g.trees(4, 41, 9, 45); g.tree(25, 43); g.tree(11, 39); g.tree(20, 40); g.tree(12, 33)
+    g.trees(4, 41, 9, 43); g.trees(4, 43, 7, 45); g.tree(25, 43); g.tree(11, 39); g.tree(20, 40); g.tree(12, 33)
     cave_mouth(g, 18, 33); g.rect(18, 35, 20, 36, 'p')
     g.trees(40, 33, 41, 35); g.trees(46, 36, 49, 40)
     for x in range(46, 50): g.put(x, 36, 0x16 + x % 2, 1)
@@ -515,16 +591,15 @@ def north_map():
     # ---- ground 2: river terrace
     g.rect(5, 26, 11, 28, 't'); g.rect(8, 25, 13, 26, 't'); g.rect(4, 24, 6, 27, 't')
     g.rect(41, 23, 46, 25, 't'); g.rect(43, 22, 48, 23, 't')
-    g.rect(13, 28, 18, 30, 'l'); g.rect(17, 27, 20, 29, 'l'); g.rect(28, 19, 33, 19, 'l'); g.rect(29, 17, 34, 18, 'l')
     g.trees(4, 18, 7, 22); g.trees(11, 18, 16, 20); g.trees(35, 16, 38, 20); g.trees(39, 14, 40, 20)
     g.tree(18, 24); g.tree(32, 25); g.tree(40, 26); g.tree(12, 27); g.trees(47, 24, 50, 26)
     g.rect(41, 20, 50, 20, 'R')
-    cave_mouth(g, 44, 12); g.rect(43, 15, 48, 16, 'l'); g.rect(44, 17, 46, 17, 'l')
+    cave_mouth(g, 44, 12); 
     rocks(g, [(41, 14), (49, 15), (50, 18), (18, 20), (28, 20), (42, 28), (20, 25)])
     # ---- ground 3: below the town
     g.trees(3, 0, 28, 2); g.trees(35, 0, 48, 4); g.trees(3, 2, 6, 8)
     g.rect(4, 10, 6, 13, 't'); g.rect(12, 11, 16, 13, 't'); g.rect(14, 9, 17, 11, 't')
-    g.rect(37, 6, 38, 9, 't'); g.rect(33, 8, 36, 9, 't'); g.rect(36, 8, 42, 9, 't'); g.rect(31, 12, 34, 13, 'l'); g.rect(32, 11, 34, 11, 'l')
+    g.rect(37, 6, 38, 9, 't'); g.rect(33, 8, 36, 9, 't'); g.rect(36, 8, 42, 9, 't')
     g.tree(17, 6); g.tree(35, 11); g.tree(43, 7); g.tree(46, 6); g.tree(5, 12 - 4)
     rocks(g, [(18, 10), (31, 7), (20, 14), (39, 6), (40, 10)])
     small_rock(g, 25, 9)
@@ -532,6 +607,9 @@ def north_map():
         if (x, y) not in g.fix and g.g[y][x] in 'gl' and not g.r[y][x]: g.put(x, y, 0x32 if g.g[y][x] == 'g' else 0x32)
     g.put(28, 60, 0x43); g.put(28, 61, 0x4b); g.put(28, 62, 0x32)       # signs
     g.put(35, 5, 0x43); g.put(35, 6, 0x4b); g.put(16, 36, 0x4c)
+    for i, a in enumerate(((46.8, 48, 2.4, 3.3), (23.6, 42, 2.8, 2.4), (17, 28.4, 4, 2), (31, 18, 3.2, 1.8), (45.6, 16.6, 3.2, 1.7), (32.4, 12, 2.4, 1.6))): lawn(g, *a, i + 2)
+    ragged(g, 3, people('LumaraNorthRoad'))
+    for x, y in ((30, 58), (31, 58), (31, 59), (32, 59), (33, 60)): g.put(x, y, FLOWER)
     return g
 
 
@@ -565,7 +643,7 @@ def dojo(g, x, y, w=11):
 
 
 def ridge_map():
-    g = Mount(54, 56, seed=9)
+    g = Mount(54, 56, seed=9); g.name = 'CloudRidge'
     rims(g, 1, [(0, 12, 42), (13, 24, 44), (25, 38, 42), (39, 53, 39)])
     rims(g, 2, [(0, 10, 26), (11, 25, 28), (26, 37, 25), (38, 53, 23)])
     rims(g, 3, [(0, 8, 13), (9, 27, 15), (28, 36, 12), (37, 53, 9)])
@@ -588,15 +666,13 @@ def ridge_map():
     g.stamp('THREE_ISLAND', 2, 28, 6, 31, 38, 15)
     g.rect(29, 28, 32, 29, 'l'); g.stamp('TWO_ISLAND', 25, 1, 32, 4, 27, 26)
     # ---- the way in: woods below the town
-    g.tree(5, 44); g.trees(11, 47, 16, 49); g.trees(3, 49, 28, 57); g.trees(35, 49, 48, 57); g.trees(39, 43, 40, 45); g.trees(42, 42, 49, 46)
-    g.rect(18, 47, 24, 48, 'l'); g.rect(20, 46, 23, 46, 'l'); g.rect(36, 47, 40, 48, 'l')
+    g.tree(5, 44); g.trees(11, 47, 16, 49); g.trees(3, 49, 28, 57); g.trees(35, 49, 48, 57); g.trees(39, 43, 40, 45); g.trees(42, 42, 49, 44); g.trees(42, 44, 47, 46)
     g.put(28, 46, 0x43); g.put(28, 47, 0x4b)
     rocks(g, [(27, 48), (17, 48), (35, 45)])
     # ---- lower terrace: market square
     for x in (5, 13): cypress(g, x, 35)
     g.trees(4, 27 + 1, 9, 30); g.trees(4, 37, 5, 41); g.tree(12, 30); g.tree(14, 33)
-    g.rect(22, 32, 28, 36, 'l'); g.rect(24, 31, 35, 35, 'l'); g.rect(33, 33, 35, 36, 'l')
-    g.put(26, 33, 0x59); g.put(26, 34, 0x64)
+    g.put(26, 33, 0x5c); g.put(26, 34, 0x64)
     g.trees(40, 26, 49, 28); g.stamp('TWO_ISLAND', 32, 6, 36, 9, 44, 31); g.rect(45, 35, 46, 37, 'p'); g.tree(36, 29); g.tree(48, 35)
     g.tree(21, 41)
     for x, y in ((22, 30), (21, 30), (37, 33), (37, 34), (15, 41), (16, 41), (28, 41), (35, 41), (12, 41), (24, 41), (49, 33), (43, 34), (15, 30), (21, 32)): g.put(x, y, 0x32)
@@ -606,7 +682,7 @@ def ridge_map():
     for x in range(4, 9): g.put(x, 25, 0x66)                                     # fence on the edge
     for x in range(35, 38): g.put(x, 23, 0x66)
     for x in range(41, 47): g.put(x, 22, 0x66)
-    g.rect(11, 26, 15, 26, 'l'); g.rect(12, 25, 15, 25, 'l'); g.rect(21, 26, 24, 26, 'l'); g.rect(43, 19, 48, 21, 'l'); g.rect(44, 18, 48, 18, 'l')
+    for x in (37, 43): g.put(x, 15, 0x393)                                       # the back fence of the red house runs from wood to wood
     g.trees(44, 13, 49, 17); g.tree(35, 15); g.tree(29, 15); g.tree(18, 18)
     for x, y in ((37, 18), (43, 18), (13, 21), (7, 24), (12, 26), (22, 22), (23, 22), (27, 22), (28, 22), (29, 21), (35, 22), (36, 18), (29, 19)): g.put(x, y, 0x32)
     rocks(g, [(11, 17), (20, 21), (49, 21), (34, 17), (16, 17)])
@@ -619,11 +695,21 @@ def ridge_map():
     cypress(g, 9, 6); cypress(g, 21, 6)
     # ---- the shrine and the overlook
     g.trees(28, 3, 31, 5); g.tree(33, 3)
-    g.rect(40, 3, 50, 4, 'l'); g.rect(42, 3, 48, 3, 'l')
+    for x, y in ((41, 3), (41, 4), (43, 4), (47, 4), (43, 3), (47, 3), (49, 3), (49, 4), (45, 4)): g.put(x, y, FLOWER)
     g.put(44, 3, 0x4c); g.put(45, 3, 0xfb); g.put(46, 3, 0x4c)
     for x in (42, 48): g.put(x, 3, 0x4a, 1); g.put(x, 4, 0x52)
     for x in (40, 50): cypress(g, x, 3)
     for x, y in ((39, 4), (38, 4), (41, 8), (49, 8), (50, 8), (39, 8), (38, 8)): g.put(x, y, 0x32)
+    bench(g, 20, 37); bench(g, 12, 37); bench(g, 40, 21); bench(g, 25, 47)
+    for i, a in enumerate(((31, 33.6, 5, 2.8), (38, 46.8, 2.6, 1.5), (13.6, 25.8, 2.6, 1.4), (39, 13, 3, 1.6))): lawn(g, *a, i + 5)
+    ragged(g, 4, people('CloudRidge'))
+    # flower beds and young trees on the open lawns
+    for x, y in ((22, 25), (43, 29), (9, 45), (38, 25), (4, 32)):
+        cypress(g, x, y)
+    for x, y in ((37, 13), (38, 13), (41, 12), (42, 13), (41, 13), (21, 26), (23, 26), (23, 27), (13, 27), (14, 25), (15, 26), (42, 30), (44, 30), (45, 29), (47, 30), (38, 26), (37, 28), (39, 29),
+                 (10, 46), (8, 45), (10, 45), (11, 45), (18, 46), (20, 47), (21, 47), (22, 46), (23, 47), (16, 42), (17, 42), (17, 43), (18, 41), (45, 47), (46, 46), (46, 47), (37, 46), (38, 47), (5, 24), (4, 24), (5, 33), (7, 31),
+                 (22, 34), (23, 33), (23, 34), (24, 32), (23, 31), (45, 20), (46, 19), (46, 20), (47, 20), (47, 18), (8, 11), (6, 12), (7, 12), (15, 11)):
+        if (x, y) not in g.fix and g.g[y][x] == 'g' and not g.r[y][x]: g.put(x, y, FLOWER)
     return g
 
 

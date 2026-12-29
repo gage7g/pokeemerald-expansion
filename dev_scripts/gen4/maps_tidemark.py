@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tidemark Isle (island 1): TidemarkTown, TidemarkRoute1, TidemarkWoods, TidemarkPoint in the Gen 4 look.
 Run from the repo root; safe to run again. Building set 61, normal colours, sea all around."""
-import json, os, sys
+import json, math, os, random, sys
 sys.path[:0] = ['dev_scripts/gen4', 'dev_scripts/maps']
 import numpy as np
 import gen4map, refs, shmap
@@ -16,6 +16,7 @@ _under('g', 0x32, 0x2bb, 0x356, 0x393, 0x43, 0x4b, 0x5c, 0x64, 0x13, 0x23, 0x1b,
        (0x3b0, 0x3b2), 0x3b5, 0x3b6, 0x384, 0x385, (0x3a0, 0x3a2), (0x281, 0x29f), (0x2a5, 0x2af), (0x314, 0x317), (0x31c, 0x31f), (0x380, 0x383),
        (0x388, 0x38b), (0x199, 0x19d), (0x1a1, 0x1a5), (0x1a9, 0x1ad), (0x1b1, 0x1b5), (0x1b9, 0x1bd), (0x1ea, 0x1ec), (0x1f0, 0x1f6), (0x1f8, 0x216),
        0x1e9, (0x161, 0x164), (0x169, 0x16c), (0x171, 0x174), (0x179, 0x17c))
+_under('g', 0x70, 0x6e, 0x72)
 _under('p', 0x3b9, 0x357)
 _under('s', 0x83)
 _under('W', 0x110, 0x111, 0x118, 0x119, 0x1cd, 0x1ce, 0x1d5, 0x1d6)
@@ -88,9 +89,97 @@ class T(GMap):
         t = super()._cliff(x, y)
         return {0x120: 0xe8, 0x121: 0xea, 0x128: 0xf8, 0x129: 0xfa}.get(t, t)
 
+    def lawn(self, cx, cy, rx, ry, seed=0):
+        """Light lawn with a soft round outline (never thinner than 2 cells, so every edge tile exists)."""
+        n = random.Random(seed); a, c = n.uniform(0, 6.3), n.uniform(0, 6.3)
+        def inside(x, y):
+            if not (0 < x < self.w - 1 and 0 < y < self.h - 1) or self.g[y][x] != 'g' or any(self.g[y + j][x + i] not in 'glpR' or (x + i, y + j) in self.fix for i in (-1, 0, 1) for j in (-1, 0, 1)): return False
+            t = math.atan2((y - cy) / ry, (x - cx) / rx)
+            return math.hypot((x - cx) / rx, (y - cy) / ry) < 1 + .14 * math.sin(2 * t + a) + .10 * math.sin(3 * t + c)
+        want = {(x, y) for y in range(self.h) for x in range(self.w) if inside(x, y)}
+        for _ in range(6):
+            keep = {q for q in want if any(all((q[0] + i + u, q[1] + j + v) in want for u in (0, 1) for v in (0, 1)) for i in (-1, 0) for j in (-1, 0))}
+            for x, y in list(keep):                 # two corners that only touch diagonally: fill one in
+                for i in (-1, 1):
+                    if (x + i, y + 1) in keep and (x + i, y) not in keep and (x, y + 1) not in keep: keep.discard((x + i, y + 1))
+            if keep == want: break
+            want = keep
+        self.cells(want, 'l')
+
+    def rough_grass(self):
+        """Tall grass drawn as blocks gets a ragged outline: corners go, a few tufts step out."""
+        r = random.Random(self.w * 7 + self.h)
+        G = lambda x, y: self.g[y][x] if 0 <= x < self.w and 0 <= y < self.h and (x, y) not in self.fix else '#'
+        side = lambda x, y, c: [d for d in ((0, -1), (1, 0), (0, 1), (-1, 0)) if G(x + d[0], y + d[1]) == c]
+        off = [(x, y) for y in range(self.h) for x in range(self.w) if G(x, y) == 't' and
+               len(side(x, y, 'g')) == 2 and len(side(x, y, 't')) == 2 and side(x, y, 'g')[0][0] != -side(x, y, 'g')[1][0] and r.random() < .8]
+        on = [(x, y) for y in range(1, self.h - 1) for x in range(1, self.w - 1) if G(x, y) == 'g' and len(side(x, y, 't')) == 1 and
+              len(side(x, y, 'g')) == 3 and r.random() < .28 and all((x + i, y + j) not in self.busy for i in (-1, 0, 1) for j in (-1, 0, 1))]
+        self.cells(off, 'g'); self.cells([q for q in on if side(q[0], q[1], 't')], 't')
+
+    def dress(self, b):
+        """Something small in every stretch of lawn that is still empty. Solid props always keep a free ring around them."""
+        r = random.Random(self.w * 31 + self.h)
+        t = b & 0x3ff
+        plain = np.isin(t, (0, 1, 8, 0xa, 0xb, 0x2a)) & ((b >> 10 & 3) == 0)
+        F = FLOWER
+        kinds = [[(0, 0, F), (1, 0, F), (0, 1, F), (-1, 1, F), (1, -1, F)], [(0, 0, BUSH)], [(-1, 0, F), (0, 0, F), (0, -1, F), (1, 1, F)], [(0, 0, ROCK), (1, 0, F), (-1, 1, F)],
+                 [(0, -1, 0x13), (0, 0, 0x1b), (0, 1, 0x23)], [(0, 0, F), (1, 1, F), (-1, 0, F), (0, 1, F)], [(0, 0, BUSH), (1, 0, BUSH), (-1, 1, F)]]
+        spots = [(x, y) for y in range(2, self.h - 2) for x in range(2, self.w - 2)]
+        r.shuffle(spots); k = 0
+        for x, y in spots:
+            if not plain[y - 2:y + 3, x - 2:x + 3].all(): continue
+            kind = kinds[k % len(kinds)]
+            if any(max(abs(x - a), abs(y - c)) < 3 or (max(abs(x - a), abs(y - c)) < 8 and min(abs(x - a), abs(y - c)) < 2 and any(v != F for _, _, v in kind))
+                   for a, c in self.busy): continue
+            for i, j, v in kind:
+                b[y + j, x + i] = refs.full(v, self.sec); plain[y + j, x + i] = False
+            k += 1
+        for x, y in spots:                      # narrower strips: a few flowers only
+            if plain[y - 1:y + 3, x - 1:x + 3].all() and not any(max(abs(x - a), abs(y - c)) < 2 for a, c in self.busy):
+                for i, j in ((0, 0), (1, 1)) if k % 2 else ((0, 1), (1, 0), (1, 1)):
+                    b[y + j, x + i] = refs.full(F, self.sec); plain[y + j, x + i] = False
+                k += 1
+
+    def shores(self, b):
+        """Banks beside and below open water, corners included (the solver leaves gaps where the coast steps)."""
+        G = lambda x, y: '#' if (x, y) in self.fix and gen4map.cls(self.fix[(x, y)] & 0x3ff) not in 'Ww' else \
+            self.g[min(max(y, 0), self.h - 1)][min(max(x, 0), self.w - 1)]
+        for y in range(1, self.h):
+            for x in range(1, self.w - 1):
+                c, l, q, u, ul, ur = G(x, y), G(x - 1, y), G(x + 1, y), G(x, y - 1), G(x - 1, y - 1), G(x + 1, y - 1)
+                if (x, y) in self.fix or u not in 'Ww' or not u.strip('#'): continue
+                t = None
+                if c == 'W':
+                    if l in 'gl' and q == 'W': t = 0x1cb if ul == 'W' else 0x1d8
+                    elif q in 'gl' and l == 'W': t = 0x1cc if ur == 'W' else 0x1da
+                    elif l == 'p' and q == 'W': t = 0x18e if ul == 'W' else 0x188
+                    elif q == 'p' and l == 'W': t = 0x18d if ur == 'W' else 0x18a
+                elif c == 'w':
+                    if l in 'gl' and q == 'w': t = 0x139 if ul == 'w' else 0x195
+                    elif q in 'gl' and l == 'w': t = 0x138 if ur == 'w' else 0x197
+                elif c in 'gp':
+                    k = {'gW': 0x1e0, 'gw': 0x132, 'pW': 0x190}.get(c + u)
+                    if k: t = k if ul not in 'Ww#' else k + 2 if ur not in 'Ww#' else k + 1
+                if t: b[y, x] = refs.full(t, self.sec)
+
+    def lawn_edges(self, b):
+        """Exact edge tile for every light-lawn cell."""
+        for y in range(self.h):
+            for x in range(self.w):
+                if self.g[y][x] != 'l' or (x, y) in self.fix: continue
+                e = lambda i, j: self.g[min(max(y + j, 0), self.h - 1)][min(max(x + i, 0), self.w - 1)] != 'l'
+                u, d, l, q = e(0, -1), e(0, 1), e(-1, 0), e(1, 0)
+                t = (0xbb if l else 0xbd if q else 0xbc) if u else (0xcb if l else 0xcd if q else 0xcc) if d else 0xc3 if l else 0xc5 if q else \
+                    next((t for i, j, t in ((-1, -1, 0xb2), (1, -1, 0xc2), (-1, 1, 0xba), (1, 1, 0xca)) if e(i, j)), 0xc4)
+                b[y, x] = refs.full(t, self.sec)
+
+    busy = ()
     def build(self, sweeps=14):
+        self.rough_grass()
         self._paths()
         b, bad = super().build(sweeps)
+        self.shores(b); self.lawn_edges(b)
         fixes = {}
         for y in range(self.h):
             for x in range(self.w):
@@ -101,6 +190,7 @@ class T(GMap):
                     if y == 0 or self.g[y - 1][x] in 'AaBbKk': fixes[(x, y)] = 0x14 if c == 'A' else 0x15
                     elif int(b[y, x]) & 0x3ff in (0x14, 0x15, 0x40, 0x41): fixes[(x, y)] = 0x16 if c == 'A' else 0x17
         for (x, y), t in fixes.items(): b[y, x] = refs.full(t, self.sec)
+        self.dress(b)
         return b, [q for q in bad if (q[0], q[1]) not in fixes and (q[0] + (q[2] == 'right'), q[1] + (q[2] == 'below')) not in fixes]
 
     def flowers(self, *pts):
@@ -125,7 +215,7 @@ class T(GMap):
             for x in range(self.w):
                 if self.g[y][x] != 'p' or (x, y) in self.fix: continue
                 n = {(i, j): cl(min(max(x + i, 0), self.w - 1), min(max(y + j, 0), self.h - 1)) for i in (-1, 0, 1) for j in (-1, 0, 1)}
-                if any(v in 'WwlcX' for v in n.values()): continue
+                if any(v in 'WwcX' for v in n.values()): continue
                 e = {k: v != 'p' for k, v in n.items()}
                 u, d, l, r = e[0, -1], e[0, 1], e[-1, 0], e[1, 0]
                 if (u and d) or (l and r): continue
@@ -154,6 +244,8 @@ class T(GMap):
 
     def wood_sign(self, x, y): self.put(x, y - 1, 0x43); self.put(x, y, 0x4b)
     def board(self, x, y, light=False): self.put(x, y - 1, 0x59 if light else 0x5c); self.put(x, y, 0x64)
+    def bench(self, x, y):                  # 3 wide, (x, y) = left end
+        self.put(x, y, 0x70); self.put(x + 1, y, 0x6e, 1); self.put(x + 2, y, 0x72)
     def logs(self, x0, x1, y):
         for x in range(x0, x1 + 1): self.put(x, y, 0x393)
     def white(self, x0, x1, y):
@@ -182,9 +274,9 @@ def route1():
         'TTTT.ppppppppppppppppWWWW',
         'TTTT..ppppppppppppp..WWWW',
         'TTT......ppppp......T..WW',
-        '...........p......l.TT.WW',
-        'pppppppppppp.....ll..T.WW',
-        '...........p..ttt.l....WW',
+        '...........p........TT.WW',
+        'pppppppppppp.........T.WW',
+        '...........p..ttt......WW',
         'TTTTT.tttt.p..tttt.....WW',
         'TTTTT..ttt.p..ttt......WW',
         'TTTTTT.....p............W',
@@ -208,27 +300,27 @@ def route1():
     g.rect(16, 12, 23, 12, 'p'); g.rect(26, 10, 37, 10, 'p'); g.rect(38, 10, 39, 11, 'g'); g.rect(33, 11, 37, 11, 'g')
     g.rect(12, 10, 14, 11, 'g'); g.rect(24, 13, 25, 15, 'p'); g.rect(18, 13, 19, 13, 'g')
     g.rect(41, 8, 41, 9, 'W')
+    g.rect(10, 4, 11, 4, 'g')
     # bridge ends, inlet, pond
     g.rect(26, 34, 28, 35, 'p'); g.rect(26, 42, 29, 43, 'g'); g.rect(26, 40, 28, 43, 'p')
     g.rect(14, 38, 47, 39, 'W'); g.rect(17, 40, 21, 40, 'W'); g.rect(31, 40, 36, 40, 'W')
     g.rect(16, 28, 17, 29, 'g'); g.rect(14, 32, 17, 33, 'w'); g.rect(18, 33, 18, 33, 'g')
     # light lawns
-    g.rect(15, 26, 19, 27, 'l')
-    g.rect(29, 49, 30, 50, 'l'); g.rect(28, 50, 30, 51, 'l'); g.rect(34, 15, 37, 15, 'l')
+    g.lawn(19.6, 28, 2.8, 2.6, 2); g.lawn(29.4, 50, 2.3, 1.9, 5); g.lawn(36.3, 16, 3.4, 2.8, 3)
     # jump-down ledges on the way home
     g.rect(28, 47, 37, 47, 'R'); g.rect(28, 48, 37, 48, 'g')
     # levels: meadow above, pond lawn below
     g.rect(46, 20, 47, 23, 'g')
-    g.cliff(38, 21, 47, 27); g.cliff(39, 22, 45, 25, 2); g.cliff(41, 23, 44, 24, 3); g.cliff(42, 25, 47, 29)
+    g.cliff(38, 21, 47, 27); g.cliff(42, 25, 47, 29); g.cliff(40, 22, 45, 25, 2)
     g.terrace(0, 0, 47, 23); g.terrace(0, 0, 30, 25)
     g.terrace(0, 40, 45, 55); g.noedge = [(0, 40, 44, 40), (46, 0, 47, 23)]
     g.forest()
     g.stairs(21, 25); g.stairs(33, 23)
     g.planks(26, 36, 39)
     g.cliffs_done()
-    g.put(10, 4, 0xd8); g.put(39, 9, 0xe1); g.put(40, 9, 0xe2)
+    g.put(2, 0, 0x1c0); g.put(39, 9, 0xe1); g.put(40, 9, 0xe1); g.put(41, 9, 0x188)
     for x, t in ((26, 0xd8), (27, 0xd9), (28, 0xda)): g.put(x, 40, t)
-    g.put(45, 40, 0x3a2)
+    g.put(45, 40, 0x3b4); g.put(9, 15, BUSH); g.put(14, 19, BUSH)
     g.rocks([(9, 0), (22, 2), (27, 1), (42, 2), (44, 6), (47, 11), (47, 1), (15, 1), (38, 38), (36, 1)],
             [(19, 3), (31, 3), (47, 5), (48, 18), (12, 2), (15, 37), (43, 38), (33, 0), (21, 38)])
     g.props(ROCK_P, (11, 7), (13, 8), (35, 8), (37, 9), (36, 7), (29, 9), (20, 10))
@@ -273,7 +365,7 @@ def woods():
         'TTTTTTTTT...pp...TTTTTTTTTT',
         'TTTTTTTTTTTT.p.TTTTTTTTTTTT'], seed=5)
     # path: soften the corners
-    g.rect(27, 32, 28, 35, 'p'); g.rect(24, 33, 25, 35, 'g'); g.rect(30, 33, 32, 34, 'l'); g.rect(18, 36, 19, 36, 'g')
+    g.rect(27, 32, 28, 35, 'p'); g.rect(24, 33, 25, 35, 'g'); g.lawn(31, 33.4, 2.8, 1.9, 2); g.rect(18, 36, 19, 36, 'g')
     # hill with the cave
     g.cliff(20, 23, 35, 30); g.cliff(20, 23, 23, 32); g.cliff(32, 23, 35, 31)
     g.cliff(21, 24, 34, 28, 2); g.cliff(23, 25, 31, 26, 3)
@@ -281,7 +373,9 @@ def woods():
     # plateau with the upper pond and the waterfall
     g.rect(41, 28, 45, 32, 'w')
     g.terrace(36, 20, 53, 33)
+    g.rect(34, 43, 34, 43, 'g'); g.rect(45, 43, 45, 43, 'g'); g.rect(34, 40, 35, 40, 'g')
     g.rect(41, 35, 45, 36, 'w'); g.rect(38, 36, 40, 37, 'g')
+    g.rect(38, 36, 39, 37, 'p'); g.rect(38, 35, 39, 35, 'p')          # up to the stairs
     g.forest()
     g.cliffs_done()
     for j, r in enumerate(((0x132, 0x139, 0x196, 0x138, 0x134), (0x3b1, 0x2e8, 0x219, 0x2e9, 0x3b1), (0xf9, 0x228, 0x229, 0x22a, 0xf9),
@@ -289,7 +383,7 @@ def woods():
         for i, t in enumerate(r): g.put(41 + i, 32 + j, t)
     for x in range(36, 48):
         if not 41 <= x <= 45: g.put(x, 34, 0xf8 if x == 36 else 0xf9)
-    for i, (t, u) in enumerate(((0x3b8, 0x3bd), (0x3b9, 0x3b9), (0x3b9, 0x3b9), (0x3ba, 0x3cf))):
+    for i, (t, u) in enumerate(((0x3b8, 0x3e7), (0x3b9, 0x3b9), (0x3b9, 0x3b9), (0x3ba, 0x3cf))):
         g.put(37 + i, 33, t); g.put(37 + i, 34, u)
     g.put(37, 32, 0x39d); g.put(40, 32, 0x39e)
     g.props(ROCK, (10, 11), (34, 33), (38, 26))
@@ -318,15 +412,15 @@ def point():
         'WWW.............pp....WWWWW',
         'WWWppp...www.....p....WWWWW',
         'WWpppp..wwww.....pp...WWWWW',
-        'WWpppp..www...l...p...WWWWW',
-        'WWWppp......lll...p...WWWWW',
-        'WWWW.tt......ll...p...WWWWW',
+        'WWpppp..www.......p...WWWWW',
+        'WWWppp............p...WWWWW',
+        'WWWW.tt...........p...WWWWW',
         'WWWW.ttt....T....pp...WWWWW',
         'WWWWW.tt...TT....p...WWWWWW',
         'WWWWWWW..........p..WWWWWWW',
-        'WWWWWWW....llll..p..WWWWWWW',
-        'WWsWWWWW...llll..p..WWWWWWW',
-        'WssWWWWW...llll..p..WWWWWWW',
+        'WWWWWWW..........p..WWWWWWW',
+        'WWsWWWWW.........p..WWWWWWW',
+        'WssWWWWW.........p..WWWWWWW',
         'WssWWWWW..ppppppppp.WWWWWWW',
         'WWWWWWWW...pppp.....WWWssWW',
         'WWWWWWWWW..........WWWWssWW',
@@ -339,17 +433,19 @@ def point():
     g.rect(16, 20, 17, 21, 'g');
     g.rect(16, 5, 17, 5, 'g'); g.rect(14, 12, 15, 13, 't'); g.rect(39, 10, 40, 11, 't'); g.rect(15, 30, 15, 32, 'g'); g.rect(26, 19, 29, 21, 't'); g.rect(28, 22, 30, 22, 't')
     # ragged shore
-    g.rect(47, 14, 47, 16, 'W'); g.rect(45, 17, 45, 19, 'W'); g.rect(6, 15, 6, 17, 'W'); g.rect(20, 47, 23, 48, 'g'); g.rect(30, 47, 34, 48, 'g')
+    g.rect(47, 14, 47, 16, 'W'); g.rect(45, 17, 45, 19, 'W'); g.rect(6, 15, 6, 16, 'W'); g.rect(20, 47, 23, 48, 'g'); g.rect(30, 47, 34, 48, 'g')
     g.rect(12, 34, 15, 35, 'g'); g.rect(16, 46, 17, 47, 'g'); g.rect(38, 46, 39, 47, 'g'); g.rect(42, 31, 43, 34, 'W'); g.rect(4, 38, 5, 38, 's'); g.rect(6, 41, 6, 42, 's'); g.rect(47, 43, 49, 43, 's')
-    g.rect(LIGHT[0], LIGHT[1], LIGHT[2], LIGHT[3] - 1, 'l'); g.rect(24, 41, 31, 41, 'g'); g.rect(22, 36, 23, 41, 'g')
+    g.lawn(27, 26.6, 4.4, 2.8, 11); g.rect(25, 37, 30, 39, 'p'); g.rect(24, 41, 31, 41, 'g'); g.rect(22, 36, 23, 41, 'g')
     # headland above, beach and shore walk below
-    g.cliff(39, 20, 43, 26); g.cliff(40, 21, 42, 24, 2); g.cliff(39, 23, 41, 29)
+    g.cliff(39, 20, 43, 26); g.cliff(40, 21, 42, 24, 2)
     g.terrace(0, 0, 53, 18); g.terrace(14, 0, 53, 33); g.terrace(18, 0, 37, 45)
     g.forest()
     g.stairs(9, 18)
     g.cliffs_done()
     g.put(1, 6, 0x1da); g.put(3, 8, 0x1da)
-    g.logs(24, 31, 35)
+    g.put(41, 33, 0x3b2)
+    g.logs(24, 31, 35); g.bench(19, 44); g.bench(33, 44)
+    g.props(ROCK_P, (27, 38), (28, 38)); g.props(ROCK, (24, 36), (31, 36), (24, 40), (31, 40), (39, 28))      # stones for the new lighthouse, its ground is marked out
     g.wood_sign(23, 41); g.wood_sign(28, 13)
     g.props(POT, (23, 36), (32, 36), (32, 41))
     g.props(BUSH, (22, 38), (33, 38), (22, 40), (33, 40), (28, 5), (32, 13))
@@ -379,8 +475,8 @@ def town():
         'W.T.........p.T.........W',
         'W...........p...........W',
         'W..pppppppppppppppppp...W',
-        'W..........lllll..p.....W',
-        'W..........lllll..p.....W',
+        'W.................p.....W',
+        'W.................p.....W',
         'W.......................W',
         'W.ssssssssssssssssssss..W',
         'W.ssssssssssssssssssss..W',
@@ -399,14 +495,15 @@ def town():
     g.rect(13, 28, 14, 31, 'p')
     # gardens and lawns
     g.rect(16, 7, 20, 9, 'w'); g.rect(18, 6, 20, 6, 'w')
-    g.rect(28, 15, 32, 16, 'l')
-    g.rect(20, 28, 33, 31, 'g'); g.rect(22, 29, 28, 30, 'l')
+    g.rect(17, 10, 19, 10, 'w'); g.bench(29, 14)
+    g.rect(20, 28, 33, 31, 'g'); g.lawn(25, 29.6, 3.6, 2.3, 4)
     # ledge above the beach
     g.rect(8, 32, 41, 32, 'R')
     # shore line
-    g.rect(12, 41, 15, 41, 's'); g.rect(18, 42, 21, 42, 's'); g.rect(44, 38, 47, 39, 'W'); g.rect(2, 38, 5, 39, 'W'); g.rect(20, 37, 23, 38, 'W'); g.rect(20, 41, 22, 41, 's')
-    g.cliff(2, 30, 7, 37); g.cliff(3, 31, 6, 35, 2)
-    g.cliff(42, 30, 47, 37); g.cliff(43, 31, 46, 35, 2)
+    g.rect(12, 41, 15, 41, 's'); g.rect(18, 42, 21, 42, 's'); g.rect(44, 38, 47, 39, 'W'); g.rect(2, 38, 5, 39, 'W'); g.cells([(x, y) for y, a, b in ((36, 20, 22), (37, 19, 24), (38, 19, 25), (39, 22, 25)) for x in range(a, b + 1)], 'W')
+    g.rect(6, 36, 8, 41, 'W'); g.rect(42, 38, 43, 41, 'W'); g.rect(20, 41, 22, 41, 's')
+    g.cliff(2, 30, 7, 37); g.cliff(3, 31, 5, 34, 2)
+    g.cliff(42, 30, 47, 37); g.cliff(44, 31, 46, 34, 2)
     g.terrace(2, 0, 45, 15); g.terrace(15, 0, 34, 17)
     g.forest()
     g.stairs(23, 17); g.stairs(37, 15)
@@ -415,7 +512,8 @@ def town():
     g.cliffs_done()
     red_house(g, 8, 7); purple(g, 36, 7); lab(g, 30, 7)
     center(g, 9, 20); mart(g, 17, 21); gym(g, 31, 19); purple(g, 41, 20)
-    harbor(g, 31, 45)
+    harbor(g, 31, 45); g.small_rock(21, 37)
+    g.put(7, 37, 0x129); g.put(42, 37, 0x128)          # the cliffs stand in the sea here
     for x, y in ((31, 46), (32, 46), (37, 46), (38, 46)):          # nobody lands on the harbor roof
         if (x, y) in g.fix: g.fix[(x, y)] |= 0x400
     g.put(1, 11, 0x1da); g.put(1, 12, 0x1da)
@@ -424,18 +522,18 @@ def town():
             [(4, 46), (17, 46), (25, 44), (44, 41), (47, 45), (14, 51), (24, 51), (0, 46), (9, 52), (43, 52)])
     g.props(POT, (21, 28), (29, 28), (21, 31), (29, 31), (33, 25), (36, 25), (10, 25), (13, 25), (29, 11))
     g.props(BUSH, (13, 11), (14, 11), (40, 11), (41, 11), (26, 19), (26, 20), (44, 24), (44, 25))
-    g.props(ROCK, (41, 31), (8, 31), (3, 27)); g.props(ROCK_S, (9, 36), (10, 38), (27, 36), (39, 37), (40, 38), (12, 35))
+    g.props(ROCK, (41, 31), (8, 31), (3, 27)); g.props(ROCK_S, (10, 36), (10, 38), (27, 36), (39, 37), (40, 38), (12, 35))
     g.sprout((15, 22), (21, 22), (44, 26), (42, 27), (5, 26))
     g.props(BUSH, (22, 4), (28, 7), (28, 8), (18, 28), (17, 28), (32, 28), (4, 14), (5, 14))
     g.flowers((6, 11), (15, 11), (21, 10), (28, 9), (35, 12), (7, 14), (18, 14), (27, 12), (43, 13), (6, 26), (15, 21), (21, 23), (17, 29),
-              (32, 30), (41, 28), (10, 29), (46, 9), (46, 20), (16, 19), (40, 18), (30, 18), (12, 17), (4, 18), (22, 4), (27, 4))
+              (32, 30), (41, 28), (10, 29), (46, 9), (46, 20), (16, 19), (40, 18), (30, 18), (12, 17), (4, 18), (22, 4), (27, 4), (27, 14), (33, 14), (29, 16), (12, 6))
     g.wood_sign(27, 11); g.board(33, 30); g.wood_sign(31, 25)
     return g
 
 
 def red_house(g, x, y):
     g.stamp('THREE_ISLAND', 2, 28, 6, 31, x, y)
-    for i in (-2, -1, 5, 6): g.put(x + i, y, 0x393)
+    for i in (-4, -3, -2, -1, 5, 6, 7): g.put(x + i, y, 0x393)      # back garden: trees on the left, pond on the right
 def purple(g, x, y): g.stamp('TWO_ISLAND', 32, 6, 36, 9, x, y)
 def lab(g, x, y):
     g.stamp('TWO_ISLAND', 37, 6, 41, 9, x, y)
@@ -457,7 +555,7 @@ MAPS = {'TidemarkRoute1': route1, 'TidemarkWoods': woods, 'TidemarkPoint': point
 
 # ------------------------------------------------------------------ people, items, scripts
 import g4data
-from g4data import hidden, item_ball, cut_tree, smash_rock, boulder, apply, picture, SEA
+from g4data import hidden, item_ball, cut_tree, smash_rock, boulder, picture, SEA
 from shmap import obj, trainer, warp, sign, npc_block, trainer_block, set_party, add_flag, s_
 
 HID = 'FLAG_HIDDEN_ITEM_'
@@ -487,6 +585,13 @@ def prepare(name, spots, triggers=None):
     g4data._n[0] = 0
 
 UP, DOWN, LEFT, RIGHT, LOOK = ('MOVEMENT_TYPE_' + k for k in ('FACE_UP', 'FACE_DOWN', 'FACE_LEFT', 'FACE_RIGHT', 'LOOK_AROUND'))
+
+def apply(name, g, **k):
+    """g4data.apply, but the map knows where people, items and doors are (rough_grass and dress stay away from them)."""
+    m = json.load(open('data/maps/%s/map.json' % name))
+    g.busy = {(o['x'], o['y']) for c in ('object_events', 'warp_events', 'bg_events', 'coord_events') for o in m[c]} | set(k.get('warps') or ()) | \
+             {(o['x'], o['y']) for c in ('add_objects', 'add_warps', 'add_signs') for o in k.get(c, ())}
+    return g4data.apply(name, g, **k)
 
 def ball(name, label, item, n=1):
     return '%s_EventScript_%s::\n\tfinditem %s%s\n\tend\n\n' % (name, label, item, ', %d' % n if n > 1 else '')

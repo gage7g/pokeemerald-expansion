@@ -2,7 +2,7 @@
 """Island 4, Dune Scar: DuneScar (oasis harbor town), DuneScarDesert, and the new cave SunkenCistern.
 Town and desert are carved from ONE rock mass, so the cliffs line up across the town/desert border.
 Run from the repo root; safe to run again.  Needs: (set 8 FuchsiaCity, 'Desert')."""
-import os, random, sys
+import json, math, os, random, sys
 sys.path.insert(0, 'dev_scripts/gen4'); sys.path.insert(0, 'dev_scripts/maps')
 import numpy as np
 import shmap, refs, gen4map, g4data, maptool, cave
@@ -47,13 +47,13 @@ box(sea, 28, 41, 30, 47)                            # inlet between beach and qu
 # --- desert
 D = TW
 rows(open_, 15, [(12, 18), (10, 20), (10, 21), (9, 22), (8, 22), (7, 23), (0, 24), (0, 25), (0, 33), (0, 34), (0, 34), (0, 34),
-                 (6, 34), (6, 34), (7, 24), (7, 23), (7, 22), (8, 21), (8, 14), (8, 13), (8, 13), (8, 12), (8, 12), (7, 12),
-                 (7, 12), (8, 12), (8, 13), (8, 13), (8, 13), (8, 13), (8, 14), (8, 15)], D)      # first basin + west canyon 15..46
+                 (6, 34), (6, 34), (7, 24), (7, 24), (7, 21), (8, 21), (8, 14), (8, 14), (8, 14), (8, 12), (8, 12), (7, 12),
+                 (7, 12), (8, 12), (8, 13), (8, 13), (8, 13), (8, 13), (8, 15), (8, 15)], D)      # first basin + west canyon 15..46
 box(open_, 14, 11, 15, 14, dx=D)                                                                  # nook behind the cracked rocks
 rows(open_, 47, [(8, 48), (8, 48), (8, 48), (8, 46), (8, 46), (8, 46), (8, 46), (8, 46)], D)           # coast shelf 47..54
 rows(open_, 17, [(35, 49), (35, 49), (35, 49), (35, 49), (33, 49), (33, 49), (30, 49), (30, 49), (30, 48), (30, 48), (30, 47), (30, 47),
-                 (36, 47), (36, 48), (36, 48), (36, 49), (37, 49), (37, 49), (38, 49), (38, 49), (40, 50), (40, 52), (40, 54),
-                 (39, 55), (39, 56), (37, 56), (37, 57), (36, 57), (36, 57), (36, 57), (37, 57), (37, 56), (38, 56)], D)
+                 (36, 47), (36, 48), (36, 48), (36, 49), (37, 49), (37, 49), (38, 49), (38, 49), (40, 52), (40, 52), (40, 55),
+                 (39, 55), (39, 57), (37, 57), (37, 57), (36, 57), (36, 57), (36, 57), (37, 57), (37, 56), (38, 56)], D)
 rows(open_, 9, [[(38, 41), (44, 50), (53, 55)], [(37, 41), (44, 50), (53, 56)], [(36, 41), (44, 50), (53, 57)],
                 (36, 57), (36, 57), (36, 57), (36, 56), (36, 53)], D)                               # forecourt of the ruins 9..16
 rows(open_, 20, [(55, 58), (54, 58), (50, 58), (54, 58), (54, 58), (55, 58), (55, 58), (55, 57)], D)     # east nook 20..27
@@ -80,47 +80,19 @@ walk &= ~open_
 
 
 def levels():
-    rock = ~open_
-    rnd = random.Random(7)
-    def noise(n, a, b):
-        out = []
-        while len(out) < n:
-            out += [rnd.randint(a, b)] * rnd.randint(3, 7)
-        return out[:n]
-    lv = rock.astype(int)
-    base = rock
-    prev = rock
-    for k in (2, 3, 4):
-        dn, up, sd = noise(W, 2, 4), noise(W, 1, 3), noise(H, 1, 2)
-        cur = np.zeros_like(rock)
-        for y in range(H):
-            for x in range(W):
-                if prev[y, x] and not walk[y, x]:
-                    y0, y1 = max(0, y - up[x]), min(H, y + dn[x] + 1)
-                    x0, x1 = max(0, x - sd[y]), min(W, x + sd[y] + 1)
-                    ok = (prev | walk)[y0:y1, x] if k == 2 else prev[y0:y1, x]
-                    ok2 = (prev | walk)[y, x0:x1] if k == 2 else prev[y, x0:x1]
-                    cur[y, x] = ok.all() and ok2.all()
-        # opening: no thin bits (4 wide, 3 high)
-        er = np.zeros_like(cur)
-        for y in range(H - 2):
-            for x in range(W - 3):
-                er[y, x] = cur[y:y + 3, x:x + 4].all()
-        op = np.zeros_like(cur)
-        for y, x in zip(*np.nonzero(er)):
-            op[y:y + 3, x:x + 4] = True
-        # closing-ish: drop 1-wide slots
-        for _ in range(2):
-            for y in range(H):
-                for x in range(1, W - 1):
-                    if not op[y, x] and op[y, x - 1] and op[y, x + 1] and prev[y, x] and not walk[y, x]:
-                        op[y, x] = True
-            for y in range(1, H - 1):
-                for x in range(W):
-                    if not op[y, x] and op[y - 1, x] and op[y + 1, x] and prev[y, x] and not walk[y, x]:
-                        op[y, x] = True
-        lv[op] = k
-        prev = op
+    """Upper rock steps in big calm blocks: a 5 x 5 block rises when all rock around it (3 cells) is one step lower already."""
+    lv = (~open_).astype(int)
+    prev, Q = ~open_, 5
+    for k in (2, 3):
+        base = prev & ~walk
+        cur = np.zeros_like(prev)
+        for y in range(0, H, Q):
+            for x in range(0, W, Q):
+                m = 2 * k - 2
+                around = base[max(0, y - m):y + Q + m, max(0, x - m):x + Q + m]
+                if around.all(): cur[y:y + Q, x:x + Q] = True
+        lv[cur] = k
+        prev = cur
     return lv
 
 
@@ -139,6 +111,7 @@ raise_(D + 20, 33, D + 24, 35, 3)
 raise_(D + 31, 34, D + 35, 38, 2); raise_(D + 16, 41, D + 19, 43, 2); raise_(D + 30, 42, D + 33, 43, 2)
 raise_(D + 25, 7, D + 34, 19, 1)                     # north mesa
 raise_(D + 27, 12, D + 30, 14, 2)
+raise_(D + 23, 3, D + 34, 6, 2)                      # the wall with the cave above the mesa
 raise_(D + 37, 0, D + 57, 8, 1)                      # the great stepped face of the Aegis Ruins
 for k, (a, b, c) in enumerate(((39, 55, 6), (41, 53, 5), (43, 51, 4), (45, 49, 2)), 2):
     raise_(D + a, 0, D + b, c, k)
@@ -172,8 +145,8 @@ class Map(gen4map.GMap):
                         self.put(x, y, 0x11d9)
                 elif self.lv[y - 1][x]: continue
                 elif c == 'w' and 'w' != a: self.put(x, y, 0x1122 if lf != 'w' else 0x1124 if rt != 'w' else 0x1123)
-                elif c == 'w' and lf != 'w': self.put(x, y, 0x1195)
-                elif c == 'w' and rt != 'w': self.put(x, y, 0x1197)
+                elif c == 'w' and lf != 'w': self.put(x, y, 0x1139 if self.g[y - 1][x - 1] == 'w' else 0x1195)
+                elif c == 'w' and rt != 'w': self.put(x, y, 0x1138 if self.g[y - 1][x + 1] == 'w' else 0x1197)
                 elif c == 'w' and self.g[y - 1][x - 1] != 'w': self.put(x, y, 0x1141)
                 elif c == 'w' and self.g[y - 1][x + 1] != 'w': self.put(x, y, 0x1140)
                 elif c == 's' and a in 'gt':
@@ -200,7 +173,55 @@ class Map(gen4map.GMap):
         for k, v in old.items():
             if v is None: del gen4map.CL[k]
             else: gen4map.CL[k] = v
+        self.dress(r[0], 'DuneScar' if self.w == TW else 'DuneScarDesert')
         return r
+
+    def lawn(self, cx, cy, rx, ry, seed=0):
+        """Pale sand with a soft round outline (never thinner than 2 cells, so every edge tile exists)."""
+        n = random.Random(seed); a, c = n.uniform(0, 6.3), n.uniform(0, 6.3)
+        def inside(x, y):
+            if not (0 < x < self.w - 1 and 0 < y < self.h - 1) or any(self.g[y + j][x + i] not in 'gl' or (x + i, y + j) in self.fix or self.lv[y + j][x + i] for i in (-1, 0, 1) for j in (-1, 0, 1)): return False
+            t = math.atan2((y - cy) / ry, (x - cx) / rx)
+            return math.hypot((x - cx) / rx, (y - cy) / ry) < 1 + .14 * math.sin(2 * t + a) + .10 * math.sin(3 * t + c)
+        want = {(x, y) for y in range(self.h) for x in range(self.w) if inside(x, y)}
+        for _ in range(8):
+            keep = {q for q in want if any(all((q[0] + i + u, q[1] + j + v) in want for u in (0, 1) for v in (0, 1)) for i in (-1, 0) for j in (-1, 0))}
+            for x, y in list(keep):
+                for i in (-1, 1):
+                    if (x + i, y + 1) in keep and (x + i, y) not in keep and (x, y + 1) not in keep: keep.discard((x + i, y + 1))
+            if keep == want: break
+            want = keep
+        self.cells(want, 'l')
+
+    def dress(self, b, name):
+        """Exact edges for the pale sand, and something small in every stretch of ground that is still empty."""
+        for y in range(self.h):
+            for x in range(self.w):
+                if self.g[y][x] != 'l' or (x, y) in self.fix or self.lv[y][x]: continue
+                e = lambda i, j: self.g[min(max(y + j, 0), self.h - 1)][min(max(x + i, 0), self.w - 1)] != 'l'
+                u, d, l, q = e(0, -1), e(0, 1), e(-1, 0), e(1, 0)
+                t = (0xbb if l else 0xbd if q else 0xbc) if u else (0xcb if l else 0xcd if q else 0xcc) if d else 0xc3 if l else 0xc5 if q else \
+                    next((t for i, j, t in ((-1, -1, 0xb2), (1, -1, 0xc2), (-1, 1, 0xba), (1, 1, 0xca)) if e(i, j)), 0xc4)
+                b[y, x] = refs.full(t, self.sec)
+        m = json.load(open('data/maps/%s/map.json' % name))
+        busy = {(o['x'], o['y']) for c in ('object_events', 'warp_events', 'bg_events', 'coord_events') for o in m[c]}
+        F = 0x303a
+        kinds = [[(0, 0, F), (1, 0, F), (0, 1, F), (-1, 1, F)], [(0, 0, BUSH), (1, 1, F)], [(0, 0, ROCK)], [(0, 0, F), (1, 1, F), (0, 1, F)],
+                 [(0, -1, 0x3013), (0, 0, 0x301b), (0, 1, 0x423)], [(0, 0, BUSH), (1, 0, BUSH)], [(0, 0, ROCK), (1, 1, ROCK), (-1, 1, F)]]
+        r = random.Random(self.w)
+        plain = np.isin(b & 0x3ff, (0, 1, 8, 0xa, 0xb, 0x2a)) & ((b >> 10 & 3) == 0)
+        spots = [(x, y) for y in range(2, self.h - 2) for x in range(2, self.w - 2)]
+        r.shuffle(spots); n = 0
+        for x, y in spots:
+            if not plain[y - 2:y + 3, x - 2:x + 3].all(): continue
+            kind = kinds[n % len(kinds)]
+            if any(max(abs(x - p), abs(y - q)) < 3 or (max(abs(x - p), abs(y - q)) < 8 and min(abs(x - p), abs(y - q)) < 2 and any(v != F for _, _, v in kind)) for p, q in busy): continue
+            for i, j, v in kind: b[y + j, x + i] = v; plain[y + j, x + i] = False
+            n += 1
+        for x, y in spots:                          # narrower strips: a few desert flowers
+            if plain[y - 1:y + 3, x - 1:x + 3].all() and not any(max(abs(x - p), abs(y - q)) < 3 for p, q in busy):
+                for i, j in ((0, 0), (1, 1)) if n % 2 else ((0, 1), (1, 0), (1, 1)): b[y + j, x + i] = F; plain[y + j, x + i] = False
+                n += 1
 
     def stairs(self, x, y, n=4):                    # y = the face row
         for i in range(n):
@@ -308,21 +329,20 @@ def town():
     g.shape(14, [(18, 20), (17, 22), (9, 43), (9, 43)], 'p')
     g.rect(36, 14, 38, 15, 'p')
     g.rect(12, 18, 14, 33, 'p')
-    g.rect(6, 28, 13, 30, 'p')
+    g.rect(6, 28, 13, 30, 'p'); g.rect(7, 27, 8, 27, 'p')
     g.shape(34, [(9, 43), (9, 43), (10, 42)], 'p')
     g.rect(24, 37, 26, 39, 'p')
     g.rect(41, 37, 43, 46, 'p')
     g.shape(45, [(35, 43), (34, 43), (34, 42)], 'p')
     # --- the oasis
     g.shape(19, [(25, 30), (22, 32), (21, 34), (20, 35), (20, 35), (20, 35), (20, 35), (20, 35), (23, 32), (23, 32)], 'w')
-    g.shape(21, [(25, 30), (25, 30), (25, 30), (25, 30), (25, 29)], 'g')
+    g.shape(21, [(26, 30), (25, 30), (25, 30), (25, 30), (26, 29)], 'g')
     g.acacia(26, 22)
-    g.shape(23, [(16, 18), (16, 18), (16, 18), (16, 18), (16, 19), (17, 19)], 'l')
-    g.shape(19, [(35, 38), (35, 38)], 'l')
-    g.shape(26, [None, (36, 38), (36, 38)], 'l')
     g.acacia(16, 18); g.acacia(36, 21)
     g.dots(BUSH, (20, 19), (19, 20), (22, 18), (33, 18), (33, 19), (21, 28), (34, 28), (20, 29))
     g.dots(0x303a, (24, 18), (31, 18), (19, 22), (36, 25), (22, 29))
+    g.lawn(17.4, 25.4, 2.4, 3.4, 2)
+    g.dots(0x303a, (36, 19), (37, 19), (38, 20), (37, 20), (35, 20), (37, 27), (38, 27), (36, 28), (37, 28)); g.put(38, 28, BUSH)
     # --- buildings
     g.stamp(FU, 13, 28, 17, 31, 8, 12)              # house 1 under the cliff, door (9, 15)
     g.stamp(FU, 6, 27, 12, 32, 16, 8)               # gym in the rock, door (19, 13)
@@ -361,7 +381,7 @@ def desert():
     # --- tracks
     for r in ((0, 22, 11, 25), (9, 23, 20, 26), (18, 24, 36, 27), (34, 23, 41, 27), (38, 18, 42, 27), (40, 17, 49, 20)): g.rect(*r, 'p')
     g.rect(9, 26, 13, 28, 'p')
-    g.shape(28, [(9, 13), (9, 13), (9, 12), (9, 12), (9, 12)] + [(9, 11)] * 10 + [(9, 12), (9, 12), (9, 13), (10, 14), (10, 22), (11, 22)], 'p')
+    g.shape(28, [(9, 13), (9, 13), (9, 12), (9, 12), (9, 12)] + [(9, 11)] * 10 + [(9, 12), (9, 12), (9, 13), (10, 14), (10, 26), (11, 26)], 'p'); g.rect(28, 23, 29, 23, 'p')
     g.rect(45, 12, 49, 17, 'p')
     # --- brush
     g.shape(17, [(12, 16), (12, 18), (13, 19), (15, 20)], 't')
@@ -372,15 +392,15 @@ def desert():
     # --- hidden oasis
     g.rect(38, 35, 49, 35, 'R')
     g.shape(40, [(45, 48), (43, 49), (42, 51), (42, 51), (42, 51), (44, 49)], 'w')
-    g.shape(37, [(43, 48), (41, 48), (41, 44)], 'l')
     g.acacia(53, 40); g.acacia(38, 42); g.acacia(53, 44); g.acacia(39, 46); g.acacia(50, 38)
     g.dots(BUSH, (43, 46), (45, 47), (47, 47), (50, 46), (41, 40), (52, 46))
+    g.dots(0x303a, (42, 37), (43, 38), (44, 37), (44, 38), (47, 37), (48, 38), (47, 38), (41, 38)); g.dots(BUSH, (45, 38), (40, 37))
     # --- Aegis Ruins
     g.cave(47, 8)
-    g.rect(37, 10, 43, 12, 'l')
     g.ruin(37, 12, 7, 5, gaps=(3,))
     for y in (10, 13): g.dots(TABLET, (44, y), (50, y))
     g.dots(0x68e, (54, 11), (55, 11))
+    g.dots(0x68e, (37, 10), (38, 10), (41, 11))      # fallen blocks behind the old hall
     # --- mesas
     g.stairs(27, 22); g.cave(29, 6, foot=False)
     g.stairs(23, 46); g.stairs(22, 38)

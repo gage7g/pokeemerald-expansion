@@ -109,6 +109,47 @@ def pine(g, x, y):                              # one free-standing pine, 2 x 3
         g.put(x + i % 2, y + i // 2, t)
 
 
+def people(name):
+    """Where people, items, signs and doors of a map are: decoration keeps away from them."""
+    m = json.load(open('data/maps/%s/map.json' % name))
+    return {(o['x'], o['y']) for c in ('object_events', 'warp_events', 'bg_events', 'coord_events') for o in m[c]}
+
+
+def ragged(g, seed, busy, free=lambda x, y: True):
+    """Tall grass drawn as blocks gets a ragged outline: corners go, a few tufts step out."""
+    r = random.Random(seed)
+    G = lambda x, y: g.g[y][x] if 0 <= x < g.w and 0 <= y < g.h and (x, y) not in g.fix else '#'
+    side = lambda x, y, c: [d for d in ((0, -1), (1, 0), (0, 1), (-1, 0)) if G(x + d[0], y + d[1]) == c]
+    cells = [(x, y) for y in range(1, g.h - 1) for x in range(1, g.w - 1)]
+    off = [q for q in cells if G(*q) == 't' and len(side(*q, 't')) == 2 and len(side(*q, 'g')) == 2 and side(*q, 'g')[0][0] != -side(*q, 'g')[1][0] and r.random() < .75]
+    on = [q for q in cells if G(*q) == 'g' and len(side(*q, 't')) == 1 and len(side(*q, 'g')) == 3 and r.random() < .3 and free(*q)
+          and not any((q[0] + i, q[1] + j) in busy for i in (-1, 0, 1) for j in (-1, 0, 1))]
+    g.cells(off, 'g'); g.cells([q for q in on if side(*q, 't')], 't')
+
+
+def dress(g, seed, busy, kinds):
+    """Something small in every stretch of ground that is still empty; solid things keep a free ring around them."""
+    old = g.build
+    def build(*a, **k):
+        b, bad = old(*a, **k)
+        r = random.Random(seed)
+        plain = [[int(v) & 0x3ff in (0, 1, 8, 0xa, 0xb, 0x2a) and not int(v) >> 10 & 3 for v in row] for row in b]
+        spots = [(x, y) for y in range(2, g.h - 2) for x in range(2, g.w - 2)]
+        r.shuffle(spots); n = 0
+        for x, y in spots:
+            if not all(plain[y + j][x + i] for i in range(-2, 3) for j in range(-2, 3)): continue
+            kind = kinds[n % len(kinds)]
+            if any(max(abs(x - p), abs(y - q)) < 3 or (max(abs(x - p), abs(y - q)) < 8 and min(abs(x - p), abs(y - q)) < 2 and any(v != 0x3a for _, _, v in kind)) for p, q in busy): continue
+            for i, j, v in kind: b[y + j, x + i] = refs.full(v, g.sec); plain[y + j][x + i] = False
+            n += 1
+        return b, bad
+    g.build = build
+
+
+GREEN = [[(0, 0, 0x3a), (1, 0, 0x3a), (0, 1, 0x3a), (-1, 1, 0x3a)], [(0, 0, 0x32), (1, 0, 0x3a)], [(0, -1, 0x13), (0, 0, 0x1b), (0, 1, 0x23)], [(0, 0, 0x3a), (1, 1, 0x3a), (0, 1, 0x3a)], [(0, 0, 0x39)]]
+DRY = [[(0, 0, 0x3a), (1, 0, 0x3a), (0, 1, 0x3a)], [(0, 0, 0x39), (1, 1, 0x39)], [(0, 0, 0x3a), (-1, 0, 0x3a), (0, 1, 0x3a), (1, 1, 0x3a)], [(0, 0, 0x32), (1, 0, 0x3a)]]
+
+
 def pic(name):
     g4data.picture(name, '/tmp/gloam/final_%s.png' % name)
 
@@ -124,6 +165,7 @@ def sand(g):
         for x in range(w):
             if g.g[y][x] != 'p' or (x, y) in g.fix or g.lv[y][x]:
                 continue
+            if y and g.g[y - 1][x] == 'W' and (x, y - 1) not in ok: continue        # water() draws the bank
             n, s, l, r = not p(x, y - 1), not p(x, y + 1), not p(x - 1, y), not p(x + 1, y)
             if (n and s) or (l and r):
                 print('path 1 wide at', (x, y)); continue
@@ -264,7 +306,7 @@ def town():
     g.put(43, 17, 0x32); reed(g, 44, 14); reed(g, 55, 14); reed(g, 54, 15)
     # House 1: reed cutter's garden
     fence(g, 2, 4, 41); fence(g, 12, 15, 37); g.rect(12, 34, 13, 34, 't'); g.rect(12, 35, 15, 36, 't')
-    g.rect(5, 42, 9, 42, 't'); g.put(9, 38, 0x32)
+    g.rect(5, 42, 9, 42, 't'); g.put(11, 38, 0x32)
     reed(g, 2, 36); g.put(11, 34, 0x3a)
     # House 2: herbalist; the hedge on the right is only open where the thin tree stands
     g.tree(50, 33); g.tree(50, 35)
@@ -280,6 +322,7 @@ def town():
     pine(g, 51, 48); g.put(55, 48, 0x32); g.rect(53, 49, 55, 50, 't'); g.put(50, 50, 0x3a)
     pine(g, 7, 50); g.rect(9, 52, 10, 52, 't')
     g.open = {(9, 21), (24, 23), (49, 18), (5, 38), (44, 37), (35, 23)}
+    ragged(g, 4, people('DuskmurkTown')); dress(g, 5, people('DuskmurkTown'), GREEN)
     sand(g); water(g); rocks(g, 21, 46)      # rocks in the murk
     return g, w
 
@@ -385,7 +428,7 @@ def marsh():
     # more water: pools in the clearings, islets in the lake
     g.rect(47, 10, 50, 13, 'W'); g.rect(11, 13, 14, 16, 'W')
     soften(g, 'Wt', 4, (1, 9, W - 2, 53))
-    g.rect(45, 48, 53, 48, 'g'); g.rect(38, 28, 41, 28, 'g'); g.rect(51, 23, 55, 23, 't'); g.rect(50, 24, 54, 25, 't')
+    g.rect(45, 48, 53, 48, 'g'); g.cells([(46, 49), (46, 51), (52, 49), (52, 50)], 'g'); g.rect(48, 52, 50, 52, 'W'); g.rect(38, 28, 41, 28, 'g'); g.rect(51, 23, 55, 23, 't'); g.rect(50, 24, 54, 25, 't')
     g.rect(3, 26, 5, 27, 't'); g.rect(4, 28, 5, 29, 't'); g.rect(52, 42, 55, 43, 't')
     isle(g, 29, 30, [(1, 4), (0, 6), (0, 6), (0, 6), (1, 5)])       # reached over the log
     isle(g, 14, 28, [(1, 3), (0, 5), (0, 5), (0, 5), (2, 4)])       # only by Surf
@@ -412,12 +455,14 @@ def marsh():
     g.rect(28, 50, 29, 63, 'p'); g.rect(24, 50, 29, 51, 'p'); g.rect(23, 40, 25, 49, 'p')
     g.rect(23, 25, 34, 26, 'p'); g.rect(33, 26, 36, 27, 'p')
     g.rect(43, 9, 45, 10, 'p'); g.rect(41, 11, 44, 12, 'p'); g.rect(41, 11, 42, 14, 'p')
+    g.rect(40, 15, 43, 15, 't'); g.rect(41, 16, 44, 16, 't')       # the rest of the trail is overgrown
     # swamp pines, boulders, flowers
     for x, y in ((12, 48), (13, 47), (22, 23), (10, 23), (6, 24), (55, 24), (56, 25), (55, 50), (26, 55)):
         if g.g[y][x] == 'g' and (x, y) not in g.fix: reed(g, x, y)
     reeds(g, 6, 26, (3, 10, 56, 50))
     for x, y in ((41, 9), (47, 8), (42, 8), (39, 10)): g.put(x, y, 0x39)
-    scatter(g, 11, (1, 8, W - 2, 52))
+    scatter(g, 11, (1, 8, W - 2, 52), ((0x282, 5), (0x3a, 6), (0x2ae, 2), (0x2af, 2), (0x2b6, 1)))
+    ragged(g, 7, people('DuskmurkMarsh')); dress(g, 8, people('DuskmurkMarsh'), GREEN)
     sand(g); water(g)
     rocks(g, 3, 24, 3)
     return g
@@ -462,7 +507,10 @@ class Canyon:
                 if L[y][x] is None:
                     d = min(max(abs(x - a), abs(y - b)) for a, b in fixed)
                     near = max(L[b][a] for a, b in fixed if max(abs(x - a), abs(y - b)) <= max(d, 2) + 1)
-                    new[(x, y)] = near + 1 + min(3, (d - 1) // 3)
+                    new[(x, y)] = near + 1 + min(1, (d - 1) // 4)
+        raw = dict(new)                         # long straight contours: every 4 x 4 block of rock shares one height
+        for (x, y) in raw:
+            new[(x, y)] = max(v for (a, b), v in ((q, raw.get(q)) for q in ((x // 4 * 4 + i, y // 4 * 4 + j) for i in range(4) for j in range(4))) if v is not None)
         top = max(new.values())
         for k in range(2, top + 1):             # no contour line thinner than two cells
             for rep in range(3):
@@ -561,10 +609,9 @@ def canyon():
     for r in ((6, 10, 16, 16), (10, 17, 13, 19), (9, 8, 13, 10)): c.flat(4, *r)
     for r in ((43, 9, 57, 18), (43, 19, 52, 20), (47, 7, 54, 9)): c.flat(3, *r)
     # buttes left standing in the valley
-    for x0, y0, x1, y1 in ((32, 44, 38, 49), (24, 49, 28, 53), (46, 47, 51, 51), (10, 50, 14, 53), (15, 25, 19, 29), (31, 26, 35, 29)):
+    for x0, y0, x1, y1 in ((32, 44, 38, 49), (23, 49, 27, 53), (46, 47, 51, 51), (10, 51, 14, 54), (15, 25, 19, 29), (31, 26, 35, 29)):
         k = c.L[y0][x0]
-        c.wall(k + 1, x0, y0, x1, y1); c.wall(k + 2, x0 + 1, y0 + (0 if y1 - y0 < 4 else 1), x1 - 1, y1 - 2)
-    c.wall(1, 39, 46, 40, 48)
+        c.wall(k + 1, x0, y0, x1, y1); c.wall(k + 2, x0 + 1, y0 + 1, x1 - 1, y1 - (1 if y1 - y0 < 4 else 2))
     c.wall(3, 42, 34, 47, 36)
     c.heights()
     c.wall(2, 2, 42, 12, 45); c.wall(1, 6, 46, 12, 46)               # the tunnel wall
@@ -583,8 +630,9 @@ def canyon():
     g.rect(48, 36, 57, 38, 'p')
     river([(18, 47), (18, 48), (12, 48), (8, 47)], 2); river([(17, 45), (17, 43), (22, 40), (25, 38), (25, 37)], 3)          # worn trails
     river([(24, 35), (24, 33), (28, 29), (28, 23)], 4); river([(28, 20), (28, 14), (25, 10), (25, 6)], 4)
-    g.rect(24, 6, 29, 9, 'p'); g.rect(33, 10, 36, 12, 'p'); g.rect(22, 15, 25, 17, 'p')
+    g.rect(24, 6, 29, 9, 'p'); g.rect(33, 10, 36, 12, 'p'); g.rect(22, 15, 24, 17, 'p')
     river([(43, 22), (40, 22), (30, 24)], 3); river([(43, 18), (43, 15), (49, 12)], 3); isle(g, 9, 10, [(1, 4), (0, 5), (0, 6), (1, 6), (1, 5), (2, 4)], 'p')
+    g.rect(8, 47, 10, 47, 'g'); g.rect(8, 48, 11, 49, 'p')
     c.stairs(17, 20, 46, 46); c.stairs(24, 27, 36, 36); c.stairs(28, 31, 21, 22); c.stairs(10, 13, 19, 20)
     c.stairs(43, 46, 20, 20); c.stairs(43, 46, 27, 28)
     c.cave(9, 46); c.cave(27, 5)
@@ -621,7 +669,8 @@ def canyon():
             for i in range(4 if big else 1):
                 g.put(x + i % 2, y + i // 2, ((0xa0, 0xa2, 0x11a, 0x11b) if p else (0xe8, 0xea, 0xf8, 0xfa))[i] if big else 0x38 if p else 0x39, 1)
             n += 1
-    scatter(g, 5, (4, 6, W - 5, H - 5), ((0x3a, 5), (0x5a, 6), (0x32, 1)), 50)
+    scatter(g, 5, (4, 6, W - 5, H - 5), ((0x3a, 9), (0x32, 1)), 50)
+    ragged(g, 9, people('HollowedCanyon'), lambda x, y: not c.rock[y][x]); dress(g, 10, people('HollowedCanyon'), DRY)
     sand(g); water(g)
     return g
 

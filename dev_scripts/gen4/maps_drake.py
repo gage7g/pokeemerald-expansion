@@ -11,6 +11,79 @@ from g4data import hidden, cut_tree, smash_rock, boulder, item_ball
 WATER = 'Ww'
 
 
+def level(g, x, y):
+    """Ground height of a cell, so nothing is painted across a rim."""
+    return (g.lv[y, x], bool(g.lv[y, x]) and g.rim(x, y))
+
+
+def people(name):
+    """Where people, items, signs and doors of a map are: decoration keeps away from them."""
+    m = json.load(open('data/maps/%s/map.json' % name))
+    return {(o['x'], o['y']) for c in ('object_events', 'warp_events', 'bg_events', 'coord_events') for o in m[c]}
+
+
+def lawn(g, cx, cy, rx, ry, seed=0):
+    """Light lawn with a soft round outline (never thinner than 2 cells, so every edge tile exists)."""
+    n = random.Random(seed); a, c = n.uniform(0, 6.3), n.uniform(0, 6.3)
+    def inside(x, y):
+        if not (0 < x < g.w - 1 and 0 < y < g.h - 1): return False
+        if any(g.g[y + j][x + i] not in 'gl' or (x + i, y + j) in g.fix or level(g, x + i, y + j) != level(g, x, y) for i in (-1, 0, 1) for j in (-1, 0, 1)): return False
+        t = math.atan2((y - cy) / ry, (x - cx) / rx)
+        return math.hypot((x - cx) / rx, (y - cy) / ry) < 1 + .14 * math.sin(2 * t + a) + .10 * math.sin(3 * t + c)
+    want = {(x, y) for y in range(g.h) for x in range(g.w) if inside(x, y)}
+    for _ in range(8):
+        keep = {q for q in want if any(all((q[0] + i + u, q[1] + j + v) in want for u in (0, 1) for v in (0, 1)) for i in (-1, 0) for j in (-1, 0))}
+        for x, y in list(keep):
+            for i in (-1, 1):
+                if (x + i, y + 1) in keep and (x + i, y) not in keep and (x, y + 1) not in keep: keep.discard((x + i, y + 1))
+        if keep == want: break
+        want = keep
+    g.cells(want, 'l')
+
+
+def ragged(g, seed, busy):
+    """Tall grass drawn as blocks gets a ragged outline: corners go, a few tufts step out."""
+    r = random.Random(seed)
+    G = lambda x, y: g.g[y][x] if 0 <= x < g.w and 0 <= y < g.h and (x, y) not in g.fix else '#'
+    side = lambda x, y, c: [d for d in ((0, -1), (1, 0), (0, 1), (-1, 0)) if G(x + d[0], y + d[1]) == c]
+    cells = [(x, y) for y in range(1, g.h - 1) for x in range(1, g.w - 1)]
+    off = [q for q in cells if G(*q) == 't' and len(side(*q, 't')) == 2 and len(side(*q, 'g')) == 2 and side(*q, 'g')[0][0] != -side(*q, 'g')[1][0] and r.random() < .45]
+    on = [q for q in cells if G(*q) == 'g' and len(side(*q, 't')) == 1 and len(side(*q, 'g')) == 3 and r.random() < .3
+          and all(level(g, q[0] + i, q[1] + j) == level(g, *q) for i in (-1, 0, 1) for j in (-1, 0, 1))
+          and not any((q[0] + i, q[1] + j) in busy for i in (-1, 0, 1) for j in (-1, 0, 1))]
+    g.cells(off, 'g'); g.cells([q for q in on if side(*q, 't')], 't')
+
+
+FLOWER = 0x3a
+PLANTS = [[(0, 0, FLOWER), (1, 0, FLOWER), (0, 1, FLOWER), (-1, 1, FLOWER), (1, -1, FLOWER)], [(0, 0, 0x32)], [(-1, 0, FLOWER), (0, 0, FLOWER), (0, -1, FLOWER), (1, 1, FLOWER)],
+          [(0, -1, 0x16), (1, -1, 0x17), (0, 0, 0x1e), (1, 0, 0x1f), (0, 1, 0x26), (1, 1, 0x27)], [(0, 0, 0x39), (1, 0, FLOWER), (-1, 1, FLOWER)],
+          [(0, -1, 0x13), (0, 0, 0x1b), (0, 1, 0x23)], [(0, 0, FLOWER), (1, 1, FLOWER), (-1, 0, FLOWER), (0, 1, FLOWER)], [(0, 0, 0x32), (1, 0, 0x32), (-1, 1, FLOWER)]]
+
+
+def dress(g, b, busy, seed, kinds=PLANTS):
+    """Something small in every stretch of lawn that is still empty; solid things keep a free ring around them."""
+    r = random.Random(seed)
+    plain = np.isin(b & 0x3ff, (0, 1, 8, 0xa, 0xb, 0x2a)) & ((b >> 10 & 3) == 0)
+    ring = plain | np.isin(b & 0x3ff, (6, 7))   # grass with the edge of a tree on it
+    spots = [(x, y) for y in range(2, g.h - 2) for x in range(2, g.w - 2)]
+    r.shuffle(spots); n = 0
+    for x, y in spots:
+        if not ring[y - 2:y + 3, x - 2:x + 3].all(): continue
+        kind = kinds[n % len(kinds)]
+        if not all(plain[y + j, x + i] for i, j, v in kind): continue
+        if any(max(abs(x - p), abs(y - q)) < 3 or (max(abs(x - p), abs(y - q)) < 8 and min(abs(x - p), abs(y - q)) < 2 and any(v != FLOWER for _, _, v in kind)) for p, q in busy): continue
+        for i, j, v in kind: b[y + j, x + i] = refs.full(v, g.sec); plain[y + j, x + i] = ring[y + j, x + i] = False
+        n += 1
+    for x, y in spots:                          # narrower strips: a few flowers only
+        if ring[y - 1:y + 3, x - 1:x + 3].all() and plain[y:y + 2, x:x + 2].all() and not any(max(abs(x - p), abs(y - q)) < 2 for p, q in busy):
+            for i, j in ((0, 0), (1, 1)) if n % 2 else ((0, 1), (1, 0), (1, 1)): b[y + j, x + i] = refs.full(FLOWER, g.sec); plain[y + j, x + i] = ring[y + j, x + i] = False
+            n += 1
+
+
+def bench(g, x, y):                             # 3 wide, (x, y) = left end
+    g.put(x, y, 0x70); g.put(x + 1, y, 0x6e, 1); g.put(x + 2, y, 0x72)
+
+
 class Map(gen4map.GMap):
     """GMap plus: walkable terraces inside cliffs, exact shores, forests that fill free space, scattering."""
     def __init__(self, w, h, sec, seed=1):
@@ -209,9 +282,20 @@ class Map(gen4map.GMap):
         """Three wide fall over cliff rows y0..y1 with water above and below (columns x..x+2)."""
         for y in range(y0, y1 + 1):
             self.block(x, y, [[0x2e8, 0x219, 0x2e9] if y == y0 and self.sec == 61 else [0x228, 0x229, 0x22a] if y == y1 else [0x220, 0x221, 0x222]])
-        c = self.g[y1 + 1][x + 1]
-        self.block(x, y0 - 1, [[0x1cb, 0x1d9, 0x1cc] if c == 'W' else [0x139, 0x196, 0x138]])
-        self.block(x, y1 + 1, [[0x1d3, 0x1d9, 0x1d4] if c == 'W' else [0x141, 0x196, 0x140]])
+        G = lambda X, Y: self.g[Y][X]
+        for Y, below in ((y0 - 1, False), (y1 + 1, True)):        # the banks run straight into the fall
+            red = G(x - 1, Y) == 'p' or self.lv[Y, x] in (4, 6); deep = G(x + 1, Y) == 'W'
+            roof = not below and G(x + 1, Y - 1) not in WATER
+            row = []
+            for i, X in ((0, x - 1), (1, x), (2, x + 3)):
+                k = 2 if roof else 3 if below and G(X, Y) in WATER else 1 if red else 0
+                row.append(([(0x1d8, 0x1d9, 0x1da), (0x188, 0x1d9, 0x18a), (0x180, 0x181, 0x182), (0x1d3, 0x1d9, 0x1d4)] if deep else
+                            [(0x195, 0x196, 0x197), (0x14d, 0x196, 0x14f), (0x145, 0x146, 0x147), (0x141, 0x196, 0x140)])[k][i])
+            self.block(x, Y, [row])
+
+    def dry_banks(self):
+        """No trees right under the water, or their tips would hide the bank."""
+        self.reserve(*[(x, y) for y in range(1, self.h) for x in range(self.w) if self.g[y - 1][x] in WATER and self.g[y][x] not in WATER])
 
     # ------------------------------------------------------------------ shores: exact rules
     def _shores(self):
@@ -272,6 +356,25 @@ class Map(gen4map.GMap):
             t = int(b[y, x]) & 0x3ff
             n = {('p', 'L'): 0x3ff, ('p', 'R'): 0x39c, ('g', 'L'): 0x39d, ('g', 'R'): 0x39e}.get((self.g[y][x], s))
             if n and gen4map.nz(t) in (8, 0xd9): b[y, x] = 0x3000 | n
+        def soil(X, Y):                         # sand cells the solver left without their edge
+            X, Y = min(max(X, 0), self.w - 1), min(max(Y, 0), self.h - 1)
+            return self.g[Y][X] in 'gtlAaBbKk' and (X, Y) not in self.fix
+        for y in range(self.h):
+            for x in range(self.w):
+                if self.g[y][x] != 'p' or (x, y) in self.fix or int(b[y, x]) & 0x3ff != 0xd9: continue
+                u, d, l, q = soil(x, y - 1), soil(x, y + 1), soil(x - 1, y), soil(x + 1, y)
+                if u and d or l and q: continue
+                t = (0xd0 if l else 0xd2 if q else 0xd1) if u else (0xe0 if l else 0xe2 if q else 0xe1) if d else 0xd8 if l else 0xda if q else None
+                if t: b[y, x] = refs.full(t, self.sec)
+        for y in range(self.h):                 # exact edges of the light lawns
+            for x in range(self.w):
+                if self.g[y][x] != 'l' or (x, y) in self.fix: continue
+                e = lambda i, j: self.g[min(max(y + j, 0), self.h - 1)][min(max(x + i, 0), self.w - 1)] != 'l'
+                u, d, l, q = e(0, -1), e(0, 1), e(-1, 0), e(1, 0)
+                t = (0xbb if l else 0xbd if q else 0xbc) if u else (0xcb if l else 0xcd if q else 0xcc) if d else 0xc3 if l else 0xc5 if q else \
+                    next((t for i, j, t in ((-1, -1, 0xb2), (1, -1, 0xc2), (-1, 1, 0xba), (1, 1, 0xca)) if e(i, j)), 0xc4)
+                b[y, x] = refs.full(t, self.sec)
+        dress(self, b, people(self.name) | self.held, 7, getattr(self, 'plants', PLANTS))
         return b, bad
 
 
@@ -430,7 +533,7 @@ MAGMAW_SPOTS = dict(deserter=(36, 52), arnie=(41, 47), simon=(17, 36), jason=(33
                     fire=(50, 36), west=(8, 47), crater=(39, 17), scrub=(12, 24), guard=(43, 21), h1=(11, 50), h2=(47, 27), h3=(22, 13), smash=(20, 47), boulder=(30, 18))
 def magmaw():
     W, H = 60, 64
-    g = Map(W, H, 61, seed=5)
+    g = Map(W, H, 61, seed=5); g.name = 'Magmaw'
     g.rect(0, 0, W, H, 'w')                  # the sea: pond tiles stay blue in the Ash colours, 'W' is lava
     # ---- coast (level 0): the landing beach in the south
     coast = {42: (6, 53), 46: (7, 52), 48: (9, 52), 51: (11, 50), 53: (14, 47), 55: (18, 45), 57: (22, 41), 59: None}
@@ -440,34 +543,36 @@ def magmaw():
         if s: g.rect(s[0], y, s[1], y, 'g')
     g.blob(4, 52, 2.6, 2.1, 'g', 3, .05); g.blob(55, 56, 3.2, 2.2, 'g', 8, .1)      # islets
     # ---- the mountain: footprint and south edge of every level; 2, 4, 6 are walkable shelves
-    WL = {3: 14, 5: 11, 8: 9, 12: 7, 17: 5, 22: 4, 27: 5, 31: 4, 37: 5, 41: 6}
-    ER = {3: 43, 4: 46, 7: 49, 11: 51, 15: 53, 20: 55, 25: 54, 30: 55, 36: 54, 40: 53}
+    WL = {3: 13, 8: 9, 14: 6, 21: 4, 31: 4, 38: 6}
+    ER = {3: 45, 8: 49, 14: 52, 21: 55, 31: 55, 38: 53}
     def south(k, x):
         a = 43 + (2 if 17 <= x <= 23 else 0) - (2 if x >= 47 else 0) - (1 if x <= 9 else 0)
         b = 32 + (2 if 24 <= x <= 33 else 0) - (2 if x >= 42 else 0)
-        c = 20 + (1 if 25 <= x <= 36 else 0) - (2 if x <= 15 or x >= 48 else 0)
+        c = 20 + (1 if 25 <= x <= 36 else 0) - (2 if x <= 15 else 0)
         return {1: a, 2: a - 1, 3: b, 4: b - 1, 5: c, 6: c - 1, 7: 11 - (1 if x < 22 or x > 40 else 0), 8: 10 - (1 if x < 22 or x > 40 else 0)}[k]
-    INS = {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 8, 7: 9, 8: 11}
+    INS = {1: 0, 2: 0, 3: 3, 4: 3, 5: 8, 6: 8, 7: 11, 8: 11}       # two levels at a time share their side walls
     for y in range(3, 46):
         for x in range(W):
             lv = 0
             for k in range(1, 9):
-                yy = max(y - k + 1, 3)
-                if pick(WL, yy) + INS[k] <= x <= pick(ER, yy) - INS[k] and y >= 2 + k and y <= south(k, x): lv = k
+                q = (k - 1) // 2 * 3; yy = max(y - q, 3)
+                if pick(WL, yy) + INS[k] <= x <= pick(ER, yy) - INS[k] and y >= 3 + q and y <= south(k, x): lv = k
             g.lv[y, x] = lv
             if lv:
                 g.g[y][x] = 'g' if lv == 2 else 'p'
                 g.floor[y, x] = lv == 2 and y > south(3, x) or lv == 4 and y > south(5, x) or lv == 6 and y > south(7, x)
     raised = lambda cells, k: [g.lv.__setitem__((y, x), k) or g.floor.__setitem__((y, x), False) for x, y in cells]
     box = lambda x0, y0, x1, y1: [(x, y) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)]
+    raised(box(17, 9, 41, 11), 7); raised(box(10, 17, 13, 18) + box(7, 22, 9, 24) + box(49, 22, 51, 24), 5)             # the crater floor reaches behind the lava on both sides
+    for x, y in box(17, 12, 21, 14) + box(37, 12, 40, 14): g.lv[y, x] = 6; g.floor[y, x] = True; g.g[y][x] = 'p'
+    for k in (2, 4):                                               # rock behind a shelf stands one step above it
+        up = {(x, y) for y in range(3, 46) for x in range(1, W - 1) if g.lv[y, x] == k and not g.floor[y, x] and not g.rim(x, y)}
+        big = lambda x, y: (x, y) in up or g.lv[y, x] > k
+        ok = {(x, y) for x, y in up if any(all(big(x + i + a, y + j + c) for a in (0, 1) for c in (0, 1)) for i in (-1, 0) for j in (-1, 0))}
+        raised(ok, k + 1)
     # crater horns and crags
     raised(box(14, 12, 17, 15), 7); raised(box(14, 12, 16, 14), 8)
     raised(box(41, 12, 43, 16), 7); raised(box(42, 12, 43, 15), 8)
-    raised(box(6, 33, 9, 35), 3); raised(box(50, 31, 53, 34), 3); raised(box(51, 31, 53, 33), 4)
-    raised(box(9, 21, 10, 25), 5); raised(box(48, 19, 50, 23), 5)
-    for bx, k in ((box(18, 11, 20, 14), 7), (box(37, 12, 41, 13), 7), (box(14, 14, 18, 18), 7), (box(41, 16, 43, 18), 7), (box(11, 18, 12, 21), 5), (box(50, 23, 53, 26), 5),
-                  (box(8, 25, 9, 28), 5), (box(52, 34, 54, 36), 3), (box(5, 35, 7, 37), 3), (box(51, 38, 53, 39), 3), (box(6, 39, 8, 40), 3)):
-        raised([(x, y) for x, y in bx if g.lv[y, x] == k - 1 and g.floor[y, x] and not g.rim(x, y)], k)
     # ---- lava
     g.blob(30, 14.5, 8.6, 2.9, 'W', 4, .1, only='p'); g.rect(27, 13, 32, 15, 'W')
     g.rect(29, 16, 31, 19, 'W')
@@ -485,7 +590,7 @@ def magmaw():
     g.road([(19, 37), (15, 36), (13, 34)], 'p', 2, 'g'); g.road([(14, 33), (19, 33)], 'p', 2, 'g')
     g.blob(12, 38.5, 3, 1.6, 'p', 3, .1, 'g'); g.blob(36, 54, 3, 1.4, 'p', 3, .1, 'g')
     # ash-grey patches on the red shelves
-    g.blob(16, 26, 4, 2.6, 'g', 7, .15, 'p'); g.blob(42, 24.5, 6, 3.2, 'g', 12, .1, 'p'); g.blob(38, 17, 2.6, 1.2, 'g', 1, .1, 'p')
+    g.blob(16, 26, 4, 2.6, 'g', 7, .15, 'p'); g.blob(42, 24.5, 6, 3.2, 'g', 12, .1, 'p')
     g.smooth('gp', 'g')
     # rock bridges over the lava, one cell wide
     g.rect(29, 14, 31, 15, 'p')                                    # crater island
@@ -504,7 +609,7 @@ def magmaw():
     # ---- plank bridge on shelf 2 and the dock
     for x in range(23, 32):
         g.block(x, 28, [[0x37f], [0x387], [0x38f]], 0)
-        if g.g[31][x] == 'W': g.block(x, 31, [[0x377 if x % 3 == 0 else 0x386]])
+        if g.g[31][x - 1] == g.g[31][x] == g.g[31][x + 1] == 'W': g.block(x, 31, [[0x377 if x % 3 == 0 else 0x386]])
     for y in range(58, 64): g.block(31, y, [[0x3c4, 0x3c5, 0x3c6]], 0)
     # ---- burnt groves, rocks, Helix gear
     for v in MAGMAW_SPOTS.values(): g.reserve(*[(v[0] + i, v[1] + j) for i, j in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1))])
@@ -600,11 +705,11 @@ EAST_SPOTS = dict(malik=(8, 22), grace=(33, 25), koji=(52, 38), nolan=(20, 40), 
                   bell=(52, 7), fang=(23, 24), pp=(60, 49), net=(5, 45), h1=(40, 30), h2=(47, 6), h3=(12, 42), cut=(40, 7), smash=(8, 37), smash2=(26, 46), boulder=(54, 48))
 def east_road():
     W, H = 64, 56; S = EAST_SPOTS
-    g = Map(W, H, 58, seed=3)
+    g = Map(W, H, 58, seed=3); g.name = 'LumaraEastRoad'
     # ---- cliffs in the north-east with the cave mouth
-    for k, (x0, y0, x1, y1) in enumerate([(46, 14, 63, 22), (48, 13, 63, 21), (51, 13, 60, 18), (53, 13, 58, 16)], 1):
+    for k, (x0, y0, x1, y1) in enumerate([(46, 13, 63, 22), (48, 14, 63, 21), (51, 15, 60, 18)], 1):
         g.lv[y0:y1 + 1, x0:x1 + 1] = np.maximum(g.lv[y0:y1 + 1, x0:x1 + 1], k)
-    g.lv[14:17, 46:48] = 0; g.lv[22:26, 61:64] = 1; g.lv[21:24, 62:64] = 2; g.lv[17:20, 45:47] = 1
+    g.lv[22:26, 61:64] = 1
     # ---- the lake and its islets
     g.blob(30, 25.5, 15.5, 14, 'w', 21, .11)
     g.blob(34, 25, 5.4, 3, 'g', 2, .06); g.blob(22, 23.5, 3.1, 2.4, 'g', 4, .06); g.art(38, 29, ['.ggg..', 'gggggg', '..ggg.']); g.art(25, 31, ['..ggg.', 'gggggg', 'ggggg.', '.ggg..'])
@@ -627,10 +732,10 @@ def east_road():
     for j in range(y - 1, y + 4): g.block(24, j, [[0x1c5, 0x1c7]], 0)        # fishing pier
     S['nolan'] = (24, y + 3)
     # ---- light lawns, tall grass
-    g.blob(17, 13.5, 2.4, 1.6, 'l', 3, .1, 'g'); g.blob(5.5, 9, 3.6, 2.4, 'l', 3, .1, 'g'); g.blob(52, 8.5, 3, 1.8, 'l', 9, .1, 'g')
-    for a in [(5, 20, 2.4, 3), (14, 17.5, 2.6, 1.7), (24, 4, 3, 1.3), (38, 48.5, 2.6, 2), (48, 48, 2.2, 1.4), (50, 34, 2.2, 3), (59, 31, 1.8, 3), (13, 40, 1.8, 1.7), (45, 9.5, 2, 1.2)]:
+    g.blob(17, 13.5, 2.4, 1.6, 'l', 3, .1, 'g'); lawn(g, 5.6, 9, 3.4, 1.5, 3); lawn(g, 52.2, 8.6, 3.2, 2.2, 5)
+    for a in [(5, 20, 2.4, 3), (14, 17.5, 2.6, 1.7), (24, 4, 3, 1.3), (38, 48.5, 2.6, 2), (48, 48, 2.2, 1.4), (50, 34, 2.2, 3), (59, 31, 1.8, 3), (13, 41.2, 2.6, 1.5), (45, 9.5, 2, 1.2)]:
         g.blob(*a, 't', int(a[0]), .13, 'g')
-    g.tidy_edges(); g.rect(32, 40, 34, 43, 'p'); g.smooth('tl', 'g')
+    g.tidy_edges(); g.rect(32, 40, 34, 43, 'p'); g.smooth('tl', 'g'); g.rect(32, 12, 34, 12, 'p'); ragged(g, 4, people('LumaraEastRoad')); g.dry_banks()
     for v in S.values(): g.reserve(*[(v[0] + i, v[1] + j) for i, j in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1))])
     # ---- woods everywhere else
     lines = [(near(north), 3.6), (near(south), 3.8), (near(trail), 1.9), (near(grove), 2.0), (near(glade), 1.6), (near(nook), 1.8), (near(camp), 2)]
@@ -644,6 +749,7 @@ def east_road():
                     (49, 29, 'orange2'), (59, 34, 'pink'), (42, 49, 'pink'), (47, 51, 'orange'), (36, 24, 'pink'), (20, 23, 'orange2'), (15, 48, 'green'), (59, 45, 'orange2'), (13, 36, 'pink')]:
         berry_tree(g, x, y, k)
     g.forest(lambda x, y: not clear(x, y) and not (27.4 < y < 32.5 and x < 5))
+    g.block(26, 33, [[0x32, FLOWER]]); g.block(28, 32, [[FLOWER]]); g.block(27, 34, [[FLOWER]])       # the south-west islet
     # ---- the camp: benches, a log fence, a notice
     g.block(2, 7, [[0x66] * 3]); g.block(7, 7, [[0x66] * 3])
     g.block(3, 11, [[0x1c5, 0x1c6, 0x1c7]]); g.block(7, 11, [[0x1c5, 0x1c6, 0x1c7]]); g.block(5, 7, [[0x4b]])
@@ -652,6 +758,7 @@ def east_road():
     g.block(52, 24, [[0x66] * 3]); g.block(58, 24, [[0x66] * 3])
     g.forest(lambda x, y: any(abs(x - a) < 2.1 and abs(y - b) < 1.6 for a, b in [(61, 38), (47, 41), (42, 42), (50, 25), (13, 21), (12, 34), (28, 3), (60, 27)]))
     # ---- rows of bushes / fallen rocks with one gap for the gates
+    g.block(16, 33, [[0x32, 0x32]]); g.solid |= {(24, 38), (25, 38)}          # no way round the old trail along the lake
     g.barrier(40, 7, 0, 0x32); g.barrier(8, 37, 1, 0x39); g.barrier(26, 46, 0, 0x39); g.barrier(54, 48, 0, 0x39)
     return g, clear
 
@@ -814,17 +921,14 @@ DS = dict(keeper=(51, 40), clan=(33, 17), kid=(26, 40), smith=(17, 47), elder=(2
           cut=(17, 14), boulder=(45, 14))
 def drakeshire():
     W, H = 60, 58; S = DS
-    g = Map(W, H, 10, seed=8)
+    g = Map(W, H, 10, seed=8); g.name = 'Drakeshire'
     box = lambda x0, y0, x1, y1: [(x, y) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)]
     # ---- the mountains: north, west (with the cave) and a massif in the north-east
-    north = lambda x, k: (25 - (1 if x > 51 else 0) if x >= 44 + k + (1 if x > 51 else 0) - 1 else 9 if x < 12 else 6 if 22 <= x <= 36 else 8) - (k - 1) - (1 if k > 2 else 0)
-    def west(y, k):
-        out = 99
-        for q in range(y - k + 1, y + k):
-            w = 4 if q < 17 else 9 if q < 20 else 14 if q < 24 else 13 if q < 36 else 3 if q < 45 else 5
-            out = min(out, w - (k - 1) * (1 if w < 6 else 2 if k < 3 else 3))
-        return out
-    for k in range(1, 5):
+    north = lambda x, k: (27 if x <= 46 else 24 if x > 51 else 25) - 4 * (k - 1) if x >= 44 + 3 * (k - 1) else (9 if x < 12 else 6 if 22 <= x <= 36 else 8) - 4 * (k - 1)
+    def west(y, k):                                                 # the second step keeps well back, in long straight runs
+        w = lambda q: 4 if q < 17 else 9 if q < 20 else 14 if q < 28 else 13 if q < 36 else 3 if q < 45 else 5
+        return w(y) if k == 1 else 1 if y < 25 or y > 32 else 6
+    for k in (1, 2):
         for y in range(H):
             for x in range(W):
                 if y <= north(x, k) or x <= west(y, k): g.lv[y, x] = k
@@ -832,7 +936,7 @@ def drakeshire():
     g.cave(9, 35)
     # ---- sanctuary lake
     g.blob(50, 39.5, 8.4, 11.2, 'w', 12, .08, 'g'); g.blob(50.5, 38, 5, 4.4, 'g', 3, .05); g.art(47, 45, ['.ggg.', 'gggg.', '.gggg'])
-    g.smooth('w')
+    g.smooth('w'); g.cells([(48, 45), (49, 45), (50, 45), (51, 45), (51, 46), (47, 46), (47, 47), (48, 47)], 'g')
     # ---- the great hall, its avenue, the rampart
     gym = clan_hall(g, 24, 7, 11)
     castle_wall(g, 15, 27, 22, (27, 21)); castle_wall(g, 31, 43, 22, (31, 37))
@@ -845,7 +949,7 @@ def drakeshire():
     pc = center(g, 20, 31); ma = mart(g, 34, 32); ho = clan_house(g, 12, 41, 7)
     # ---- roads
     pre = lambda pts, wd=2: g.road(pts, 'p', wd, 'g')
-    pre([(8, 36), (9, 38), (19, 38)], 3); pre([(15, 46), (20, 46), (21, 41), (21, 39)]); pre([(38, 37), (40, 34), (42, 30), (46, 28)]); pre([(28, 46), (26, 50), (20, 52), (13, 51)])
+    pre([(8, 36), (9, 38), (19, 38)], 3); pre([(15, 46), (20, 46), (21, 41), (21, 39)]); pre([(38, 37), (40, 34), (42, 30), (46, 28)]); pre([(28, 46), (28, 48), (27, 48), (27, 50), (25, 50), (25, 51), (22, 51), (22, 52), (17, 52), (17, 51), (13, 51)])
     g.smooth('p', 'g')
     # ---- plank bridge to the shrine
     for x in (46,):
@@ -855,9 +959,8 @@ def drakeshire():
     poplar(g, 47, 37); poplar(g, 54, 37)
     # ---- terrace edges, lawns, tall grass
     g.rect(24, 45, 27, 45, 'R'); g.rect(31, 45, 36, 45, 'R'); g.rect(8, 44, 11, 44, 'R')
-    for a in [(37, 12, 3, 1.8), (21, 18.5, 2.6, 1.6), (38, 41.5, 1.8, 1.5), (30, 53, 4, 1.8)]: g.blob(*a, 'l', int(a[0]), .13, 'g')
     for a in [(9, 13, 2.4, 1.8), (13, 53, 3, 1.4), (36, 49, 3.4, 1.8), (21, 48.5, 2.2, 1.3), (40, 17, 2, 1.8)]: g.blob(*a, 't', int(a[0]), .13, 'g')
-    g.smooth('tl', 'g')
+    g.smooth('tl', 'g'); ragged(g, 6, people('Drakeshire')); g.dry_banks()
     for v in S.values(): g.reserve(*[(v[0] + i, v[1] + j) for i, j in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1))])
     for x, y in (gym, pc, ma, ho): g.reserve(*[(x + i, y + j) for i in (-1, 0, 1) for j in (1, 2)])
     # ---- hedges, poplars, fences, signs
@@ -870,6 +973,8 @@ def drakeshire():
     for x in (25, 31): g.block(x, 42, [[0x1c5, 0x1c6, 0x1c7]])          # benches on the plaza
     for x, y in ((21, 38), (36, 38), (24, 40), (34, 40)): g.block(x, y, [[0x2c6]])
     g.forest(lambda x, y: any(abs(x - a) < 2.1 and abs(y - b) < 1.6 for a, b in [(32, 49), (25, 52), (17, 56), (11, 48), (38, 53)]))
+    lawn(g, 21, 18.4, 3, 2, 2); g.cells([(x, y) for y, c, e in ((52, 28, 31), (53, 28, 33), (54, 30, 33)) for x in range(c, e + 1)], 'l')
+    for x, y in ((37, 12), (38, 12), (38, 13), (39, 13), (37, 14)): g.block(x, y, [[FLOWER]])
     # ---- golden woods
     lines = [(near([(9, 37), (20, 39)]), 3), (near([(15, 46), (19, 46), (23, 42)]), 2.6), (near([(38, 38), (42, 31), (47, 28)]), 2.4), (near([(29, 46), (26, 50), (20, 52), (11, 51)]), 2.5), (near([(17, 14), (9, 13)]), 2.4)]
     rooms = [(29, 15, 10, 7), (37, 14, 6, 6), (29, 38, 11, 8), (36, 48, 4.6, 3), (14, 51, 5, 3.4), (30, 52, 5, 2.8), (9, 13.5, 4, 3.2), (15, 43, 4, 4), (19, 17, 4, 4), (45, 28, 3, 2)]
