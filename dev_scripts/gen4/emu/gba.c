@@ -38,7 +38,7 @@ int main(int n, char **v) {
     if (!mCoreLoadFile(c, v[1])) return 2;
     c->loadSave(c, VFileOpen(v[4], O_CREAT | O_RDWR)); c->reset(c);
     char p[400], l[4000]; snprintf(p, 400, "%s", v[1]); char *s = strrchr(p, '/'); strcpy(s ? s + 1 : p, "syms.txt"); FILE *f = fopen(p, "r");
-    if (f) { sy = malloc(sizeof *sy * 200000); while (fgets(l, 400, f) && ns < 200000) { char t; if (sscanf(l, "%x %c %71s", &sy[ns].a, &t, sy[ns].n) == 3) ns++; } fclose(f); }
+    if (f) { sy = malloc(sizeof *sy * 900000); while (fgets(l, 400, f) && ns < 900000) { char t; if (sscanf(l, "%x %c %71[^\n]", &sy[ns].a, &t, sy[ns].n) == 3) ns++; } fclose(f); }
     f = fopen(v[2], "r"); if (!f) return 2;
     while (fgets(l, 4000, f)) { char *a[600]; int k = 0; char raw[4000]; strcpy(raw, l); for (char *t = strtok(l, " \t\r\n"); t && k < 600; t = strtok(0, " \t\r\n")) a[k++] = t;
         #define A(i, d) (k > i ? atoi(a[i]) : d)
