@@ -1141,6 +1141,7 @@ class Hall:
             for i, t in enumerate(T): a[i // 16 * 8:i // 16 * 8 + 8, i % 16 * 8:i % 16 * 8 + 8] = t
             im = Image.new('P', (128, rows * 8)); im.putpalette(sum(([i * 17] * 3 for i in range(16)), [])); im.frombytes(a.tobytes()); im.save(d + '/tiles.png', bits=4)
             meta, attr = (self.meta[:640], self.attrs[:640]) if first else (self.meta[640:] or [(0,) * 8] * 8, self.attrs[640:] or [0] * 8)
+            if not any(meta[0]) and not attr[0]: attr[0] = 1 << 29     # empty block: 'covered', or the game draws a junk tile behind it
             open(d + '/metatiles.bin', 'wb').write(b''.join(struct.pack('<8H', *m) for m in meta)); open(d + '/metatile_attributes.bin', 'wb').write(struct.pack('<%dI' % len(attr), *attr))
             for i in range(16): open('%s/palettes/%02d.pal' % (d, i), 'w', newline='').write('JASC-PAL\r\n0100\r\n16\r\n' + ''.join('%d %d %d\r\n' % tuple(c) for c in (self.pals[i] if i < 13 else [(0, 0, 0)] * 16)))
             register(sym, d, second)

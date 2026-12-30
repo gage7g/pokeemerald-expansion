@@ -678,7 +678,7 @@ class Room:
         for i, o in enumerate(self.warps):
             a = int(h.attr[o['y'], o['x']]); a = a or next((int(v.attr[o['y'] - v.at[1], o['x'] - v.at[0]]) for v in h.alts.values() if hasattr(v, 'at') and 0 <= o['y'] - v.at[1] < v.h and 0 <= o['x'] - v.at[0] < v.w), 0)
             if a not in (0x60, 0x65): err.append('warp %d has no warp tile (%x)' % (i, a))
-        h.save(); d = 'data/layouts/' + n; os.makedirs(d, exist_ok=True); h.b.astype('<u2').tofile(d + '/map.bin'); np.full((2, 2), int(h.b[0, 0]) & 0x3ff | 0x400).astype('<u2').tofile(d + '/border.bin')
+        h.save(); d = 'data/layouts/' + n; os.makedirs(d, exist_ok=True); h.b.astype('<u2').tofile(d + '/map.bin'); np.full((2, 2), int(h.b[0, 0]) & 0x3ff | 0x400 if n.endswith('Plaza') else 0x405 if n.endswith('KaitoRoom') else 0x400).astype('<u2').tofile(d + '/border.bin')
         lid = 'LAYOUT_' + self.mapid[4:]; shmap.add_layout(lid, n + '_Layout', h.w, h.h, n, primary='gTileset_V' + h.name, secondary='gTileset_V%sTwo' % h.name)
         m = shmap.header(self.mapid, n, lid, self.music, self.mtype, show=self.show, mapsec=self.mapsec, scene=self.scene); m['allow_escaping'] = False
         if self.mtype == 'MAP_TYPE_INDOOR': m['allow_running'] = True

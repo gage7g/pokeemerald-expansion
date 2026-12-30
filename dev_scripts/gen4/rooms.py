@@ -178,11 +178,19 @@ def sheets(folder, only=None, scale=2):
         print('%s/final_%s.png' % (folder, g), out.size)
 
 
+def black_harbor_border():
+    """The harbors' border is block 0x280 (empty), but tile 0 of their primary set is water: fill it with the set's black tile."""
+    import glob
+    for f in glob.glob('data/tilesets/secondary/room_harbor_*/metatiles.bin'):
+        b = bytearray(open(f, 'rb').read()); black = struct.unpack_from('<H', b, 16)[0]
+        struct.pack_into('<8H', b, 0, *[black] * 4, 0, 0, 0, 0); open(f, 'wb').write(b)
+
+
 if __name__ == '__main__':
     a = sys.argv[1] if len(sys.argv) > 1 else ''
     if a == 'sheets': sheets(sys.argv[2])
     else:
         if a != 'check':
-            apply()
+            apply(); black_harbor_border()
             print('sizes (tiles/metatiles):', ', '.join('%s %d/%d' % (n, len(t.tiles), len(t.meta)) for n, t in SETS.items()))
         sys.exit(0 if check() else 1)

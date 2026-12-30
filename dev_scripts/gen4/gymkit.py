@@ -239,6 +239,7 @@ class TileSet:
         dirs = ('data/tilesets/primary/' + snake(n), 'data/tilesets/secondary/' + snake(n + 'Two'))
         T = self.tiles + [np.zeros((8, 8), np.uint8)] * (1024 - len(self.tiles))
         M = self.meta + [(0,) * 8] * (1024 - len(self.meta)); A = self.attr + [0] * (1024 - len(self.attr))
+        A[0] = 1 << 29     # the empty block must be 'covered', or the game draws a junk tile behind it
         for d, a, b in ((dirs[0], 0, 640), (dirs[1], 640, 1024)):
             os.makedirs(d + '/palettes', exist_ok=True)
             last = max([i for i in range(a, b) if T[i].any()] or [a]); cnt = (last - a) // 16 * 16 + 16
@@ -255,7 +256,7 @@ class TileSet:
         register(n, dirs)
         b = np.array([[self.block({}, x, y) for x in range(r.w)] for y in range(r.h)])
         d = 'data/layouts/' + r.map; os.makedirs(d, exist_ok=True)
-        b.astype('<u2').tofile(d + '/map.bin'); v = b[0, 0] | 0x400
+        b.astype('<u2').tofile(d + '/map.bin'); v = 0x400     # block 0 is empty: plain black round the room
         np.array([v] * 4).astype('<u2').tofile(d + '/border.bin')
         self.blocks = b
 
