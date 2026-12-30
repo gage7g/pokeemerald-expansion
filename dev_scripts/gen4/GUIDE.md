@@ -38,7 +38,7 @@ Original designs only: never reproduce a real Kanto/Sevii/other-game map or a bi
 
 ## Rebuild order (run from the repo root)
 import_tiles, maps_tidemark, maps_gloam, maps_frisk, maps_dune, maps_lumara, maps_drake, caves_a, caves_b, rooms, tower, maps_gym8, gyms,
-victory, link_victory, victory (again), walkers `--place`, hook_scenes, quests, tide_quests, opening_crater, opening_lab.
+victory, link_victory, victory (again), walkers `--place`, hook_scenes, quests, tide_quests, opening_crater, opening_lab, play_fixes.
 Any script that is run again needs the ones after it to run again too.
 
 Before release: `link_victory.py --no-test` removes the test helper from Tidemark, and SH_TEST_ALWAYS_OBEY goes to FALSE.
