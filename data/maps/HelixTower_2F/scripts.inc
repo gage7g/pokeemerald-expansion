@@ -239,5 +239,5 @@ HelixTower_2F_EventScript_ItemArchive::
 	end
 
 HelixTower_2F_EventScript_ItemManager::
-	finditem ITEM_EXPERT_BELT
+	finditem ITEM_WISE_GLASSES
 	end

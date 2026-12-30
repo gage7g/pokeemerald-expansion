@@ -1148,7 +1148,7 @@ def map_2f(m):
     M.note(1, 13, 'Files', 'Boxes full of letters.|“Dear HELIX, my shiny KOFFING/does not know me anymore.”|All of them are stamped/NO ANSWER.')
     M.note(11, 10, 'Ledger', 'THE MANAGER\'S LEDGER|Shiny income: 90 million a month./Paid to PROJECT APEX: all of it.|“The shops are only the wallet./Never forget what we feed.”')
     M.ball(1, 15, 'ItemArchive', 'ITEM_MAX_ELIXIR', 'FLAG_ITEM_HELIX_TOWER_2F_ARCHIVE')
-    M.ball(17, 15, 'ItemManager', 'ITEM_EXPERT_BELT', 'FLAG_ITEM_HELIX_TOWER_2F_MANAGER')
+    M.ball(17, 15, 'ItemManager', 'ITEM_WISE_GLASSES', 'FLAG_ITEM_HELIX_TOWER_2F_MANAGER')
     M.signs += [hid(34, 21, 'ITEM_FULL_HEAL', 'EAST_WEST_TUNNEL_ICE_HEAL')]
     return M
 

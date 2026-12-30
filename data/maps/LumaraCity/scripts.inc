@@ -304,9 +304,9 @@ LumaraCity_EventScript_Fisher::
 
 LumaraCity_EventScript_FisherGive::
 	msgbox LumaraCity_Text_FisherGive
-	checkitemspace ITEM_EXPERT_BELT
+	checkitemspace ITEM_SHELL_BELL
 	goto_if_eq VAR_RESULT, FALSE, LumaraCity_EventScript_FisherFull
-	giveitem ITEM_EXPERT_BELT
+	giveitem ITEM_SHELL_BELL
 	setflag FLAG_LUMARA_LOCKET_DONE
 	completequest QUEST_LOST_LOCKET	@ quest book
 	release
