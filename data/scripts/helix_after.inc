@@ -750,8 +750,10 @@ SHA_OldChampion_EventScript_ObjectColors::
 @ you lost to Genesect and come back: Octavian sits on the floor
 SHA_OldChampion_EventScript_GenesectAgain::
 	lockall
-	call SHA_OldChampion_EventScript_ObjectColors
-	applymovement LOCALID_PLAYER, SHA_OldChampion_Movement_PlayerIn
+	applymovement LOCALID_PLAYER, SHA_OldChampion_Movement_PlayerIn1
+	waitmovement 0
+	call SHA_OldChampion_EventScript_ObjectColors  @ now it exists, but is not on the screen yet
+	applymovement LOCALID_PLAYER, SHA_OldChampion_Movement_PlayerIn2
 	waitmovement 0
 	msgbox SHA_OldChampion_Text_GenesectAgain, MSGBOX_DEFAULT
 	closemessage
@@ -831,11 +833,19 @@ SHA_OldChampion_EventScript_GenesectBattle::
 	releaseall
 	end
 
+SHA_OldChampion_Movement_PlayerIn1:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
 SHA_OldChampion_Movement_PlayerIn:
 	walk_up
 	walk_up
 	walk_up
 	walk_up
+SHA_OldChampion_Movement_PlayerIn2:
 	walk_up
 	walk_up
 	walk_up
