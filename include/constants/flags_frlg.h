@@ -898,7 +898,8 @@
 #define FLAG_NEW_VICTORY_ROAD_OPEN 0x38E // the guard at its entrance is gone (link_victory.py)
 #define FLAG_0x38F               0x38F
 
-#define DAILY_FLAGS_START                           (FLAG_0x38F + (8 - FLAG_0x38F % 8))
+// Shining Helix: 0x390-0x3BF are normal flags (story, include/constants/helix_story.h), only 0x3C0-0x3CF are wiped every day
+#define DAILY_FLAGS_START                           0x3C0
 
 #define FLAG_0x390               0x390
 #define FLAG_0x391               0x391
