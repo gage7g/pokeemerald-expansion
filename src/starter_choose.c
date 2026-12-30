@@ -22,6 +22,7 @@
 #include "trig.h"
 #include "window.h"
 #include "constants/songs.h"
+#include "constants/starters.h"
 #include "constants/rgb.h"
 
 #define STARTER_MON_COUNT   3
@@ -110,9 +111,9 @@ static const u8 sStarterLabelCoords[STARTER_MON_COUNT][2] =
     {8, 4},
 };
 
-#define GRASS_STARTER (IS_FRLG ? SPECIES_BULBASAUR  : SPECIES_TREECKO)
-#define FIRE_STARTER  (IS_FRLG ? SPECIES_CHARMANDER : SPECIES_TORCHIC)
-#define WATER_STARTER (IS_FRLG ? SPECIES_SQUIRTLE   : SPECIES_MUDKIP )
+#define GRASS_STARTER (IS_FRLG ? STARTER_GRASS : SPECIES_TREECKO)
+#define FIRE_STARTER  (IS_FRLG ? STARTER_FIRE  : SPECIES_TORCHIC)
+#define WATER_STARTER (IS_FRLG ? STARTER_WATER : SPECIES_MUDKIP )
 
 static const u16 sStarterMon[STARTER_MON_COUNT] =
 {
