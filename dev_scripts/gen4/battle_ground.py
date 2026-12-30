@@ -25,6 +25,9 @@ def main():
                 c = tuple(map(int, l.split()))
                 if c != (0, 0, 0): c = biomes.ALL[n](9, i % 16, c)
                 if c != (0, 0, 0) and n in ('Canyon', 'Ash'): c = soft(c, .18)
+                if c != (0, 0, 0) and n == 'Snow':     # else ground and platform are both plain white
+                    o = tuple(map(int, l.split())); t = 1 - (.3 * o[0] + .59 * o[1] + .11 * o[2]) / 255
+                    c = tuple(max(0, int(a - t * k)) for a, k in zip(c, (170, 110, 40)))
                 out.append('%d %d %d' % tuple(c))
             open(D + n.lower() + '/' + kind + '.pal', 'w').write('\n'.join(out) + '\n')
             h += 'static const u16 sBattleGround_%s_%s[] = INCGFX_U16("%s%s/%s.pal", ".gbapal");\n' % (n, kind.capitalize(), D, n.lower(), kind)
