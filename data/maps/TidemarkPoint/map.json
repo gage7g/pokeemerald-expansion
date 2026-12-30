@@ -154,7 +154,15 @@
       "flag": "FLAG_TIDE_LENS_SHORE"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 28,
+      "y": 38,
+      "elevation": 3,
+      "dest_map": "MAP_TIDEMARK_LIGHTHOUSE_1F",
+      "dest_warp_id": "0"
+    }
+  ],
   "coord_events": [],
   "bg_events": [
     {
@@ -205,7 +213,7 @@
     },
     {
       "type": "hidden_item",
-      "x": 21,
+      "x": 19,
       "y": 33,
       "elevation": 3,
       "item": "ITEM_ORAN_BERRY",

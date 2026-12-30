@@ -396,7 +396,7 @@ def woods():
 
 
 # ------------------------------------------------------------------ Tidemark Point (54 x 54)
-LIGHT = (24, 36, 31, 41)           # free ground for the lighthouse (inclusive cells)
+# The lighthouse stands on (26..30, 28..38), door (28, 38): lighthouse.py puts it there. Keep that ground plain grass.
 
 def point():
     g = T(54, 54, [
@@ -415,8 +415,8 @@ def point():
         'WWpppp..www.......p...WWWWW',
         'WWWppp............p...WWWWW',
         'WWWW.tt...........p...WWWWW',
-        'WWWW.ttt....T....pp...WWWWW',
-        'WWWWW.tt...TT....p...WWWWWW',
+        'WWWW.ttt...T.....pp...WWWWW',
+        'WWWWW.tt..TT.....p...WWWWWW',
         'WWWWWWW..........p..WWWWWWW',
         'WWWWWWW..........p..WWWWWWW',
         'WWsWWWWW.........p..WWWWWWW',
@@ -427,7 +427,7 @@ def point():
         'WWWWWWWWWWWWWWWWWWWWWWWWWWW',
         'WWWWWWWWWWWWWWWWWWWWWWWWWWW',
         'WWWWWWWWWWWWWWWWWWWWWWWWWWW'], seed=7)
-    # paths: the way down to the west beach, the plaza in front of the lighthouse ground
+    # paths: the way down to the west beach, the yard in front of the lighthouse
     g.rect(10, 15, 31, 15, 'p'); g.rect(30, 16, 31, 17, 'p'); g.rect(10, 17, 29, 17, 'g'); g.rect(10, 16, 11, 17, 'p'); g.rect(26, 14, 29, 14, 'g')
     g.rect(6, 28, 7, 28, 'p'); g.rect(8, 20, 9, 20, 'g'); g.rect(12, 23, 12, 25, 'p')
     g.rect(16, 20, 17, 21, 'g');
@@ -435,7 +435,7 @@ def point():
     # ragged shore
     g.rect(47, 14, 47, 16, 'W'); g.rect(45, 17, 45, 19, 'W'); g.rect(6, 15, 6, 16, 'W'); g.rect(20, 47, 23, 48, 'g'); g.rect(30, 47, 34, 48, 'g')
     g.rect(12, 34, 15, 35, 'g'); g.rect(16, 46, 17, 47, 'g'); g.rect(38, 46, 39, 47, 'g'); g.rect(42, 31, 43, 34, 'W'); g.rect(4, 38, 5, 38, 's'); g.rect(6, 41, 6, 42, 's'); g.rect(47, 43, 49, 43, 's')
-    g.lawn(27, 26.6, 4.4, 2.8, 11); g.rect(25, 37, 30, 39, 'p'); g.rect(24, 41, 31, 41, 'g'); g.rect(22, 36, 23, 41, 'g')
+    g.lawn(27, 25.2, 4.4, 2.4, 11); g.rect(26, 39, 30, 41, 'p'); g.rect(24, 41, 25, 41, 'g'); g.rect(31, 41, 31, 41, 'g'); g.rect(22, 36, 23, 41, 'g')
     # headland above, beach and shore walk below
     g.cliff(39, 20, 43, 26); g.cliff(40, 21, 42, 24, 2)
     g.terrace(0, 0, 53, 18); g.terrace(14, 0, 53, 33); g.terrace(18, 0, 37, 45)
@@ -444,13 +444,13 @@ def point():
     g.cliffs_done()
     g.put(1, 6, 0x1da); g.put(3, 8, 0x1da)
     g.put(41, 33, 0x3b2)
-    g.logs(24, 31, 35); g.bench(19, 44); g.bench(33, 44)
-    g.props(ROCK_P, (27, 38), (28, 38)); g.props(ROCK, (24, 36), (31, 36), (24, 40), (31, 40), (39, 28))      # stones for the new lighthouse, its ground is marked out
+    g.logs(20, 23, 39); g.logs(32, 33, 39); g.bench(19, 44); g.bench(33, 44)
+    g.props(ROCK, (39, 28))
     g.wood_sign(23, 41); g.wood_sign(28, 13)
-    g.props(POT, (23, 36), (32, 36), (32, 41))
-    g.props(BUSH, (22, 38), (33, 38), (22, 40), (33, 40), (28, 5), (32, 13))
+    g.props(POT, (25, 38), (31, 38), (24, 41), (32, 41))
+    g.props(BUSH, (22, 36), (33, 36), (24, 39), (31, 39), (28, 5), (32, 13))
     g.props(ROCK, (24, 28), (33, 21), (18, 28), (21, 46), (13, 20)); g.props(ROCK_P, (7, 26), (10, 22))
-    g.flowers((25, 6), (32, 6), (36, 15), (15, 9), (12, 13), (25, 19), (31, 23), (21, 28), (29, 31), (16, 29), (21, 38), (35, 41), (40, 16), (18, 30), (42, 13),
+    g.flowers((25, 6), (32, 6), (36, 15), (15, 9), (12, 13), (25, 19), (31, 23), (21, 28), (32, 33), (16, 29), (21, 38), (35, 41), (40, 16), (18, 30), (42, 13),
               (27, 47), (16, 40), (39, 37), (22, 44), (33, 44), (46, 10), (8, 13), (31, 28))
     g.rocks([(1, 13), (0, 20), (1, 28), (6, 34), (9, 37), (12, 41), (46, 24), (48, 20), (50, 14), (46, 31), (44, 37), (43, 43), (14, 49), (42, 49), (28, 50),
              (22, 51), (8, 47), (50, 27)],
@@ -797,8 +797,8 @@ def do_point():
 """ % dict(n=n, a=s_('You walked the whole shore just to/get here? I like that!|I have a spare ROD. Do you want to/fish, too?'),
            b=s_('Stand by the water and cast it out./When it bites, reel it in!'), c=s_('No? Then enjoy the view.'),
            d=s_('On clear days you can see the other/islands from here.|They say the guardian of the sea/still sleeps out there, somewhere.'))
-    t += npc_block(n, 'Builder', 'The storms took our old lighthouse/down years ago.|This ground is ready for a new one./Now we only need the stones!')
-    t += npc_block(n, 'BuildSign', 'TIDEMARK LIGHTHOUSE/A new light will stand here soon.', 'MSGBOX_SIGN')
+    t += npc_block(n, 'Builder', 'The big storm cracked our old/lighthouse from top to bottom.|We built it up again, stone by/stone. Isn\'t she pretty?|Go on in! The door is never/locked. That is the rule here.')
+    t += npc_block(n, 'BuildSign', 'TIDEMARK LIGHTHOUSE/“For the one below the waves.”', 'MSGBOX_SIGN')
     t += npc_block(n, 'PointSign', 'TIDEMARK POINT/WEST: BEACH  SOUTH: LIGHTHOUSE', 'MSGBOX_SIGN')
     t += ball(n, 'ItemIslet', 'ITEM_MYSTIC_WATER')
     apply(n, point(), border=SEA,
@@ -808,7 +808,7 @@ def do_point():
                        item_ball(47, 45, n + '_EventScript_ItemIslet', 'FLAG_ITEM_TIDEMARK_POINT_ISLET')],
           add_signs=[sign(23, 41, n + '_EventScript_BuildSign'), sign(28, 13, n + '_EventScript_PointSign'),
                      hidden(33, 48, 'ITEM_PEARL', HID + 'VICTORY_ROAD_1F_ULTRA_BALL'), hidden(42, 28, 'ITEM_GREAT_BALL', HID + 'PEWTER_CITY_POKE_BALL'),
-                     hidden(3, 42, 'ITEM_PP_UP', HID + 'UNUSED_0x2B'), hidden(21, 33, 'ITEM_ORAN_BERRY', HID + 'UNUSED_0x07')],
+                     hidden(3, 42, 'ITEM_PP_UP', HID + 'UNUSED_0x2B'), hidden(19, 33, 'ITEM_ORAN_BERRY', HID + 'UNUSED_0x07')],
           add_script=t, connections=[{'map': 'MAP_TIDEMARK_WOODS', 'offset': 0, 'direction': 'up'}, {'map': 'MAP_TIDEMARK_TOWN', 'offset': 0, 'direction': 'right'}])
 
 

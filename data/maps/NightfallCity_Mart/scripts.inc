@@ -25,3 +25,14 @@ NightfallCity_Mart_Items::
 	.2byte ITEM_NONE
 	release
 	end
+
+@ --- noxlight rooms ---
+NightfallCity_Mart_EventScript_NoxShopper::
+	msgbox NightfallCity_Mart_Text_NoxShopper, MSGBOX_NPC
+	end
+
+NightfallCity_Mart_Text_NoxShopper:
+	.string "The neon hums all night. You\n"
+	.string "stop hearing it after a week.\p"
+	.string "DUSK BALLS sell best here. In\n"
+	.string "this town it's always dusk!$"

@@ -532,7 +532,7 @@ TideQuest_EventScript_LensHintShore::
 
 TideQuest_Text_LensHintShore:
 	.string "One piece fell down the cliff, to\n"
-	.string "the shore below the old tower.$"
+	.string "the shore below the LIGHTHOUSE.$"
 
 TideQuest_EventScript_LensHintCove::
 	msgbox TideQuest_Text_LensHintCove
@@ -555,8 +555,10 @@ TideQuest_Text_KeeperAsk:
 	.string "sea and saved these islands.\p"
 	.string "I kept the light at TIDEMARK POINT\n"
 	.string "burning for it, every night.\p"
-	.string "Then a storm took the tower, and\n"
+	.string "Then a storm hit the tower, and\n"
 	.string "the lens broke into three pieces.\p"
+	.string "The stones are up again, but the\n"
+	.string "lamp is still dark.\p"
 	.string "I am too old to climb around.\n"
 	.string "Would you look for them, please?$"
 
@@ -590,8 +592,9 @@ TideQuest_Text_KeeperRewardThanks:
 	.string "light die. It is not for ships.”$"
 
 TideQuest_Text_KeeperRewardDone:
-	.string "When the new tower stands, this\n"
-	.string "lens will shine again.\p"
+	.string "MARINA is waiting for this in the\n"
+	.string "LIGHTHOUSE. I will send it up now.\l"
+	.string "Go and see her light the lamp!\p"
 	.string "On stormy nights I hear something\n"
 	.string "sing, far out below the waves.\p"
 	.string "It is not the wind.\n"

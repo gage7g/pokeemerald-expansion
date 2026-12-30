@@ -127,8 +127,9 @@ class Set:
 
 class GameSet:
     """A set of ours read back from the game's files, so any script can draw the maps."""
-    def __init__(self, folder):
+    def __init__(self, folder, plain=False):
         import biomes
+        lit = (lambda c: tuple(c)) if plain else biomes.Lit
         d = 'data/tilesets/secondary/' + folder
         im = Image.open(d + '/tiles.png'); px = np.array(im)
         if px.max() > 15: px = px // 17
@@ -139,7 +140,7 @@ class GameSet:
         r = open(d + '/metatile_attributes.bin', 'rb').read()
         self.attr = list(struct.unpack('<%dI' % (len(r) // 4), r))
         night = d + 'night' if os.path.isdir(d + 'night') else d
-        self.pals = [[biomes.Lit(int(v) for v in l.split()) for l in open('%s/palettes/%02d.pal' % (night, i)).read().split('\n')[3:19]] for i in range(13)]
+        self.pals = [[lit(int(v) for v in l.split()) for l in open('%s/palettes/%02d.pal' % (night, i)).read().split('\n')[3:19]] for i in range(13)]
 
 
 # ================================================================ drawing
