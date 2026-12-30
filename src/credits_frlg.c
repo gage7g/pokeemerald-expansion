@@ -294,7 +294,7 @@ static const struct CreditsScrcmd sCreditsScript[] = {
     CREDITS_MAP(LEAGUE, 16),
     CREDITS_PRINT(PLAYER, 230),
     CREDITS_PRINT(END, 52),
-    CREDITS_THEENDGFX(ALLRIGHTSRESERVED, 224),
+    CREDITS_THEENDGFX(ALLRIGHTSRESERVED, 30),
     CREDITS_THEENDGFX(THEEND, 240),
     CREDITS_WAITBUTTON(600)
 };
@@ -474,7 +474,7 @@ static const struct CreditsTextHeader sCreditsTexts[] = {
     [CREDITS_STRING_SPRITES] = { COMPOUND_STRING("Pokémon sprites"), COMPOUND_STRING("\nSugimori palettes and sprites\nDS-style Gen VI sprites\nGen VII and beyond sprites\n(PokéCommunity) and RHH"), FALSE },
     [CREDITS_STRING_SPRITES_2] = { COMPOUND_STRING("Mega Evolution walking sprites"), COMPOUND_STRING("\nprincess-phoenix\nlarryturbo\nkidkatt"), FALSE },
     [CREDITS_STRING_THANKS] = { COMPOUND_STRING("Special thanks"), COMPOUND_STRING("\nSkeli789 and the Complete\nFireRed Upgrade\nEveryone who tested the game\nThe people who made Pokémon"), FALSE },
-    [CREDITS_STRING_CAST] = { COMPOUND_STRING("The people of MAREA"), COMPOUND_STRING("\nBROOKS  MARLEY  GIDEON\nAPOLLO  ROYCE  TOBIAS\nVENESSA  TYLER\nHANK  KAITO  MIRA  LUCIEN\nKAIRI  PROF. ALMOND  MOM"), FALSE },
+    [CREDITS_STRING_CAST] = { COMPOUND_STRING("The people of MAREA"), COMPOUND_STRING("\nBROOKS, MARLEY, GIDEON,\nAPOLLO, ROYCE, TOBIAS, VENESSA,\nHANK, KAITO, MIRA, LUCIEN,\nKAIRI, TYLER, ALMOND and MOM"), FALSE },
     [CREDITS_STRING_PLAYER] = { COMPOUND_STRING("And the CHAMPION"), COMPOUND_STRING("\nYou.\n\nThank you for playing!"), FALSE },
     [CREDITS_STRING_END] = { gText_EmptyString2, gText_EmptyString2, FALSE }
 };
