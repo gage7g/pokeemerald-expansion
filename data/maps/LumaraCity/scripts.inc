@@ -45,6 +45,7 @@ LumaraCity_Text_TowerGuard:
 	.string "in all of MAREA. Ha ha!$"
 
 LumaraCity_EventScript_RoadGuard::
+	goto SHA_Lumara_EventScript_RoadGuard
 	msgbox LumaraCity_Text_RoadGuard, MSGBOX_NPC
 	end
 
@@ -84,6 +85,7 @@ LumaraCity_Text_Kid:
 
 @ --- helix tower ---
 LumaraCity_OnTransition:
+	call SHA_Lumara_Setup
 	call_if_set FLAG_BADGE05_GET, LumaraCity_EventScript_TowerGuardAside
 	end
 

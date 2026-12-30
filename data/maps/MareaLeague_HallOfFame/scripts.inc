@@ -33,6 +33,7 @@ MareaLeague_HallOfFame_EventScript_EnterRoom::
 	waitfieldeffect FLDEFF_HALL_OF_FAME_RECORD_FRLG
 	delay 40
 	setvar VAR_TEMP_1, 1
+	call SHA_Fame_EventScript_Champion
 	setflag FLAG_IS_CHAMPION
 	call EventScript_SetDefeatedEliteFourFlagsVars
 	setrespawn HEAL_LOCATION_PALLET_TOWN

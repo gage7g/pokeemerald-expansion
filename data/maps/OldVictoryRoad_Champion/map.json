@@ -14,7 +14,68 @@
   "show_map_name": false,
   "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "object_events": [],
+  "object_events": [
+    {
+      "local_id": "LOCALID_AFTER_OCTAVIAN",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HELIX_OCTAVIAN",
+      "x": 18,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHA_ARRESTED"
+    },
+    {
+      "local_id": "LOCALID_AFTER_POD",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GENESECT_POD",
+      "x": 18,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SHA_POD_OPEN"
+    },
+    {
+      "local_id": "LOCALID_AFTER_GENESECT",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(GENESECT)",
+      "x": 18,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_1E"
+    },
+    {
+      "local_id": "LOCALID_AFTER_PIKE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CHIEF_PIKE",
+      "x": 11,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_1F"
+    }
+  ],
   "warp_events": [
     {
       "x": 11,
@@ -38,35 +99,7 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [
-    {
-      "type": "trigger",
-      "x": 10,
-      "y": 17,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "0",
-      "script": "OldVictoryRoad_Champion_EventScript_HookEnter"
-    },
-    {
-      "type": "trigger",
-      "x": 11,
-      "y": 17,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "0",
-      "script": "OldVictoryRoad_Champion_EventScript_HookEnter"
-    },
-    {
-      "type": "trigger",
-      "x": 12,
-      "y": 17,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "0",
-      "script": "OldVictoryRoad_Champion_EventScript_HookEnter"
-    }
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
@@ -79,7 +112,7 @@
     {
       "type": "sign",
       "x": 18,
-      "y": 12,
+      "y": 13,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "OldVictoryRoad_Champion_EventScript_Pod"
@@ -87,7 +120,7 @@
     {
       "type": "sign",
       "x": 17,
-      "y": 12,
+      "y": 13,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "OldVictoryRoad_Champion_EventScript_Pod"
@@ -95,7 +128,7 @@
     {
       "type": "sign",
       "x": 19,
-      "y": 12,
+      "y": 13,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "OldVictoryRoad_Champion_EventScript_Pod"

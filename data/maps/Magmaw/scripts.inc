@@ -1,5 +1,10 @@
 Magmaw_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Magmaw_OnTransition
 	.byte 0
+
+Magmaw_OnTransition:
+	call SHA_Magmaw_Setup
+	end
 
 Magmaw_EventScript_Guard::
 	msgbox Magmaw_Text_Guard, MSGBOX_NPC
@@ -15,6 +20,7 @@ Magmaw_EventScript_ItemFireStone::
 
 @ --- gen4 additions ---
 Magmaw_EventScript_Sign::
+	goto_if_ge VAR_SH_FINALE, SHF_ST_LEAGUE, SHA_Magmaw_EventScript_Sign
 	msgbox Magmaw_Text_Sign, MSGBOX_SIGN
 	end
 
@@ -23,6 +29,7 @@ Magmaw_Text_Sign:
 	.string "HELIX property! Hot lava ahead.$"
 
 Magmaw_EventScript_Boatman::
+	goto_if_ge VAR_SH_FINALE, SHF_ST_LEAGUE, SHA_Magmaw_EventScript_Boatman
 	msgbox Magmaw_Text_Boatman, MSGBOX_NPC
 	end
 

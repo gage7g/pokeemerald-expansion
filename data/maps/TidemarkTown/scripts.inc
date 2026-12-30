@@ -1,6 +1,11 @@
 TidemarkTown_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, TidemarkTown_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, TidemarkTown_OnFrame
 	.byte 0
+
+TidemarkTown_OnFrame:
+	map_script_2 VAR_SHA_CALL, 1, SHA_Tidemark_EventScript_PikeCalls
+	.2byte 0
 
 TidemarkTown_OnTransition:
 	setworldmapflag FLAG_WORLD_MAP_PALLET_TOWN

@@ -56,7 +56,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "HelixTower_3F_EventScript_Grunt",
-      "flag": "0"
+      "flag": "FLAG_SHA_YEAR_LATER"
     },
     {
       "type": "object",

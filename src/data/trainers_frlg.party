@@ -14165,7 +14165,7 @@ Music: Serious
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
 
-Metagross
+Metagross @ Occa Berry
 Level: 76
 Ability: Clear Body
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14174,10 +14174,10 @@ Nature: Adamant
 Shiny: Synthetic
 - Stealth Rock
 - Meteor Mash
-- Earthquake
+- Zen Headbutt
 - Bullet Punch
 
-Minior
+Minior @ White Herb
 Level: 77
 Ability: Shields Down
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14187,9 +14187,9 @@ Shiny: Synthetic
 - Shell Smash
 - Acrobatics
 - Power Gem
-- Earthquake
+- Protect
 
-Porygon-Z
+Porygon-Z @ Expert Belt
 Level: 77
 Ability: Adaptability
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14376,7 +14376,7 @@ Music: Serious
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
 
-Crobat
+Crobat @ Focus Sash
 Level: 76
 Ability: Infiltrator
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14388,7 +14388,7 @@ Shiny: Synthetic
 - Super Fang
 - Taunt
 
-Amoonguss
+Amoonguss @ Rocky Helmet
 Level: 76
 Ability: Regenerator
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14399,7 +14399,7 @@ Nature: Bold
 - Pollen Puff
 - Clear Smog
 
-Toxicroak
+Toxicroak @ Black Sludge
 Level: 77
 Ability: Dry Skin
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14410,7 +14410,7 @@ Nature: Adamant
 - Drain Punch
 - Sucker Punch
 
-Scolipede
+Scolipede @ Lum Berry
 Level: 77
 Ability: Speed Boost
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14587,7 +14587,7 @@ Music: Serious
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
 
-Claydol
+Claydol @ Mental Herb
 Level: 76
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14598,7 +14598,7 @@ Nature: Sassy
 - Psychic
 - Light Screen
 
-Gastrodon
+Gastrodon @ Leftovers
 Level: 76
 Ability: Storm Drain
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14609,7 +14609,7 @@ Nature: Calm
 - Recover
 - Yawn
 
-Flygon
+Flygon @ Yache Berry
 Level: 77
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14621,7 +14621,7 @@ Shiny: Synthetic
 - U-turn
 - Tailwind
 
-Donphan
+Donphan @ Sitrus Berry
 Level: 77
 Ability: Sturdy
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14632,7 +14632,7 @@ Nature: Adamant
 - Ice Shard
 - Knock Off
 
-Sandaconda
+Sandaconda @ Rocky Helmet
 Level: 77
 Ability: Shed Skin
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14796,7 +14796,7 @@ Music: Serious
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
 
-Rotom-Wash
+Rotom-Wash @ Sitrus Berry
 Level: 76
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14808,7 +14808,7 @@ Shiny: Synthetic
 - Will-O-Wisp
 - Protect
 
-Vikavolt
+Vikavolt @ Life Orb
 Level: 76
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14819,7 +14819,7 @@ Nature: Modest
 - Energy Ball
 - Sticky Web
 
-Klinklang
+Klinklang @ Leftovers
 Level: 77
 Ability: Clear Body
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14828,8 +14828,9 @@ Nature: Adamant
 - Shift Gear
 - Gear Grind
 - Wild Charge
+- Protect
 
-Galvantula
+Galvantula @ Focus Sash
 Level: 77
 Ability: Compound Eyes
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14838,9 +14839,9 @@ Nature: Timid
 - Electroweb
 - Thunder
 - Bug Buzz
-- Sticky Web
+- Protect
 
-Magnezone
+Magnezone @ Air Balloon
 Level: 77
 Ability: Analytic
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -15016,7 +15017,7 @@ Music: Serious
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
 
-Bronzong
+Bronzong @ Mental Herb
 Level: 76
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -15024,10 +15025,10 @@ EVs: 252 HP / 252 Def / 4 SpD
 Nature: Relaxed
 - Trick Room
 - Gyro Ball
-- Earthquake
+- Body Press
 - Reflect
 
-Ferrothorn
+Ferrothorn @ Leftovers
 Level: 76
 Ability: Iron Barbs
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -15038,7 +15039,7 @@ Nature: Relaxed
 - Gyro Ball
 - Protect
 
-Aegislash
+Aegislash @ Weakness Policy
 Level: 77
 Ability: Stance Change
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -15050,7 +15051,7 @@ Shiny: Synthetic
 - Flash Cannon
 - Shadow Sneak
 
-Copperajah
+Copperajah @ Assault Vest
 Level: 77
 Ability: Sheer Force
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -15061,7 +15062,7 @@ Nature: Brave
 - Play Rough
 - Superpower
 
-Orthworm
+Orthworm @ Sitrus Berry
 Level: 77
 Ability: Earth Eater
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -15082,4 +15083,3 @@ Shiny: Synthetic
 - Iron Head
 - Sucker Punch
 - Protect
-

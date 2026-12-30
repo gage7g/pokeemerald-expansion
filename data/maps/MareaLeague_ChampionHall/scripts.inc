@@ -42,11 +42,11 @@ MareaLeague_ChampionHall_EventScript_EnterRoom::
 	applymovement LOCALID_PLAYER, MareaLeague_ChampionHall_Movement_ToStage
 	waitmovement 0
 	delay 20
-	call_if_unset FLAG_IS_CHAMPION, MareaLeague_ChampionHall_EventScript_Intro
+	call_if_unset FLAG_IS_CHAMPION, SHA_Champion_EventScript_Intro
 	call_if_set FLAG_IS_CHAMPION, MareaLeague_ChampionHall_EventScript_IntroAgain
 	trainerbattle_no_intro TRAINER_CHAMPION_KAIRI, MareaLeague_ChampionHall_Text_Defeat
 	setflag FLAG_DEFEATED_CHAMP
-	msgbox MareaLeague_ChampionHall_Text_After
+	call SHA_Champion_EventScript_After
 	closemessage
 	delay 20
 	playse SE_DOOR

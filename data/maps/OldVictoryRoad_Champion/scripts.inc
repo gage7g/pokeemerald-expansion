@@ -1,20 +1,15 @@
 OldVictoryRoad_Champion_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, OldVictoryRoad_Champion_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, OldVictoryRoad_Champion_OnFrame
 	.byte 0
 
-@ ===== HOOKS (not scripted yet): the HELIX remnants and the synthetic shiny Genesect =====
-@ Room for people: admins at (7, 12) (9, 11) (13, 11) (15, 12), the BOSS at (11, 10), Genesect at (11, 7).
-@ Flags kept for it: FLAG_HIDE_OLD_VICTORY_HELIX, FLAG_HIDE_OLD_VICTORY_GENESECT, FLAG_OLD_VICTORY_SCENE_DONE.
-@ Hide flags are not set anywhere yet: set them in the scene that needs them.
+OldVictoryRoad_Champion_OnFrame:
+	map_script_2 VAR_SH_FINALE, SHF_ST_GENESECT, SHA_OldChampion_EventScript_GenesectAgain
+	map_script_2 VAR_SH_FINALE, SHF_ST_OLD_ROAD, SHA_OldChampion_EventScript_Octavian
+	.2byte 0
 
-OldVictoryRoad_Champion_EventScript_HookEnter:: @ HOOK: runs once per visit when the player steps on row 17
-	setvar VAR_TEMP_1, 1
-	@ TODO finale: goto_if_set FLAG_OLD_VICTORY_SCENE_DONE, ... then the HELIX scene
-	end
-
-OldVictoryRoad_Champion_EventScript_HookHelixRemnants:: @ HOOK: Codon, Gene, Locus, Vector, then Octavian (double battles)
-	end
-
-OldVictoryRoad_Champion_EventScript_HookGenesect:: @ HOOK: synthetic shiny Genesect (faints, then is caught)
+OldVictoryRoad_Champion_OnTransition:
+	call SHA_OldChampion_Setup
 	end
 
 OldVictoryRoad_Champion_EventScript_Throne::
@@ -30,7 +25,7 @@ OldVictoryRoad_Champion_EventScript_Pod::
 	end
 
 OldVictoryRoad_Champion_Text_Pod:
-	.string "The pod is open. The glass broke\n"
+	.string "The pod of G-649. The glass broke\n"
 	.string "from the inside.$"
 
 OldVictoryRoad_Champion_EventScript_Machine::

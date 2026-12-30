@@ -266,6 +266,12 @@ static const struct MainQuestStep sMainQuest[MAIN_QUEST_COUNT] =
         .where = COMPOUND_STRING("Climb the new Victory Road\non Magmaw.\pThe Elite Four are waiting."),
         .done = 0,
     },
+    [MAIN_QUEST_OLD_ROAD] =
+    {
+        .title = COMPOUND_STRING("The Old Victory Road"),
+        .where = COMPOUND_STRING("Lights in the closed Victory\nRoad! Talk to the worker in\pthe north-west of Lumara\nCity.\pSearch the four old rooms,\nthen the champion's room."),
+        .done = 0,
+    },
     [MAIN_QUEST_DONE] =
     {
         .title = COMPOUND_STRING("Champion"),

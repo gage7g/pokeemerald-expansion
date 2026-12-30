@@ -528,6 +528,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_RedLeaf,               OBJ_EVENT_PAL_TAG_RED_LEAF},
     {gObjectEventPal_Deoxys,                OBJ_EVENT_PAL_TAG_DEOXYS},
     {gObjectEventPal_BirthIslandStone,      OBJ_EVENT_PAL_TAG_BIRTH_ISLAND_STONE},
+    {gObjectEventPal_GenesectPod,           OBJ_EVENT_PAL_TAG_GENESECT_POD},
     {gObjectEventPal_DeoxysChamber,         OBJ_EVENT_PAL_TAG_DEOXYS_CHAMBER},
     {gObjectEventPal_LeaderMarley, OBJ_EVENT_PAL_TAG_LEADER_MARLEY},
     {gObjectEventPal_Lighthouse, OBJ_EVENT_PAL_TAG_LIGHTHOUSE},
