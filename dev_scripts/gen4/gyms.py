@@ -24,7 +24,7 @@ GYMS = [
     dict(map='TidemarkTown_Gym', ts='GymTidemark', room=1, leader='Brooks', badge=1, town='TIDEMARK', who='BROOKS', mat=(10, 26), statues=((7, 25), (15, 25)),
          at={'Brooks': (11, 5, 'D'), 'GymGuy': (9, 24, 'D'), 'Luis': (9, 16, 'U', 1), 'Diana': (12, 11, 'L', 2)}),
     dict(map='DuskmurkTown_Gym', ts='GymDuskmurk', room=2, leader='Marley', badge=2, town='DUSKMURK', who='MARLEY', mat=(10, 26), statues=((8, 25), (14, 25)),
-         at={'Marley': (11, 4, 'D'), 'GymGuy': (9, 25, 'D'), 'Tina': (4, 22, 'L', 2), 'Kay': (18, 14, 'R', 2), 'Bridget': (10, 8, 'R', 2)}),
+         at={'Marley': (11, 4, 'D'), 'GymGuy': (9, 25, 'D'), 'Tina': (4, 22, 'L', 1), 'Kay': (18, 14, 'R', 2), 'Bridget': (10, 8, 'R', 2)}),
     dict(map='GlaciaCity_Gym', ts='GymGlacia', room=3, leader='Gideon', badge=3, town='GLACIA', who='GIDEON', mat=(11, 25), statues=((9, 25), (15, 25)),
          at={'Gideon': (12, 12, 'D'), 'GymGuy': (10, 24, 'D'), 'Tamia': (5, 8, 'R', 2), 'Franklin': (19, 12, 'L', 2), 'Lori': (13, 14, 'L', 3)}),
     dict(map='DuneScar_Gym', ts='GymDuneScar', room=4, leader='Apollo', badge=4, town='DUNE SCAR', who='APOLLO', mat=(10, 26), statues=((9, 24), (13, 24)),
