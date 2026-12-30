@@ -166,6 +166,7 @@ extern const struct Tileset gTileset_TrainerTower;
 extern const struct Tileset gTileset_G4Main;
 extern const struct Tileset gTileset_G4MainNight;
 extern const struct Tileset gTileset_G4SeviiIslands123;
+extern const struct Tileset gTileset_G4TidemarkPoint;
 extern const struct Tileset gTileset_G4CeruleanCity;
 extern const struct Tileset gTileset_G4LavenderTownMarsh;
 extern const struct Tileset gTileset_G4FuchsiaCityDesert;

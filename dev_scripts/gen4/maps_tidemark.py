@@ -808,7 +808,7 @@ def do_point():
                        item_ball(47, 45, n + '_EventScript_ItemIslet', 'FLAG_ITEM_TIDEMARK_POINT_ISLET')],
           add_signs=[sign(23, 41, n + '_EventScript_BuildSign'), sign(28, 13, n + '_EventScript_PointSign'),
                      hidden(33, 48, 'ITEM_PEARL', HID + 'VICTORY_ROAD_1F_ULTRA_BALL'), hidden(42, 28, 'ITEM_GREAT_BALL', HID + 'PEWTER_CITY_POKE_BALL'),
-                     hidden(3, 42, 'ITEM_PP_UP', HID + 'UNUSED_0x2B'), hidden(21, 33, 'ITEM_ORAN_BERRY', HID + 'UNUSED_0x07')],
+                     hidden(3, 42, 'ITEM_PP_UP', HID + 'UNUSED_0x2B'), hidden(19, 33, 'ITEM_ORAN_BERRY', HID + 'UNUSED_0x07')],
           add_script=t, connections=[{'map': 'MAP_TIDEMARK_WOODS', 'offset': 0, 'direction': 'up'}, {'map': 'MAP_TIDEMARK_TOWN', 'offset': 0, 'direction': 'right'}])
 
 

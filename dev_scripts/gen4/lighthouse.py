@@ -100,6 +100,9 @@ def install(ts):
         F['graphics'] += '\nconst u16 ALIGNED(4) gTilesetPalettes_%s[][16] =\n{\n%s};\n' % (SYM, ''.join('    INCGFX_U16("%s/palettes/%02d.pal", ".gbapal"),\n' % (d, i) for i in range(16)))
     if 'gMetatiles_%s[]' % SYM not in F['metatiles']: F['metatiles'] += import_tiles.META % (SYM, d, SYM, d)
     if 'gTileset_%s =' % SYM not in F['headers']: F['headers'] += import_tiles.HEAD % (SYM, 'TRUE', SYM, SYM, SYM, SYM, 'NULL')
+    h = open('include/tilesets.h').read(); a = 'extern const struct Tileset gTileset_G4SeviiIslands123;\n'      # field_door.c needs it
+    if 'gTileset_%s;' % SYM not in h:
+        assert a in h; open('include/tilesets.h', 'w').write(h.replace(a, a + a.replace('G4SeviiIslands123', SYM)))
     for f in F:
         if F[f] != old[f]: open('src/data/tilesets/%s.h' % f, 'w').write(F[f])
 
