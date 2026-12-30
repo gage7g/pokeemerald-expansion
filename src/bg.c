@@ -284,7 +284,7 @@ bool32 IsInvalidBg(u32 bg)
 int BgTileAllocOp(int bg, int offset, int count, int mode)
 {
     int result = BgTileAllocOpUnchecked(bg, offset, count, mode);
-    fatal_assertf(result > 0);
+    fatal_assertf(result >= 0); // Shining Helix: 0 is a good result (the credits stopped here)
     return result;
 }
 

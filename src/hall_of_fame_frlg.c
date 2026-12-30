@@ -702,7 +702,7 @@ static void SetWarpsToRollCredits(void)
     VarSet(VAR_MAP_SCENE_INDIGO_PLATEAU_EXTERIOR, 1);
     FlagSet(FLAG_HIDE_MAP_NAME_POPUP);
     gDisableMapMusicChangeOnMapLoad = MUSIC_DISABLE_KEEP;
-    SetWarpDestination(MAP_GROUP(MAP_INDIGO_PLATEAU_EXTERIOR), MAP_NUM(MAP_INDIGO_PLATEAU_EXTERIOR), -1, 11, 6);
+    SetWarpDestination(MAP_GROUP(MAP_MAREA_LEAGUE_PLAZA), MAP_NUM(MAP_MAREA_LEAGUE_PLAZA), -1, 18, 10);
     DoWarp();
     ResetInitialPlayerAvatarState();
 }
@@ -1002,18 +1002,16 @@ static void HallOfFame_PrintMonInfo(struct HallofFameMon* currMon, u8 unused1, u
     if (currMon->species != SPECIES_EGG)
     {
         StringCopy(text2, gText_Number);
-        dexNumber = SpeciesToPokedexNum(currMon->species);
+        dexNumber = SpeciesToNationalPokedexNum(currMon->species); // Shining Helix: all generations are in the game
         if (dexNumber != 0xFFFF)
         {
-            text[0] = (dexNumber / 100) + CHAR_0;
-            text[1] = ((dexNumber %= 100) / 10) + CHAR_0;
-            text[2] = (dexNumber % 10) + CHAR_0;
+            ConvertIntToDecimalStringN(text, dexNumber, STR_CONV_MODE_LEADING_ZEROS, dexNumber > 999 ? 4 : 3);
         }
         else
         {
             text[0] = text[1] = text[2] = CHAR_QUESTION_MARK;
+            text[3] = EOS;
         }
-        text[3] = EOS;
         StringAppend(text2, text);
         AddTextPrinterParameterized3(0, FONT_NORMAL, 16, 1, sTextColors[0], 0, text2);
     }

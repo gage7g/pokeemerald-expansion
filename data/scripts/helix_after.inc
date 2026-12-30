@@ -1026,3 +1026,115 @@ SHA_Lab_Text_Waiting:
 SHA_Lab_Text_StillFull:
 	.string "ALMOND: You still have no room!\n"
 	.string "Free a place in your PC first.$"
+
+@ ================================================================================ in front of the League, right before the credits (no words, timed to the music)
+@ hall_of_fame_frlg.c sets VAR_MAP_SCENE_INDIGO_PLATEAU_EXTERIOR to 1 and warps to (18,10) on the plaza.
+SHA_Plaza_Setup::
+	setflag FLAG_TEMP_1E
+	setflag FLAG_TEMP_1F
+	call_if_eq VAR_MAP_SCENE_INDIGO_PLATEAU_EXTERIOR, 1, SHA_Plaza_EventScript_Music
+	return
+
+SHA_Plaza_EventScript_Music::
+	playbgm MUS_CREDITS, 0
+	return
+
+SHA_Plaza_EventScript_Credits::
+	lockall
+	delay 60
+	applymovement LOCALID_PLAYER, SHA_Plaza_Movement_PlayerOut
+	waitmovement 0
+	special SpawnCameraObject
+	delay 40
+	playse SE_EXIT
+	clearflag FLAG_TEMP_1E
+	addobject LOCALID_AFTER_PLAZA_TYLER
+	applymovement LOCALID_AFTER_PLAZA_TYLER, SHA_Plaza_Movement_TylerOut
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	delay 60
+	applymovement LOCALID_AFTER_PLAZA_TYLER, SHA_Plaza_Movement_TylerNods
+	waitmovement 0
+	delay 40
+	applymovement LOCALID_AFTER_PLAZA_TYLER, SHA_Plaza_Movement_TylerRuns
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	delay 60
+	playse SE_EXIT
+	clearflag FLAG_TEMP_1F
+	addobject LOCALID_AFTER_PLAZA_KAIRI
+	applymovement LOCALID_AFTER_PLAZA_KAIRI, SHA_Plaza_Movement_KairiOut
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	delay 150
+	applymovement LOCALID_AFTER_PLAZA_KAIRI, Common_Movement_WalkInPlaceFasterDown
+	applymovement LOCALID_PLAYER, SHA_Plaza_Movement_PlayerWalks
+	waitmovement 0
+	delay 90
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	delay 110
+	applymovement LOCALID_PLAYER, SHA_Plaza_Movement_PlayerRuns
+	waitmovement 0
+	special RemoveCameraObject
+	setvar VAR_MAP_SCENE_INDIGO_PLATEAU_EXTERIOR, 0
+	removeobject LOCALID_AFTER_PLAZA_TYLER
+	removeobject LOCALID_AFTER_PLAZA_KAIRI
+	special CB2_StartCreditsSequence
+	waitstate
+	releaseall
+	end
+
+SHA_Plaza_Movement_PlayerOut:
+	walk_down
+	walk_left
+	walk_in_place_faster_down
+	step_end
+
+SHA_Plaza_Movement_TylerOut:
+	walk_fast_down
+	walk_fast_down
+	walk_in_place_faster_left
+	step_end
+
+SHA_Plaza_Movement_TylerNods:
+	walk_in_place_fast_left
+	delay_16
+	walk_in_place_fast_left
+	step_end
+
+SHA_Plaza_Movement_TylerRuns:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	set_invisible
+	step_end
+
+SHA_Plaza_Movement_KairiOut:
+	walk_down
+	walk_down
+	delay_16
+	walk_in_place_faster_left
+	step_end
+
+SHA_Plaza_Movement_PlayerWalks:
+	walk_down
+	walk_right
+	walk_down
+	walk_down
+	step_end
+
+SHA_Plaza_Movement_PlayerRuns:
+	walk_in_place_faster_down
+	player_run_down
+	player_run_down
+	player_run_down
+	player_run_down
+	player_run_down
+	step_end

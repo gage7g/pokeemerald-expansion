@@ -158,6 +158,9 @@ def maps():
     sub(p, 'call_if_unset FLAG_IS_CHAMPION, MareaLeague_ChampionHall_EventScript_Intro\n', 'call_if_unset FLAG_IS_CHAMPION, SHA_Champion_EventScript_Intro\n')
     sub(p, '\tmsgbox MareaLeague_ChampionHall_Text_After\n', '\tcall SHA_Champion_EventScript_After\n')
     sub(SC % 'MareaLeague_HallOfFame', '\tsetflag FLAG_IS_CHAMPION\n', '\tcall SHA_Fame_EventScript_Champion\n\tsetflag FLAG_IS_CHAMPION\n')
+    P = 'MareaLeague_Plaza'                                                             # the short scene before the credits
+    person(P, 'LOCALID_AFTER_PLAZA_TYLER', 'RIVAL_TYLER', 18, 9, '0x0', 'FLAG_TEMP_1E'); person(P, 'LOCALID_AFTER_PLAZA_KAIRI', 'CHAMPION_KAIRI', 18, 9, '0x0', 'FLAG_TEMP_1F')
+    hook(P, 'SHA_Plaza_Setup', [('VAR_MAP_SCENE_INDIGO_PLATEAU_EXTERIOR', '1', 'SHA_Plaza_EventScript_Credits')])
     hook('TidemarkTown', None, [('VAR_SHA_CALL', '1', 'SHA_Tidemark_EventScript_PikeCalls')])
     # 16 the closed road in Lumara
     edit('LumaraCity', 'LumaraCity_EventScript_RoadGuard', local_id='LOCALID_LUMARA_ROAD_GUARD', flag='0'); first('LumaraCity', 'LumaraCity_EventScript_RoadGuard', '\tgoto SHA_Lumara_EventScript_RoadGuard\n')
