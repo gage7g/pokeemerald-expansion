@@ -1744,9 +1744,9 @@
 
 // FRLG flags
 
-#define FLAG_HIDE_BULBASAUR_BALL                           0
-#define FLAG_HIDE_SQUIRTLE_BALL                            0
-#define FLAG_HIDE_CHARMANDER_BALL                          0
+#define FLAG_HIDE_GRASS_BALL                           0
+#define FLAG_HIDE_WATER_BALL                            0
+#define FLAG_HIDE_FIRE_BALL                          0
 #define FLAG_HIDE_OAK_IN_HIS_LAB                           0
 #define FLAG_HIDE_OAK_IN_PALLET_TOWN                       0
 #define FLAG_HIDE_RIVAL_IN_LAB                             0

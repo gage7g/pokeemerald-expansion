@@ -45,6 +45,7 @@ Drakeshire_Gym_EventScript_GymGuyWon::
 Drakeshire_Gym_EventScript_Leader::
 	trainerbattle_single TRAINER_LEADER_VENESSA, Drakeshire_Gym_Text_LeaderIntro, Drakeshire_Gym_Text_LeaderDefeat, Drakeshire_Gym_EventScript_Defeated, NO_MUSIC
 	goto_if_unset FLAG_GOT_TM_FROM_VENESSA, Drakeshire_Gym_EventScript_GiveTM
+	call SH_EventScript_MegaVenessa	@ megas
 	msgbox Drakeshire_Gym_Text_LeaderPost
 	release
 	end
@@ -64,6 +65,7 @@ Drakeshire_Gym_EventScript_GiveTM::
 	giveitem ITEM_TM_DRAGON_CLAW
 	setflag FLAG_GOT_TM_FROM_VENESSA
 	msgbox Drakeshire_Gym_Text_ExplainTM
+	call SH_EventScript_MegaVenessa	@ megas
 	release
 	end
 

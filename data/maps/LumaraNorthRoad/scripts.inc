@@ -158,3 +158,7 @@ LumaraNorthRoad_EventScript_ItemNook::
 LumaraNorthRoad_EventScript_ItemIslet::
 	finditem ITEM_CALCIUM
 	end
+
+LumaraNorthRoad_EventScript_ItemMegaStaraptite::
+	finditem ITEM_STARAPTITE
+	end

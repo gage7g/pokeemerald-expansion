@@ -1,6 +1,7 @@
 #include "global.h"
 #include "bg.h"
 #include "credits_frlg.h"
+#include "constants/starters.h"
 #include "decompress.h"
 #include "event_data.h"
 #include "field_weather.h"
@@ -63,10 +64,10 @@ enum CreditsScrCmd
 
 enum CreditsMon
 {
-    CREDITSMON_CHARIZARD = 0,
-    CREDITSMON_VENUSAUR,
-    CREDITSMON_BLASTOISE,
-    CREDITSMON_PIKACHU
+    CREDITSMON_STARTER_FIRE = 0,
+    CREDITSMON_STARTER_GRASS,
+    CREDITSMON_STARTER_WATER,
+    CREDITSMON_STARTER_RIVAL
 };
 
 enum CreditsClosingText
@@ -232,91 +233,7 @@ static const struct BgTemplate sBgTemplates_MonSceneOrTheEnd[] = {
     }
 };
 
-static const struct WindowTemplate sWindowTemplates_Charizard[] = {
-    {
-        .bg = 0,
-        .tilemapLeft = 11,
-        .tilemapTop = 6,
-        .width = 8,
-        .height = 8,
-        .paletteNum = 10,
-        .baseBlock = 0x0008
-    }, {
-        .bg = 0,
-        .tilemapLeft = 10,
-        .tilemapTop = 5,
-        .width = 10,
-        .height = 10,
-        .paletteNum = 10,
-        .baseBlock = 0x0048
-    }, {
-        .bg = 0,
-        .tilemapLeft = 9,
-        .tilemapTop = 3,
-        .width = 12,
-        .height = 13,
-        .paletteNum = 10,
-        .baseBlock = 0x00ac
-    }, DUMMY_WIN_TEMPLATE
-};
-
-static const struct WindowTemplate sWindowTemplates_Venusaur[] = {
-    {
-        .bg = 0,
-        .tilemapLeft = 11,
-        .tilemapTop = 6,
-        .width = 8,
-        .height = 8,
-        .paletteNum = 10,
-        .baseBlock = 0x0008
-    }, {
-        .bg = 0,
-        .tilemapLeft = 10,
-        .tilemapTop = 5,
-        .width = 10,
-        .height = 10,
-        .paletteNum = 10,
-        .baseBlock = 0x0048
-    }, {
-        .bg = 0,
-        .tilemapLeft = 9,
-        .tilemapTop = 5,
-        .width = 12,
-        .height = 10,
-        .paletteNum = 10,
-        .baseBlock = 0x00ac
-    }, DUMMY_WIN_TEMPLATE
-};
-
-static const struct WindowTemplate sWindowTemplates_Blastoise[] = {
-    {
-        .bg = 0,
-        .tilemapLeft = 11,
-        .tilemapTop = 6,
-        .width = 8,
-        .height = 8,
-        .paletteNum = 10,
-        .baseBlock = 0x0008
-    }, {
-        .bg = 0,
-        .tilemapLeft = 10,
-        .tilemapTop = 5,
-        .width = 10,
-        .height = 10,
-        .paletteNum = 10,
-        .baseBlock = 0x0048
-    }, {
-        .bg = 0,
-        .tilemapLeft = 10,
-        .tilemapTop = 4,
-        .width = 10,
-        .height = 12,
-        .paletteNum = 10,
-        .baseBlock = 0x00ac
-    }, DUMMY_WIN_TEMPLATE
-};
-
-static const struct WindowTemplate sWindowTemplates_Pikachu[] = {
+static const struct WindowTemplate sWindowTemplates_CreditsMon[] = {
     {
         .bg = 0,
         .tilemapLeft = 11,
@@ -437,18 +354,15 @@ static const u16 sCreditsMonCircle_Pal[] = INCGFX_U16("graphics/credits_frlg/whi
 static const u32 sCreditsMonCircle_Tiles[] = INCGFX_U32("graphics/credits_frlg/white_circle.png", ".8bpp.smol");
 static const u32 sCreditsMonCircle_Tilemap[] = INCGFX_U32("graphics/credits_frlg/white_circle.bin", ".smolTM");
 
-static const u32 sCharizard1_Tiles[] = INCGFX_U32("graphics/credits_frlg/charizard_1.png", ".4bpp.smol");
-static const u32 sCharizard2_Tiles[] = INCGFX_U32("graphics/credits_frlg/charizard_2.png", ".4bpp.smol");
-
-static const u32 sVenusaurUnused_Tiles[] = INCGFX_U32("graphics/credits_frlg/venusaur_unused.png", ".4bpp.smol");
-static const u32 sVenusaur1_Tiles[] = INCGFX_U32("graphics/credits_frlg/venusaur_1.png", ".4bpp.smol");
-static const u32 sVenusaur2_Tiles[] = INCGFX_U32("graphics/credits_frlg/venusaur_2.png", ".4bpp.smol");
-
-static const u32 sBlastoise1_Tiles[] = INCGFX_U32("graphics/credits_frlg/blastoise_1.png", ".4bpp.smol");
-static const u32 sBlastoise2_Tiles[] = INCGFX_U32("graphics/credits_frlg/blastoise_2.png", ".4bpp.smol");
-
-static const u32 sPikachu1_Tiles[] = INCGFX_U32("graphics/credits_frlg/pikachu_1.png", ".4bpp.smol");
-static const u32 sPikachu2_Tiles[] = INCGFX_U32("graphics/credits_frlg/pikachu_2.png", ".4bpp.smol");
+// Shining Helix: the last forms of the starters and of Tyler's Froakie. Pictures made by dev_scripts/gen4/starters.py.
+static const u32 sStarterFire1_Tiles[] = INCGFX_U32("graphics/credits_frlg/starter_fire_1.png", ".4bpp.smol");
+static const u32 sStarterFire2_Tiles[] = INCGFX_U32("graphics/credits_frlg/starter_fire_2.png", ".4bpp.smol");
+static const u32 sStarterGrass1_Tiles[] = INCGFX_U32("graphics/credits_frlg/starter_grass_1.png", ".4bpp.smol");
+static const u32 sStarterGrass2_Tiles[] = INCGFX_U32("graphics/credits_frlg/starter_grass_2.png", ".4bpp.smol");
+static const u32 sStarterWater1_Tiles[] = INCGFX_U32("graphics/credits_frlg/starter_water_1.png", ".4bpp.smol");
+static const u32 sStarterWater2_Tiles[] = INCGFX_U32("graphics/credits_frlg/starter_water_2.png", ".4bpp.smol");
+static const u32 sStarterRival1_Tiles[] = INCGFX_U32("graphics/credits_frlg/starter_rival_1.png", ".4bpp.smol");
+static const u32 sStarterRival2_Tiles[] = INCGFX_U32("graphics/credits_frlg/starter_rival_2.png", ".4bpp.smol");
 
 static const u32 sUnused = 0xF0;
 
@@ -504,7 +418,7 @@ static const struct CreditsScrcmd sCreditsScript[] = {
     CREDITS_PRINT(GRAPHIC_DESIGNERS_2, 211),
     CREDITS_PRINT(MUSIC_COMPOSITION, 210),
     CREDITS_PRINT(SOUND_EFFECTS, 210),
-    CREDITS_MON(CHARIZARD),
+    CREDITS_MON(STARTER_FIRE),
     CREDITS_MAP(CERULEAN_CITY, 16),
     CREDITS_PRINT(GAME_DESIGNERS, 211),
     CREDITS_PRINT(GAME_DESIGNERS_2, 210),
@@ -517,7 +431,7 @@ static const struct CreditsScrcmd sCreditsScript[] = {
     CREDITS_PRINT(POKEMON_DESIGNERS, 211),
     CREDITS_PRINT(POKEMON_DESIGNERS_2, 210),
     CREDITS_PRINT(POKEMON_DESIGNERS_3, 210),
-    CREDITS_MON(VENUSAUR),
+    CREDITS_MON(STARTER_GRASS),
     CREDITS_MAP(ROUTE10, 16),
     CREDITS_PRINT(SUPPORTING_PROGRAMMERS, 211),
     CREDITS_PRINT(NCL_PRODUCT_TESTING, 210),
@@ -532,7 +446,7 @@ static const struct CreditsScrcmd sCreditsScript[] = {
     CREDITS_PRINT(COORDINATORS, 211),
     CREDITS_PRINT(TASK_MANAGERS, 210),
     CREDITS_PRINT(PRODUCERS, 210),
-    CREDITS_MON(BLASTOISE),
+    CREDITS_MON(STARTER_WATER),
     CREDITS_MAP(ROUTE17, 16),
     CREDITS_PRINT(EXECUTIVE_DIRECTOR, 331),
     CREDITS_PRINT(EXECUTIVE_PRODUCER, 331),
@@ -547,7 +461,7 @@ static const struct CreditsScrcmd sCreditsScript[] = {
     CREDITS_PRINT(GRAPHIC_DESIGNER, 210),
     CREDITS_PRINT(NOA_PRODUCT_TESTING, 210),
     CREDITS_PRINT(BRAILLE_CODE_CHECK_2, 211),
-    CREDITS_MON(PIKACHU),
+    CREDITS_MON(STARTER_RIVAL),
     CREDITS_MAP(ROUTE21_NORTH, 16),
     CREDITS_PRINT(BRAILLE_CODE_CHECK_3, 221),
     CREDITS_PRINT(BRAILLE_CODE_CHECK_4, 221),
@@ -1153,39 +1067,26 @@ static void VBlankCB(void)
     TransferPlttBuffer();
 }
 
+static const struct
+{
+    u16 species;
+    const u32 *tiles1;
+    const u32 *tiles2;
+} sCreditsMons[] =
+{
+    [CREDITSMON_STARTER_FIRE] = {STARTER_FIRE_FINAL, sStarterFire1_Tiles, sStarterFire2_Tiles},
+    [CREDITSMON_STARTER_GRASS] = {STARTER_GRASS_FINAL, sStarterGrass1_Tiles, sStarterGrass2_Tiles},
+    [CREDITSMON_STARTER_WATER] = {STARTER_WATER_FINAL, sStarterWater1_Tiles, sStarterWater2_Tiles},
+    [CREDITSMON_STARTER_RIVAL] = {STARTER_RIVAL_FINAL, sStarterRival1_Tiles, sStarterRival2_Tiles},
+};
+
 static void LoadCreditsMonPic(u8 whichMon)
 {
-    switch (whichMon)
-    {
-    case CREDITSMON_CHARIZARD:
-        InitWindows(sWindowTemplates_Charizard);
-        FillWindowPixelBuffer(0, PIXEL_FILL(0));
-        CreateTrainerCardMonIconSprite(SPECIES_CHARIZARD, FALSE, 0, TRUE, 0, 0, 10, 0);
-        CopyToWindowPixelBuffer(1, (const void *)sCharizard1_Tiles, 0, 0);
-        CopyToWindowPixelBuffer(2, (const void *)sCharizard2_Tiles, 0, 0);
-        break;
-    case CREDITSMON_VENUSAUR:
-        InitWindows(sWindowTemplates_Venusaur);
-        FillWindowPixelBuffer(0, PIXEL_FILL(0));
-        CreateTrainerCardMonIconSprite(SPECIES_VENUSAUR, FALSE, 0, TRUE, 0, 0, 10, 0);
-        CopyToWindowPixelBuffer(1, (const void *)sVenusaur1_Tiles, 0, 0);
-        CopyToWindowPixelBuffer(2, (const void *)sVenusaur2_Tiles, 0, 0);
-        break;
-    case CREDITSMON_BLASTOISE:
-        InitWindows(sWindowTemplates_Blastoise);
-        FillWindowPixelBuffer(0, PIXEL_FILL(0));
-        CreateTrainerCardMonIconSprite(SPECIES_BLASTOISE, FALSE, 0, TRUE, 0, 0, 10, 0);
-        CopyToWindowPixelBuffer(1, (const void *)sBlastoise1_Tiles, 0, 0);
-        CopyToWindowPixelBuffer(2, (const void *)sBlastoise2_Tiles, 0, 0);
-        break;
-    case CREDITSMON_PIKACHU:
-        InitWindows(sWindowTemplates_Pikachu);
-        FillWindowPixelBuffer(0, PIXEL_FILL(0));
-        CreateTrainerCardMonIconSprite(SPECIES_PIKACHU, FALSE, 0, TRUE, 0, 0, 10, 0);
-        CopyToWindowPixelBuffer(1, (const void *)sPikachu1_Tiles, 0, 0);
-        CopyToWindowPixelBuffer(2, (const void *)sPikachu2_Tiles, 0, 0);
-        break;
-    }
+    InitWindows(sWindowTemplates_CreditsMon);
+    FillWindowPixelBuffer(0, PIXEL_FILL(0));
+    CreateTrainerCardMonIconSprite(sCreditsMons[whichMon].species, FALSE, 0, TRUE, 0, 0, 10, 0);
+    CopyToWindowPixelBuffer(1, sCreditsMons[whichMon].tiles1, 0, 0);
+    CopyToWindowPixelBuffer(2, sCreditsMons[whichMon].tiles2, 0, 0);
     CopyWindowToVram(0, COPYWIN_GFX);
     CopyWindowToVram(1, COPYWIN_GFX);
     CopyWindowToVram(2, COPYWIN_GFX);
@@ -1193,19 +1094,7 @@ static void LoadCreditsMonPic(u8 whichMon)
 
 static enum Species GetCreditsMonSpecies(u8 whichMon)
 {
-    switch (whichMon)
-    {
-    case CREDITSMON_CHARIZARD:
-        return SPECIES_CHARIZARD;
-    case CREDITSMON_VENUSAUR:
-        return SPECIES_VENUSAUR;
-    case CREDITSMON_BLASTOISE:
-        return SPECIES_BLASTOISE;
-    case CREDITSMON_PIKACHU:
-        return SPECIES_PIKACHU;
-    default:
-        return SPECIES_NONE;
-    }
+    return sCreditsMons[whichMon].species;
 }
 
 static bool32 DoCreditsMonScene(void)

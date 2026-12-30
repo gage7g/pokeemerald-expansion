@@ -116,3 +116,7 @@ OldVictoryRoad_3F_EventScript_Nook1::
 	setflag FLAG_HIDE_ROUTE9_BURN_HEAL
 	releaseall
 	end
+
+OldVictoryRoad_3F_EventScript_ItemMegaMetagrossite::
+	finditem ITEM_METAGROSSITE
+	end

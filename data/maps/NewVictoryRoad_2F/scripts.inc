@@ -122,3 +122,7 @@ NewVictoryRoad_2F_EventScript_Nook3::
 	setflag FLAG_HIDE_ROUTE11_GREAT_BALL
 	releaseall
 	end
+
+NewVictoryRoad_2F_EventScript_ItemMegaChandelurite::
+	finditem ITEM_CHANDELURITE
+	end

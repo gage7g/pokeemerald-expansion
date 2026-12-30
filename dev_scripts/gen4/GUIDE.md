@@ -36,10 +36,13 @@ Original designs only: never reproduce a real Kanto/Sevii/other-game map or a bi
 - Report back SHORT: map sizes, connections/offsets, what is on each map to explore, any check() errors you left on purpose, shared-tool changes.
 - Building sets/biomes available in the game are listed in import_tiles.py USED. You may use another (set, biome) pair: just name it in your report and it will be imported.
 
+## Starters and Mega Stones
+The three starters are one table at the top of starters.py (change it, run it, build). megas.py holds the list of Mega Stones, their places and the shop.
+
 ## Rebuild order (run from the repo root)
 import_tiles, maps_tidemark, maps_gloam, maps_frisk, maps_dune, maps_lumara, maps_drake, caves_a, caves_b, ridge, rooms, lighthouse, tower, maps_gym8,
 noxlight_rooms, gyms, victory, link_victory, victory (again), walkers `--place`, hook_scenes, quests, tide_quests, player_appearance/stylists, opening_crater, opening_lab,
-battle_ground, playtest_a, megas.
+battle_ground, playtest_a, starters, megas.
 Any script that is run again needs the ones after it to run again too.
 
 ridge = Ridge Hollow (two floors), lighthouse = tower on Tidemark Point + its three floors (own tile set 97), noxlight_rooms = houses, Mart, Center of the gym 8 town.

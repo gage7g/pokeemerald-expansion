@@ -96,3 +96,7 @@ GloamreachTunnel_EventScript_ItemDampRock::
 GloamreachTunnel_EventScript_ItemRareCandy::
 	finditem ITEM_RARE_CANDY
 	end
+
+GloamreachTunnel_EventScript_ItemMegaExcadrite::
+	finditem ITEM_EXCADRITE
+	end

@@ -263,3 +263,7 @@ TideQuest_EventScript_LensShore::
 	goto TideQuest_EventScript_LensFound
 
 @ --- end of tide quests ---
+
+TidemarkPoint_EventScript_ItemMegaGyaradosite::
+	finditem ITEM_GYARADOSITE
+	end

@@ -1,7 +1,7 @@
 .equ PLAYER_STARTER_NUM,      VAR_TEMP_1
 .equ PLAYER_STARTER_SPECIES,  VAR_TEMP_2
 
-@ Shining Helix: you pick one of the three POKe BALLS on the table (Bulbasaur, Squirtle or Charmander).
+@ Shining Helix: you pick one of the three POKe BALLS on the table (see dev_scripts/gen4/starters.py).
 @ Tyler never takes one of them: his partner is always Froakie, which Professor Almond kept for him.
 
 .equ SHOWED_OAK_COMPLETE_DEX, FLAG_TEMP_2
@@ -672,7 +672,7 @@ PalletTown_ProfessorOaksLab_Movement_OakWalkToDeskSouth::
 	step_end
 
 PalletTown_ProfessorOaksLab_EventScript_RatePokedexOrTryGiveBalls::
-	setvar VAR_0x8004, 0
+	setvar VAR_0x8004, 1	@ count every region (the starters are not from Kanto)
 	specialvar VAR_RESULT, GetFrlgPokedexCount
 	copyvar VAR_0x8008, VAR_0x8005
 	copyvar VAR_0x8009, VAR_0x8006
@@ -965,11 +965,11 @@ PalletTown_ProfessorOaksLab_Movement_RivalExit::
 	walk_down
 	step_end
 
-PalletTown_ProfessorOaksLab_EventScript_BulbasaurBall::
+PalletTown_ProfessorOaksLab_EventScript_GrassBall::
 	lock
 	faceplayer
 	setvar PLAYER_STARTER_NUM, 0
-	setvar PLAYER_STARTER_SPECIES, SPECIES_BULBASAUR
+	setvar PLAYER_STARTER_SPECIES, STARTER_GRASS
 	goto_if_ge VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_LastPokeBall
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2, PalletTown_ProfessorOaksLab_EventScript_ConfirmStarterChoice
 	msgbox PalletTown_ProfessorOaksLab_Text_ThoseArePokeBalls
@@ -980,26 +980,27 @@ PalletTown_ProfessorOaksLab_EventScript_ConfirmStarterChoice::
 	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_FaceRight
 	waitmovement 0
 	showmonpic PLAYER_STARTER_SPECIES, 10, 3
+	playmoncry PLAYER_STARTER_SPECIES, CRY_MODE_NORMAL
 	textcolor NPC_TEXT_COLOR_MALE
-	goto_if_eq PLAYER_STARTER_NUM, 0, PalletTown_ProfessorOaksLab_EventScript_ConfirmBulbasaur
-	goto_if_eq PLAYER_STARTER_NUM, 1, PalletTown_ProfessorOaksLab_EventScript_ConfirmSquirtle
-	goto_if_eq PLAYER_STARTER_NUM, 2, PalletTown_ProfessorOaksLab_EventScript_ConfirmCharmander
+	goto_if_eq PLAYER_STARTER_NUM, 0, PalletTown_ProfessorOaksLab_EventScript_ConfirmGrass
+	goto_if_eq PLAYER_STARTER_NUM, 2, PalletTown_ProfessorOaksLab_EventScript_ConfirmWater
+	goto_if_eq PLAYER_STARTER_NUM, 1, PalletTown_ProfessorOaksLab_EventScript_ConfirmFire
 	end
 
-PalletTown_ProfessorOaksLab_EventScript_ConfirmBulbasaur::
-	msgbox PalletTown_ProfessorOaksLab_Text_OakChoosingBulbasaur, MSGBOX_YESNO
+PalletTown_ProfessorOaksLab_EventScript_ConfirmGrass::
+	msgbox PalletTown_ProfessorOaksLab_Text_OakChoosingGrass, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, PalletTown_ProfessorOaksLab_EventScript_ChoseStarter
 	goto_if_eq VAR_RESULT, NO, PalletTown_ProfessorOaksLab_EventScript_DeclinedStarter
 	end
 
-PalletTown_ProfessorOaksLab_EventScript_ConfirmSquirtle::
-	msgbox PalletTown_ProfessorOaksLab_Text_OakChoosingSquirtle, MSGBOX_YESNO
+PalletTown_ProfessorOaksLab_EventScript_ConfirmWater::
+	msgbox PalletTown_ProfessorOaksLab_Text_OakChoosingWater, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, PalletTown_ProfessorOaksLab_EventScript_ChoseStarter
 	goto_if_eq VAR_RESULT, NO, PalletTown_ProfessorOaksLab_EventScript_DeclinedStarter
 	end
 
-PalletTown_ProfessorOaksLab_EventScript_ConfirmCharmander::
-	msgbox PalletTown_ProfessorOaksLab_Text_OakChoosingCharmander, MSGBOX_YESNO
+PalletTown_ProfessorOaksLab_EventScript_ConfirmFire::
+	msgbox PalletTown_ProfessorOaksLab_Text_OakChoosingFire, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, PalletTown_ProfessorOaksLab_EventScript_ChoseStarter
 	goto_if_eq VAR_RESULT, NO, PalletTown_ProfessorOaksLab_EventScript_DeclinedStarter
 	end
@@ -1045,14 +1046,14 @@ PalletTown_ProfessorOaksLab_EventScript_RivalPicksStarter::
 	msgbox PalletTown_ProfessorOaksLab_Text_OakKeptOneForRival
 	closemessage
 	textcolor NPC_TEXT_COLOR_NEUTRAL
-	bufferspeciesname STR_VAR_1, SPECIES_FROAKIE
+	bufferspeciesname STR_VAR_1, STARTER_RIVAL
 	message PalletTown_ProfessorOaksLab_Text_RivalReceivedMonFromOak
 	waitmessage
 	playfanfare MUS_RG_OBTAIN_KEY_ITEM
 	waitfanfare
 	closemessage
 	textcolor NPC_TEXT_COLOR_MALE
-	playmoncry SPECIES_FROAKIE, CRY_MODE_NORMAL
+	playmoncry STARTER_RIVAL, CRY_MODE_NORMAL
 	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_RivalStepsBack
 	waitmovement 0
 	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_FaceDown
@@ -1080,22 +1081,22 @@ PalletTown_ProfessorOaksLab_EventScript_ReadyEndSignLadyScene::
 	setvar VAR_MAP_SCENE_PALLET_TOWN_SIGN_LADY, 1
 	return
 
-PalletTown_ProfessorOaksLab_EventScript_SquirtleBall::
+PalletTown_ProfessorOaksLab_EventScript_WaterBall::
 	lock
 	faceplayer
-	setvar PLAYER_STARTER_NUM, 1
-	setvar PLAYER_STARTER_SPECIES, SPECIES_SQUIRTLE
+	setvar PLAYER_STARTER_NUM, 2
+	setvar PLAYER_STARTER_SPECIES, STARTER_WATER
 	goto_if_ge VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_LastPokeBall
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2, PalletTown_ProfessorOaksLab_EventScript_ConfirmStarterChoice
 	msgbox PalletTown_ProfessorOaksLab_Text_ThoseArePokeBalls
 	release
 	end
 
-PalletTown_ProfessorOaksLab_EventScript_CharmanderBall::
+PalletTown_ProfessorOaksLab_EventScript_FireBall::
 	lock
 	faceplayer
-	setvar PLAYER_STARTER_NUM, 2
-	setvar PLAYER_STARTER_SPECIES, SPECIES_CHARMANDER
+	setvar PLAYER_STARTER_NUM, 1
+	setvar PLAYER_STARTER_SPECIES, STARTER_FIRE
 	goto_if_ge VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_LastPokeBall
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2, PalletTown_ProfessorOaksLab_EventScript_ConfirmStarterChoice
 	msgbox PalletTown_ProfessorOaksLab_Text_ThoseArePokeBalls
@@ -1250,8 +1251,8 @@ PalletTown_ProfessorOaksLab_Text_OakThreeMonsChooseOne::
 	.string "first POKéMON!\p"
 	.string "See the three POKé BALLS on the\n"
 	.string "table? There is a POKéMON in each.\p"
-	.string "BULBASAUR, SQUIRTLE and\n"
-	.string "CHARMANDER.\p"
+	.string "CHESPIN, FENNEKIN and\n"
+	.string "MUDKIP.\p"
 	.string "You can have one.\n"
 	.string "Go on, choose!$"
 
@@ -1260,8 +1261,8 @@ PalletTown_ProfessorOaksLab_Text_OakBePatientRival::
 	.string "I haven't forgotten about you.$"
 
 PalletTown_ProfessorOaksLab_Text_OakWhichOneWillYouChoose::
-	.string "ALMOND: BULBASAUR, SQUIRTLE or\n"
-	.string "CHARMANDER.\p"
+	.string "ALMOND: CHESPIN, FENNEKIN or\n"
+	.string "MUDKIP.\p"
 	.string "Take your time, {PLAYER}. Which one\n"
 	.string "will be your partner?$"
 
@@ -1269,23 +1270,26 @@ PalletTown_ProfessorOaksLab_Text_OakHeyDontGoAwayYet::
 	.string "ALMOND: Wait, {PLAYER}!\n"
 	.string "You haven't chosen a POKéMON yet!$"
 
-PalletTown_ProfessorOaksLab_Text_OakChoosingCharmander::
-	.string "ALMOND: CHARMANDER! That little\n"
-	.string "flame never sits still.\p"
+PalletTown_ProfessorOaksLab_Text_OakChoosingFire::
+	.string "ALMOND: Ah, FENNEKIN!\p"
+	.string "It eats twigs like snacks. Mind\n"
+	.string "the hot air from those ears!\p"
 	.string "So, {PLAYER}, you want the FIRE\n"
-	.string "POKéMON, CHARMANDER?$"
+	.string "POKéMON, FENNEKIN?$"
 
-PalletTown_ProfessorOaksLab_Text_OakChoosingSquirtle::
-	.string "ALMOND: SQUIRTLE! It fits right in\n"
-	.string "here by the sea.\p"
+PalletTown_ProfessorOaksLab_Text_OakChoosingWater::
+	.string "ALMOND: Ah, MUDKIP!\p"
+	.string "That fin feels every wave. It\n"
+	.string "knew you were coming.\p"
 	.string "So, {PLAYER}, you want the WATER\n"
-	.string "POKéMON, SQUIRTLE?$"
+	.string "POKéMON, MUDKIP?$"
 
-PalletTown_ProfessorOaksLab_Text_OakChoosingBulbasaur::
-	.string "ALMOND: BULBASAUR! Calm, sturdy\n"
-	.string "and very easy to raise.\p"
+PalletTown_ProfessorOaksLab_Text_OakChoosingGrass::
+	.string "ALMOND: Ah, CHESPIN!\p"
+	.string "Tough shell, soft heart. It\n"
+	.string "stands in front of its friends.\p"
 	.string "So, {PLAYER}, you want the GRASS\n"
-	.string "POKéMON, BULBASAUR?$"
+	.string "POKéMON, CHESPIN?$"
 
 PalletTown_ProfessorOaksLab_Text_OakThisMonIsEnergetic::
 	.string "ALMOND: Look at that. I think it\n"

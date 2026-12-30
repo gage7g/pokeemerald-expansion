@@ -155,3 +155,6 @@ DuskRoad_EventScript_ItemCove::
 	finditem ITEM_PEARL_STRING
 	end
 
+DuskRoad_EventScript_ItemMegaAbsolite::
+	finditem ITEM_ABSOLITE
+	end

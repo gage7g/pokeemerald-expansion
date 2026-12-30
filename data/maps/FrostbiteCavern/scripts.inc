@@ -99,3 +99,7 @@ FrostbiteCavern_Text_CrateNote:
 	.string "HELIX SAMPLE 12: ICE CORE\n"
 	.string "Keep below zero at all times.\p"
 	.string "Someone added: “So do we.”$"
+
+FrostbiteCavern_EventScript_ItemMegaAbomasite::
+	finditem ITEM_ABOMASITE
+	end

@@ -29,6 +29,7 @@ DuneScar_Gym_EventScript_Apollo::
 	trainerbattle_single TRAINER_LEADER_APOLLO, DuneScar_Gym_Text_ApolloIntro, DuneScar_Gym_Text_ApolloDefeat, DuneScar_Gym_EventScript_DefeatedApollo, NO_MUSIC
 	goto_if_unset FLAG_GOT_TM_FROM_APOLLO, DuneScar_Gym_EventScript_GiveTM
 	call SH_EventScript_GiveHmStrength	@ quest book
+	call SH_EventScript_MegaApollo	@ megas
 	msgbox DuneScar_Gym_Text_ApolloPost
 	release
 	end
@@ -49,6 +50,7 @@ DuneScar_Gym_EventScript_GiveTM::
 	setflag FLAG_GOT_TM_FROM_APOLLO
 	msgbox DuneScar_Gym_Text_ExplainTM
 	call SH_EventScript_GiveHmStrength	@ quest book
+	call SH_EventScript_MegaApollo	@ megas
 	release
 	end
 
