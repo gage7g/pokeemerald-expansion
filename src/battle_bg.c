@@ -29,6 +29,7 @@
 #include "constants/battle_anim.h"
 #include "constants/battle_partner.h"
 #include "data/battle_environment.h"
+#include "data/battle_ground_pals.h"
 
 // .rodata
 
@@ -871,6 +872,20 @@ static u8 GetBattleEnvironmentByMapScene(u8 mapBattleScene)
 }
 
 // Loads the initial battle environment.
+// Shining Helix: grass and plain ground take the colours of the land around you (snow, red canyon, marsh...).
+static const u16 *GetBattleGroundPalette(u32 environment)
+{
+    if (environment == BATTLE_ENVIRONMENT_PLAIN || environment == BATTLE_ENVIRONMENT_GRASS)
+    {
+        for (u32 i = 0; i < ARRAY_COUNT(sBattleGrounds); i++)
+        {
+            if (gMapHeader.mapLayout->primaryTileset == sBattleGrounds[i].tileset)
+                return environment == BATTLE_ENVIRONMENT_PLAIN ? sBattleGrounds[i].plain : sBattleGrounds[i].grass;
+        }
+    }
+    return gBattleEnvironmentInfo[environment].palette;
+}
+
 static void LoadBattleEnvironmentGfx(u16 environment)
 {
     if (environment >= NELEMS(gBattleEnvironmentInfo))
@@ -878,7 +893,7 @@ static void LoadBattleEnvironmentGfx(u16 environment)
     // Copy to bg3
     DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tileset, (void *)(BG_CHAR_ADDR(2)));
     DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
-    LoadPalette(gBattleEnvironmentInfo[environment].palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
+    LoadPalette(GetBattleGroundPalette(environment), BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
 }
 
 // Loads the entry associated with the battle environment.
@@ -1344,7 +1359,7 @@ bool8 LoadChosenBattleElement(u8 caseId)
         DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
         break;
     case 5:
-        LoadPalette(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
+        LoadPalette(GetBattleGroundPalette(GetBattleEnvironmentOverride()), BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
         break;
     case 6:
         LoadBattleMenuWindowGfx();
