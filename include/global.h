@@ -605,12 +605,14 @@ struct SaveBlock2
              //u16 padding1:4;
              //u16 padding2;
     /*0x18*/ struct Pokedex pokedex;
-    /*0x90*/ u8 playerOutfit:1;         // Shining Helix: 0 = Red/Leaf look, 1 = Brendan/May look
-             u8 playerSkinTone:2;       // Shining Helix: PLAYER_SKIN_TONE_COUNT tones, 0 = default
-             u8 playerLookUnused:5;
+    /*0x90*/ u8 playerOutfit:3;         // Shining Helix: 0 = Red/Leaf look, 1 = Brendan/May look, room for 8
+             u8 playerSkinTone:3;       // Shining Helix: PLAYER_SKIN_TONE_COUNT tones, 0 = default
+             u8 playerLookUnused:2;
     /*0x91*/ u8 playerMainColor:4;      // Shining Helix: main clothing color, 0 = default
              u8 playerAccentColor:4;    // Shining Helix: accent clothing color, 0 = default
-    /*0x92*/ u8 filler_92[0x6];
+    /*0x92*/ u8 playerHairColor:4;      // Shining Helix: hair color, 0 = default
+             u8 playerLookUnused2:4;
+    /*0x93*/ u8 filler_93[0x5];
     /*0x98*/ struct Time localTimeOffset;
     /*0xA0*/ struct Time lastBerryTreeUpdate;
     /*0xA8*/ u32 gcnLinkFlags; // Read by Pokémon Colosseum/XD

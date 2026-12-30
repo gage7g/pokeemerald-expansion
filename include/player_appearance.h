@@ -1,7 +1,7 @@
 #ifndef GUARD_PLAYER_APPEARANCE_H
 #define GUARD_PLAYER_APPEARANCE_H
 
-// Shining Helix: character customization (outfit, skin tone, clothing colors).
+// Shining Helix: character customization (outfit, skin tone, hair color, clothing colors).
 // Outfit 0 = the Red/Leaf look, outfit 1 = the Brendan/May look; every look can be recolored.
 
 enum PlayerLookVariant
@@ -15,6 +15,17 @@ enum PlayerLookVariant
 
 #define PLAYER_OUTFIT_KANTO 0
 #define PLAYER_OUTFIT_HOENN 1
+#define PLAYER_OUTFIT_COUNT 2
+
+// VAR_0x8004 in the scripts
+enum PlayerLookPart
+{
+    PLAYER_LOOK_PART_OUTFIT,
+    PLAYER_LOOK_PART_SKIN,
+    PLAYER_LOOK_PART_MAIN,
+    PLAYER_LOOK_PART_ACCENT,
+    PLAYER_LOOK_PART_HAIR,
+};
 
 extern u16 gPlayerLookPal_Red[16];
 extern u16 gPlayerLookPal_Green[16];
@@ -28,7 +39,9 @@ void PlayerAppearance_ApplyNow(void);
 // Script natives
 void PlayerAppearance_Cycle(void);
 void PlayerAppearance_BufferSummary(void);
-void PlayerAppearance_PushColorChoices(void);
+void PlayerAppearance_PushChoices(void);
 void PlayerAppearance_SetChoice(void);
+
+void PlayerAppearance_Preview(u32 choice);
 
 #endif // GUARD_PLAYER_APPEARANCE_H

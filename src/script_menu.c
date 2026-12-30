@@ -8,6 +8,7 @@
 #include "palette.h"
 #include "script.h"
 #include "script_menu.h"
+#include "player_appearance.h"
 #include "sound.h"
 #include "string_util.h"
 #include "strings.h"
@@ -71,6 +72,8 @@ static void MultichoiceDynamicEventShowItem_OnSelectionChanged(struct DynamicLis
 static void MultichoiceDynamicEventShowPkmn_OnSelectionChanged(struct DynamicListMenuEventArgs *eventArgs);
 static void MultichoiceDynamicEventShowSprite_OnDestroy(struct DynamicListMenuEventArgs *eventArgs);
 
+static void MultichoiceDynamicEventPlayerLook_OnSelectionChanged(struct DynamicListMenuEventArgs *eventArgs);
+
 static const struct DynamicListMenuEventCollection sDynamicListMenuEventCollections[] =
 {
     [DYN_MULTICHOICE_CB_DEBUG] =
@@ -90,7 +93,11 @@ static const struct DynamicListMenuEventCollection sDynamicListMenuEventCollecti
         .OnInit = MultichoiceDynamicEventShowSprite_OnInit,
         .OnSelectionChanged = MultichoiceDynamicEventShowPkmn_OnSelectionChanged,
         .OnDestroy = MultichoiceDynamicEventShowSprite_OnDestroy
-    }
+    },
+    [DYN_MULTICHOICE_CB_PLAYER_LOOK] =
+    {
+        .OnSelectionChanged = MultichoiceDynamicEventPlayerLook_OnSelectionChanged,
+    },
 };
 
 static const struct ListMenuTemplate sScriptableListMenuTemplate =
@@ -161,6 +168,11 @@ static void MultichoiceDynamicEventDebug_OnSelectionChanged(struct DynamicListMe
 static void MultichoiceDynamicEventDebug_OnDestroy(struct DynamicListMenuEventArgs *eventArgs)
 {
     DebugPrintf("OnDestroy: %d", eventArgs->windowId);
+}
+
+static void MultichoiceDynamicEventPlayerLook_OnSelectionChanged(struct DynamicListMenuEventArgs *eventArgs)
+{
+    PlayerAppearance_Preview(eventArgs->selectedItem);
 }
 
 #define sAuxWindowId sDynamicMenuEventScratchPad[0]
