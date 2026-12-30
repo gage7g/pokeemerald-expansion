@@ -201,6 +201,7 @@ class Night(md.Map):
         for (x, y), (name, row, coll) in self.lay.items():
             m = S.over(base(x, y), self.quad(name, row), 0) if (x, y) in gr else None
             assert m, 'nothing to stand on: %s %s' % (name, (x, y))
+            if (x, y) in self.obj: coll |= int(b[y, x]) >> 10 & 3   # a lamp in front of a house: the wall stays a wall
             b[y, x] = m | (coll << 10) | 0x3000
         # contact shadow under everything built on street or concrete
         for (x, y), v in self.obj.items():
