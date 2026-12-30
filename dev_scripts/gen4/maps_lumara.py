@@ -809,7 +809,7 @@ def do_lumara():
         + '%s_Text_Locket:\n%s\n\n%s_Text_Locket2:\n%s\n\n%s_Text_LocketEmpty:\n%s\n\n' % (P, s_('{PLAYER} found an old locket/under the rock!'), P, s_('There\'s a tiny picture inside:/a boy on a fishing boat.'), P, s_('Only sand under this rock now.'))
         + quest(P, 'Fisher', 'FLAG_LUMARA_FOUND_LOCKET', 'FLAG_LUMARA_LOCKET_DONE',
                 'I dropped my locket on the/beach. My dad gave it to me.|I looked everywhere, but my/back won\'t bend to look under/the rock out west.',
-                'That\'s it! That\'s my locket!|You\'re a good kid. Take this./It served me well.', 'The sea takes, the sea gives./Thanks again, kid.', 'ITEM_EXPERT_BELT')
+                'That\'s it! That\'s my locket!|You\'re a good kid. Take this./It served me well.', 'The sea takes, the sea gives./Thanks again, kid.', 'ITEM_SHELL_BELL')
         + trainer_block(P, 'Kirk', 'TRAINER_JUGGLER_KIRK', 'Step right up! Watch the balls!/Oops, there goes a real one!', 'The crowd goes mild…', 'I used to perform in the/plaza. HELIX moved me here.')
         + trainer_block(P, 'Walter', 'TRAINER_GENTLEMAN_WALTER', 'A battle by the sea at dusk./How refined!', 'Splendidly done.', 'I refuse to buy a HELIX shiny.|My partners shine because I/brush them.')
         + ball(P, 'ItemGarden', 'ITEM_SHINY_STONE') + ball(P, 'ItemIslet', 'ITEM_STAR_PIECE') + ball(P, 'ItemAlley', 'ITEM_ULTRA_BALL'))

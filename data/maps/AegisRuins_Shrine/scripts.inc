@@ -35,7 +35,7 @@ AegisRuins_Shrine_EventScript_Console::
 	end
 
 AegisRuins_Shrine_Text_Console:
-	.string "UPLOAD TO LUMARA TOWER: 100%\p"
+	.string "UPLOAD TO LUMARA TOWER: ON\p"
 	.string "“Shrine pattern matches sample D.\n"
 	.string "Fear response in sample D: HIGH.”$"
 

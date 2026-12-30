@@ -701,7 +701,7 @@ def main():
     p, c = 'AegisRuins_Shrine', C['AegisRuins_Shrine']; a = c.at; e = p + '_EventScript_'; m = 18
     s = trainer_block(p, 'Grunt7', G(23), 'You got past the stone keepers?/They would not even look at me!', 'Fine. Go and meet VECTOR.', 'When the floor hums, my teeth hurt./I want a normal job.')
     s += read(p, 'Altar', '“AEGIS, the shield of MAREA, lies/broken under the desert.|“LUGIA stood where the wall had/stood, and the dark turned back.|“If the dark comes again, do not/look for the shield. Be one.”')
-    s += read(p, 'Console', 'UPLOAD TO LUMARA TOWER: 100%|“Shrine pattern matches sample D./Fear response in sample D: HIGH.”') + read(p, 'Guardian', 'The tallest keeper. Its shield is/worn smooth by a thousand hands.')
+    s += read(p, 'Console', 'UPLOAD TO LUMARA TOWER: ON|“Shrine pattern matches sample D./Fear response in sample D: HIGH.”') + read(p, 'Guardian', 'The tallest keeper. Its shield is/worn smooth by a thousand hands.')
     place(p, c, warps=[(*c.free[0], 'MAP_AEGIS_RUINS_B1F', 1)],
           people=[trainer(S, *a['g3'], q + '_EventScript_Grunt3', D, 3), obj(S, *a['vector'], q + '_EventScript_Vector', flag='FLAG_HIDE_AEGIS_VECTOR'), trainer(F, *a['g9'], e + 'Grunt7', L, 4)],
           signs=[sign(x, 7, e + 'Altar') for x in (m - 1, m, m + 1)] + [sign(x, 12, e + 'Console') for x in range(m + 6, m + 9)] + [sign(x, y, e + 'Guardian') for x, y in ((m - 6, 8), (m - 5, 8), (m + 5, 8), (m + 6, 8), (m - 7, 23), (m - 6, 23), (m + 6, 23), (m + 7, 23))] + [hid(*a['h1'], 'ITEM_PP_UP', H + 'SEVEN_ISLAND_TANOBY_RUINS_HEART_SCALE_4')],
