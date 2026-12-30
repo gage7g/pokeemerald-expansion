@@ -6,7 +6,7 @@ Open story questions: use the picks in wip/story and wip/finale.
 - [ ] after: one year later, New Victory Road, League, Old Victory Road, Genesect (wip/finale scenes 13-19)
 - [ ] playA: play-test start to gym 3 and fix
 - [ ] playB: play-test gym 4 to gym 8 and fix
-- [ ] starters: Treecko, Fennekin, Totodile (Claude's pick, owner may still swap); rival keeps Froakie
+- [ ] starters: Chespin, Fennekin, Mudkip (owner chose Fennekin and Mudkip, said no to Sceptile and Chikorita; Chespin is a pick, Bulbasaur offered); rival keeps Froakie
 - [ ] megas: a Mega Ring in the story (nothing gives one today), the starters' stones, more stones across the region
 - [ ] mapsC: Noxlight rooms, lighthouse and its inside, Ridge Hollow, Test Island banner
 ## Wave 2
