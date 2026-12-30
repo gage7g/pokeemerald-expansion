@@ -37,9 +37,11 @@ Original designs only: never reproduce a real Kanto/Sevii/other-game map or a bi
 - Building sets/biomes available in the game are listed in import_tiles.py USED. You may use another (set, biome) pair: just name it in your report and it will be imported.
 
 ## Rebuild order (run from the repo root)
-import_tiles, maps_tidemark, maps_gloam, maps_frisk, maps_dune, maps_lumara, maps_drake, caves_a, caves_b, rooms, tower, maps_gym8, gyms,
-victory, link_victory, victory (again), walkers `--place`, hook_scenes, quests, tide_quests, opening_crater, opening_lab.
+import_tiles, maps_tidemark, maps_gloam, maps_frisk, maps_dune, maps_lumara, maps_drake, caves_a, caves_b, ridge, rooms, lighthouse, tower, maps_gym8,
+noxlight_rooms, gyms, victory, link_victory, victory (again), walkers `--place`, hook_scenes, quests, tide_quests, player_appearance/stylists, opening_crater, opening_lab.
 Any script that is run again needs the ones after it to run again too.
+
+ridge = Ridge Hollow (two floors), lighthouse = tower on Tidemark Point + its three floors (own tile set 97), noxlight_rooms = houses, Mart, Center of the gym 8 town.
 
 Before release: `link_victory.py --no-test` removes the test helper from Tidemark, and SH_TEST_ALWAYS_OBEY goes to FALSE.
 The owner rejected the battle picture touch-ups (Dec 29, 2026): keep graphics/trainers/front_pics and the Almond intro picture as they are.

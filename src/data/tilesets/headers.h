@@ -3290,3 +3290,80 @@ const struct Tileset gTileset_RoomMartNightfall =
     .metatileAttributes = gMetatileAttributes_RoomMartNightfall,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_G4TidemarkPoint =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4TidemarkPoint,
+    .palettes = gTilesetPalettes_G4TidemarkPoint,
+    .metatiles = gMetatiles_G4TidemarkPoint,
+    .metatileAttributes = gMetatileAttributes_G4TidemarkPoint,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomLighthouse1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomLighthouse1,
+    .palettes = gTilesetPalettes_RoomLighthouse1,
+    .metatiles = gMetatiles_RoomLighthouse1,
+    .metatileAttributes = gMetatileAttributes_RoomLighthouse1,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomLighthouse2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomLighthouse2,
+    .palettes = gTilesetPalettes_RoomLighthouse2,
+    .metatiles = gMetatiles_RoomLighthouse2,
+    .metatileAttributes = gMetatileAttributes_RoomLighthouse2,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomLighthouse3 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomLighthouse3,
+    .palettes = gTilesetPalettes_RoomLighthouse3,
+    .metatiles = gMetatiles_RoomLighthouse3,
+    .metatileAttributes = gMetatileAttributes_RoomLighthouse3,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CaveRidgeMain =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_CaveRidgeMain,
+    .palettes = gTilesetPalettes_General_Frlg,
+    .metatiles = gMetatiles_General_Frlg,
+    .metatileAttributes = gMetatileAttributes_General_Frlg,
+    .callback = InitTilesetAnim_General_Frlg,
+};
+
+const struct Tileset gTileset_CaveRidge =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CaveRidge,
+    .palettes = gTilesetPalettes_CaveRidge,
+    .metatiles = gMetatiles_CaveRidge,
+    .metatileAttributes = gMetatileAttributes_CaveRidge,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CaveRidgeLow =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CaveRidgeLow,
+    .palettes = gTilesetPalettes_CaveRidgeLow,
+    .metatiles = gMetatiles_CaveRidgeLow,
+    .metatileAttributes = gMetatileAttributes_CaveRidgeLow,
+    .callback = NULL,
+};

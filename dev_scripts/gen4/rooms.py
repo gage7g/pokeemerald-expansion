@@ -120,7 +120,7 @@ def check():
         doors = []
         for i, e in enumerate(mj['warp_events']):
             q = e['x'], e['y']
-            want = ('MB_SOUTH_ARROW_WARP', 'MB_NON_ANIMATED_DOOR', 'MB_UP_RIGHT_STAIR_WARP', 'MB_DOWN_LEFT_STAIR_WARP')
+            want = ('MB_SOUTH_ARROW_WARP', 'MB_LADDER', 'MB_NON_ANIMATED_DOOR', 'MB_UP_RIGHT_STAIR_WARP', 'MB_DOWN_LEFT_STAIR_WARP')
             if name == 'PalletTown_PlayersHouse_1F_Frlg' and i == 3: continue      # FireRed's own leftover warp on the wall
             if mb(*q) not in want: err('warp on the wrong kind of tile', i, q, mb(*q))
             doors.append(q)

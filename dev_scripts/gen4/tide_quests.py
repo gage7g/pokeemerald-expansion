@@ -381,7 +381,7 @@ for k, t in (('Shore', 'One piece fell down the cliff, to/the shore below the LI
 text(TOWN, 'KeeperAsk', 'Long ago, a guardian rose from the/sea and saved these islands.|I kept the light at TIDEMARK POINT/burning for it, every night.|Then a storm hit the tower, and/the lens broke into three pieces.|The stones are up again, but the/lamp is still dark.|I am too old to climb around./Would you look for them, please?')
 gift(TOWN, 'KeeperReward', 'LIGHTHOUSE_KEEPER', 'ITEM_RARE_CANDY', 1,
      'All three! Look, they still fit.|Hold the lens up to the sun. Can/you see the old carving?|Two wide wings, over the waves. My/grandmother cut it into the glass.|She used to say: “Never let the/light die. It is not for ships.”',
-     'MARINA is waiting for this in the/LIGHTHOUSE. I'll send it up today./Go and see her light the lamp!|On stormy nights I hear something/sing, far out below the waves.|It is not the wind./I know the wind.',
+     'MARINA is waiting for this in the/LIGHTHOUSE. I will send it up now./Go and see her light the lamp!|On stormy nights I hear something/sing, far out below the waves.|It is not the wind./I know the wind.',
      extra='unlocklore LORE_SEA_GUARDIAN\nplayfanfare MUS_OBTAIN_ITEM\nmessage TideQuest_Text_LorePage\nwaitmessage\nwaitfanfare')
 text(TOWN, 'LorePage', 'The QUEST BOOK has a new page/under “Lore”!')
 script(TOWN, 'LensCount', 'setvar VAR_0x8009, 0\n' + '\n'.join('call_if_unset FLAG_TIDE_LENS_%s, %sAddOne' % (k, Q) for k in ('SHORE', 'COVE', 'WOODS')) + '\nreturn')

@@ -8,7 +8,7 @@ Open story questions: use the picks in wip/story and wip/finale.
 - [ ] playB: play-test gym 4 to gym 8 and fix
 - [ ] starters: Treecko, Fennekin, Totodile (Claude's pick, owner may still swap); rival keeps Froakie
 - [ ] megas: a Mega Ring in the story (nothing gives one today), the starters' stones, more stones across the region
-- [ ] mapsC: Noxlight rooms, lighthouse and its inside, Ridge Hollow, Test Island banner
+- [x] mapsC: Noxlight rooms, lighthouse and its inside, Ridge Hollow, Test Island banner
 ## Wave 2
 - [ ] levels: wild and trainer levels from start to gym 8 (Tidemark wild 2-8 against Brooks 20-22), items sold in Marts, money
 - [ ] quest book: main steps for the new story; every quest can be finished

@@ -1,4 +1,5 @@
 TidemarkPoint_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, TidemarkPoint_EventScript_LightOnLoad
 	.byte 0
 
 TidemarkPoint_EventScript_Fisher::
@@ -90,10 +91,12 @@ TidemarkPoint_EventScript_Builder::
 	end
 
 TidemarkPoint_Text_Builder:
-	.string "The storms took our old lighthouse\n"
-	.string "down years ago.\p"
-	.string "This ground is ready for a new one.\n"
-	.string "Now we only need the stones!$"
+	.string "The big storm cracked our old\n"
+	.string "lighthouse from top to bottom.\p"
+	.string "We built it up again, stone by\n"
+	.string "stone. Isn't she pretty?\p"
+	.string "Go on in! The door is never\n"
+	.string "locked. That is the rule here.$"
 
 TidemarkPoint_EventScript_BuildSign::
 	msgbox TidemarkPoint_Text_BuildSign, MSGBOX_SIGN
@@ -101,7 +104,7 @@ TidemarkPoint_EventScript_BuildSign::
 
 TidemarkPoint_Text_BuildSign:
 	.string "TIDEMARK LIGHTHOUSE\n"
-	.string "A new light will stand here soon.$"
+	.string "“For the one below the waves.”$"
 
 TidemarkPoint_EventScript_PointSign::
 	msgbox TidemarkPoint_Text_PointSign, MSGBOX_SIGN
@@ -114,6 +117,21 @@ TidemarkPoint_Text_PointSign:
 TidemarkPoint_EventScript_ItemIslet::
 	finditem ITEM_MYSTIC_WATER
 	end
+
+@ --- lighthouse (made by dev_scripts/gen4/lighthouse.py) ---
+TidemarkPoint_EventScript_LightOnLoad::
+	call_if_set FLAG_0x0AF, TidemarkPoint_EventScript_LightShine
+	end
+
+TidemarkPoint_EventScript_LightShine::
+	setmetatile 27, 30, 0x2AC, 0
+	setmetatile 27, 31, 0x2B0, 0
+	setmetatile 28, 30, 0x2AD, 0
+	setmetatile 28, 31, 0x2B1, 0
+	setmetatile 29, 30, 0x2AF, 0
+	setmetatile 29, 31, 0x2B2, 0
+	return
+@ --- end of lighthouse ---
 
 @ --- tide quests (made by dev_scripts/gen4/tide_quests.py) ---
 TideQuest_EventScript_Clamperl::
@@ -199,8 +217,8 @@ TideQuest_Text_RodFisherAsk:
 TideQuest_Text_RodFisherNoRod:
 	.string "What, no ROD? The old man on the\n"
 	.string "south shore has a spare one.\p"
-	.string "He is below the old lighthouse\n"
-	.string "ground, just around the POINT.$"
+	.string "He is on the shore below the\n"
+	.string "LIGHTHOUSE, around the POINT.$"
 
 TideQuest_Text_RodFisherWait:
 	.string "Caught with a ROD so far:\n"

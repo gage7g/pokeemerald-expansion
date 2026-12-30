@@ -41,7 +41,9 @@ def shade(ramp, u, lift=0):
 SEAM = {16: 1, 40.5: 0, 56.5: 0, 74.5: 0, 88.5: 0}        # heights with a thin dark joint between two parts
 
 
-def tower():
+def tower(lit=True):
+    """lit=False: the lamp room is dark (before the keeper gets her lens back)."""
+    lamp = (12, 13, 14) if lit else (4, 5, 6)
     g = [[0] * W for _ in range(H)]
     owner = [[None] * W for _ in range(H)]
     steps = []
@@ -74,9 +76,9 @@ def tower():
                     if d < .9 or v < -.2: c = None
                 elif m == 'glass':
                     seg = (a + math.pi / 2) / math.pi * 6
-                    c = 6 if abs(seg - round(seg)) < .1 else 12 if abs(u) < .5 else 13 if abs(u) < .86 else 14
+                    c = (6 if lit else 7) if abs(seg - round(seg)) < .1 else lamp[0] if abs(u) < .5 else lamp[1] if abs(u) < .86 else lamp[2]
                     if h < 109: c = 6
-                    if h > 119.5 and c != 6: c = 14
+                    if h > 119.5 and c != 6: c = lamp[2]
                 if top and m == 'white': c = 1 if u < -.1 else 2 if u < .55 else 3
                 if top and m == 'plinth': c = 2 if u < .1 else 3 if u < .6 else 4
                 if m == 'gold' and h < 110 and d < .9: c = 4 if v < -.1 or u > .5 else 3

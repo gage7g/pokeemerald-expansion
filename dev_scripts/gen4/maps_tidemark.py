@@ -415,8 +415,8 @@ def point():
         'WWpppp..www.......p...WWWWW',
         'WWWppp............p...WWWWW',
         'WWWW.tt...........p...WWWWW',
-        'WWWW.ttt....T....pp...WWWWW',
-        'WWWWW.tt...TT....p...WWWWWW',
+        'WWWW.ttt...T.....pp...WWWWW',
+        'WWWWW.tt..TT.....p...WWWWWW',
         'WWWWWWW..........p..WWWWWWW',
         'WWWWWWW..........p..WWWWWWW',
         'WWsWWWWW.........p..WWWWWWW',
@@ -797,7 +797,7 @@ def do_point():
 """ % dict(n=n, a=s_('You walked the whole shore just to/get here? I like that!|I have a spare ROD. Do you want to/fish, too?'),
            b=s_('Stand by the water and cast it out./When it bites, reel it in!'), c=s_('No? Then enjoy the view.'),
            d=s_('On clear days you can see the other/islands from here.|They say the guardian of the sea/still sleeps out there, somewhere.'))
-    t += npc_block(n, 'Builder', 'The big storm cracked our old/lighthouse from top to bottom.|We built it up again, stone by/stone. Isn't she pretty?|Go on in! The door is never/locked. That is the rule here.')
+    t += npc_block(n, 'Builder', 'The big storm cracked our old/lighthouse from top to bottom.|We built it up again, stone by/stone. Isn\'t she pretty?|Go on in! The door is never/locked. That is the rule here.')
     t += npc_block(n, 'BuildSign', 'TIDEMARK LIGHTHOUSE/“For the one below the waves.”', 'MSGBOX_SIGN')
     t += npc_block(n, 'PointSign', 'TIDEMARK POINT/WEST: BEACH  SOUTH: LIGHTHOUSE', 'MSGBOX_SIGN')
     t += ball(n, 'ItemIslet', 'ITEM_MYSTIC_WATER')

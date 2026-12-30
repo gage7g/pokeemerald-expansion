@@ -9475,7 +9475,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_G4Main",
-      "secondary_tileset": "gTileset_G4SeviiIslands123",
+      "secondary_tileset": "gTileset_G4TidemarkPoint",
       "border_filepath": "data/layouts/TidemarkPoint/border.bin",
       "blockdata_filepath": "data/layouts/TidemarkPoint/map.bin",
       "layout_version": "frlg"
@@ -9595,19 +9595,6 @@
       "secondary_tileset": "gTileset_G4SeviiIslands123",
       "border_filepath": "data/layouts/LumaraNorthRoad/border.bin",
       "blockdata_filepath": "data/layouts/LumaraNorthRoad/map.bin",
-      "layout_version": "frlg"
-    },
-    {
-      "id": "LAYOUT_RIDGE_HOLLOW",
-      "name": "RidgeHollow_Layout",
-      "width": 32,
-      "height": 21,
-      "border_width": 2,
-      "border_height": 2,
-      "primary_tileset": "gTileset_General_Frlg",
-      "secondary_tileset": "gTileset_RockTunnel",
-      "border_filepath": "data/layouts/RidgeHollow/border.bin",
-      "blockdata_filepath": "data/layouts/RidgeHollow/map.bin",
       "layout_version": "frlg"
     },
     {
@@ -10778,6 +10765,71 @@
       "secondary_tileset": "gTileset_RoomMartNightfall",
       "border_filepath": "data/layouts/Room_MartNightfall_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/Room_MartNightfall_Frlg/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_ROOM_LIGHTHOUSE_1F",
+      "name": "Room_Lighthouse1f_Layout",
+      "width": 13,
+      "height": 11,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_RoomLighthouse1",
+      "border_filepath": "data/layouts/Room_Lighthouse1f_Frlg/border.bin",
+      "blockdata_filepath": "data/layouts/Room_Lighthouse1f_Frlg/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_ROOM_LIGHTHOUSE_2F",
+      "name": "Room_Lighthouse2f_Layout",
+      "width": 13,
+      "height": 11,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_RoomLighthouse2",
+      "border_filepath": "data/layouts/Room_Lighthouse2f_Frlg/border.bin",
+      "blockdata_filepath": "data/layouts/Room_Lighthouse2f_Frlg/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_ROOM_LIGHTHOUSE_3F",
+      "name": "Room_Lighthouse3f_Layout",
+      "width": 13,
+      "height": 10,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_RoomLighthouse3",
+      "border_filepath": "data/layouts/Room_Lighthouse3f_Frlg/border.bin",
+      "blockdata_filepath": "data/layouts/Room_Lighthouse3f_Frlg/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_RIDGE_HOLLOW",
+      "name": "RidgeHollow_Layout",
+      "width": 54,
+      "height": 44,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_CaveRidgeMain",
+      "secondary_tileset": "gTileset_CaveRidge",
+      "border_filepath": "data/layouts/RidgeHollow/border.bin",
+      "blockdata_filepath": "data/layouts/RidgeHollow/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_RIDGE_HOLLOW_B1F",
+      "name": "RidgeHollow_B1F_Layout",
+      "width": 42,
+      "height": 34,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_CaveRidgeLow",
+      "border_filepath": "data/layouts/RidgeHollow_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/RidgeHollow_B1F/map.bin",
       "layout_version": "frlg"
     }
   ]

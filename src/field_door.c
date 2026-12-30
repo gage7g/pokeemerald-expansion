@@ -195,6 +195,7 @@ static const u8 sDoorAnimTiles_G4House4[] = INCGFX_U8("graphics/door_anims/g4_ho
 static const u8 sDoorAnimTiles_G4House5[] = INCGFX_U8("graphics/door_anims/g4_house5.png", ".4bpp");
 static const u8 sDoorAnimTiles_G4House8[] = INCGFX_U8("graphics/door_anims/g4_house8.png", ".4bpp");
 static const u8 sDoorAnimTiles_G4Hall8[] = INCGFX_U8("graphics/door_anims/g4_hall8.png", ".4bpp");
+static const u8 sDoorAnimTiles_G4Lighthouse[] = INCGFX_U8("graphics/door_anims/g4_lighthouse.png", ".4bpp");
 
 #endif // IS_FRLG
 
@@ -1151,6 +1152,13 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .sound = DOOR_SOUND_SLIDING,
         .size = DOOR_SIZE_G4,
         .tiles = sDoorAnimTiles_G4Hall8,
+    },
+    {
+        .metatileNum = 0x2A9, // Lighthouse
+        .tileset = &gTileset_G4TidemarkPoint,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_G4,
+        .tiles = sDoorAnimTiles_G4Lighthouse,
     },
 #endif // !IS_FRLG
     {},

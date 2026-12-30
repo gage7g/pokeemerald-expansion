@@ -753,3 +753,21 @@ const u16 gMetatileAttributes_RoomCenterNightfall[] = INCBIN_U16("data/tilesets/
 
 const u16 gMetatiles_RoomMartNightfall[] = INCBIN_U16("data/tilesets/secondary/room_mart_nightfall/metatiles.bin");
 const u16 gMetatileAttributes_RoomMartNightfall[] = INCBIN_U16("data/tilesets/secondary/room_mart_nightfall/metatile_attributes.bin");
+
+const u16 gMetatiles_G4TidemarkPoint[] = INCBIN_U16("data/tilesets/secondary/g4_tidemarkpoint/metatiles.bin");
+const u16 gMetatileAttributes_G4TidemarkPoint[] = INCBIN_U16("data/tilesets/secondary/g4_tidemarkpoint/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomLighthouse1[] = INCBIN_U16("data/tilesets/secondary/room_lighthouse_1/metatiles.bin");
+const u16 gMetatileAttributes_RoomLighthouse1[] = INCBIN_U16("data/tilesets/secondary/room_lighthouse_1/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomLighthouse2[] = INCBIN_U16("data/tilesets/secondary/room_lighthouse_2/metatiles.bin");
+const u16 gMetatileAttributes_RoomLighthouse2[] = INCBIN_U16("data/tilesets/secondary/room_lighthouse_2/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomLighthouse3[] = INCBIN_U16("data/tilesets/secondary/room_lighthouse_3/metatiles.bin");
+const u16 gMetatileAttributes_RoomLighthouse3[] = INCBIN_U16("data/tilesets/secondary/room_lighthouse_3/metatile_attributes.bin");
+
+const u16 gMetatiles_CaveRidge[] = INCBIN_U16("data/tilesets/secondary/cave_ridge/metatiles.bin");
+const u16 gMetatileAttributes_CaveRidge[] = INCBIN_U16("data/tilesets/secondary/cave_ridge/metatile_attributes.bin");
+
+const u16 gMetatiles_CaveRidgeLow[] = INCBIN_U16("data/tilesets/secondary/cave_ridge_low/metatiles.bin");
+const u16 gMetatileAttributes_CaveRidgeLow[] = INCBIN_U16("data/tilesets/secondary/cave_ridge_low/metatile_attributes.bin");
