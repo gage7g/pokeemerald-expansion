@@ -804,6 +804,7 @@ gStdScripts_End::
 	.include "data/scripts/sh_ferry.inc"
 	.include "data/scripts/sh_test_helper.inc"
 	.include "data/scripts/helix_admin_scenes.inc"
+	.include "data/scripts/helix_after.inc"
 	.include "data/maps/TidemarkTown/scripts.inc"
 	.include "data/maps/TidemarkRoute1/scripts.inc"
 	.include "data/maps/TidemarkWoods/scripts.inc"

@@ -1380,6 +1380,10 @@ static const struct SpriteFrameImage sPicTable_LeaderMarley[] = {
     overworld_frame(gObjectEventPic_LeaderMarley, 4, 4, 8),
 };
 
+static const struct SpriteFrameImage sPicTable_GenesectPod[] = {
+    obj_frame_tiles(gObjectEventPic_GenesectPod),
+};
+
 static const struct SpriteFrameImage sPicTable_DeoxysChamber[] = {
     obj_frame_tiles(gObjectEventPic_DeoxysChamber),
 };

@@ -125,6 +125,15 @@
       "var": "VAR_MAP_SCENE_VICTORY_ROAD_3F",
       "var_value": "99",
       "script": "OldVictoryRoad_3F_EventScript_Plate1"
+    },
+    {
+      "type": "trigger",
+      "x": 29,
+      "y": 9,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "SHA_Old_EventScript_FourLamps"
     }
   ],
   "bg_events": [

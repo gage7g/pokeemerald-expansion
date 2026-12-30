@@ -27,7 +27,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "4",
       "script": "HollowedCanyon_DigSite_EventScript_Grunt1",
-      "flag": "0"
+      "flag": "FLAG_SHA_YEAR_LATER"
     },
     {
       "type": "object",
@@ -41,7 +41,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "4",
       "script": "HollowedCanyon_DigSite_EventScript_Grunt2",
-      "flag": "0"
+      "flag": "FLAG_SHA_YEAR_LATER"
     },
     {
       "type": "object",
@@ -83,7 +83,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "2",
       "script": "HollowedCanyon_DigSite_EventScript_Grunt4",
-      "flag": "0"
+      "flag": "FLAG_SHA_YEAR_LATER"
     },
     {
       "type": "object",
@@ -97,7 +97,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "HollowedCanyon_DigSite_EventScript_Grunt5",
-      "flag": "0"
+      "flag": "FLAG_SHA_YEAR_LATER"
     },
     {
       "type": "object",
@@ -111,7 +111,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "HollowedCanyon_DigSite_EventScript_Grunt6",
-      "flag": "0"
+      "flag": "FLAG_SHA_YEAR_LATER"
     },
     {
       "type": "object",

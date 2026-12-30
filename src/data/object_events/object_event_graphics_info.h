@@ -4666,6 +4666,24 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderMarley = {
     .images = sPicTable_LeaderMarley,
 };
 
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GenesectPod = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_GENESECT_POD,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 2048,
+    .width = 64,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_64x64,
+    .subspriteTables = sOamTables_64x64,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_GenesectPod,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DeoxysChamber = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_DEOXYS_CHAMBER,

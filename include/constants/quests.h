@@ -53,7 +53,8 @@
 #define MAIN_QUEST_RAID             15
 #define MAIN_QUEST_LEAGUE           16
 #define MAIN_QUEST_DONE             17
-#define MAIN_QUEST_COUNT            18
+#define MAIN_QUEST_OLD_ROAD         18 // after the League; when it is done the step goes back to MAIN_QUEST_DONE
+#define MAIN_QUEST_COUNT            19
 
 // Lore entries (bits of VAR_QUEST_LORE, up to 16)
 #define LORE_SEA_GUARDIAN  0

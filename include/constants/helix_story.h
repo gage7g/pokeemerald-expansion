@@ -73,4 +73,10 @@
 #define SHF_ST_GENESECT   18   // Octavian beaten, Genesect is loose
 #define SHF_ST_END        19
 
+// ---- one year later and after (data/scripts/helix_after.inc)
+#define FLAG_SHA_ARRESTED        FLAG_0x3B0   // Octavian and the four admins are in jail: hides them in the old Victory Road
+#define FLAG_SHA_POD_OPEN        FLAG_0x3B1   // G-649 broke its pod
+#define FLAG_SHA_YEAR_LATER      FLAG_0x3B2   // the year has passed: hides the HELIX people who have no flag of their own
+#define VAR_SHA_CALL             VAR_0x40A6   // 1: Pike will call the new champion, 2: he did
+
 #endif // GUARD_CONSTANTS_HELIX_STORY_H

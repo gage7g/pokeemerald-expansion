@@ -1,5 +1,15 @@
 MareaLeague_Plaza_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, MareaLeague_Plaza_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, MareaLeague_Plaza_OnFrame
 	.byte 0
+
+MareaLeague_Plaza_OnFrame:
+	map_script_2 VAR_MAP_SCENE_INDIGO_PLATEAU_EXTERIOR, 1, SHA_Plaza_EventScript_Credits
+	.2byte 0
+
+MareaLeague_Plaza_OnTransition:
+	call SHA_Plaza_Setup
+	end
 
 MareaLeague_Plaza_EventScript_Hiker::
 	msgbox MareaLeague_Plaza_Text_Hiker, MSGBOX_NPC

@@ -1,9 +1,10 @@
 #include "global.h"
 #include "bg.h"
 #include "credits_frlg.h"
-#include "constants/starters.h"
 #include "decompress.h"
 #include "event_data.h"
+#include "event_object_movement.h"
+#include "field_player_avatar.h"
 #include "field_weather.h"
 #include "gpu_regs.h"
 #include "graphics.h"
@@ -11,23 +12,20 @@
 #include "malloc.h"
 #include "menu.h"
 #include "overworld.h"
+#include "pokemon.h"
 #include "palette.h"
 #include "sound.h"
 #include "strings.h"
 #include "task.h"
 #include "trainer_pokemon_sprites.h"
+#include "constants/event_object_movement.h"
+#include "constants/event_objects.h"
 #include "constants/field_weather.h"
 #include "constants/maps.h"
 #include "constants/rgb.h"
 #include "constants/sound.h"
 
 #if IS_FRLG
-
-#if defined(FIRERED)
-#define TITLE_TEXT gString_PokemonFireRed_Staff
-#else
-#define TITLE_TEXT gString_PokemonLeafGreen_Staff
-#endif
 
 enum CreditsSceneIdx
 {
@@ -64,10 +62,10 @@ enum CreditsScrCmd
 
 enum CreditsMon
 {
-    CREDITSMON_STARTER_FIRE = 0,
-    CREDITSMON_STARTER_GRASS,
-    CREDITSMON_STARTER_WATER,
-    CREDITSMON_STARTER_RIVAL
+    CREDITSMON_PARTY_1 = 0,
+    CREDITSMON_PARTY_2,
+    CREDITSMON_PARTY_3,
+    CREDITSMON_PARTY_4
 };
 
 enum CreditsClosingText
@@ -78,66 +76,38 @@ enum CreditsClosingText
 
 enum CreditsString
 {
-    CREDITS_STRING_DIRECTOR = 0,
-    CREDITS_STRING_ART_DIRECTOR_BATTLE_DIRECTOR,
-    CREDITS_STRING_PROGRAM_LEADER_PLANNING_LEADER_GRAPHIC_DESIGN_LEADER,
-    CREDITS_STRING_PROGRAMMERS,
-    CREDITS_STRING_SYSTEM_PROGRAMMERS,
-    CREDITS_STRING_GRAPHIC_DESIGNERS,
-    CREDITS_STRING_GRAPHIC_DESIGNERS_2,
-    CREDITS_STRING_MUSIC_COMPOSITION,
-    CREDITS_STRING_SOUND_EFFECTS,
-    CREDITS_STRING_GAME_DESIGNERS,
-    CREDITS_STRING_GAME_DESIGNERS_2,
-    CREDITS_STRING_GAME_SCENARIO,
-    CREDITS_STRING_SCRIPT_DESIGNER_MAP_DESIGNER,
-    CREDITS_STRING_PARAMETRIC_DESIGNERS,
-    CREDITS_STRING_POKEDEX_TEXT,
-    CREDITS_STRING_POKEMON_DESIGNERS,
-    CREDITS_STRING_POKEMON_DESIGNERS_2,
-    CREDITS_STRING_POKEMON_DESIGNERS_3,
-    CREDITS_STRING_SUPPORTING_PROGRAMMERS,
-    CREDITS_STRING_NCL_PRODUCT_TESTING,
-    CREDITS_STRING_SPECIAL_THANKS,
-    CREDITS_STRING_SPECIAL_THANKS_2,
-    CREDITS_STRING_SPECIAL_THANKS_3,
-    CREDITS_STRING_BRAILLE_CODE_CHECK,
-    CREDITS_STRING_INFORMATION_SUPERVISORS,
-    CREDITS_STRING_COORDINATORS,
-    CREDITS_STRING_TASK_MANAGERS,
-    CREDITS_STRING_PRODUCERS,
-    CREDITS_STRING_EXECUTIVE_DIRECTOR,
-    CREDITS_STRING_EXECUTIVE_PRODUCER,
-    CREDITS_STRING_EXECUTIVE_PRODUCER_2,
-    CREDITS_STRING_ENGLISH_VERSION_COORDINATORS,
-    CREDITS_STRING_TRANSLATOR_TEXT_EDITOR,
-    CREDITS_STRING_PROGRAMMERS_2,
-    CREDITS_STRING_ENVIRONMENT_TOOL_PROGRAMMERS,
-    CREDITS_STRING_NOA_PRODUCT_TESTING,
-    CREDITS_STRING_BRAILLE_CODE_CHECK_2,
-    CREDITS_STRING_BRAILLE_CODE_CHECK_3,
-    CREDITS_STRING_SPECIAL_THANKS_4,
-    CREDITS_STRING_SPECIAL_THANKS_5,
-    CREDITS_STRING_BRAILLE_CODE_CHECK_4,
-    CREDITS_STRING_GRAPHIC_DESIGNER,
+    CREDITS_STRING_GAME,
+    CREDITS_STRING_BASED_ON,
+    CREDITS_STRING_ENGINE,
+    CREDITS_STRING_TILES,
+    CREDITS_STRING_TILES_2,
+    CREDITS_STRING_TILES_3,
+    CREDITS_STRING_TILES_4,
+    CREDITS_STRING_TILES_5,
+    CREDITS_STRING_TILES_6,
+    CREDITS_STRING_TILES_7,
+    CREDITS_STRING_TILES_8,
+    CREDITS_STRING_SPRITES,
+    CREDITS_STRING_SPRITES_2,
+    CREDITS_STRING_THANKS,
+    CREDITS_STRING_CAST,
+    CREDITS_STRING_PLAYER,
     CREDITS_STRING_END
 };
 
 enum CreditsMap
 {
-    CREDITS_MAP_ROUTE23 = 0,
-    CREDITS_MAP_VIRIDIAN_CITY,
-    CREDITS_MAP_PEWTER_CITY,
-    CREDITS_MAP_CERULEAN_CITY,
-    CREDITS_MAP_ROUTE25,
-    CREDITS_MAP_VERMILION_CITY,
-    CREDITS_MAP_ROUTE10,
-    CREDITS_MAP_CELADON_CITY,
-    CREDITS_MAP_SAFFRON_CITY,
-    CREDITS_MAP_ROUTE17,
-    CREDITS_MAP_FUCHSIA_CITY,
-    CREDITS_MAP_CINNABAR_ISLAND,
-    CREDITS_MAP_ROUTE21_NORTH
+    CREDITS_MAP_TIDEMARK,
+    CREDITS_MAP_WOODS,
+    CREDITS_MAP_DUSKMURK,
+    CREDITS_MAP_CANYON,
+    CREDITS_MAP_GLACIA,
+    CREDITS_MAP_DUNE_SCAR,
+    CREDITS_MAP_LUMARA,
+    CREDITS_MAP_CLOUD_RIDGE,
+    CREDITS_MAP_DRAKESHIRE,
+    CREDITS_MAP_MAGMAW,
+    CREDITS_MAP_LEAGUE,
 };
 
 enum {
@@ -233,7 +203,7 @@ static const struct BgTemplate sBgTemplates_MonSceneOrTheEnd[] = {
     }
 };
 
-static const struct WindowTemplate sWindowTemplates_CreditsMon[] = {
+static const struct WindowTemplate sWindowTemplates_Mon[] = {
     {
         .bg = 0,
         .tilemapLeft = 11,
@@ -242,127 +212,14 @@ static const struct WindowTemplate sWindowTemplates_CreditsMon[] = {
         .height = 8,
         .paletteNum = 10,
         .baseBlock = 0x0008
-    }, {
-        .bg = 0,
-        .tilemapLeft = 10,
-        .tilemapTop = 5,
-        .width = 10,
-        .height = 10,
-        .paletteNum = 10,
-        .baseBlock = 0x0048
-    }, {
-        .bg = 0,
-        .tilemapLeft = 9,
-        .tilemapTop = 4,
-        .width = 12,
-        .height = 12,
-        .paletteNum = 10,
-        .baseBlock = 0x00ac
     }, DUMMY_WIN_TEMPLATE
 };
 
-
-
-ALIGNED(4) const u8 gString_PokemonFireRed_Staff[] = _("Pokémon FireRed Version\nStaff");
-ALIGNED(4) const u8 gString_PokemonLeafGreen_Staff[] = _("Pokémon LeafGreen Version\nStaff");
-ALIGNED(4) const u8 gCreditsString_Director[] = _("\n\nDirector\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Junichi_Masuda[] = _("\n\n\nJunichi Masuda\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Art_Director_Battle_Director[] = _("\nArt Director\n\nBattle Director\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Ken_Sugimori_Shigeki_Morimoto[] = _("\n\nKen Sugimori\n\nShigeki Morimoto\n\n");
-ALIGNED(4) const u8 gCreditsString_Program_Leader_Planning_Leader_Graphic_Design_Leader[] = _("Program Leader\n\nPlanning Leader\n\nGraphic Design Leader\n\n");
-ALIGNED(4) const u8 gCreditsString_Tetsuya_Watanabe_Koji_Nishino_Takao_Unno[] = _("\nTetsuya Watanabe\n\nKoji Nishino\n\nTakao Unno\n");
-ALIGNED(4) const u8 gCreditsString_Programmers[] = _("Programmers\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Hiroyuki_Nakamura_Masao_Taya_Satoshi_Nohara_Miyuki_Iwasawa_Daisuke_Goto[] = _("\nHiroyuki Nakamura\nMasao Taya\nSatoshi Nohara\nMiyuki Iwasawa\nDaisuke Goto\n");
-ALIGNED(4) const u8 gCreditsString_System_Programmers[] = _("System Programmers\n\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Tetsuya_Watanabe_Akito_Mori_Hisashi_Sogabe_Sousuke_Tamada[] = _("\nTetsuya Watanabe\nAkito Mori\nHisashi Sogabe\nSousuke Tamada\n\n");
-ALIGNED(4) const u8 gCreditsString_Graphic_Designers[] = _("Graphic Designers\n\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Takao_Unno_Asuka_Iwashita_Kanako_Eo_Hiroki_Fuchino[] = _("\nTakao Unno\nAsuka Iwashita\nKanako Eo\nHiroki Fuchino\n\n");
-ALIGNED(4) const u8 gCreditsString_Graphic_Designers_2[] = _("\nGraphic Designers\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Ken_Sugimori_Hironobu_Yoshida[] = _("\n\nKen Sugimori\nHironobu Yoshida\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Music_Composition[] = _("\nMusic Composition\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Go_Ichinose_Junichi_Masuda[] = _("\n\nGo Ichinose\nJunichi Masuda\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Sound_Effects[] = _("\n\nSound Effects\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Go_Ichinose[] = _("\n\n\nGo Ichinose\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Game_Designers[] = _("\nGame Designers\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Junichi_Masuda_Koji_Nishino_Tetsuji_Ohta[] = _("\n\nJunichi Masuda\nKoji Nishino\nTetsuji Ohta\n\n");
-ALIGNED(4) const u8 gCreditsString_Game_Designers_2[] = _("\nGame Designers\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Hitomi_Sato_Shigeru_Ohmori_Tadashi_Takahashi[] = _("\n\nHitomi Sato\nShigeru Ohmori\nTadashi Takahashi\n\n");
-ALIGNED(4) const u8 gCreditsString_Game_Scenario[] = _("\nGame Scenario\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Hitomi_Sato_Satoshi_Tajiri[] = _("\n\nHitomi Sato\nSatoshi Tajiri\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Script_Designer_Map_Designer[] = _("\nScript Designer\n\nMap Designer\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Satoshi_Nohara_Shigeru_Ohmori[] = _("\n\nSatoshi Nohara\n\nShigeru Ohmori\n\n");
-ALIGNED(4) const u8 gCreditsString_Parametric_Designers[] = _("\nParametric Designers\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Koji_Nishino_Tetsuji_Ohta_Shigeki_Morimoto[] = _("\n\nKoji Nishino\nTetsuji Ohta\nShigeki Morimoto\n\n");
-ALIGNED(4) const u8 gCreditsString_POKeDEX_Text[] = _("\n\nPOKéDEX Text\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Kenji_Matsushima[] = _("\n\n\nKenji Matsushima\n\n\n");
-ALIGNED(4) const u8 gCreditsString_POKeMON_Designers[] = _("POKéMON Designers\n\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Ken_Sugimori_Motofumi_Fujiwara_Shigeki_Morimoto_Hironobu_Yoshida[] = _("\nKen Sugimori\nMotofumi Fujiwara\nShigeki Morimoto\nHironobu Yoshida\n\n");
-ALIGNED(4) const u8 gCreditsString_POKeMON_Designers_2[] = _("POKéMON Designers\n\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Satoshi_Ohta_Asuka_Iwashita_Takao_Unno_Kanako_Eo_Aimi_Tomita[] = _("\nSatoshi Ohta\nAsuka Iwashita\nTakao Unno\nKanako Eo\nAimi Tomita\n");
-ALIGNED(4) const u8 gCreditsString_POKeMON_Designers_3[] = _("POKéMON Designers\n\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Atsuko_Nishida_Muneo_Saito_Rena_Yoshikawa_Jun_Okutani[] = _("\nAtsuko Nishida\nMuneo Saito\nRena Yoshikawa\nJun Okutani\n\n");
-ALIGNED(4) const u8 gCreditsString_Supporting_Programmers[] = _("Supporting Programmers\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Teruyuki_Yoshioka_Takao_Nakano_Satoshi_Mitsuhara_Daisuke_Hoshino[] = _("\nTeruyuki Yoshioka\nTakao Nakano\n\nSatoshi Mitsuhara\nDaisuke Hoshino\n");
-ALIGNED(4) const u8 gCreditsString_NCL_Product_Testing[] = _("\n\nNCL Product Testing\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_NCL_Super_Mario_Club[] = _("\n\n\nNCL Super Mario Club\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Special_Thanks[] = _("Special Thanks\n\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Hiro_Nakamura_Hiroyuki_Uesugi_Teruki_Murakawa_Kazuya_Suyama[] = _("\nHiro Nakamura\nHiroyuki Uesugi\nTeruki Murakawa\n\nKazuya Suyama\n");
-ALIGNED(4) const u8 gCreditsString_Special_Thanks_2[] = _("Special Thanks\n\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Kenji_Tominaga_Kenjiro_Ito_Tomotaka_Komura_Michiko_Takizawa[] = _("\nKenji Tominaga\n\nKenjiro Ito\nTomotaka Komura\nMichiko Takizawa\n");
-ALIGNED(4) const u8 gCreditsString_Special_Thanks_3[] = _("Special Thanks\n\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Makiko_Takada_Mikiko_Ohashi_Shusaku_Egami_Takanao_Kondo_Rui_Kawaguchi[] = _("\nMakiko Takada\nMikiko Ohashi\nShusaku Egami\nTakanao Kondo\nRui Kawaguchi\n");
-ALIGNED(4) const u8 gCreditsString_Braille_Code_Check[] = _("\n\nBraille Code Check\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Japan_Braille_Library[] = _("\n\n\nJapan Braille Library\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Information_Supervisors[] = _("Information Supervisors\n\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Hiroki_Enomoto_Kazuyuki_Terada_Yuri_Sakurai_Yumi_Funasaka_Naoko_Yanase[] = _("\nHiroki Enomoto\nKazuyuki Terada\nYuri Sakurai\nYumi Funasaka\nNaoko Yanase\n");
-ALIGNED(4) const u8 gCreditsString_Coordinators[] = _("Coordinators\n\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Azusa_Tajima_Akira_Kinashi_Kazuki_Yoshihara_Retsuji_Nomoto[] = _("\nAzusa Tajima\nAkira Kinashi\nKazuki Yoshihara\n\nRetsuji Nomoto\n");
-ALIGNED(4) const u8 gCreditsString_Task_Managers[] = _("\nTask Managers\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Hitoshi_Yamagami_Gakuji_Nomoto[] = _("\n\nHitoshi Yamagami\nGakuji Nomoto\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Producers[] = _("\nProducers\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Hiroyuki_Jinnai_Takehiro_Izushi_Hiroaki_Tsuru[] = _("\n\nHiroyuki Jinnai\nTakehiro Izushi\nHiroaki Tsuru\n\n");
-ALIGNED(4) const u8 gCreditsString_Executive_Director[] = _("\n\nExecutive Director\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Satoshi_Tajiri[] = _("\n\n\nSatoshi Tajiri\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Executive_Producer[] = _("\n\nExecutive Producer\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Satoru_Iwata[] = _("\n\n\nSatoru Iwata\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Executive_Producer_2[] = _("\n\nExecutive Producer\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Tsunekaz_Ishihara[] = _("\n\n\nTsunekaz Ishihara\n\n\n");
-ALIGNED(4) const u8 gCreditsString_English_Version_Coordinators[] = _("\nEnglish Version Coordinators\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Hiro_Nakamura_Seth_McMahill[] = _("\n\nHiro Nakamura\nSeth McMahill\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Translator_Text_Editor[] = _("\nTranslator\n\nText Editor\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Nob_Ogasawara_Teresa_Lillygren[] = _("\n\nNob Ogasawara\n\nTeresa Lillygren\n\n");
-ALIGNED(4) const u8 gCreditsString_Programmers_2[] = _("Programmers\n\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Teruki_Murakawa_Souichi_Yamamoto_Yuichiro_Ito_Akira_Kinashi[] = _("\nTeruki Murakawa\nSouichi Yamamoto\nYuichiro Ito\nAkira Kinashi\n\n");
-ALIGNED(4) const u8 gCreditsString_Environment_Tool_Programmers[] = _("\nEnvironment & Tool Programmers\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Teruki_Murakawa_Souichi_Yamamoto_Kimiko_Nakamichi[] = _("\n\nTeruki Murakawa\nSouichi Yamamoto\nKimiko Nakamichi\n\n");
-ALIGNED(4) const u8 gCreditsString_NOA_Product_Testing[] = _("NOA Product Testing\n\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Thomas_Hertzog_Kathy_Huguenard_Mika_Kurosawa[] = _("\nThomas Hertzog\nKathy Huguenard\nMika Kurosawa\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Braille_Code_Check_2[] = _("Braille Code Check\n\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_National_Federation_of_the_Blind_Patricia_A_Maurer_Japan_Braille_Library_European_Blind_Union[] = _("\nNational Federation\n{CLEAR_TO 19}of the Blind\nPatricia A. Maurer\nJapan Braille Library\nEuropean Blind Union\n");
-ALIGNED(4) const u8 gCreditsString_Braille_Code_Check_3[] = _("\nBraille Code Check\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_National_Information_Library_Service_Margaret_Campion[] = _("\n\nNational Information Library\n{CLEAR_TO 45}Service\nMargaret Campion\n\n");
-ALIGNED(4) const u8 gCreditsString_Special_Thanks_4[] = _("Special Thanks\n\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Takehiro_Izushi_Motoyasu_Tojima_Hitoshi_Yamagami_Hiroyuki_Uesugi[] = _("\nTakehiro Izushi\nMotoyasu Tojima\nHitoshi Yamagami\nHiroyuki Uesugi\n\n");
-ALIGNED(4) const u8 gCreditsString_Special_Thanks_5[] = _("Special Thanks\n\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Nicola_Pratt_Barlow_Shellie_Dow_Anthony_Howitt_Naoko_Saeki_Kyoko_Onishi[] = _("\nNicola Pratt-Barlow\nShellie Dow\nAnthony Howitt\nNaoko Saeki\nKyoko Onishi\n");
-ALIGNED(4) const u8 gCreditsString_Braille_Code_Check_4[] = _("\nBraille Code Check\n\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_The_Royal_New_Zealand_Foundation_of_the_Blind_Greg_Moran[] = _("\n\nThe Royal New Zealand\nFoundation of the Blind\nGreg Moran\n\n");
-ALIGNED(4) const u8 gCreditsString_Graphic_Designer[] = _("\n\nGraphic Designer\n\n\n\n");
-ALIGNED(4) const u8 gCreditsString_Akira_Kinashi[] = _("\n\n\nAkira Kinashi\n\n\n");
+static const u8 sCreditsTitle[] = _("Pokémon Shining Helix\nCredits");
 
 static const u16 sCreditsMonCircle_Pal[] = INCGFX_U16("graphics/credits_frlg/white_circle.pal", ".gbapal");
 static const u32 sCreditsMonCircle_Tiles[] = INCGFX_U32("graphics/credits_frlg/white_circle.png", ".8bpp.smol");
 static const u32 sCreditsMonCircle_Tilemap[] = INCGFX_U32("graphics/credits_frlg/white_circle.bin", ".smolTM");
-
-// Shining Helix: the last forms of the starters and of Tyler's Froakie. Pictures made by dev_scripts/gen4/starters.py.
-static const u32 sStarterFire1_Tiles[] = INCGFX_U32("graphics/credits_frlg/starter_fire_1.png", ".4bpp.smol");
-static const u32 sStarterFire2_Tiles[] = INCGFX_U32("graphics/credits_frlg/starter_fire_2.png", ".4bpp.smol");
-static const u32 sStarterGrass1_Tiles[] = INCGFX_U32("graphics/credits_frlg/starter_grass_1.png", ".4bpp.smol");
-static const u32 sStarterGrass2_Tiles[] = INCGFX_U32("graphics/credits_frlg/starter_grass_2.png", ".4bpp.smol");
-static const u32 sStarterWater1_Tiles[] = INCGFX_U32("graphics/credits_frlg/starter_water_1.png", ".4bpp.smol");
-static const u32 sStarterWater2_Tiles[] = INCGFX_U32("graphics/credits_frlg/starter_water_2.png", ".4bpp.smol");
-static const u32 sStarterRival1_Tiles[] = INCGFX_U32("graphics/credits_frlg/starter_rival_1.png", ".4bpp.smol");
-static const u32 sStarterRival2_Tiles[] = INCGFX_U32("graphics/credits_frlg/starter_rival_2.png", ".4bpp.smol");
 
 static const u32 sUnused = 0xF0;
 
@@ -405,70 +262,39 @@ static const struct CompressedGraphicsHeader sCopyrightOrTheEndGfxHeaders[] = {
 #define CREDITS_WAITBUTTON(time) { CREDITSSCRCMD_WAITBUTTON, .duration = time }
 
 static const struct CreditsScrcmd sCreditsScript[] = {
-    CREDITS_MAPNEXT(ROUTE23, 16),
-    CREDITS_PRINT(DIRECTOR, 300),
-    CREDITS_PRINT(ART_DIRECTOR_BATTLE_DIRECTOR, 300),
-    CREDITS_PRINT(PROGRAM_LEADER_PLANNING_LEADER_GRAPHIC_DESIGN_LEADER, 300),
-    CREDITS_PRINT(END, 60),
-    CREDITS_MAPNEXT(VIRIDIAN_CITY, 0),
-    CREDITS_PRINT(PROGRAMMERS, 211),
-    CREDITS_PRINT(SYSTEM_PROGRAMMERS, 211),
-    CREDITS_PRINT(GRAPHIC_DESIGNERS, 211),
-    CREDITS_MAPNEXT(PEWTER_CITY, 0),
-    CREDITS_PRINT(GRAPHIC_DESIGNERS_2, 211),
-    CREDITS_PRINT(MUSIC_COMPOSITION, 210),
-    CREDITS_PRINT(SOUND_EFFECTS, 210),
-    CREDITS_MON(STARTER_FIRE),
-    CREDITS_MAP(CERULEAN_CITY, 16),
-    CREDITS_PRINT(GAME_DESIGNERS, 211),
-    CREDITS_PRINT(GAME_DESIGNERS_2, 210),
-    CREDITS_PRINT(GAME_SCENARIO, 210),
-    CREDITS_MAPNEXT(ROUTE25, 16),
-    CREDITS_PRINT(SCRIPT_DESIGNER_MAP_DESIGNER, 211),
-    CREDITS_PRINT(PARAMETRIC_DESIGNERS, 210),
-    CREDITS_PRINT(POKEDEX_TEXT, 210),
-    CREDITS_MAPNEXT(VERMILION_CITY, 16),
-    CREDITS_PRINT(POKEMON_DESIGNERS, 211),
-    CREDITS_PRINT(POKEMON_DESIGNERS_2, 210),
-    CREDITS_PRINT(POKEMON_DESIGNERS_3, 210),
-    CREDITS_MON(STARTER_GRASS),
-    CREDITS_MAP(ROUTE10, 16),
-    CREDITS_PRINT(SUPPORTING_PROGRAMMERS, 211),
-    CREDITS_PRINT(NCL_PRODUCT_TESTING, 210),
-    CREDITS_PRINT(SPECIAL_THANKS, 210),
-    CREDITS_MAPNEXT(CELADON_CITY, 16),
-    CREDITS_PRINT(SPECIAL_THANKS_2, 221),
-    CREDITS_PRINT(SPECIAL_THANKS_3, 221),
-    CREDITS_PRINT(BRAILLE_CODE_CHECK, 221),
-    CREDITS_PRINT(INFORMATION_SUPERVISORS, 221),
-    CREDITS_PRINT(END, 51),
-    CREDITS_MAPNEXT(SAFFRON_CITY, 16),
-    CREDITS_PRINT(COORDINATORS, 211),
-    CREDITS_PRINT(TASK_MANAGERS, 210),
-    CREDITS_PRINT(PRODUCERS, 210),
-    CREDITS_MON(STARTER_WATER),
-    CREDITS_MAP(ROUTE17, 16),
-    CREDITS_PRINT(EXECUTIVE_DIRECTOR, 331),
-    CREDITS_PRINT(EXECUTIVE_PRODUCER, 331),
-    CREDITS_PRINT(EXECUTIVE_PRODUCER_2, 331),
-    CREDITS_MAPNEXT(FUCHSIA_CITY, 16),
-    CREDITS_PRINT(ENGLISH_VERSION_COORDINATORS, 221),
-    CREDITS_PRINT(TRANSLATOR_TEXT_EDITOR, 221),
-    CREDITS_PRINT(PROGRAMMERS_2, 221),
-    CREDITS_PRINT(ENVIRONMENT_TOOL_PROGRAMMERS, 221),
+    CREDITS_MAPNEXT(TIDEMARK, 16),
+    CREDITS_PRINT(GAME, 230),
+    CREDITS_PRINT(BASED_ON, 230),
+    CREDITS_MAPNEXT(WOODS, 0),
+    CREDITS_PRINT(ENGINE, 230),
+    CREDITS_MAPNEXT(DUSKMURK, 0),
+    CREDITS_PRINT(TILES, 230),
+    CREDITS_PRINT(TILES_2, 230),
+    CREDITS_MON(PARTY_1),
+    CREDITS_MAP(CANYON, 16),
+    CREDITS_PRINT(TILES_3, 230),
+    CREDITS_MAPNEXT(GLACIA, 16),
+    CREDITS_PRINT(TILES_4, 230),
+    CREDITS_PRINT(TILES_5, 230),
+    CREDITS_MAPNEXT(DUNE_SCAR, 16),
+    CREDITS_PRINT(TILES_6, 230),
+    CREDITS_MON(PARTY_2),
+    CREDITS_MAP(LUMARA, 16),
+    CREDITS_PRINT(TILES_7, 230),
+    CREDITS_PRINT(TILES_8, 230),
+    CREDITS_PRINT(SPRITES, 230),
+    CREDITS_MAPNEXT(CLOUD_RIDGE, 16),
+    CREDITS_PRINT(SPRITES_2, 230),
+    CREDITS_MON(PARTY_3),
+    CREDITS_MAP(DRAKESHIRE, 16),
+    CREDITS_PRINT(THANKS, 230),
+    CREDITS_MAPNEXT(MAGMAW, 16),
+    CREDITS_PRINT(CAST, 230),
+    CREDITS_MON(PARTY_4),
+    CREDITS_MAP(LEAGUE, 16),
+    CREDITS_PRINT(PLAYER, 230),
     CREDITS_PRINT(END, 52),
-    CREDITS_MAPNEXT(CINNABAR_ISLAND, 16),
-    CREDITS_PRINT(GRAPHIC_DESIGNER, 210),
-    CREDITS_PRINT(NOA_PRODUCT_TESTING, 210),
-    CREDITS_PRINT(BRAILLE_CODE_CHECK_2, 211),
-    CREDITS_MON(STARTER_RIVAL),
-    CREDITS_MAP(ROUTE21_NORTH, 16),
-    CREDITS_PRINT(BRAILLE_CODE_CHECK_3, 221),
-    CREDITS_PRINT(BRAILLE_CODE_CHECK_4, 221),
-    CREDITS_PRINT(SPECIAL_THANKS_4, 221),
-    CREDITS_PRINT(SPECIAL_THANKS_5, 221),
-    CREDITS_PRINT(END, 52),
-    CREDITS_THEENDGFX(ALLRIGHTSRESERVED, 224),
+    CREDITS_THEENDGFX(ALLRIGHTSRESERVED, 30),
     CREDITS_THEENDGFX(THEEND, 240),
     CREDITS_WAITBUTTON(600)
 };
@@ -487,12 +313,6 @@ static const struct WindowTemplate sCreditsWindowTemplate = {
     .baseBlock = 0x008
 };
 
-static const u16 sPlayerMale_Pal[]     = INCGFX_U16("graphics/credits_frlg/player_male.png", ".gbapal");
-static const u32 sPlayerMale_Tiles[]   = INCGFX_U32("graphics/credits_frlg/player_male.png", ".4bpp.smol");
-static const u16 sPlayerFemale_Pal[]   = INCGFX_U16("graphics/credits_frlg/player_female.png", ".gbapal");
-static const u32 sPlayerFemale_Tiles[] = INCGFX_U32("graphics/credits_frlg/player_female.png", ".4bpp.smol");
-static const u16 sRival_Pal[]          = INCGFX_U16("graphics/credits_frlg/rival.png", ".gbapal");
-static const u32 sRival_Tiles[]        = INCGFX_U32("graphics/credits_frlg/rival.png", ".4bpp.smol");
 static const u16 sGround_Grass_Pal[]   = INCGFX_U16("graphics/credits_frlg/ground_grass.png", ".gbapal");
 static const u32 sGround_Grass_Tiles[] = INCGFX_U32("graphics/credits_frlg/ground_grass.png", ".4bpp.smol");
 static const u16 sGround_Dirt_Pal[]    = INCGFX_U16("graphics/credits_frlg/ground_dirt.png", ".gbapal");
@@ -506,39 +326,6 @@ static const u16 sPlayerRivalSpriteParams[][3] = {
     { 0, 3, 0 },
     { 1, 1, 2 },
     { 0, 0, 3 }
-};
-
-static const struct OamData sOamData_PlayerOrRival = {
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .mosaic = FALSE,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .bpp = ST_OAM_4BPP,
-    .shape = ST_OAM_SQUARE,
-    .size = ST_OAM_SIZE_3,
-    .tileNum = 0x000,
-    .priority = 0,
-    .paletteNum = 15
-};
-
-const union AnimCmd sAnimCmds_PlayerOrRival[] = {
-    ANIMCMD_FRAME(0x000, 8),
-    ANIMCMD_FRAME(0x040, 8),
-    ANIMCMD_FRAME(0x080, 8),
-    ANIMCMD_FRAME(0x0C0, 8),
-    ANIMCMD_FRAME(0x100, 8),
-    ANIMCMD_FRAME(0x140, 8),
-    ANIMCMD_JUMP(0)
-};
-
-const union AnimCmd *const sAnimCmdTable_PlayerOrRival[] = {
-    sAnimCmds_PlayerOrRival
-};
-
-static const struct SpriteTemplate sPlayerOrRivalSpriteTemplate = {
-    .oam = &sOamData_PlayerOrRival,
-    .anims = sAnimCmdTable_PlayerOrRival,
-    .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCallbackDummy
 };
 
 static const struct OamData sOamData_Ground = {
@@ -592,144 +379,104 @@ static const struct SpriteTemplate sGroundSpriteTemplate_Static = {
     .callback = SpriteCallbackDummy
 };
 
-static const struct CreditsOverworldCmd sOverworldCmd_Route23[] = {
-    CREDITSOVWLDLOADMAP(MAP_ROUTE23, 11, 107, 1),
-    CREDITSOVWLDSCROLL(0, 1, 0x0500), // Scroll down
+static const struct CreditsOverworldCmd sOverworldCmd_TidemarkTown[] = {
+    CREDITSOVWLDLOADMAP(MAP_TIDEMARK_TOWN, 22, 34, 1),
+    CREDITSOVWLDSCROLL(0, -1, 0x0500),
     CREDITSOVWLDEND
 };
 
-static const struct CreditsOverworldCmd sOverworldCmd_ViridianCity[] = {
-    CREDITSOVWLDLOADMAP(MAP_VIRIDIAN_CITY, 30, 34, 1),
-    CREDITSOVWLDSCROLL(0, -1, 0x0500), // Scroll up
+static const struct CreditsOverworldCmd sOverworldCmd_TidemarkWoods[] = {
+    CREDITSOVWLDLOADMAP(MAP_TIDEMARK_WOODS, 18, 30, 1),
+    CREDITSOVWLDSCROLL(1, 0, 0x0500),
     CREDITSOVWLDEND
 };
 
-static const struct CreditsOverworldCmd sOverworldCmd_PewterCity[] = {
-    CREDITSOVWLDLOADMAP(MAP_PEWTER_CITY, 20, 26, 1),
-    CREDITSOVWLDSCROLL(0, -1, 0x0500), // Scroll up
+static const struct CreditsOverworldCmd sOverworldCmd_Duskmurk[] = {
+    CREDITSOVWLDLOADMAP(MAP_DUSKMURK_TOWN, 30, 42, 1),
+    CREDITSOVWLDSCROLL(0, -1, 0x0500),
     CREDITSOVWLDEND
 };
 
-static const struct CreditsOverworldCmd sOverworldCmd_CeruleanCity[] = {
-    CREDITSOVWLDLOADMAP(MAP_CERULEAN_CITY, 8, 6, 1),
-    CREDITSOVWLDSCROLL(1, 1, 0x0500), // Scroll right and down
+static const struct CreditsOverworldCmd sOverworldCmd_Canyon[] = {
+    CREDITSOVWLDLOADMAP(MAP_HOLLOWED_CANYON, 22, 40, 1),
+    CREDITSOVWLDSCROLL(1, 0, 0x0500),
     CREDITSOVWLDEND
 };
 
-static const struct CreditsOverworldCmd sOverworldCmd_Route25[] = {
-    CREDITSOVWLDLOADMAP(MAP_ROUTE25, 25, 6, 1),
-    CREDITSOVWLDSCROLL(1, 0, 0x0500), // Scroll right
+static const struct CreditsOverworldCmd sOverworldCmd_Glacia[] = {
+    CREDITSOVWLDLOADMAP(MAP_GLACIA_CITY, 30, 56, 1),
+    CREDITSOVWLDSCROLL(0, -1, 0x0500),
     CREDITSOVWLDEND
 };
 
-static const struct CreditsOverworldCmd sOverworldCmd_VermilionCity[] = {
-    CREDITSOVWLDLOADMAP(MAP_VERMILION_CITY, 9, 7, 1),
-    CREDITSOVWLDSCROLL(1, 1, 0x0500), // Scroll right and down
+static const struct CreditsOverworldCmd sOverworldCmd_DuneScar[] = {
+    CREDITSOVWLDLOADMAP(MAP_DUNE_SCAR, 28, 40, 1),
+    CREDITSOVWLDSCROLL(0, -1, 0x0500),
     CREDITSOVWLDEND
 };
 
-static const struct CreditsOverworldCmd sOverworldCmd_Route10[] = {
-    CREDITSOVWLDLOADMAP(MAP_ROUTE10, 11, 68, 1),
-    CREDITSOVWLDSCROLL(0, 1, 0x0500), // Scroll down
+static const struct CreditsOverworldCmd sOverworldCmd_Lumara[] = {
+    CREDITSOVWLDLOADMAP(MAP_LUMARA_CITY, 12, 42, 1),
+    CREDITSOVWLDSCROLL(1, 0, 0x0500),
     CREDITSOVWLDEND
 };
 
-static const struct CreditsOverworldCmd sOverworldCmd_CeladonCity[] = {
-    CREDITSOVWLDLOADMAP(MAP_CELADON_CITY, 48, 16, 1),
-    CREDITSOVWLDSCROLL(-1, 0, 0x0500), // Scroll left
+static const struct CreditsOverworldCmd sOverworldCmd_CloudRidge[] = {
+    CREDITSOVWLDLOADMAP(MAP_CLOUD_RIDGE, 24, 42, 1),
+    CREDITSOVWLDSCROLL(0, -1, 0x0500),
     CREDITSOVWLDEND
 };
 
-static const struct CreditsOverworldCmd sOverworldCmd_SaffronCity[] = {
-    CREDITSOVWLDLOADMAP(MAP_SAFFRON_CITY, 39, 5, 1),
-    CREDITSOVWLDSCROLL(0, 1, 0x0500), // Scroll down
+static const struct CreditsOverworldCmd sOverworldCmd_Drakeshire[] = {
+    CREDITSOVWLDLOADMAP(MAP_DRAKESHIRE, 28, 44, 1),
+    CREDITSOVWLDSCROLL(0, -1, 0x0500),
     CREDITSOVWLDEND
 };
 
-static const struct CreditsOverworldCmd sOverworldCmd_Route17[] = {
-    CREDITSOVWLDLOADMAP(MAP_ROUTE17, 7, 43, 1),
-    CREDITSOVWLDSCROLL(0, 1, 0x0500), // Scroll down
+static const struct CreditsOverworldCmd sOverworldCmd_Magmaw[] = {
+    CREDITSOVWLDLOADMAP(MAP_MAGMAW, 30, 52, 1),
+    CREDITSOVWLDSCROLL(0, -1, 0x0500),
     CREDITSOVWLDEND
 };
 
-static const struct CreditsOverworldCmd sOverworldCmd_FuchsiaCity[] = {
-    CREDITSOVWLDLOADMAP(MAP_FUCHSIA_CITY, 28, 5, 1),
-    CREDITSOVWLDSCROLL(0, 1, 0x0500), // Scroll down
+static const struct CreditsOverworldCmd sOverworldCmd_League[] = {
+    CREDITSOVWLDLOADMAP(MAP_MAREA_LEAGUE_PLAZA, 18, 28, 1),
+    CREDITSOVWLDSCROLL(0, -1, 0x0500),
     CREDITSOVWLDEND
-};
-
-static const struct CreditsOverworldCmd sOverworldCmd_CinnabarIsland[] = {
-    CREDITSOVWLDLOADMAP(MAP_CINNABAR_ISLAND, 13, 17, 1),
-    CREDITSOVWLDSCROLL(0, -1, 0x0500), // Scroll up
-    CREDITSOVWLDEND
-};
-
-static const struct CreditsOverworldCmd sOverworldCmd_Route21[] = {
-    CREDITSOVWLDLOADMAP(MAP_ROUTE21_NORTH, 8, 20, 1),
-    CREDITSOVWLDSCROLL(0, -1, 0x0500), // Scroll up
-    CREDITSOVWLDEND,
 };
 
 static const struct CreditsOverworldCmd *const sOverworldMapScenes[] = {
-    sOverworldCmd_Route23,
-    sOverworldCmd_ViridianCity,
-    sOverworldCmd_PewterCity,
-    sOverworldCmd_CeruleanCity,
-    sOverworldCmd_Route25,
-    sOverworldCmd_VermilionCity,
-    sOverworldCmd_Route10,
-    sOverworldCmd_CeladonCity,
-    sOverworldCmd_SaffronCity,
-    sOverworldCmd_Route17,
-    sOverworldCmd_FuchsiaCity,
-    sOverworldCmd_CinnabarIsland,
-    sOverworldCmd_Route21
+    [CREDITS_MAP_TIDEMARK] = sOverworldCmd_TidemarkTown,
+    [CREDITS_MAP_WOODS] = sOverworldCmd_TidemarkWoods,
+    [CREDITS_MAP_DUSKMURK] = sOverworldCmd_Duskmurk,
+    [CREDITS_MAP_CANYON] = sOverworldCmd_Canyon,
+    [CREDITS_MAP_GLACIA] = sOverworldCmd_Glacia,
+    [CREDITS_MAP_DUNE_SCAR] = sOverworldCmd_DuneScar,
+    [CREDITS_MAP_LUMARA] = sOverworldCmd_Lumara,
+    [CREDITS_MAP_CLOUD_RIDGE] = sOverworldCmd_CloudRidge,
+    [CREDITS_MAP_DRAKESHIRE] = sOverworldCmd_Drakeshire,
+    [CREDITS_MAP_MAGMAW] = sOverworldCmd_Magmaw,
+    [CREDITS_MAP_LEAGUE] = sOverworldCmd_League,
 };
 
 static const struct CreditsTextHeader sCreditsTexts[] = {
-    { gCreditsString_Director, gCreditsString_Junichi_Masuda, FALSE },
-    { gCreditsString_Art_Director_Battle_Director, gCreditsString_Ken_Sugimori_Shigeki_Morimoto, FALSE },
-    { gCreditsString_Program_Leader_Planning_Leader_Graphic_Design_Leader, gCreditsString_Tetsuya_Watanabe_Koji_Nishino_Takao_Unno, FALSE },
-    { gCreditsString_Programmers, gCreditsString_Hiroyuki_Nakamura_Masao_Taya_Satoshi_Nohara_Miyuki_Iwasawa_Daisuke_Goto, FALSE },
-    { gCreditsString_System_Programmers, gCreditsString_Tetsuya_Watanabe_Akito_Mori_Hisashi_Sogabe_Sousuke_Tamada, TRUE  },
-    { gCreditsString_Graphic_Designers, gCreditsString_Takao_Unno_Asuka_Iwashita_Kanako_Eo_Hiroki_Fuchino, TRUE  },
-    { gCreditsString_Graphic_Designers_2, gCreditsString_Ken_Sugimori_Hironobu_Yoshida, TRUE  },
-    { gCreditsString_Music_Composition, gCreditsString_Go_Ichinose_Junichi_Masuda, TRUE  },
-    { gCreditsString_Sound_Effects, gCreditsString_Go_Ichinose, FALSE },
-    { gCreditsString_Game_Designers, gCreditsString_Junichi_Masuda_Koji_Nishino_Tetsuji_Ohta, FALSE },
-    { gCreditsString_Game_Designers_2, gCreditsString_Hitomi_Sato_Shigeru_Ohmori_Tadashi_Takahashi, FALSE },
-    { gCreditsString_Game_Scenario, gCreditsString_Hitomi_Sato_Satoshi_Tajiri, TRUE  },
-    { gCreditsString_Script_Designer_Map_Designer, gCreditsString_Satoshi_Nohara_Shigeru_Ohmori, FALSE },
-    { gCreditsString_Parametric_Designers, gCreditsString_Koji_Nishino_Tetsuji_Ohta_Shigeki_Morimoto, FALSE },
-    { gCreditsString_POKeDEX_Text, gCreditsString_Kenji_Matsushima, FALSE },
-    { gCreditsString_POKeMON_Designers, gCreditsString_Ken_Sugimori_Motofumi_Fujiwara_Shigeki_Morimoto_Hironobu_Yoshida, TRUE  },
-    { gCreditsString_POKeMON_Designers_2, gCreditsString_Satoshi_Ohta_Asuka_Iwashita_Takao_Unno_Kanako_Eo_Aimi_Tomita, FALSE },
-    { gCreditsString_POKeMON_Designers_3, gCreditsString_Atsuko_Nishida_Muneo_Saito_Rena_Yoshikawa_Jun_Okutani, TRUE  },
-    { gCreditsString_Supporting_Programmers, gCreditsString_Teruyuki_Yoshioka_Takao_Nakano_Satoshi_Mitsuhara_Daisuke_Hoshino, FALSE },
-    { gCreditsString_NCL_Product_Testing, gCreditsString_NCL_Super_Mario_Club, FALSE },
-    { gCreditsString_Special_Thanks, gCreditsString_Hiro_Nakamura_Hiroyuki_Uesugi_Teruki_Murakawa_Kazuya_Suyama, FALSE },
-    { gCreditsString_Special_Thanks_2, gCreditsString_Kenji_Tominaga_Kenjiro_Ito_Tomotaka_Komura_Michiko_Takizawa, FALSE },
-    { gCreditsString_Special_Thanks_3, gCreditsString_Makiko_Takada_Mikiko_Ohashi_Shusaku_Egami_Takanao_Kondo_Rui_Kawaguchi, FALSE },
-    { gCreditsString_Braille_Code_Check, gCreditsString_Japan_Braille_Library, FALSE },
-    { gCreditsString_Information_Supervisors, gCreditsString_Hiroki_Enomoto_Kazuyuki_Terada_Yuri_Sakurai_Yumi_Funasaka_Naoko_Yanase, FALSE },
-    { gCreditsString_Coordinators, gCreditsString_Azusa_Tajima_Akira_Kinashi_Kazuki_Yoshihara_Retsuji_Nomoto, FALSE },
-    { gCreditsString_Task_Managers, gCreditsString_Hitoshi_Yamagami_Gakuji_Nomoto, TRUE  },
-    { gCreditsString_Producers, gCreditsString_Hiroyuki_Jinnai_Takehiro_Izushi_Hiroaki_Tsuru, FALSE },
-    { gCreditsString_Executive_Director, gCreditsString_Satoshi_Tajiri, FALSE },
-    { gCreditsString_Executive_Producer, gCreditsString_Satoru_Iwata, FALSE },
-    { gCreditsString_Executive_Producer_2, gCreditsString_Tsunekaz_Ishihara, FALSE },
-    { gCreditsString_English_Version_Coordinators, gCreditsString_Hiro_Nakamura_Seth_McMahill, FALSE },
-    { gCreditsString_Translator_Text_Editor, gCreditsString_Nob_Ogasawara_Teresa_Lillygren, FALSE },
-    { gCreditsString_Programmers_2, gCreditsString_Teruki_Murakawa_Souichi_Yamamoto_Yuichiro_Ito_Akira_Kinashi, FALSE },
-    { gCreditsString_Environment_Tool_Programmers, gCreditsString_Teruki_Murakawa_Souichi_Yamamoto_Kimiko_Nakamichi, TRUE  },
-    { gCreditsString_NOA_Product_Testing, gCreditsString_Thomas_Hertzog_Kathy_Huguenard_Mika_Kurosawa, TRUE  },
-    { gCreditsString_Braille_Code_Check_2, gCreditsString_National_Federation_of_the_Blind_Patricia_A_Maurer_Japan_Braille_Library_European_Blind_Union, TRUE  },
-    { gCreditsString_Braille_Code_Check_3, gCreditsString_National_Information_Library_Service_Margaret_Campion, TRUE  },
-    { gCreditsString_Special_Thanks_4, gCreditsString_Takehiro_Izushi_Motoyasu_Tojima_Hitoshi_Yamagami_Hiroyuki_Uesugi, FALSE },
-    { gCreditsString_Special_Thanks_5, gCreditsString_Nicola_Pratt_Barlow_Shellie_Dow_Anthony_Howitt_Naoko_Saeki_Kyoko_Onishi, FALSE },
-    { gCreditsString_Braille_Code_Check_4, gCreditsString_The_Royal_New_Zealand_Foundation_of_the_Blind_Greg_Moran, FALSE },
-    { gCreditsString_Graphic_Designer, gCreditsString_Akira_Kinashi, FALSE },
-    { gText_EmptyString2, gText_EmptyString2, FALSE }
+    [CREDITS_STRING_GAME] = { COMPOUND_STRING("Pokémon Shining Helix"), COMPOUND_STRING("\nA fan game set in MAREA\nWorld, story and ideas:\nthe creator of this game\nBuilt together with Claude"), FALSE },
+    [CREDITS_STRING_BASED_ON] = { COMPOUND_STRING("Based on"), COMPOUND_STRING("\nPokémon FireRed Version\nby GAME FREAK, Nintendo and\nCreatures\nPokémon belongs to them."), FALSE },
+    [CREDITS_STRING_ENGINE] = { COMPOUND_STRING("Game engine"), COMPOUND_STRING("\npokeemerald-expansion\nby RHH (Rom Hacking Hideout)\npokeemerald and pokefirered\nby pret"), FALSE },
+    [CREDITS_STRING_TILES] = { COMPOUND_STRING("Outdoor tiles"), COMPOUND_STRING("\nIkarus Tileset Patch FR V3.2\nIkarus Lost Property v2.4\nby Ikarus\nBug fixes: LibertyTwins"), FALSE },
+    [CREDITS_STRING_TILES_2] = { COMPOUND_STRING("Tile graphics"), COMPOUND_STRING("\nAlucus\nChaoticCherryCake\nCilerba\nTheEnglishKiwi"), FALSE },
+    [CREDITS_STRING_TILES_3] = { COMPOUND_STRING("Tile graphics"), COMPOUND_STRING("\nFalsefate\nGallanty\nGigatom\nJesse (TB pro)"), FALSE },
+    [CREDITS_STRING_TILES_4] = { COMPOUND_STRING("Tile graphics"), COMPOUND_STRING("\nKlnothincomin\nKyledove\nLightbulb15\nMagicscarf"), FALSE },
+    [CREDITS_STRING_TILES_5] = { COMPOUND_STRING("Tile graphics"), COMPOUND_STRING("\nMidnitez-REMIX\nNewtiteuf\nNickC\nPrince Legendario"), FALSE },
+    [CREDITS_STRING_TILES_6] = { COMPOUND_STRING("Tile graphics"), COMPOUND_STRING("\nRayquazadot\nScarex3wer\nSpaceemotion\nSpeeddialga"), FALSE },
+    [CREDITS_STRING_TILES_7] = { COMPOUND_STRING("Tile graphics"), COMPOUND_STRING("\nSylver1984\nThunderdove\nWilliam GF\nWesleyFG"), FALSE },
+    [CREDITS_STRING_TILES_8] = { COMPOUND_STRING("Tile graphics"), COMPOUND_STRING("\nZetavares852\n674521\nHeavy-Metal-Lover"), FALSE },
+    [CREDITS_STRING_SPRITES] = { COMPOUND_STRING("Pokémon sprites"), COMPOUND_STRING("\nSugimori palettes and sprites\nDS-style Gen VI sprites\nGen VII and beyond sprites\n(PokéCommunity) and RHH"), FALSE },
+    [CREDITS_STRING_SPRITES_2] = { COMPOUND_STRING("Mega Evolution walking sprites"), COMPOUND_STRING("\nprincess-phoenix\nlarryturbo\nkidkatt"), FALSE },
+    [CREDITS_STRING_THANKS] = { COMPOUND_STRING("Special thanks"), COMPOUND_STRING("\nSkeli789 and the Complete\nFireRed Upgrade\nEveryone who tested the game\nThe people who made Pokémon"), FALSE },
+    [CREDITS_STRING_CAST] = { COMPOUND_STRING("The people of MAREA"), COMPOUND_STRING("\nBROOKS, MARLEY, GIDEON,\nAPOLLO, ROYCE, TOBIAS, VENESSA,\nHANK, KAITO, MIRA, LUCIEN,\nKAIRI, TYLER, ALMOND and MOM"), FALSE },
+    [CREDITS_STRING_PLAYER] = { COMPOUND_STRING("And the CHAMPION"), COMPOUND_STRING("\nYou.\n\nThank you for playing!"), FALSE },
+    [CREDITS_STRING_END] = { gText_EmptyString2, gText_EmptyString2, FALSE }
 };
 
 void CB2_StartCreditsSequence(void)
@@ -889,7 +636,7 @@ static s32 RollCredits(void)
             
         }
         sCreditsMgr->timer = 360;
-        AddTextPrinterParameterized4(sCreditsMgr->windowId, FONT_NORMAL, 0x08, 0x29, 1, 2, sTextColor_Header, 0, TITLE_TEXT);
+        AddTextPrinterParameterized4(sCreditsMgr->windowId, FONT_NORMAL, 0x08, 0x29, 1, 2, sTextColor_Header, 0, sCreditsTitle);
         sCreditsMgr->mainseqno = CREDITSSCENE_WAIT_TITLE_STAFF;
         return 0;
     case CREDITSSCENE_WAIT_TITLE_STAFF:
@@ -985,17 +732,17 @@ static s32 RollCredits(void)
             {}
             switch (sCreditsMgr->whichMon)
             {
-            case 3:
+            case CREDITS_MAP_CANYON:
             default:
                 win0v[0] = 1;
                 break;
-            case 6:
+            case CREDITS_MAP_LUMARA:
                 win0v[0] = 2;
                 break;
-            case 9:
+            case CREDITS_MAP_DRAKESHIRE:
                 win0v[0] = 3;
                 break;
-            case 12:
+            case CREDITS_MAP_LEAGUE:
                 win0v[0] = 4;
                 break;
             }
@@ -1067,34 +814,51 @@ static void VBlankCB(void)
     TransferPlttBuffer();
 }
 
-static const struct
+// Shining Helix: the Pokemon that won. Fewer than four of them: the last ones are shown again.
+static struct Pokemon *GetCreditsMon(u8 whichMon)
 {
-    u16 species;
-    const u32 *tiles1;
-    const u32 *tiles2;
-} sCreditsMons[] =
-{
-    [CREDITSMON_STARTER_FIRE] = {STARTER_FIRE_FINAL, sStarterFire1_Tiles, sStarterFire2_Tiles},
-    [CREDITSMON_STARTER_GRASS] = {STARTER_GRASS_FINAL, sStarterGrass1_Tiles, sStarterGrass2_Tiles},
-    [CREDITSMON_STARTER_WATER] = {STARTER_WATER_FINAL, sStarterWater1_Tiles, sStarterWater2_Tiles},
-    [CREDITSMON_STARTER_RIVAL] = {STARTER_RIVAL_FINAL, sStarterRival1_Tiles, sStarterRival2_Tiles},
-};
+    u32 i, n = 0;
+    struct Pokemon *mon, *first = NULL;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        mon = &gParties[B_TRAINER_PLAYER][i];
+        if (GetMonData(mon, MON_DATA_SPECIES_OR_EGG) == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
+            continue;
+        if (first == NULL)
+            first = mon;
+        if (n++ == whichMon)
+            return mon;
+    }
+    return first;
+}
 
 static void LoadCreditsMonPic(u8 whichMon)
 {
-    InitWindows(sWindowTemplates_CreditsMon);
+    struct Pokemon *mon = GetCreditsMon(whichMon);
+    enum Species species = SPECIES_LUGIA;
+    u32 personality = 0;
+    bool32 isShiny = FALSE;
+
+    if (mon != NULL)
+    {
+        species = GetMonData(mon, MON_DATA_SPECIES);
+        personality = GetMonData(mon, MON_DATA_PERSONALITY);
+        isShiny = IsMonShiny(mon);
+    }
+    InitWindows(sWindowTemplates_Mon);
     FillWindowPixelBuffer(0, PIXEL_FILL(0));
-    CreateTrainerCardMonIconSprite(sCreditsMons[whichMon].species, FALSE, 0, TRUE, 0, 0, 10, 0);
-    CopyToWindowPixelBuffer(1, sCreditsMons[whichMon].tiles1, 0, 0);
-    CopyToWindowPixelBuffer(2, sCreditsMons[whichMon].tiles2, 0, 0);
+    CreateTrainerCardMonIconSprite(species, isShiny, personality, TRUE, 0, 0, 10, 0);
+    if (mon != NULL)
+        LoadPalette(GetMonFrontSpritePal(mon), BG_PLTT_ID(10), PLTT_SIZE_4BPP); // synthetic colors, too
     CopyWindowToVram(0, COPYWIN_GFX);
-    CopyWindowToVram(1, COPYWIN_GFX);
-    CopyWindowToVram(2, COPYWIN_GFX);
 }
 
 static enum Species GetCreditsMonSpecies(u8 whichMon)
 {
-    return sCreditsMons[whichMon].species;
+    struct Pokemon *mon = GetCreditsMon(whichMon);
+
+    return mon != NULL ? GetMonData(mon, MON_DATA_SPECIES) : SPECIES_LUGIA;
 }
 
 static bool32 DoCreditsMonScene(void)
@@ -1168,7 +932,7 @@ static bool32 DoCreditsMonScene(void)
             sCreditsMgr->creditsMonTimer--;
         else
         {
-            if (sCreditsMgr->unk_0E < 3)
+            if (sCreditsMgr->unk_0E < 1)
             {
                 PutWindowTilemap(sCreditsMgr->unk_0E);
                 CopyBgTilemapBufferToVram(0);
@@ -1297,7 +1061,7 @@ static void Task_MovePlayerAndGroundSprites(u8 taskId)
     case 2:
         if (sCreditsMgr->unk_1D & 1)
         {
-            if (gSprites[data->characterSpriteId].y != 0x50)
+            if (gSprites[data->groundSpriteId].y != DISPLAY_HEIGHT / 2 + 38)
             {
                 gSprites[data->characterSpriteId].y--;
                 gSprites[data->groundSpriteId].y--;
@@ -1323,7 +1087,6 @@ static void DestroyPlayerOrRivalSprite(void)
     if (sCreditsMgr->taskId != TASK_NONE)
     {
         struct CreditsTaskData * data = (void *)gTasks[sCreditsMgr->taskId].data;
-        FreeSpriteTilesByTag(data->characterTilesTag);
         DestroySprite(&gSprites[data->characterSpriteId]);
         FreeSpriteTilesByTag(data->groundTilesTag);
         DestroySprite(&gSprites[data->groundSpriteId]);
@@ -1364,41 +1127,20 @@ static void LoadPlayerOrRivalSprite(u8 whichScene)
         data->spriteMoveCmd = sPlayerRivalSpriteParams[whichScene][2];
         data->characterTilesTag = GFXTAG_CHARACTER;
         data->characterPalTag = TAG_NONE;
-        switch (sPlayerRivalSpriteParams[whichScene][0])
-        {
-        case 0:
-            // Player
-            if (gSaveBlock2Ptr->playerGender == MALE)
-            {
-                sprSheet.data = sPlayerMale_Tiles;
-                sprSheet.size = 0x3000;
-                sprSheet.tag = data->characterTilesTag;
-                LoadCompressedSpriteSheet(&sprSheet);
-                LoadPalette(sPlayerMale_Pal, OBJ_PLTT_ID(15), sizeof(sPlayerMale_Pal));
-            }
-            else
-            {
-                sprSheet.data = sPlayerFemale_Tiles;
-                sprSheet.size = 0x3000;
-                sprSheet.tag = data->characterTilesTag;
-                LoadCompressedSpriteSheet(&sprSheet);
-                LoadPalette(sPlayerFemale_Pal, OBJ_PLTT_ID(15), sizeof(sPlayerFemale_Pal));
-            }
-            break;
-        case 1:
-            // Rival
-            sprSheet.data = sRival_Tiles;
-            sprSheet.size = 0x3000;
-            sprSheet.tag = data->characterTilesTag;
-            LoadCompressedSpriteSheet(&sprSheet);
-            LoadPalette(sRival_Pal, OBJ_PLTT_ID(15), sizeof(sRival_Pal));
-            break;
-        }
-        sprTemplate = sPlayerOrRivalSpriteTemplate;
-        sprTemplate.tileTag = data->characterTilesTag;
-        data->characterSpriteId = CreateSprite(&sprTemplate, x, y, 0);
+        // Shining Helix: walking sprites (0 = the player in the chosen clothes, 1 = Tyler)
+        u32 gfxId = sPlayerRivalSpriteParams[whichScene][0] == 0 ? GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_NORMAL) : OBJ_EVENT_GFX_RIVAL_TYLER;
+        const struct ObjectEventGraphicsInfo *info = GetObjectEventGraphicsInfo(gfxId);
+        const struct SubspriteTable *subsprites;
+
+        CopyObjectGraphicsInfoToSpriteTemplate(gfxId, SpriteCallbackDummy, &sprTemplate, &subsprites);
+        sprTemplate.tileTag = TAG_NONE;
+        sprTemplate.paletteTag = TAG_NONE;
+        PatchObjectPalette(info->paletteTag, 15);
+        data->characterSpriteId = CreateSprite(&sprTemplate, x, y + 26 - info->height / 2, 0);
         gSprites[data->characterSpriteId].oam.paletteNum = 15;
+        gSprites[data->characterSpriteId].oam.priority = 0;
         gSprites[data->characterSpriteId].subpriority = 0;
+        StartSpriteAnim(&gSprites[data->characterSpriteId], sPlayerRivalSpriteParams[whichScene][0] == 0 ? ANIM_RUN_WEST : ANIM_STD_FACE_SOUTH);
 
         data->groundTilesTag = GFXTAG_GROUND;
         data->groundPalTag = TAG_NONE;

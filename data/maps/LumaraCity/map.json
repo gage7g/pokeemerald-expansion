@@ -40,9 +40,10 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "LumaraCity_EventScript_TowerGuard",
-      "flag": "0"
+      "flag": "FLAG_SHA_YEAR_LATER"
     },
     {
+      "local_id": "LOCALID_LUMARA_ROAD_GUARD",
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_WORKER_M",
       "x": 12,
@@ -54,7 +55,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "LumaraCity_EventScript_RoadGuard",
-      "flag": "FLAG_OLD_VICTORY_ROAD_OPEN"
+      "flag": "0"
     },
     {
       "type": "object",
@@ -124,7 +125,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "LumaraCity_EventScript_Loader",
-      "flag": "0"
+      "flag": "FLAG_SHA_YEAR_LATER"
     },
     {
       "type": "object",
@@ -138,7 +139,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "LumaraCity_EventScript_Loader2",
-      "flag": "0"
+      "flag": "FLAG_SHA_YEAR_LATER"
     },
     {
       "type": "object",
@@ -420,6 +421,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SH_EventScript_PierAlmond",
       "flag": "FLAG_GOT_STARTER_STONE"
+    },
+    {
+      "local_id": "LOCALID_AFTER_ROAD_PIKE",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CHIEF_PIKE",
+      "x": 13,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_1F"
     }
   ],
   "warp_events": [
