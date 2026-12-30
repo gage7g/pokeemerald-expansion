@@ -5,7 +5,7 @@ Open story questions: use the picks in wip/story and wip/finale.
 - [ ] raid: badge 7 to dawn, 4 admin fights with partners, Boss, Apex Deoxys (wip/finale scenes 1-12)
 - [x] after: one year later, New Victory Road, League, Old Victory Road, Genesect (wip/finale scenes 13-19)
 - [ ] playA: play-test start to gym 3 and fix
-- [ ] playB: play-test gym 4 to gym 8 and fix
+- [x] playB: play-test gym 4 to gym 8 and fix
 - [x] starters: Chespin, Fennekin, Mudkip (owner chose Fennekin and Mudkip, said no to Sceptile and Chikorita; Chespin is a pick, Bulbasaur offered); rival keeps Froakie
 - [x] megas: a Mega Ring in the story (nothing gives one today), the starters' stones, more stones across the region
 - [x] mapsC: Noxlight rooms, lighthouse and its inside, Ridge Hollow, Test Island banner
