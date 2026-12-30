@@ -76,3 +76,7 @@ FrostbiteCavern_B1F_Text_Terminal:
 	.string "SHIPPING LIST: 12 crates, DUNE\n"
 	.string "SCAR. 9 crates, MAGMAW.\p"
 	.string "Note: MAGMAW wants them alive.$"
+
+FrostbiteCavern_B1F_EventScript_ItemMegaFroslassite::
+	finditem ITEM_FROSLASSITE
+	end

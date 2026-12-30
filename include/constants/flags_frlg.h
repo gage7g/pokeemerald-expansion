@@ -2736,4 +2736,23 @@
 #define FLAG_ITEM_NEW_VICTORY_4                      FLAG_0x381
 // end oldvr
 
+#define FLAG_GOT_CAMERUPTITE                         FLAG_0x0CD // Shining Helix
+#define FLAG_GOT_RAICHUNITE_Y                        FLAG_0x0CE // Shining Helix
+#define FLAG_GOT_HAWLUCHANITE                        FLAG_0x0CF // Shining Helix
+#define FLAG_GOT_GARCHOMPITE_Z                       FLAG_0x0D0 // Shining Helix
+#define FLAG_GOT_STARTER_STONE                       FLAG_0x0D1 // Shining Helix
+#define FLAG_GOT_PARTNER_STONE                       FLAG_0x0D2 // Shining Helix
+#define FLAG_ITEM_EXCADRITE                          FLAG_0x0C0 // Shining Helix
+#define FLAG_ITEM_ABOMASITE                          FLAG_0x0C1 // Shining Helix
+#define FLAG_ITEM_FROSLASSITE                        FLAG_0x0C2 // Shining Helix
+#define FLAG_ITEM_GOLURKITE                          FLAG_0x0C3 // Shining Helix
+#define FLAG_ITEM_SKARMORITE                         FLAG_0x0C4 // Shining Helix
+#define FLAG_ITEM_GYARADOSITE                        FLAG_0x0C5 // Shining Helix
+#define FLAG_ITEM_STARAPTITE                         FLAG_0x0C6 // Shining Helix
+#define FLAG_ITEM_SALAMENCITE                        FLAG_0x0C7 // Shining Helix
+#define FLAG_ITEM_DRAGONINITE                        FLAG_0x0C8 // Shining Helix
+#define FLAG_ITEM_ABSOLITE                           FLAG_0x0C9 // Shining Helix
+#define FLAG_ITEM_HOUNDOOMINITE                      FLAG_0x0CA // Shining Helix
+#define FLAG_ITEM_CHANDELURITE                       FLAG_0x0CB // Shining Helix
+#define FLAG_ITEM_METAGROSSITE                       FLAG_0x0CC // Shining Helix
 #endif // GUARD_CONSTANTS_FLAGS_H

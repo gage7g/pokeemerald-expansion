@@ -198,3 +198,7 @@ Magmaw_Text_CraterGuard:
 	.string "heart of the volcano.\p"
 	.string "It's far too hot in there. Maybe in\n"
 	.string "a year, when MAGMAW calms down.$"
+
+Magmaw_EventScript_ItemMegaHoundoominite::
+	finditem ITEM_HOUNDOOMINITE
+	end

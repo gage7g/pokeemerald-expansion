@@ -46,6 +46,7 @@ CloudRidge_Gym_EventScript_Leader::
 	trainerbattle_single TRAINER_LEADER_TOBIAS, CloudRidge_Gym_Text_LeaderIntro, CloudRidge_Gym_Text_LeaderDefeat, CloudRidge_Gym_EventScript_Defeated, NO_MUSIC
 	goto_if_unset FLAG_GOT_TM_FROM_TOBIAS, CloudRidge_Gym_EventScript_GiveTM
 	call SH_EventScript_GiveHmRockSmash	@ quest book
+	call SH_EventScript_MegaTobias	@ megas
 	msgbox CloudRidge_Gym_Text_LeaderPost
 	release
 	end
@@ -66,6 +67,7 @@ CloudRidge_Gym_EventScript_GiveTM::
 	setflag FLAG_GOT_TM_FROM_TOBIAS
 	msgbox CloudRidge_Gym_Text_ExplainTM
 	call SH_EventScript_GiveHmRockSmash	@ quest book
+	call SH_EventScript_MegaTobias	@ megas
 	release
 	end
 

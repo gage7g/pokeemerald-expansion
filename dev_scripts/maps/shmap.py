@@ -70,6 +70,14 @@ def add_script_include(name, after):
 
 
 def add_flag(name, unused):
+    if unused.startswith('FLAG_0x'):                     # a free FireRed flag, straight into flags_frlg.h
+        fr = open('include/constants/flags_frlg.h').read()
+        line = '#define %-44s %s // Shining Helix\n' % (name, unused)
+        if line in fr: return
+        assert '#define %s ' % unused in fr and '#define %s ' % name not in fr and ' %s // Shining Helix' % unused not in fr, (name, unused)
+        i = fr.rindex('#endif')
+        open('include/constants/flags_frlg.h', 'w').write(fr[:i] + line + fr[i:])
+        return
     fl = open('include/constants/flags.h').read()
     if name not in fl:
         assert '#define %s ' % unused in fl

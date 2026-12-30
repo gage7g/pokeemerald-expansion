@@ -158,7 +158,7 @@ LumaraEastRoad_EventScript_Girl::
 
 LumaraEastRoad_EventScript_GirlThanks::
 	msgbox LumaraEastRoad_Text_GirlThanks
-	giveitem ITEM_SOOTHE_BELL
+	giveitem ITEM_ALTARIANITE
 	goto_if_eq VAR_RESULT, FALSE, LumaraEastRoad_EventScript_GirlNoRoom
 	setflag FLAG_LUMARA_EAST_BELL_DONE
 	completequest QUEST_ALTARIAS_BELL	@ quest book
@@ -200,8 +200,8 @@ LumaraEastRoad_Text_GirlAsk:
 LumaraEastRoad_Text_GirlThanks:
 	.string "The silver bell! ALTARIA will\n"
 	.string "be so happy!\p"
-	.string "I have two, so you can have\n"
-	.string "this one. It makes friends!$"
+	.string "She keeps this blue stone in her\n"
+	.string "feathers. She wants you to have it!$"
 
 LumaraEastRoad_Text_GirlNoRoom:
 	.string "Oh, your BAG is full. Make some\n"

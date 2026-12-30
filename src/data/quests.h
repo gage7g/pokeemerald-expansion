@@ -134,7 +134,7 @@ static const struct QuestInfo sQuests[QUEST_COUNT] =
         .name = COMPOUND_STRING("Altaria's Bell"),
         .where = COMPOUND_STRING("A girl on Lumara East Road."),
         .objective = COMPOUND_STRING("Her Altaria dropped a bell\nin the grove by the north\pshore. Cut the small tree to\nget in."),
-        .reward = COMPOUND_STRING("a Soothe Bell"),
+        .reward = COMPOUND_STRING("an Altarianite"),
     },
     [QUEST_SCALE_CHARM] =
     {

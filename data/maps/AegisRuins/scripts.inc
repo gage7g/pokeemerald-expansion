@@ -150,3 +150,7 @@ AegisRuins_EventScript_ItemKingsRock::
 AegisRuins_EventScript_ItemProtector::
 	finditem ITEM_PROTECTOR
 	end
+
+AegisRuins_EventScript_ItemMegaGolurkite::
+	finditem ITEM_GOLURKITE
+	end

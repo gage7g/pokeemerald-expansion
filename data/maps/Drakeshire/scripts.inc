@@ -168,3 +168,7 @@ Drakeshire_Text_SmithAfter:
 Drakeshire_Text_Charm:
 	.string "You found a charm carved from\n"
 	.string "a dragon scale!$"
+
+Drakeshire_EventScript_ItemMegaSalamencite::
+	finditem ITEM_SALAMENCITE
+	end

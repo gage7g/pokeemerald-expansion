@@ -219,3 +219,7 @@ HollowedCanyon_Text_Worker:
 HollowedCanyon_EventScript_ItemFireStone::
 	finditem ITEM_FIRE_STONE
 	end
+
+HollowedCanyon_EventScript_ItemMegaSkarmorite::
+	finditem ITEM_SKARMORITE
+	end

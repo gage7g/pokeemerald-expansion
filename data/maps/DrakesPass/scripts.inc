@@ -71,3 +71,7 @@ DrakesPass_Text_Tablet:
 	.string "the dragons knelt beside them.\p"
 	.string "So we keep the pass. So we keep\n"
 	.string "the promise.”$"
+
+DrakesPass_EventScript_ItemMegaDragoninite::
+	finditem ITEM_DRAGONINITE
+	end
