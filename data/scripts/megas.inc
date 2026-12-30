@@ -23,8 +23,9 @@ SH_Text_MegaRing:
 	.string "APOLLO: You saw my CAMERUPT change\n"
 	.string "in the middle of the battle.\p"
 	.string "That is MEGA EVOLUTION. I studied\n"
-	.string "it for years. My bracelet and its\l"
-	.string "stone answer each other.\p"
+	.string "it for years.\p"
+	.string "My bracelet and its stone answer\n"
+	.string "each other.\p"
 	.string "I made two bracelets. The second\n"
 	.string "one never had an owner. Until now.$"
 
@@ -151,9 +152,9 @@ SH_EventScript_PierGive::
 	bufferspeciesname STR_VAR_1, VAR_TEMP_F
 	msgbox SH_Text_PierAlmondBye
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_LUMARA_PIER_ALMOND
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	releaseall
 	end
 

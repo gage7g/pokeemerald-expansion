@@ -50,7 +50,7 @@ SHOP = ['RAICHUNITE_X', 'CRABOMINITE']                                   # sold 
 PARTNERS = ['AGGRONITE', 'LUCARIONITE', 'TYRANITARITE', 'MEDICHAMITE']   # VAR_SH_PARTNER 1-4, only after the prison
 OTHER_GOODS = ['THUNDER_STONE', 'ICE_STONE', 'FIRE_STONE', 'WATER_STONE', 'LEAF_STONE']
 PRICE = 15000
-CARVER = ('CloudRidge_House1', 6, 4)
+CARVER = ('CloudRidge_House1', 4, 2)
 PIER_Y, ALMOND_X, PIER_X = 55, 48, (47, 48, 49, 50)                      # Lumara: he stands one tile above the trigger row
 
 FULL = 'goto_if_eq VAR_RESULT, FALSE, SH_EventScript_MegaReturn'
@@ -95,7 +95,7 @@ SH_EventScript_MegaApolloStone::
 	return
 
 SH_Text_MegaRing:
-''' + s_("APOLLO: You saw my CAMERUPT change/in the middle of the battle.|That is MEGA EVOLUTION. I studied/it for years. My bracelet and its/stone answer each other.|I made two bracelets. The second/one never had an owner. Until now.") + '''
+''' + s_("APOLLO: You saw my CAMERUPT change/in the middle of the battle.|That is MEGA EVOLUTION. I studied/it for years.|My bracelet and its stone answer/each other.|I made two bracelets. The second/one never had an owner. Until now.") + '''
 
 SH_Text_MegaHow:
 ''' + s_("APOLLO: Let a POKéMON hold the/MEGA STONE made for its kind.|In battle, press START before you/pick a move. Once per battle.|It lasts until the battle ends.") + '''
@@ -174,9 +174,9 @@ SH_EventScript_PierGive::
 	bufferspeciesname STR_VAR_1, VAR_TEMP_F
 	msgbox SH_Text_PierAlmondBye
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_LUMARA_PIER_ALMOND
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	releaseall
 	end
 
