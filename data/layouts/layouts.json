@@ -10714,6 +10714,71 @@
       "border_filepath": "data/layouts/HelixOpening_Lab/border.bin",
       "blockdata_filepath": "data/layouts/HelixOpening_Lab/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_ROOM_NIGHTFALL_HOUSE1",
+      "name": "Room_NightfallHouse1_Layout",
+      "width": 13,
+      "height": 10,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_RoomNightfallCityHouse1",
+      "border_filepath": "data/layouts/Room_NightfallHouse1_Frlg/border.bin",
+      "blockdata_filepath": "data/layouts/Room_NightfallHouse1_Frlg/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_ROOM_NIGHTFALL_HOUSE2",
+      "name": "Room_NightfallHouse2_Layout",
+      "width": 12,
+      "height": 11,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_RoomNightfallCityHouse2",
+      "border_filepath": "data/layouts/Room_NightfallHouse2_Frlg/border.bin",
+      "blockdata_filepath": "data/layouts/Room_NightfallHouse2_Frlg/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_ROOM_NIGHTFALL_HOUSE3",
+      "name": "Room_NightfallHouse3_Layout",
+      "width": 15,
+      "height": 11,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_RoomNightfallCityHouse3",
+      "border_filepath": "data/layouts/Room_NightfallHouse3_Frlg/border.bin",
+      "blockdata_filepath": "data/layouts/Room_NightfallHouse3_Frlg/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_ROOM_CENTER_NIGHTFALL",
+      "name": "Room_CenterNightfall_Layout",
+      "width": 19,
+      "height": 13,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_RoomCenterNightfall",
+      "border_filepath": "data/layouts/Room_CenterNightfall_Frlg/border.bin",
+      "blockdata_filepath": "data/layouts/Room_CenterNightfall_Frlg/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_ROOM_MART_NIGHTFALL",
+      "name": "Room_MartNightfall_Layout",
+      "width": 14,
+      "height": 10,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_RoomMartNightfall",
+      "border_filepath": "data/layouts/Room_MartNightfall_Frlg/border.bin",
+      "blockdata_filepath": "data/layouts/Room_MartNightfall_Frlg/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }

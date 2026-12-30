@@ -3235,3 +3235,58 @@ const struct Tileset gTileset_OpeningLabTwo =
     .metatileAttributes = gMetatileAttributes_OpeningLabTwo,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_RoomNightfallCityHouse1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomNightfallCityHouse1,
+    .palettes = gTilesetPalettes_RoomNightfallCityHouse1,
+    .metatiles = gMetatiles_RoomNightfallCityHouse1,
+    .metatileAttributes = gMetatileAttributes_RoomNightfallCityHouse1,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomNightfallCityHouse2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomNightfallCityHouse2,
+    .palettes = gTilesetPalettes_RoomNightfallCityHouse2,
+    .metatiles = gMetatiles_RoomNightfallCityHouse2,
+    .metatileAttributes = gMetatileAttributes_RoomNightfallCityHouse2,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomNightfallCityHouse3 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomNightfallCityHouse3,
+    .palettes = gTilesetPalettes_RoomNightfallCityHouse3,
+    .metatiles = gMetatiles_RoomNightfallCityHouse3,
+    .metatileAttributes = gMetatileAttributes_RoomNightfallCityHouse3,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomCenterNightfall =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomCenterNightfall,
+    .palettes = gTilesetPalettes_RoomCenterNightfall,
+    .metatiles = gMetatiles_RoomCenterNightfall,
+    .metatileAttributes = gMetatileAttributes_RoomCenterNightfall,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomMartNightfall =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomMartNightfall,
+    .palettes = gTilesetPalettes_RoomMartNightfall,
+    .metatiles = gMetatiles_RoomMartNightfall,
+    .metatileAttributes = gMetatileAttributes_RoomMartNightfall,
+    .callback = NULL,
+};

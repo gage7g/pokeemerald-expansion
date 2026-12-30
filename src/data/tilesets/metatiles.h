@@ -738,3 +738,18 @@ const u16 gMetatileAttributes_OpeningLab[] = INCBIN_U16("data/tilesets/primary/o
 
 const u16 gMetatiles_OpeningLabTwo[] = INCBIN_U16("data/tilesets/secondary/opening_lab_two/metatiles.bin");
 const u16 gMetatileAttributes_OpeningLabTwo[] = INCBIN_U16("data/tilesets/secondary/opening_lab_two/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomNightfallCityHouse1[] = INCBIN_U16("data/tilesets/secondary/room_nightfall_house1/metatiles.bin");
+const u16 gMetatileAttributes_RoomNightfallCityHouse1[] = INCBIN_U16("data/tilesets/secondary/room_nightfall_house1/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomNightfallCityHouse2[] = INCBIN_U16("data/tilesets/secondary/room_nightfall_house2/metatiles.bin");
+const u16 gMetatileAttributes_RoomNightfallCityHouse2[] = INCBIN_U16("data/tilesets/secondary/room_nightfall_house2/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomNightfallCityHouse3[] = INCBIN_U16("data/tilesets/secondary/room_nightfall_house3/metatiles.bin");
+const u16 gMetatileAttributes_RoomNightfallCityHouse3[] = INCBIN_U16("data/tilesets/secondary/room_nightfall_house3/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomCenterNightfall[] = INCBIN_U16("data/tilesets/secondary/room_center_nightfall/metatiles.bin");
+const u16 gMetatileAttributes_RoomCenterNightfall[] = INCBIN_U16("data/tilesets/secondary/room_center_nightfall/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomMartNightfall[] = INCBIN_U16("data/tilesets/secondary/room_mart_nightfall/metatiles.bin");
+const u16 gMetatileAttributes_RoomMartNightfall[] = INCBIN_U16("data/tilesets/secondary/room_mart_nightfall/metatile_attributes.bin");

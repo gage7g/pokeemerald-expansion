@@ -6228,3 +6228,113 @@ const u16 ALIGNED(4) gTilesetPalettes_OpeningLabTwo[][16] =
     INCGFX_U16("data/tilesets/secondary/opening_lab_two/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/opening_lab_two/palettes/15.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_RoomNightfallCityHouse1[] = INCGFX_U32("data/tilesets/secondary/room_nightfall_house1/tiles.png", ".4bpp.fastSmol");
+
+const u16 ALIGNED(4) gTilesetPalettes_RoomNightfallCityHouse1[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house1/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house1/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house1/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house1/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house1/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house1/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house1/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house1/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house1/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house1/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house1/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house1/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house1/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house1/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house1/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house1/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_RoomNightfallCityHouse2[] = INCGFX_U32("data/tilesets/secondary/room_nightfall_house2/tiles.png", ".4bpp.fastSmol");
+
+const u16 ALIGNED(4) gTilesetPalettes_RoomNightfallCityHouse2[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house2/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house2/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house2/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house2/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house2/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house2/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house2/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house2/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house2/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house2/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house2/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house2/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house2/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house2/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house2/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house2/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_RoomNightfallCityHouse3[] = INCGFX_U32("data/tilesets/secondary/room_nightfall_house3/tiles.png", ".4bpp.fastSmol");
+
+const u16 ALIGNED(4) gTilesetPalettes_RoomNightfallCityHouse3[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house3/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house3/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house3/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house3/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house3/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house3/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house3/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house3/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house3/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house3/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house3/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house3/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house3/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house3/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house3/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_nightfall_house3/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_RoomCenterNightfall[] = INCGFX_U32("data/tilesets/secondary/room_center_nightfall/tiles.png", ".4bpp.fastSmol");
+
+const u16 ALIGNED(4) gTilesetPalettes_RoomCenterNightfall[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/room_center_nightfall/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_center_nightfall/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_center_nightfall/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_center_nightfall/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_center_nightfall/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_center_nightfall/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_center_nightfall/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_center_nightfall/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_center_nightfall/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_center_nightfall/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_center_nightfall/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_center_nightfall/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_center_nightfall/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_center_nightfall/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_center_nightfall/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_center_nightfall/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_RoomMartNightfall[] = INCGFX_U32("data/tilesets/secondary/room_mart_nightfall/tiles.png", ".4bpp.fastSmol");
+
+const u16 ALIGNED(4) gTilesetPalettes_RoomMartNightfall[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/room_mart_nightfall/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_mart_nightfall/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_mart_nightfall/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_mart_nightfall/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_mart_nightfall/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_mart_nightfall/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_mart_nightfall/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_mart_nightfall/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_mart_nightfall/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_mart_nightfall/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_mart_nightfall/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_mart_nightfall/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_mart_nightfall/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_mart_nightfall/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_mart_nightfall/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_mart_nightfall/palettes/15.pal", ".gbapal"),
+};
