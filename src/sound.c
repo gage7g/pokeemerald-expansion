@@ -137,6 +137,13 @@ void StopMapMusic(void)
 
 void FadeOutMapMusic(u8 speed)
 {
+    // Shining Helix: after a script's fadeoutbgm the music is only paused, and a paused song can't fade out.
+    // A warp would wait for it forever (black screen), so end the song right here.
+    if ((gMPlayInfo_BGM.status & MUSICPLAYER_STATUS_PAUSE) && IsFanfareTaskInactive())
+    {
+        m4aMPlayStop(&gMPlayInfo_BGM);
+        gMPlayInfo_BGM.status = MUSICPLAYER_STATUS_PAUSE; // as if it had faded out
+    }
     if (IsNotWaitingForBGMStop())
         FadeOutBGM(speed);
     sCurrentMapMusic = 0;

@@ -11,6 +11,8 @@ PalletTown_PlayersHouse_2F_OnFrame::
 
 PalletTown_PlayersHouse_2F_EventScript_PickLook::
 	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown @ so you can see your face
+	waitmovement LOCALID_PLAYER
 	msgbox PalletTown_PlayersHouse_2F_Text_PickLook, MSGBOX_DEFAULT
 	call EventScript_CharacterCustomization
 	setvar VAR_OPENING_STATE, 3
