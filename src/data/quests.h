@@ -63,7 +63,7 @@ static const struct QuestInfo sQuests[QUEST_COUNT] =
     {
         .name = COMPOUND_STRING("Lighthouse Keeper"),
         .where = COMPOUND_STRING("The old keeper by the beach\nin Tidemark."),
-        .objective = COMPOUND_STRING("The lens of the old light\nbroke into 3 pieces.\pLook at the west end of the\ncove on Route 1, by the\pupper pond in the woods,\nand on the shore below the\plighthouse ground."),
+        .objective = COMPOUND_STRING("The lens of the old light\nbroke into 3 pieces.\pLook at the west end of the\ncove on Route 1, by the\pupper pond in the woods,\nand on the shore below the\plighthouse."),
         .reward = COMPOUND_STRING("a Rare Candy and a lore\nentry"),
     },
     [QUEST_SHELL_HOUSE_PEARL] =

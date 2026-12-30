@@ -8,7 +8,7 @@ MAPS = json.load(open(D + '/maps.json'))
 # secondary tile set numbers in the pack
 SECS = {1: 'PalletTown', 2: 'ViridianCity', 3: 'PewterCity', 4: 'CeruleanCity', 5: 'LavenderTown', 6: 'VermilionCity', 7: 'CeladonCity',
         8: 'FuchsiaCity', 9: 'CinnabarIsland', 10: 'IndigoPlateau', 11: 'SaffronCity', 38: 'SeafoamIslands', 58: 'BerryForest', 61: 'SeviiIslands123'}
-SECS.update({98: 'Nightfall', 99: 'NightRooms'})       # our own sets, made by night_tiles.py (gym 8)
+SECS.update({97: 'TidemarkPoint', 98: 'Nightfall', 99: 'NightRooms'})       # our own sets, made by night_tiles.py (gym 8)
 NUM = {'gTileset_' + v: k for k, v in SECS.items()}
 P = ikpack.TS(0)
 _s, _img = {}, {}
@@ -16,9 +16,9 @@ _s, _img = {}, {}
 
 def sec(n):
     if n not in _s:
-        if n in (98, 99):
+        if n in (97, 98, 99):                          # 97: set 61 with the lighthouse, made by lighthouse.py
             import night_tiles
-            _s[n] = night_tiles.GameSet('g4_' + SECS[n].lower())
+            _s[n] = night_tiles.GameSet('g4_' + SECS[n].lower(), plain=n == 97)
             return _s[n]
         _s[n] = ikpack.TS(n)
     return _s[n]

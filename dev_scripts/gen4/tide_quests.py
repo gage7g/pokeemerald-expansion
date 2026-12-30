@@ -257,7 +257,7 @@ script(POINT, 'RodFisherWaitNoRod', 'call TideQuest_EventScript_RodFisherNoRod\n
 script(POINT, 'RodFisherNoRod', 'msgbox TideQuest_Text_RodFisherNoRod\nreturn')
 script(POINT, 'RodFisherDone', 'msgbox TideQuest_Text_RodRewardDone\nrelease\nend')
 text(POINT, 'RodFisherAsk', 'Shh! This is the best fishing spot/on the whole island.|Can you keep a secret? And can you/fish? Then show me!|Catch 5 POKéMON with a ROD from/now on, and my GOOD ROD is yours.')
-text(POINT, 'RodFisherNoRod', 'What, no ROD? The old man on the/south shore has a spare one.|He is below the old lighthouse/ground, just around the POINT.')
+text(POINT, 'RodFisherNoRod', 'What, no ROD? The old man on the/south shore has a spare one.|He is on the shore below the/LIGHTHOUSE, around the POINT.')
 text(POINT, 'RodFisherWait', 'Caught with a ROD so far:/{STR_VAR_1} out of 5.|Any spot by the sea will do./When it bites, be quick!')
 gift(POINT, 'RodReward', 'TIDE_POOL_FISHING', 'ITEM_GOOD_ROD', 1,
      'Five! And I only heard you fall in/once. You are a natural!|I am too old for the big ones./Take my GOOD ROD. Treat it well.',
@@ -375,13 +375,13 @@ script(TOWN, 'KeeperHints', """call_if_unset FLAG_TIDE_LENS_SHORE, TideQuest_Eve
     release
     end""")
 script(TOWN, 'KeeperDone', 'msgbox TideQuest_Text_KeeperRewardDone\nrelease\nend')
-for k, t in (('Shore', 'One piece fell down the cliff, to/the shore below the old tower.'), ('Cove', 'The waves took one to the cove on/ROUTE 1. Look west, by the trees.'),
+for k, t in (('Shore', 'One piece fell down the cliff, to/the shore below the LIGHTHOUSE.'), ('Cove', 'The waves took one to the cove on/ROUTE 1. Look west, by the trees.'),
              ('Woods', 'And a MURKROW took one to the/upper pond in the woods. A thief!')):
     script(TOWN, 'LensHint' + k, 'msgbox TideQuest_Text_LensHint%s\nreturn' % k); text(TOWN, 'LensHint' + k, t)
-text(TOWN, 'KeeperAsk', 'Long ago, a guardian rose from the/sea and saved these islands.|I kept the light at TIDEMARK POINT/burning for it, every night.|Then a storm took the tower, and/the lens broke into three pieces.|I am too old to climb around./Would you look for them, please?')
+text(TOWN, 'KeeperAsk', 'Long ago, a guardian rose from the/sea and saved these islands.|I kept the light at TIDEMARK POINT/burning for it, every night.|Then a storm hit the tower, and/the lens broke into three pieces.|The stones are up again, but the/lamp is still dark.|I am too old to climb around./Would you look for them, please?')
 gift(TOWN, 'KeeperReward', 'LIGHTHOUSE_KEEPER', 'ITEM_RARE_CANDY', 1,
      'All three! Look, they still fit.|Hold the lens up to the sun. Can/you see the old carving?|Two wide wings, over the waves. My/grandmother cut it into the glass.|She used to say: “Never let the/light die. It is not for ships.”',
-     'When the new tower stands, this/lens will shine again.|On stormy nights I hear something/sing, far out below the waves.|It is not the wind./I know the wind.',
+     'MARINA is waiting for this in the/LIGHTHOUSE. I'll send it up today./Go and see her light the lamp!|On stormy nights I hear something/sing, far out below the waves.|It is not the wind./I know the wind.',
      extra='unlocklore LORE_SEA_GUARDIAN\nplayfanfare MUS_OBTAIN_ITEM\nmessage TideQuest_Text_LorePage\nwaitmessage\nwaitfanfare')
 text(TOWN, 'LorePage', 'The QUEST BOOK has a new page/under “Lore”!')
 script(TOWN, 'LensCount', 'setvar VAR_0x8009, 0\n' + '\n'.join('call_if_unset FLAG_TIDE_LENS_%s, %sAddOne' % (k, Q) for k in ('SHORE', 'COVE', 'WOODS')) + '\nreturn')
