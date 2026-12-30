@@ -2805,4 +2805,317 @@ static const struct SpriteFrameImage sPicTable_MomFrlg[] = {
     overworld_frame(gObjectEventPic_MomFrlg, 2, 4, 2),
 };
 
+// Shining Helix: extra outfits
+static const struct SpriteFrameImage sPicTable_IslanderMNormal[] = {
+    overworld_frame(gObjectEventPic_IslanderMWalk, 4, 4, 0),
+    overworld_frame(gObjectEventPic_IslanderMWalk, 4, 4, 1),
+    overworld_frame(gObjectEventPic_IslanderMWalk, 4, 4, 2),
+    overworld_frame(gObjectEventPic_IslanderMWalk, 4, 4, 3),
+    overworld_frame(gObjectEventPic_IslanderMWalk, 4, 4, 4),
+    overworld_frame(gObjectEventPic_IslanderMWalk, 4, 4, 5),
+    overworld_frame(gObjectEventPic_IslanderMWalk, 4, 4, 6),
+    overworld_frame(gObjectEventPic_IslanderMWalk, 4, 4, 7),
+    overworld_frame(gObjectEventPic_IslanderMWalk, 4, 4, 8),
+    overworld_frame(gObjectEventPic_IslanderMRun, 4, 4, 0),
+    overworld_frame(gObjectEventPic_IslanderMRun, 4, 4, 1),
+    overworld_frame(gObjectEventPic_IslanderMRun, 4, 4, 2),
+    overworld_frame(gObjectEventPic_IslanderMRun, 4, 4, 3),
+    overworld_frame(gObjectEventPic_IslanderMRun, 4, 4, 4),
+    overworld_frame(gObjectEventPic_IslanderMRun, 4, 4, 5),
+    overworld_frame(gObjectEventPic_IslanderMRun, 4, 4, 6),
+    overworld_frame(gObjectEventPic_IslanderMRun, 4, 4, 7),
+    overworld_frame(gObjectEventPic_IslanderMRun, 4, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_IslanderMSurf[] = {
+    overworld_frame(gObjectEventPic_IslanderMSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_IslanderMSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_IslanderMSurf, 4, 4, 2),
+    overworld_frame(gObjectEventPic_IslanderMSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_IslanderMSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_IslanderMSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_IslanderMSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_IslanderMSurf, 4, 4, 2),
+    overworld_frame(gObjectEventPic_IslanderMSurf, 4, 4, 2),
+    overworld_frame(gObjectEventPic_IslanderMSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_IslanderMSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_IslanderMSurf, 4, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_IslanderMItem[] = {
+    overworld_ascending_frames(gObjectEventPic_IslanderMItem, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_IslanderMFish[] = {
+    overworld_ascending_frames(gObjectEventPic_IslanderMFish, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_IslanderMBike[] = {
+    overworld_ascending_frames(gObjectEventPic_IslanderMBike, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_IslanderMVSSeekerBike[] = {
+    overworld_ascending_frames(gObjectEventPic_IslanderMVSSeekerBike, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_IslanderFNormal[] = {
+    overworld_frame(gObjectEventPic_IslanderFWalk, 4, 4, 0),
+    overworld_frame(gObjectEventPic_IslanderFWalk, 4, 4, 1),
+    overworld_frame(gObjectEventPic_IslanderFWalk, 4, 4, 2),
+    overworld_frame(gObjectEventPic_IslanderFWalk, 4, 4, 3),
+    overworld_frame(gObjectEventPic_IslanderFWalk, 4, 4, 4),
+    overworld_frame(gObjectEventPic_IslanderFWalk, 4, 4, 5),
+    overworld_frame(gObjectEventPic_IslanderFWalk, 4, 4, 6),
+    overworld_frame(gObjectEventPic_IslanderFWalk, 4, 4, 7),
+    overworld_frame(gObjectEventPic_IslanderFWalk, 4, 4, 8),
+    overworld_frame(gObjectEventPic_IslanderFRun, 4, 4, 0),
+    overworld_frame(gObjectEventPic_IslanderFRun, 4, 4, 1),
+    overworld_frame(gObjectEventPic_IslanderFRun, 4, 4, 2),
+    overworld_frame(gObjectEventPic_IslanderFRun, 4, 4, 3),
+    overworld_frame(gObjectEventPic_IslanderFRun, 4, 4, 4),
+    overworld_frame(gObjectEventPic_IslanderFRun, 4, 4, 5),
+    overworld_frame(gObjectEventPic_IslanderFRun, 4, 4, 6),
+    overworld_frame(gObjectEventPic_IslanderFRun, 4, 4, 7),
+    overworld_frame(gObjectEventPic_IslanderFRun, 4, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_IslanderFSurf[] = {
+    overworld_frame(gObjectEventPic_IslanderFSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_IslanderFSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_IslanderFSurf, 4, 4, 2),
+    overworld_frame(gObjectEventPic_IslanderFSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_IslanderFSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_IslanderFSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_IslanderFSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_IslanderFSurf, 4, 4, 2),
+    overworld_frame(gObjectEventPic_IslanderFSurf, 4, 4, 2),
+    overworld_frame(gObjectEventPic_IslanderFSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_IslanderFSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_IslanderFSurf, 4, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_IslanderFItem[] = {
+    overworld_ascending_frames(gObjectEventPic_IslanderFItem, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_IslanderFFish[] = {
+    overworld_ascending_frames(gObjectEventPic_IslanderFFish, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_IslanderFBike[] = {
+    overworld_ascending_frames(gObjectEventPic_IslanderFBike, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_IslanderFVSSeekerBike[] = {
+    overworld_ascending_frames(gObjectEventPic_IslanderFVSSeekerBike, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_ExplorerMNormal[] = {
+    overworld_frame(gObjectEventPic_ExplorerMWalk, 4, 4, 0),
+    overworld_frame(gObjectEventPic_ExplorerMWalk, 4, 4, 1),
+    overworld_frame(gObjectEventPic_ExplorerMWalk, 4, 4, 2),
+    overworld_frame(gObjectEventPic_ExplorerMWalk, 4, 4, 3),
+    overworld_frame(gObjectEventPic_ExplorerMWalk, 4, 4, 4),
+    overworld_frame(gObjectEventPic_ExplorerMWalk, 4, 4, 5),
+    overworld_frame(gObjectEventPic_ExplorerMWalk, 4, 4, 6),
+    overworld_frame(gObjectEventPic_ExplorerMWalk, 4, 4, 7),
+    overworld_frame(gObjectEventPic_ExplorerMWalk, 4, 4, 8),
+    overworld_frame(gObjectEventPic_ExplorerMRun, 4, 4, 0),
+    overworld_frame(gObjectEventPic_ExplorerMRun, 4, 4, 1),
+    overworld_frame(gObjectEventPic_ExplorerMRun, 4, 4, 2),
+    overworld_frame(gObjectEventPic_ExplorerMRun, 4, 4, 3),
+    overworld_frame(gObjectEventPic_ExplorerMRun, 4, 4, 4),
+    overworld_frame(gObjectEventPic_ExplorerMRun, 4, 4, 5),
+    overworld_frame(gObjectEventPic_ExplorerMRun, 4, 4, 6),
+    overworld_frame(gObjectEventPic_ExplorerMRun, 4, 4, 7),
+    overworld_frame(gObjectEventPic_ExplorerMRun, 4, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_ExplorerMSurf[] = {
+    overworld_frame(gObjectEventPic_ExplorerMSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_ExplorerMSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_ExplorerMSurf, 4, 4, 2),
+    overworld_frame(gObjectEventPic_ExplorerMSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_ExplorerMSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_ExplorerMSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_ExplorerMSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_ExplorerMSurf, 4, 4, 2),
+    overworld_frame(gObjectEventPic_ExplorerMSurf, 4, 4, 2),
+    overworld_frame(gObjectEventPic_ExplorerMSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_ExplorerMSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_ExplorerMSurf, 4, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_ExplorerMItem[] = {
+    overworld_ascending_frames(gObjectEventPic_ExplorerMItem, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_ExplorerMFish[] = {
+    overworld_ascending_frames(gObjectEventPic_ExplorerMFish, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_ExplorerMBike[] = {
+    overworld_ascending_frames(gObjectEventPic_ExplorerMBike, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_ExplorerMVSSeekerBike[] = {
+    overworld_ascending_frames(gObjectEventPic_ExplorerMVSSeekerBike, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_ExplorerFNormal[] = {
+    overworld_frame(gObjectEventPic_ExplorerFWalk, 4, 4, 0),
+    overworld_frame(gObjectEventPic_ExplorerFWalk, 4, 4, 1),
+    overworld_frame(gObjectEventPic_ExplorerFWalk, 4, 4, 2),
+    overworld_frame(gObjectEventPic_ExplorerFWalk, 4, 4, 3),
+    overworld_frame(gObjectEventPic_ExplorerFWalk, 4, 4, 4),
+    overworld_frame(gObjectEventPic_ExplorerFWalk, 4, 4, 5),
+    overworld_frame(gObjectEventPic_ExplorerFWalk, 4, 4, 6),
+    overworld_frame(gObjectEventPic_ExplorerFWalk, 4, 4, 7),
+    overworld_frame(gObjectEventPic_ExplorerFWalk, 4, 4, 8),
+    overworld_frame(gObjectEventPic_ExplorerFRun, 4, 4, 0),
+    overworld_frame(gObjectEventPic_ExplorerFRun, 4, 4, 1),
+    overworld_frame(gObjectEventPic_ExplorerFRun, 4, 4, 2),
+    overworld_frame(gObjectEventPic_ExplorerFRun, 4, 4, 3),
+    overworld_frame(gObjectEventPic_ExplorerFRun, 4, 4, 4),
+    overworld_frame(gObjectEventPic_ExplorerFRun, 4, 4, 5),
+    overworld_frame(gObjectEventPic_ExplorerFRun, 4, 4, 6),
+    overworld_frame(gObjectEventPic_ExplorerFRun, 4, 4, 7),
+    overworld_frame(gObjectEventPic_ExplorerFRun, 4, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_ExplorerFSurf[] = {
+    overworld_frame(gObjectEventPic_ExplorerFSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_ExplorerFSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_ExplorerFSurf, 4, 4, 2),
+    overworld_frame(gObjectEventPic_ExplorerFSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_ExplorerFSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_ExplorerFSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_ExplorerFSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_ExplorerFSurf, 4, 4, 2),
+    overworld_frame(gObjectEventPic_ExplorerFSurf, 4, 4, 2),
+    overworld_frame(gObjectEventPic_ExplorerFSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_ExplorerFSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_ExplorerFSurf, 4, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_ExplorerFItem[] = {
+    overworld_ascending_frames(gObjectEventPic_ExplorerFItem, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_ExplorerFFish[] = {
+    overworld_ascending_frames(gObjectEventPic_ExplorerFFish, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_ExplorerFBike[] = {
+    overworld_ascending_frames(gObjectEventPic_ExplorerFBike, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_ExplorerFVSSeekerBike[] = {
+    overworld_ascending_frames(gObjectEventPic_ExplorerFVSSeekerBike, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_RunnerMNormal[] = {
+    overworld_frame(gObjectEventPic_RunnerMWalk, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RunnerMWalk, 4, 4, 1),
+    overworld_frame(gObjectEventPic_RunnerMWalk, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RunnerMWalk, 4, 4, 3),
+    overworld_frame(gObjectEventPic_RunnerMWalk, 4, 4, 4),
+    overworld_frame(gObjectEventPic_RunnerMWalk, 4, 4, 5),
+    overworld_frame(gObjectEventPic_RunnerMWalk, 4, 4, 6),
+    overworld_frame(gObjectEventPic_RunnerMWalk, 4, 4, 7),
+    overworld_frame(gObjectEventPic_RunnerMWalk, 4, 4, 8),
+    overworld_frame(gObjectEventPic_RunnerMRun, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RunnerMRun, 4, 4, 1),
+    overworld_frame(gObjectEventPic_RunnerMRun, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RunnerMRun, 4, 4, 3),
+    overworld_frame(gObjectEventPic_RunnerMRun, 4, 4, 4),
+    overworld_frame(gObjectEventPic_RunnerMRun, 4, 4, 5),
+    overworld_frame(gObjectEventPic_RunnerMRun, 4, 4, 6),
+    overworld_frame(gObjectEventPic_RunnerMRun, 4, 4, 7),
+    overworld_frame(gObjectEventPic_RunnerMRun, 4, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_RunnerMSurf[] = {
+    overworld_frame(gObjectEventPic_RunnerMSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RunnerMSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_RunnerMSurf, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RunnerMSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RunnerMSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RunnerMSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_RunnerMSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_RunnerMSurf, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RunnerMSurf, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RunnerMSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RunnerMSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_RunnerMSurf, 4, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_RunnerMItem[] = {
+    overworld_ascending_frames(gObjectEventPic_RunnerMItem, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_RunnerMFish[] = {
+    overworld_ascending_frames(gObjectEventPic_RunnerMFish, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_RunnerMBike[] = {
+    overworld_ascending_frames(gObjectEventPic_RunnerMBike, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_RunnerMVSSeekerBike[] = {
+    overworld_ascending_frames(gObjectEventPic_RunnerMVSSeekerBike, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_RunnerFNormal[] = {
+    overworld_frame(gObjectEventPic_RunnerFWalk, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RunnerFWalk, 4, 4, 1),
+    overworld_frame(gObjectEventPic_RunnerFWalk, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RunnerFWalk, 4, 4, 3),
+    overworld_frame(gObjectEventPic_RunnerFWalk, 4, 4, 4),
+    overworld_frame(gObjectEventPic_RunnerFWalk, 4, 4, 5),
+    overworld_frame(gObjectEventPic_RunnerFWalk, 4, 4, 6),
+    overworld_frame(gObjectEventPic_RunnerFWalk, 4, 4, 7),
+    overworld_frame(gObjectEventPic_RunnerFWalk, 4, 4, 8),
+    overworld_frame(gObjectEventPic_RunnerFRun, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RunnerFRun, 4, 4, 1),
+    overworld_frame(gObjectEventPic_RunnerFRun, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RunnerFRun, 4, 4, 3),
+    overworld_frame(gObjectEventPic_RunnerFRun, 4, 4, 4),
+    overworld_frame(gObjectEventPic_RunnerFRun, 4, 4, 5),
+    overworld_frame(gObjectEventPic_RunnerFRun, 4, 4, 6),
+    overworld_frame(gObjectEventPic_RunnerFRun, 4, 4, 7),
+    overworld_frame(gObjectEventPic_RunnerFRun, 4, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_RunnerFSurf[] = {
+    overworld_frame(gObjectEventPic_RunnerFSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RunnerFSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_RunnerFSurf, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RunnerFSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RunnerFSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RunnerFSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_RunnerFSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_RunnerFSurf, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RunnerFSurf, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RunnerFSurf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RunnerFSurf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_RunnerFSurf, 4, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_RunnerFItem[] = {
+    overworld_ascending_frames(gObjectEventPic_RunnerFItem, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_RunnerFFish[] = {
+    overworld_ascending_frames(gObjectEventPic_RunnerFFish, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_RunnerFBike[] = {
+    overworld_ascending_frames(gObjectEventPic_RunnerFBike, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_RunnerFVSSeekerBike[] = {
+    overworld_ascending_frames(gObjectEventPic_RunnerFVSSeekerBike, 4, 4),
+};
+
 #endif // IS_FRLG

@@ -564,6 +564,12 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_PlayerReflectionFrlg,  OBJ_EVENT_PAL_TAG_PLAYER_RED_REFLECTION},
     {gPlayerLookPal_Green,                  OBJ_EVENT_PAL_TAG_PLAYER_GREEN}, // Shining Helix: customizable
     {gObjectEventPal_PlayerReflectionFrlg,  OBJ_EVENT_PAL_TAG_PLAYER_GREEN_REFLECTION},
+    {gPlayerLookPal_IslanderM,               OBJ_EVENT_PAL_TAG_ISLANDER_M}, // Shining Helix: extra outfits
+    {gPlayerLookPal_IslanderF,               OBJ_EVENT_PAL_TAG_ISLANDER_F}, // Shining Helix: extra outfits
+    {gPlayerLookPal_ExplorerM,               OBJ_EVENT_PAL_TAG_EXPLORER_M}, // Shining Helix: extra outfits
+    {gPlayerLookPal_ExplorerF,               OBJ_EVENT_PAL_TAG_EXPLORER_F}, // Shining Helix: extra outfits
+    {gPlayerLookPal_RunnerM,                 OBJ_EVENT_PAL_TAG_RUNNER_M}, // Shining Helix: extra outfits
+    {gPlayerLookPal_RunnerF,                 OBJ_EVENT_PAL_TAG_RUNNER_F}, // Shining Helix: extra outfits
     {gObjectEventPal_NpcBlue,               OBJ_EVENT_PAL_TAG_NPC_BLUE},
     {gObjectEventPal_NpcPink,               OBJ_EVENT_PAL_TAG_NPC_PINK},
     {gObjectEventPal_NpcGreen,              OBJ_EVENT_PAL_TAG_NPC_GREEN},

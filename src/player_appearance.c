@@ -1,5 +1,5 @@
-// Shining Helix: character customization. Two outfits per gender (the Red/Leaf look and the
-// Brendan/May look), 8 skin tones, 16 hair colors and 16 colors each for the main and accent clothing.
+// Shining Helix: character customization. Five outfits per gender (the Red/Leaf look, the
+// Brendan/May look, Islander, Explorer and Night runner), 8 skin tones, 16 hair colors and 16 colors each for the main and accent clothing.
 // The player's overworld palettes are rebuilt in RAM from the save's choices whenever they load.
 #include "global.h"
 #include "event_data.h"
@@ -21,11 +21,23 @@
 extern const u16 gObjectEventPal_PlayerFrlg[];
 extern const u16 gObjectEventPal_Brendan[];
 extern const u16 gObjectEventPal_May[];
+extern const u16 gObjectEventPal_IslanderM[];
+extern const u16 gObjectEventPal_IslanderF[];
+extern const u16 gObjectEventPal_ExplorerM[];
+extern const u16 gObjectEventPal_ExplorerF[];
+extern const u16 gObjectEventPal_RunnerM[];
+extern const u16 gObjectEventPal_RunnerF[];
 
 EWRAM_DATA u16 gPlayerLookPal_Red[16] = {0};
 EWRAM_DATA u16 gPlayerLookPal_Green[16] = {0};
 EWRAM_DATA u16 gPlayerLookPal_Brendan[16] = {0};
 EWRAM_DATA u16 gPlayerLookPal_May[16] = {0};
+EWRAM_DATA u16 gPlayerLookPal_IslanderM[16] = {0};
+EWRAM_DATA u16 gPlayerLookPal_IslanderF[16] = {0};
+EWRAM_DATA u16 gPlayerLookPal_ExplorerM[16] = {0};
+EWRAM_DATA u16 gPlayerLookPal_ExplorerF[16] = {0};
+EWRAM_DATA u16 gPlayerLookPal_RunnerM[16] = {0};
+EWRAM_DATA u16 gPlayerLookPal_RunnerF[16] = {0};
 
 static const u16 sPlayerLookTags[] =
 {
@@ -33,9 +45,23 @@ static const u16 sPlayerLookTags[] =
     OBJ_EVENT_PAL_TAG_PLAYER_GREEN,
     OBJ_EVENT_PAL_TAG_BRENDAN,
     OBJ_EVENT_PAL_TAG_MAY,
+    OBJ_EVENT_PAL_TAG_ISLANDER_M,
+    OBJ_EVENT_PAL_TAG_ISLANDER_F,
+    OBJ_EVENT_PAL_TAG_EXPLORER_M,
+    OBJ_EVENT_PAL_TAG_EXPLORER_F,
+    OBJ_EVENT_PAL_TAG_RUNNER_M,
+    OBJ_EVENT_PAL_TAG_RUNNER_F,
 };
 
-static const u8 sText_Outfit[] = _("Outfit ");
+static const u8 *const sPlayerOutfitNames[PLAYER_OUTFIT_COUNT] =
+{
+    COMPOUND_STRING("Classic"),
+    COMPOUND_STRING("Traveler"),
+    COMPOUND_STRING("Islander"),
+    COMPOUND_STRING("Explorer"),
+    COMPOUND_STRING("Night runner"),
+};
+
 static const u8 sText_Slash[] = _(" / ");
 
 bool32 IsPlayerLookPaletteTag(u16 tag)
@@ -88,11 +114,26 @@ void PlayerAppearance_RefreshPalettes(void)
     BuildPalette(gPlayerLookPal_Green, gObjectEventPal_PlayerFrlg, PLAYER_LOOK_FRLG_FEMALE);
     BuildPalette(gPlayerLookPal_Brendan, gObjectEventPal_Brendan, PLAYER_LOOK_RSE_MALE);
     BuildPalette(gPlayerLookPal_May, gObjectEventPal_May, PLAYER_LOOK_RSE_FEMALE);
+    BuildPalette(gPlayerLookPal_IslanderM, gObjectEventPal_IslanderM, PLAYER_LOOK_ISLANDER_M);
+    BuildPalette(gPlayerLookPal_IslanderF, gObjectEventPal_IslanderF, PLAYER_LOOK_ISLANDER_F);
+    BuildPalette(gPlayerLookPal_ExplorerM, gObjectEventPal_ExplorerM, PLAYER_LOOK_EXPLORER_M);
+    BuildPalette(gPlayerLookPal_ExplorerF, gObjectEventPal_ExplorerF, PLAYER_LOOK_EXPLORER_F);
+    BuildPalette(gPlayerLookPal_RunnerM, gObjectEventPal_RunnerM, PLAYER_LOOK_RUNNER_M);
+    BuildPalette(gPlayerLookPal_RunnerF, gObjectEventPal_RunnerF, PLAYER_LOOK_RUNNER_F);
 }
 
 static void ApplyColors(void)
 {
-    static u16 *const sBuffers[] = {gPlayerLookPal_Red, gPlayerLookPal_Green, gPlayerLookPal_Brendan, gPlayerLookPal_May};
+    static u16 *const sBuffers[] =
+    {
+        gPlayerLookPal_Red, gPlayerLookPal_Green, gPlayerLookPal_Brendan, gPlayerLookPal_May,
+        gPlayerLookPal_IslanderM,
+        gPlayerLookPal_IslanderF,
+        gPlayerLookPal_ExplorerM,
+        gPlayerLookPal_ExplorerF,
+        gPlayerLookPal_RunnerM,
+        gPlayerLookPal_RunnerF,
+    };
     u32 i;
 
     PlayerAppearance_RefreshPalettes();
@@ -117,11 +158,14 @@ void PlayerAppearance_ApplyNow(void)
     ObjectEventTurn(player, player->facingDirection);
 }
 
-// The names and number of choices of a part of the look (all but the outfit)
+// The names and number of choices of a part of the look
 static const u8 *const *GetChoiceNames(enum PlayerLookPart part, u32 *count)
 {
     switch (part)
     {
+    case PLAYER_LOOK_PART_OUTFIT:
+        *count = PLAYER_OUTFIT_COUNT;
+        return sPlayerOutfitNames;
     case PLAYER_LOOK_PART_SKIN:
         *count = PLAYER_SKIN_TONE_COUNT;
         return sPlayerSkinToneNames;
@@ -156,6 +200,9 @@ static void SetChoice(enum PlayerLookPart part, u32 value)
         return;
     switch (part)
     {
+    case PLAYER_LOOK_PART_OUTFIT:
+        gSaveBlock2Ptr->playerOutfit = value;
+        break;
     case PLAYER_LOOK_PART_SKIN:
         gSaveBlock2Ptr->playerSkinTone = value;
         break;
@@ -182,20 +229,12 @@ static const u8 *GetChoiceName(enum PlayerLookPart part)
     return names[choice < count ? choice : 0];
 }
 
-// Next outfit
-void PlayerAppearance_Cycle(void)
-{
-    gSaveBlock2Ptr->playerOutfit = (gSaveBlock2Ptr->playerOutfit + 1) % PLAYER_OUTFIT_COUNT;
-    PlayerAppearance_ApplyNow();
-}
-
 // STR_VAR_1 = outfit, STR_VAR_2 = skin tone / hair color, STR_VAR_3 = main / accent colors
 void PlayerAppearance_BufferSummary(void)
 {
     u8 *end;
 
-    end = StringCopy(gStringVar1, sText_Outfit);
-    ConvertIntToDecimalStringN(end, gSaveBlock2Ptr->playerOutfit + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
+    StringCopy(gStringVar1, GetChoiceName(PLAYER_LOOK_PART_OUTFIT));
     end = StringCopy(gStringVar2, GetChoiceName(PLAYER_LOOK_PART_SKIN));
     end = StringCopy(end, sText_Slash);
     StringCopy(end, GetChoiceName(PLAYER_LOOK_PART_HAIR));
@@ -227,7 +266,10 @@ void PlayerAppearance_PushChoices(void)
 void PlayerAppearance_Preview(u32 choice)
 {
     SetChoice(gSpecialVar_0x8004, choice);
-    ApplyColors();
+    if (gSpecialVar_0x8004 == PLAYER_LOOK_PART_OUTFIT)
+        PlayerAppearance_ApplyNow();
+    else
+        ApplyColors();
 }
 
 // VAR_0x8004 = PLAYER_LOOK_PART_*, VAR_RESULT = the choice, or MULTI_B_PRESSED to go back to the old one (VAR_0x8005)

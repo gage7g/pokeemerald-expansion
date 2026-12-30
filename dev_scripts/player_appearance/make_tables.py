@@ -16,6 +16,13 @@ VARIANTS = [
     ('FRLG_FEMALE', 'player_frlg', [2, 3, 4],    [8, 11, 12], [7, 5],   [1, 4]),       # hat band + skirt / top
     ('RSE_MALE',    'brendan',     [1, 2, 3, 4], [12, 13],    [10, 11], [14, 9, 5]),   # shirt / headband + bag
     ('RSE_FEMALE',  'may',         [1, 2, 3, 4], [12, 13],    [10, 11], [7, 4, 8]),    # shirt / bandana + bag
+    # the extra outfits (dev_scripts/player_appearance/outfits) all use the same slots
+    ('ISLANDER_M', 'player_islander_m', [1, 2, 3], [7, 8, 9], [10, 11], [4, 5, 6]),
+    ('ISLANDER_F', 'player_islander_f', [1, 2, 3], [7, 8, 9], [10, 11], [4, 5, 6]),
+    ('EXPLORER_M', 'player_explorer_m', [1, 2, 3], [7, 8, 9], [10, 11], [4, 5, 6]),
+    ('EXPLORER_F', 'player_explorer_f', [1, 2, 3], [7, 8, 9], [10, 11], [4, 5, 6]),
+    ('RUNNER_M', 'player_runner_m', [1, 2, 3], [7, 8, 9], [10, 11], [4, 5, 6]),
+    ('RUNNER_F', 'player_runner_f', [1, 2, 3], [7, 8, 9], [10, 11], [4, 5, 6]),
 ]
 
 # Skin tones: (name, 4 shades: highlight, base, shade, outline), light to deep. Tone 0 = the sprite's own.

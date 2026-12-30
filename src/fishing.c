@@ -6,6 +6,7 @@
 #include "field_player_avatar.h"
 #include "menu.h"
 #include "metatile_behavior.h"
+#include "player_appearance.h"
 #include "random.h"
 #include "script.h"
 #include "strings.h"
@@ -625,6 +626,13 @@ static void AlignFishingAnimationFrames(void)
         playerSprite->y2 = -8;
     if (animType == 10 || animType == 11)
         playerSprite->y2 = 8;
+    if (gSaveBlock2Ptr->playerOutfit >= PLAYER_OUTFIT_ISLANDER) // Shining Helix: extra outfits
+    {
+        playerSprite->x2 = (animType == 2 || animType == 3) ? 7 : 0;
+        if (GetPlayerFacingDirection() == DIR_WEST)
+            playerSprite->x2 = -playerSprite->x2;
+        playerSprite->y2 = (animType == 10 || animType == 11) ? 5 : 0;
+    }
     if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING)
         SetSurfBlob_PlayerOffset(gObjectEvents[gPlayerAvatar.objectEventId].fieldEffectSpriteId, TRUE, playerSprite->y2);
 }

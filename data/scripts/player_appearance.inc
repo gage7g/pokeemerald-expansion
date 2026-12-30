@@ -1,5 +1,5 @@
 @ Shining Helix: character customization. Changes show on your character right away.
-@ Outfit 1 = cap and jacket (Red/Leaf look), Outfit 2 = bandana (Brendan/May look).
+@ Outfits: Classic (Red/Leaf look), Traveler (Brendan/May look), Islander, Explorer, Night runner.
 EventScript_CharacterCustomization::
 	lockall
 EventScript_CharacterCustomizationMenu::
@@ -18,8 +18,8 @@ EventScript_CharacterCustomizationMenu::
 	return
 
 EventScript_CharacterCustomizationOutfit::
-	callnative PlayerAppearance_Cycle
-	goto EventScript_CharacterCustomizationMenu
+	setvar VAR_0x8004, 0
+	goto EventScript_CharacterCustomizationPick
 
 @ VAR_0x8004 = enum PlayerLookPart (include/player_appearance.h)
 EventScript_CharacterCustomizationSkin::

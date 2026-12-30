@@ -264,6 +264,48 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RubySapphir
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RubySapphireMay;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lugia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HoOh;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IslanderMNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IslanderMBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IslanderMSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IslanderMFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IslanderMFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IslanderMVSSeeker;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IslanderMVSSeekerBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IslanderFNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IslanderFBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IslanderFSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IslanderFFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IslanderFFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IslanderFVSSeeker;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IslanderFVSSeekerBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ExplorerMNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ExplorerMBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ExplorerMSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ExplorerMFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ExplorerMFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ExplorerMVSSeeker;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ExplorerMVSSeekerBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ExplorerFNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ExplorerFBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ExplorerFSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ExplorerFFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ExplorerFFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ExplorerFVSSeeker;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ExplorerFVSSeekerBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RunnerMNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RunnerMBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RunnerMSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RunnerMFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RunnerMFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RunnerMVSSeeker;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RunnerMVSSeekerBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RunnerFNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RunnerFBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RunnerFSurf;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RunnerFFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RunnerFFish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RunnerFVSSeeker;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RunnerFVSSeekerBike;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedNormal;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedBike;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedSurf;
@@ -846,6 +888,49 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_DEOXYS_A]                 = &gObjectEventGraphicsInfo_DeoxysA,
     [OBJ_EVENT_GFX_DEOXYS_N]                 = &gObjectEventGraphicsInfo_DeoxysN,
     [OBJ_EVENT_GFX_SS_ANNE]                  = &gObjectEventGraphicsInfo_SSAnne,
+    // Shining Helix: extra outfits
+    [OBJ_EVENT_GFX_ISLANDER_M_NORMAL] = &gObjectEventGraphicsInfo_IslanderMNormal,
+    [OBJ_EVENT_GFX_ISLANDER_M_BIKE] = &gObjectEventGraphicsInfo_IslanderMBike,
+    [OBJ_EVENT_GFX_ISLANDER_M_SURF] = &gObjectEventGraphicsInfo_IslanderMSurf,
+    [OBJ_EVENT_GFX_ISLANDER_M_FIELD_MOVE] = &gObjectEventGraphicsInfo_IslanderMFieldMove,
+    [OBJ_EVENT_GFX_ISLANDER_M_FISH] = &gObjectEventGraphicsInfo_IslanderMFish,
+    [OBJ_EVENT_GFX_ISLANDER_M_VS_SEEKER] = &gObjectEventGraphicsInfo_IslanderMVSSeeker,
+    [OBJ_EVENT_GFX_ISLANDER_M_VS_SEEKER_BIKE] = &gObjectEventGraphicsInfo_IslanderMVSSeekerBike,
+    [OBJ_EVENT_GFX_ISLANDER_F_NORMAL] = &gObjectEventGraphicsInfo_IslanderFNormal,
+    [OBJ_EVENT_GFX_ISLANDER_F_BIKE] = &gObjectEventGraphicsInfo_IslanderFBike,
+    [OBJ_EVENT_GFX_ISLANDER_F_SURF] = &gObjectEventGraphicsInfo_IslanderFSurf,
+    [OBJ_EVENT_GFX_ISLANDER_F_FIELD_MOVE] = &gObjectEventGraphicsInfo_IslanderFFieldMove,
+    [OBJ_EVENT_GFX_ISLANDER_F_FISH] = &gObjectEventGraphicsInfo_IslanderFFish,
+    [OBJ_EVENT_GFX_ISLANDER_F_VS_SEEKER] = &gObjectEventGraphicsInfo_IslanderFVSSeeker,
+    [OBJ_EVENT_GFX_ISLANDER_F_VS_SEEKER_BIKE] = &gObjectEventGraphicsInfo_IslanderFVSSeekerBike,
+    [OBJ_EVENT_GFX_EXPLORER_M_NORMAL] = &gObjectEventGraphicsInfo_ExplorerMNormal,
+    [OBJ_EVENT_GFX_EXPLORER_M_BIKE] = &gObjectEventGraphicsInfo_ExplorerMBike,
+    [OBJ_EVENT_GFX_EXPLORER_M_SURF] = &gObjectEventGraphicsInfo_ExplorerMSurf,
+    [OBJ_EVENT_GFX_EXPLORER_M_FIELD_MOVE] = &gObjectEventGraphicsInfo_ExplorerMFieldMove,
+    [OBJ_EVENT_GFX_EXPLORER_M_FISH] = &gObjectEventGraphicsInfo_ExplorerMFish,
+    [OBJ_EVENT_GFX_EXPLORER_M_VS_SEEKER] = &gObjectEventGraphicsInfo_ExplorerMVSSeeker,
+    [OBJ_EVENT_GFX_EXPLORER_M_VS_SEEKER_BIKE] = &gObjectEventGraphicsInfo_ExplorerMVSSeekerBike,
+    [OBJ_EVENT_GFX_EXPLORER_F_NORMAL] = &gObjectEventGraphicsInfo_ExplorerFNormal,
+    [OBJ_EVENT_GFX_EXPLORER_F_BIKE] = &gObjectEventGraphicsInfo_ExplorerFBike,
+    [OBJ_EVENT_GFX_EXPLORER_F_SURF] = &gObjectEventGraphicsInfo_ExplorerFSurf,
+    [OBJ_EVENT_GFX_EXPLORER_F_FIELD_MOVE] = &gObjectEventGraphicsInfo_ExplorerFFieldMove,
+    [OBJ_EVENT_GFX_EXPLORER_F_FISH] = &gObjectEventGraphicsInfo_ExplorerFFish,
+    [OBJ_EVENT_GFX_EXPLORER_F_VS_SEEKER] = &gObjectEventGraphicsInfo_ExplorerFVSSeeker,
+    [OBJ_EVENT_GFX_EXPLORER_F_VS_SEEKER_BIKE] = &gObjectEventGraphicsInfo_ExplorerFVSSeekerBike,
+    [OBJ_EVENT_GFX_RUNNER_M_NORMAL] = &gObjectEventGraphicsInfo_RunnerMNormal,
+    [OBJ_EVENT_GFX_RUNNER_M_BIKE] = &gObjectEventGraphicsInfo_RunnerMBike,
+    [OBJ_EVENT_GFX_RUNNER_M_SURF] = &gObjectEventGraphicsInfo_RunnerMSurf,
+    [OBJ_EVENT_GFX_RUNNER_M_FIELD_MOVE] = &gObjectEventGraphicsInfo_RunnerMFieldMove,
+    [OBJ_EVENT_GFX_RUNNER_M_FISH] = &gObjectEventGraphicsInfo_RunnerMFish,
+    [OBJ_EVENT_GFX_RUNNER_M_VS_SEEKER] = &gObjectEventGraphicsInfo_RunnerMVSSeeker,
+    [OBJ_EVENT_GFX_RUNNER_M_VS_SEEKER_BIKE] = &gObjectEventGraphicsInfo_RunnerMVSSeekerBike,
+    [OBJ_EVENT_GFX_RUNNER_F_NORMAL] = &gObjectEventGraphicsInfo_RunnerFNormal,
+    [OBJ_EVENT_GFX_RUNNER_F_BIKE] = &gObjectEventGraphicsInfo_RunnerFBike,
+    [OBJ_EVENT_GFX_RUNNER_F_SURF] = &gObjectEventGraphicsInfo_RunnerFSurf,
+    [OBJ_EVENT_GFX_RUNNER_F_FIELD_MOVE] = &gObjectEventGraphicsInfo_RunnerFFieldMove,
+    [OBJ_EVENT_GFX_RUNNER_F_FISH] = &gObjectEventGraphicsInfo_RunnerFFish,
+    [OBJ_EVENT_GFX_RUNNER_F_VS_SEEKER] = &gObjectEventGraphicsInfo_RunnerFVSSeeker,
+    [OBJ_EVENT_GFX_RUNNER_F_VS_SEEKER_BIKE] = &gObjectEventGraphicsInfo_RunnerFVSSeekerBike,
 #endif // IS_FRLG
 };
 
