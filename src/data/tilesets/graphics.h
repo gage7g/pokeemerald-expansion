@@ -6076,3 +6076,23 @@ const u16 ALIGNED(4) gTilesetPalettes_VLeagueFameTwo[][16] =
     INCGFX_U16("data/tilesets/secondary/v_league_fame/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/v_league_fame/palettes/15.pal", ".gbapal"),
 };
+
+const u16 ALIGNED(4) gTilesetPalettes_G4SeviiIslands123Autumn[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/g4_seviiislands123autumn/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/g4_seviiislands123autumn/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/g4_seviiislands123autumn/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/g4_seviiislands123autumn/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/g4_seviiislands123autumn/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/g4_seviiislands123autumn/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/g4_seviiislands123autumn/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/g4_seviiislands123autumn/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/g4_seviiislands123autumn/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/g4_seviiislands123autumn/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/g4_seviiislands123autumn/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/g4_seviiislands123autumn/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/g4_seviiislands123autumn/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/g4_seviiislands123autumn/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/g4_seviiislands123autumn/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/g4_seviiislands123autumn/palettes/15.pal", ".gbapal"),
+};

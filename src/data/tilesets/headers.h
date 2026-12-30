@@ -3158,3 +3158,14 @@ const struct Tileset gTileset_CaveVOldCRock =
     .metatileAttributes = gMetatileAttributes_MtEmber,
     .callback = InitTilesetAnim_MtEmber,
 };
+
+const struct Tileset gTileset_G4SeviiIslands123Autumn =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_G4SeviiIslands123,
+    .palettes = gTilesetPalettes_G4SeviiIslands123Autumn,
+    .metatiles = gMetatiles_G4SeviiIslands123,
+    .metatileAttributes = gMetatileAttributes_G4SeviiIslands123,
+    .callback = NULL,
+};
