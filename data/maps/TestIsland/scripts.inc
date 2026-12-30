@@ -197,7 +197,7 @@ TestIsland_EventScript_Tester::
 	special HealPlayerParty
 	message TestIsland_Text_TesterPick
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, TestIsland_Text_TestApex, TestIsland_Text_TestSynthetic, TestIsland_Text_TestTeams, TestIsland_Text_TestQuestBook, TestIsland_Text_TestLook, TestIsland_Text_TestOpening, TestIsland_Text_TestCasino, TestIsland_Text_TestCancel
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, TestIsland_Text_TestApex, TestIsland_Text_TestSynthetic, TestIsland_Text_TestTeams, TestIsland_Text_TestQuestBook, TestIsland_Text_TestLook, TestIsland_Text_TestOpening, TestIsland_Text_TestCasino, TestIsland_Text_TestCutsceneFx, TestIsland_Text_TestCancel
 	closemessage
 	switch VAR_RESULT
 	case 0, TestIsland_EventScript_TestApex
@@ -207,6 +207,7 @@ TestIsland_EventScript_Tester::
 	case 4, TestIsland_EventScript_TestLook
 	case 5, TestIsland_EventScript_TestOpening
 	case 6, TestIsland_EventScript_TestCasino
+	case 7, TestIsland_EventScript_TestCutsceneFx
 	release
 	end
 
@@ -621,3 +622,57 @@ TestIsland_Text_CasinoBlackjack:
 
 TestIsland_Text_CasinoHoldem:
 	.string "Texas Hold'em$"
+
+@ Cutscene effects (src/helix_cutscene.c): plays every effect one after another. Lightning goes from the
+@ scientist to the referee two steps to the left. The background smoke goes on while the text is open.
+TestIsland_EventScript_TestCutsceneFx::
+	callnative Script_CutsceneBarsIn, waitstate=1
+	msgbox TestIsland_Text_FxBars, MSGBOX_DEFAULT
+	closemessage
+	fadescreenspeed FADE_TO_BLACK, 1
+	fadescreenspeed FADE_FROM_BLACK, 1
+	delay 20
+	setvar VAR_0x8004, 120 @ x on the screen
+	setvar VAR_0x8005, 88 @ y on the screen
+	callnative Script_MeteorFall, waitstate=1
+	delay 20
+	setvar VAR_0x8004, 2 @ pulses
+	setvar VAR_0x8005, RGB(18, 6, 31) @ violet
+	setvar VAR_0x8006, 8 @ strength
+	callnative Script_GlowPulse, waitstate=1
+	delay 20
+	setvar VAR_0x8004, LOCALID_TEST_ISLAND_TESTER
+	setvar VAR_0x8005, LOCALID_TEST_ISLAND_GYM_REFEREE
+	setvar VAR_0x8006, 90 @ frames
+	playse SE_THUNDER
+	callnative Script_EnergyArcs, waitstate=1
+	delay 20
+	setvar VAR_0x8004, LOCALID_TEST_ISLAND_TESTER
+	playse SE_SHINY
+	callnative Script_SparkleBurst, waitstate=1
+	delay 20
+	setvar VAR_0x8004, LOCALID_TEST_ISLAND_GYM_REFEREE
+	setvar VAR_0x8005, 90 @ frames
+	setvar VAR_0x8006, 1 @ wait for it
+	callnative Script_SmokePuffs, waitstate=1
+	setvar VAR_0x8004, LOCALID_TEST_ISLAND_TESTER
+	setvar VAR_0x8005, 300 @ frames
+	setvar VAR_0x8006, 0 @ in the background
+	callnative Script_SmokePuffs, waitstate=1
+	msgbox TestIsland_Text_FxSmoke, MSGBOX_DEFAULT
+	closemessage
+	callnative Script_CutsceneBarsOut, waitstate=1
+	goto TestIsland_EventScript_TestDone
+
+TestIsland_Text_TestCutsceneFx:
+	.string "Cutscene effects$"
+
+TestIsland_Text_FxBars:
+	.string "The film bars are in. This text\n"
+	.string "should be easy to read.\p"
+	.string "Next: a fade, the meteor, a violet\n"
+	.string "glow, lightning, sparkles and smoke.$"
+
+TestIsland_Text_FxSmoke:
+	.string "Smoke rises in the background while\n"
+	.string "you read this. Now the bars go out.$"
