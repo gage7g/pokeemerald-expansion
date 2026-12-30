@@ -1406,7 +1406,7 @@ void FogHorizontal_Main(void)
         CreateFogHorizontalSprites();
         if (gWeatherPtr->currWeather == WEATHER_FOG_HORIZONTAL)
         {
-            Weather_SetTargetBlendCoeffs(12, 8, 3);
+            Weather_SetTargetBlendCoeffs(11, 5, 3); // Shining Helix: thinner, you must see the town
             UpdateShadowColor(RGB_GRAY);
         }
         else
