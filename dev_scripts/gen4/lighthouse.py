@@ -94,6 +94,7 @@ def install(ts):
     open(d + '/metatiles.bin', 'wb').write(b''.join(struct.pack('<8H', *m) for m in ts.meta))
     open(d + '/metatile_attributes.bin', 'wb').write(struct.pack('<%dI' % ts.count, *ts.attr))
     for i in range(16): import_tiles.pal('%s/palettes/%02d.pal' % (d, i), [tuple(c) for c in ts.pals[i]] if i < 13 else [(0, 0, 0)] * 16)
+    open(d + '/palettes/%02d.pla' % SLOT, 'w').write('12\n')      # colour 12 is the burning lamp: it keeps its light at night
     F = {f: open('src/data/tilesets/%s.h' % f).read() for f in ('graphics', 'metatiles', 'headers')}; old = dict(F)
     if 'gTilesetTiles_%s[]' % SYM not in F['graphics']: F['graphics'] += import_tiles.TILE % (SYM, d)
     if 'gTilesetPalettes_%s[]' % SYM not in F['graphics']:

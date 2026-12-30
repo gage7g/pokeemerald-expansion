@@ -10,7 +10,7 @@ W, H, CX, BASE = 80, 176, 39.5, 159.0        # size, middle, screen row of the m
 K = .36                                      # how flat the circles look
 PAL = [(115, 197, 164), (255, 255, 255), (230, 230, 238), (205, 205, 222), (180, 172, 214), (131, 131, 172), (88, 90, 128), (41, 49, 90),
        (136, 192, 240), (72, 136, 216), (48, 88, 176), (40, 56, 120), (255, 248, 184), (248, 208, 88), (216, 144, 48), (96, 72, 72)]
-WHITE, BLUE, GOLD, GLASS = (1, 2, 3, 4, 5), (8, 9, 9, 10, 11), (12, 13, 13, 14, 15), None
+WHITE, BLUE, GOLD, GLASS = (1, 2, 3, 4, 5), (8, 9, 9, 10, 11), (13, 13, 13, 14, 15), None
 OUT = 7
 #          from  to   radius from, radius to, material
 PARTS = [(0, 5, 37, 37, 'plinth'), (5, 8, 35, 34, 'white'), (8, 14, 28, 25, 'white'),
@@ -65,7 +65,7 @@ def tower(lit=True):
                 elif m == 'plinth': c = shade((3, 4, 4, 5, 6), u)
                 elif m == 'blue': c = shade(BLUE, u)
                 elif m == 'gold': c = shade(GOLD, u)
-                elif m == 'ball': c = 12 if u < 0 and h > 142 else 13 if u < .45 and h > 141 else 14
+                elif m == 'ball': c = 13 if u < .45 and h > 141 else 14
                 elif m == 'dome':
                     z = (h - 125) / 17.2                     # a real ball: light from the upper left
                     k = z * .62 - u * (1 - z) ** .5 * .55 + .28 * math.sqrt(max(0, 1 - u * u)) * (1 - z)
@@ -76,7 +76,7 @@ def tower(lit=True):
                     if d < .9 or v < -.2: c = None
                 elif m == 'glass':
                     seg = (a + math.pi / 2) / math.pi * 6
-                    c = (6 if lit else 7) if abs(seg - round(seg)) < .1 else lamp[0] if abs(u) < .5 else lamp[1] if abs(u) < .86 else lamp[2]
+                    c = (6 if lit else 7) if abs(seg - round(seg)) < .1 else lamp[0] if abs(u) < .8 else lamp[1] if abs(u) < .86 else lamp[2]
                     if h < 109: c = 6
                     if h > 119.5 and c != 6: c = lamp[2]
                 if top and m == 'white': c = 1 if u < -.1 else 2 if u < .55 else 3
