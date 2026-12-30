@@ -1,0 +1,4 @@
+wait 600
+mash START 4 60
+mash A 404 25
+wait 200
