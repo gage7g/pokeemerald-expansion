@@ -136,7 +136,7 @@ static void ClearFrontierRecord(void)
 static void WarpToTruck(void)
 {
     if (IS_FRLG) // Shining Helix: a new game starts with the opening cutscene, which then warps to your room
-        SetWarpDestination(MAP_GROUP(MAP_HELIX_OPENING_CRATER), MAP_NUM(MAP_HELIX_OPENING_CRATER), WARP_ID_NONE, 15, 14);
+        SetWarpDestination(MAP_GROUP(MAP_HELIX_OPENING_SEA), MAP_NUM(MAP_HELIX_OPENING_SEA), WARP_ID_NONE, 8, 22);
     else
         SetWarpDestination(MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK), WARP_ID_NONE, -1, -1);
     WarpIntoMap();

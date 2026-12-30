@@ -38,6 +38,9 @@ void InitTilesetAnim_CeladonCity(void);
 void InitTilesetAnim_VermilionGym(void);
 void InitTilesetAnim_CeladonGym(void);
 void InitTilesetAnim_G4Main(void);
+void InitTilesetAnim_OpeningLab(void);
+void InitTilesetAnim_OpeningSea(void);
+void InitTilesetAnim_OpeningCrater(void);
 void InitTilesetAnim_SilphCo(void);
 void InitTilesetAnim_MtEmber(void);
 

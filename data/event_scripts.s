@@ -797,6 +797,7 @@ gStdScripts_End::
 	.include "data/maps/PalletTown_Frlg/scripts.inc"
 	.include "data/maps/TestIsland/scripts.inc"
 	.include "data/maps/HelixOpening_Crater/scripts.inc"
+	.include "data/maps/HelixOpening_Sea/scripts.inc"
 	.include "data/maps/HelixOpening_Lab/scripts.inc"
 	.include "data/scripts/sh_ferry.inc"
 	.include "data/scripts/sh_test_helper.inc"

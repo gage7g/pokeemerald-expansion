@@ -10675,6 +10675,45 @@
       "border_filepath": "data/layouts/MareaLeague_HallOfFame/border.bin",
       "blockdata_filepath": "data/layouts/MareaLeague_HallOfFame/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_HELIX_OPENING_SEA",
+      "name": "HelixOpening_Sea_Layout",
+      "width": 17,
+      "height": 28,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_OpeningSea",
+      "secondary_tileset": "gTileset_OpeningSeaTwo",
+      "border_filepath": "data/layouts/HelixOpening_Sea/border.bin",
+      "blockdata_filepath": "data/layouts/HelixOpening_Sea/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_HELIX_OPENING_CRATER",
+      "name": "HelixOpening_Crater_Layout",
+      "width": 17,
+      "height": 28,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_OpeningCrater",
+      "secondary_tileset": "gTileset_OpeningCraterTwo",
+      "border_filepath": "data/layouts/HelixOpening_Crater/border.bin",
+      "blockdata_filepath": "data/layouts/HelixOpening_Crater/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_HELIX_OPENING_LAB",
+      "name": "HelixOpening_Lab_Layout",
+      "width": 15,
+      "height": 22,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_OpeningLab",
+      "secondary_tileset": "gTileset_OpeningLabTwo",
+      "border_filepath": "data/layouts/HelixOpening_Lab/border.bin",
+      "blockdata_filepath": "data/layouts/HelixOpening_Lab/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }

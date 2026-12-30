@@ -3169,3 +3169,69 @@ const struct Tileset gTileset_G4SeviiIslands123Autumn =
     .metatileAttributes = gMetatileAttributes_G4SeviiIslands123,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_OpeningSea =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_OpeningSea,
+    .palettes = gTilesetPalettes_OpeningSea,
+    .metatiles = gMetatiles_OpeningSea,
+    .metatileAttributes = gMetatileAttributes_OpeningSea,
+    .callback = InitTilesetAnim_OpeningSea,
+};
+
+const struct Tileset gTileset_OpeningSeaTwo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_OpeningSeaTwo,
+    .palettes = gTilesetPalettes_OpeningSeaTwo,
+    .metatiles = gMetatiles_OpeningSeaTwo,
+    .metatileAttributes = gMetatileAttributes_OpeningSeaTwo,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_OpeningCrater =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_OpeningCrater,
+    .palettes = gTilesetPalettes_OpeningCrater,
+    .metatiles = gMetatiles_OpeningCrater,
+    .metatileAttributes = gMetatileAttributes_OpeningCrater,
+    .callback = InitTilesetAnim_OpeningCrater,
+};
+
+const struct Tileset gTileset_OpeningCraterTwo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_OpeningCraterTwo,
+    .palettes = gTilesetPalettes_OpeningCraterTwo,
+    .metatiles = gMetatiles_OpeningCraterTwo,
+    .metatileAttributes = gMetatileAttributes_OpeningCraterTwo,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_OpeningLab =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_OpeningLab,
+    .palettes = gTilesetPalettes_OpeningLab,
+    .metatiles = gMetatiles_OpeningLab,
+    .metatileAttributes = gMetatileAttributes_OpeningLab,
+    .callback = InitTilesetAnim_OpeningLab,
+};
+
+const struct Tileset gTileset_OpeningLabTwo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_OpeningLabTwo,
+    .palettes = gTilesetPalettes_OpeningLabTwo,
+    .metatiles = gMetatiles_OpeningLabTwo,
+    .metatileAttributes = gMetatileAttributes_OpeningLabTwo,
+    .callback = NULL,
+};

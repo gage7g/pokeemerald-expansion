@@ -1569,3 +1569,242 @@ void InitTilesetAnim_G4Main(void)
     sPrimaryTilesetAnimCounterMax = 128;
     sPrimaryTilesetAnimCallback = TilesetAnim_G4Main;
 }
+
+// Shining Helix: hidden laboratory of the opening (dev_scripts/gen4/opening_lab.py)
+static const u16 sTilesetAnims_OpeningLab_Frame0[] = INCGFX_U16("data/tilesets/primary/opening_lab/anim/0.png", ".4bpp");
+static const u16 sTilesetAnims_OpeningLab_Frame1[] = INCGFX_U16("data/tilesets/primary/opening_lab/anim/1.png", ".4bpp");
+static const u16 sTilesetAnims_OpeningLab_Frame2[] = INCGFX_U16("data/tilesets/primary/opening_lab/anim/2.png", ".4bpp");
+static const u16 sTilesetAnims_OpeningLab_Frame3[] = INCGFX_U16("data/tilesets/primary/opening_lab/anim/3.png", ".4bpp");
+static const u16 sTilesetAnims_OpeningLab_Frame4[] = INCGFX_U16("data/tilesets/primary/opening_lab/anim/4.png", ".4bpp");
+static const u16 sTilesetAnims_OpeningLab_Frame5[] = INCGFX_U16("data/tilesets/primary/opening_lab/anim/5.png", ".4bpp");
+static const u16 sTilesetAnims_OpeningLab_Frame6[] = INCGFX_U16("data/tilesets/primary/opening_lab/anim/6.png", ".4bpp");
+static const u16 sTilesetAnims_OpeningLab_Frame7[] = INCGFX_U16("data/tilesets/primary/opening_lab/anim/7.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_OpeningLab[] = {
+    sTilesetAnims_OpeningLab_Frame0,
+    sTilesetAnims_OpeningLab_Frame1,
+    sTilesetAnims_OpeningLab_Frame2,
+    sTilesetAnims_OpeningLab_Frame3,
+    sTilesetAnims_OpeningLab_Frame4,
+    sTilesetAnims_OpeningLab_Frame5,
+    sTilesetAnims_OpeningLab_Frame6,
+    sTilesetAnims_OpeningLab_Frame7
+};
+
+// Light helix, sparks in the glass, tanks, lamps, screens: tiles 1-324, in two halves
+static void TilesetAnim_OpeningLab(u16 timer)
+{
+    const u16 *frame = sTilesetAnims_OpeningLab[timer / 8 % 8];
+
+    if (timer % 8 == 0)
+        AppendTilesetAnimToBuffer(frame, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1)), 162 * TILE_SIZE_4BPP);
+    if (timer % 8 == 1)
+        AppendTilesetAnimToBuffer(frame + 162 * TILE_SIZE_4BPP / sizeof(u16), (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(163)), 162 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_OpeningLab(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 64;
+    sPrimaryTilesetAnimCallback = TilesetAnim_OpeningLab;
+}
+// end of the hidden laboratory
+
+// ---- Shining Helix opening cutscene (made by dev_scripts/gen4/opening_crater.py) ----
+#include "constants/rgb.h"
+
+// Moving water: every picture of a map is copied in 8 parts, one a frame.
+static const u16 sTilesetAnims_OpeningSea_Frame0[] = INCGFX_U16("data/tilesets/primary/opening_sea/anim/0.png", ".4bpp");
+static const u16 sTilesetAnims_OpeningSea_Frame1[] = INCGFX_U16("data/tilesets/primary/opening_sea/anim/1.png", ".4bpp");
+static const u16 sTilesetAnims_OpeningSea_Frame2[] = INCGFX_U16("data/tilesets/primary/opening_sea/anim/2.png", ".4bpp");
+static const u16 sTilesetAnims_OpeningSea_Frame3[] = INCGFX_U16("data/tilesets/primary/opening_sea/anim/3.png", ".4bpp");
+static const u16 sTilesetAnims_OpeningSea_Frame4[] = INCGFX_U16("data/tilesets/primary/opening_sea/anim/4.png", ".4bpp");
+static const u16 sTilesetAnims_OpeningSea_Frame5[] = INCGFX_U16("data/tilesets/primary/opening_sea/anim/5.png", ".4bpp");
+static const u16 sTilesetAnims_OpeningSea_Frame6[] = INCGFX_U16("data/tilesets/primary/opening_sea/anim/6.png", ".4bpp");
+static const u16 sTilesetAnims_OpeningSea_Frame7[] = INCGFX_U16("data/tilesets/primary/opening_sea/anim/7.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_OpeningSea[] =
+{
+    sTilesetAnims_OpeningSea_Frame0,
+    sTilesetAnims_OpeningSea_Frame1,
+    sTilesetAnims_OpeningSea_Frame2,
+    sTilesetAnims_OpeningSea_Frame3,
+    sTilesetAnims_OpeningSea_Frame4,
+    sTilesetAnims_OpeningSea_Frame5,
+    sTilesetAnims_OpeningSea_Frame6,
+    sTilesetAnims_OpeningSea_Frame7,
+};
+
+static const u16 sTilesetAnims_OpeningCrater_Frame0[] = INCGFX_U16("data/tilesets/primary/opening_crater/anim/0.png", ".4bpp");
+static const u16 sTilesetAnims_OpeningCrater_Frame1[] = INCGFX_U16("data/tilesets/primary/opening_crater/anim/1.png", ".4bpp");
+static const u16 sTilesetAnims_OpeningCrater_Frame2[] = INCGFX_U16("data/tilesets/primary/opening_crater/anim/2.png", ".4bpp");
+static const u16 sTilesetAnims_OpeningCrater_Frame3[] = INCGFX_U16("data/tilesets/primary/opening_crater/anim/3.png", ".4bpp");
+static const u16 sTilesetAnims_OpeningCrater_Frame4[] = INCGFX_U16("data/tilesets/primary/opening_crater/anim/4.png", ".4bpp");
+static const u16 sTilesetAnims_OpeningCrater_Frame5[] = INCGFX_U16("data/tilesets/primary/opening_crater/anim/5.png", ".4bpp");
+static const u16 sTilesetAnims_OpeningCrater_Frame6[] = INCGFX_U16("data/tilesets/primary/opening_crater/anim/6.png", ".4bpp");
+static const u16 sTilesetAnims_OpeningCrater_Frame7[] = INCGFX_U16("data/tilesets/primary/opening_crater/anim/7.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_OpeningCrater[] =
+{
+    sTilesetAnims_OpeningCrater_Frame0,
+    sTilesetAnims_OpeningCrater_Frame1,
+    sTilesetAnims_OpeningCrater_Frame2,
+    sTilesetAnims_OpeningCrater_Frame3,
+    sTilesetAnims_OpeningCrater_Frame4,
+    sTilesetAnims_OpeningCrater_Frame5,
+    sTilesetAnims_OpeningCrater_Frame6,
+    sTilesetAnims_OpeningCrater_Frame7,
+};
+
+#define OPENING_SEA_TILES     567
+#define OPENING_CRATER_TILES  146
+#define OPENING_WAVE_FRAMES   12 // each of the 8 pictures
+
+static void QueueAnimTiles_Opening(const u16 *const *frames, u32 numTiles, u32 timer)
+{
+    u32 perPart = (numTiles + 7) / 8;
+    u32 first = (timer % OPENING_WAVE_FRAMES) * perPart;
+
+    if (first >= numTiles)
+        return;
+    AppendTilesetAnimToBuffer(frames[timer / OPENING_WAVE_FRAMES] + first * TILE_SIZE_4BPP / sizeof(u16), (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1 + first)), min(perPart, numTiles - first) * TILE_SIZE_4BPP);
+}
+
+static void TilesetAnim_OpeningSea(u16 timer)
+{
+    QueueAnimTiles_Opening(sTilesetAnims_OpeningSea, OPENING_SEA_TILES, timer);
+}
+
+void InitTilesetAnim_OpeningSea(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 8 * OPENING_WAVE_FRAMES;
+    sPrimaryTilesetAnimCallback = TilesetAnim_OpeningSea;
+}
+
+// The light of Deoxys's core: steps 0-7 breathe (0 is the painted picture), 8-15 flare up.
+#define GLOW_STEPS  16
+
+static const struct
+{
+    u16 index; // in the palette buffer
+    u16 colors[GLOW_STEPS];
+} sOpeningGlow[] =
+{
+    {  4, {0x1C61, 0x1841, 0x1840, 0x1840, 0x1420, 0x1420, 0x1420, 0x1020, 0x2061, 0x2482, 0x2883, 0x2C83, 0x30A4, 0x34A5, 0x3CC5, 0x40C6}},
+    { 11, {0x2466, 0x2045, 0x2045, 0x2045, 0x1C24, 0x1824, 0x1823, 0x1823, 0x2867, 0x2C88, 0x3089, 0x388A, 0x3CAB, 0x40AC, 0x48CD, 0x4CCE}},
+    { 13, {0x2867, 0x2446, 0x2446, 0x2046, 0x2025, 0x1C24, 0x1C24, 0x1C24, 0x2C68, 0x3089, 0x388A, 0x3C8B, 0x40AC, 0x48AD, 0x4CCF, 0x54D0}},
+    { 14, {0x30A9, 0x2C88, 0x2C88, 0x2887, 0x2867, 0x2446, 0x2046, 0x2045, 0x34AA, 0x3CCB, 0x40CC, 0x48EE, 0x4D0F, 0x5510, 0x5932, 0x6153}},
+    { 15, {0x2CC9, 0x28A8, 0x28A8, 0x2487, 0x2487, 0x2066, 0x2066, 0x1C65, 0x30CA, 0x34EB, 0x3D0C, 0x410E, 0x492F, 0x4D50, 0x5552, 0x5973}},
+    { 49, {0x1C61, 0x1841, 0x1840, 0x1840, 0x1420, 0x1420, 0x1420, 0x1020, 0x2061, 0x2482, 0x2883, 0x2C83, 0x30A4, 0x34A5, 0x3CC5, 0x40C6}},
+    { 51, {0x24C2, 0x20A1, 0x20A1, 0x2081, 0x1C81, 0x1861, 0x1860, 0x1860, 0x28C2, 0x2CE3, 0x3104, 0x3905, 0x3D25, 0x4146, 0x4947, 0x4D68}},
+    { 53, {0x3964, 0x3543, 0x3543, 0x3123, 0x2D02, 0x28E2, 0x28E2, 0x28C2, 0x3D84, 0x45A5, 0x4DC6, 0x51E7, 0x5A08, 0x6229, 0x664A, 0x6E6B}},
+    { 54, {0x2867, 0x2446, 0x2446, 0x2046, 0x2025, 0x1C24, 0x1C24, 0x1C24, 0x2C68, 0x3089, 0x388A, 0x3C8B, 0x40AC, 0x48AD, 0x4CCF, 0x54D0}},
+    { 55, {0x2CC9, 0x28A8, 0x28A8, 0x2487, 0x2487, 0x2066, 0x2066, 0x1C65, 0x30CA, 0x34EB, 0x3D0C, 0x410E, 0x492F, 0x4D50, 0x5552, 0x5973}},
+    { 56, {0x5249, 0x4E28, 0x4E08, 0x45E7, 0x41C7, 0x3DA6, 0x3986, 0x3985, 0x566A, 0x5EAB, 0x62CC, 0x6B0E, 0x6F4F, 0x7370, 0x7BB2, 0x7FD3}},
+    { 58, {0x38CB, 0x34AA, 0x34AA, 0x3089, 0x2C88, 0x2868, 0x2867, 0x2867, 0x3CCC, 0x44ED, 0x4D0F, 0x5110, 0x5932, 0x6153, 0x6555, 0x6D76}},
+    { 59, {0x498F, 0x456E, 0x456E, 0x414D, 0x3D2C, 0x390B, 0x34EA, 0x34EA, 0x4DB0, 0x55D2, 0x5DF4, 0x6616, 0x6A37, 0x7259, 0x7A9B, 0x7EBD}},
+    { 60, {0x5131, 0x4D10, 0x4D10, 0x44EF, 0x40CD, 0x3CCC, 0x38AC, 0x38AB, 0x5532, 0x5D54, 0x6176, 0x6998, 0x6DBA, 0x71DC, 0x79FE, 0x7E1F}},
+    { 61, {0x6B53, 0x6732, 0x6311, 0x5ED0, 0x56AF, 0x526E, 0x4E4D, 0x4E4D, 0x6B54, 0x6F76, 0x7397, 0x77B9, 0x77BB, 0x7BDC, 0x7FFE, 0x7FFF}},
+    { 62, {0x6DFA, 0x69D9, 0x65D8, 0x61B7, 0x5975, 0x5553, 0x5152, 0x4D32, 0x6E1A, 0x723B, 0x727C, 0x769D, 0x7ABD, 0x7AFE, 0x7F1F, 0x7F5F}},
+    { 63, {0x7FFD, 0x7BDC, 0x77BB, 0x6F79, 0x6737, 0x62F6, 0x5ED5, 0x5AB4, 0x7FFD, 0x7FFD, 0x7FFE, 0x7FFE, 0x7FFE, 0x7FFF, 0x7FFF, 0x7FFF}},
+    {116, {0x2466, 0x2045, 0x2045, 0x2045, 0x1C24, 0x1824, 0x1823, 0x1823, 0x2867, 0x2C88, 0x3089, 0x388A, 0x3CAB, 0x40AC, 0x48CD, 0x4CCE}},
+    {119, {0x30A9, 0x2C88, 0x2C88, 0x2887, 0x2867, 0x2446, 0x2046, 0x2045, 0x34AA, 0x3CCB, 0x40CC, 0x48EE, 0x4D0F, 0x5510, 0x5932, 0x6153}},
+    {122, {0x38CB, 0x34AA, 0x34AA, 0x3089, 0x2C88, 0x2868, 0x2867, 0x2867, 0x3CCC, 0x44ED, 0x4D0F, 0x5110, 0x5932, 0x6153, 0x6555, 0x6D76}},
+    {123, {0x40AC, 0x3C8B, 0x3C8B, 0x388A, 0x3469, 0x3048, 0x2C48, 0x2C48, 0x44AD, 0x4CCF, 0x54D0, 0x5CF2, 0x6513, 0x6D15, 0x7136, 0x7958}},
+    {125, {0x5933, 0x5512, 0x5111, 0x4CF0, 0x48CF, 0x44CE, 0x40AD, 0x40AD, 0x5D34, 0x6156, 0x6577, 0x6D99, 0x71BB, 0x75DC, 0x79FE, 0x7E1F}},
+    {126, {0x6DFA, 0x69D9, 0x65D8, 0x61B7, 0x5975, 0x5553, 0x5152, 0x4D32, 0x6E1A, 0x723B, 0x727C, 0x769D, 0x7ABD, 0x7AFE, 0x7F1F, 0x7F5F}},
+    {127, {0x7F3E, 0x7B1D, 0x76FC, 0x6EDA, 0x6698, 0x6257, 0x5E35, 0x5A35, 0x7F3E, 0x7F5E, 0x7F7E, 0x7F9F, 0x7FBF, 0x7FDF, 0x7FFF, 0x7FFF}},
+    {134, {0x2CC9, 0x28A8, 0x28A8, 0x2487, 0x2487, 0x2066, 0x2066, 0x1C65, 0x30CA, 0x34EB, 0x3D0C, 0x410E, 0x492F, 0x4D50, 0x5552, 0x5973}},
+    {135, {0x34EA, 0x30C9, 0x30C9, 0x2CA8, 0x28A8, 0x2887, 0x2486, 0x2466, 0x38EB, 0x410C, 0x452E, 0x4D4F, 0x5550, 0x5972, 0x6193, 0x65B5}},
+    {137, {0x40AC, 0x3C8B, 0x3C8B, 0x388A, 0x3469, 0x3048, 0x2C48, 0x2C48, 0x44AD, 0x4CCF, 0x54D0, 0x5CF2, 0x6513, 0x6D15, 0x7136, 0x7958}},
+    {141, {0x5933, 0x5512, 0x5111, 0x4CF0, 0x48CF, 0x44CE, 0x40AD, 0x40AD, 0x5D34, 0x6156, 0x6577, 0x6D99, 0x71BB, 0x75DC, 0x79FE, 0x7E1F}},
+    {143, {0x6DFA, 0x69D9, 0x65D8, 0x61B7, 0x5975, 0x5553, 0x5152, 0x4D32, 0x6E1A, 0x723B, 0x727C, 0x769D, 0x7ABD, 0x7AFE, 0x7F1F, 0x7F5F}},
+    {147, {0x2466, 0x2045, 0x2045, 0x2045, 0x1C24, 0x1824, 0x1823, 0x1823, 0x2867, 0x2C88, 0x3089, 0x388A, 0x3CAB, 0x40AC, 0x48CD, 0x4CCE}},
+    {149, {0x2C88, 0x2867, 0x2867, 0x2466, 0x2446, 0x2045, 0x2025, 0x1C25, 0x3089, 0x34AA, 0x3CAB, 0x40CC, 0x48CE, 0x4CEF, 0x54F0, 0x5911}},
+    {151, {0x2CC9, 0x28A8, 0x28A8, 0x2487, 0x2487, 0x2066, 0x2066, 0x1C65, 0x30CA, 0x34EB, 0x3D0C, 0x410E, 0x492F, 0x4D50, 0x5552, 0x5973}},
+    {152, {0x34EA, 0x30C9, 0x30C9, 0x2CA8, 0x28A8, 0x2887, 0x2486, 0x2466, 0x38EB, 0x410C, 0x452E, 0x4D4F, 0x5550, 0x5972, 0x6193, 0x65B5}},
+    {154, {0x38CB, 0x34AA, 0x34AA, 0x3089, 0x2C88, 0x2868, 0x2867, 0x2867, 0x3CCC, 0x44ED, 0x4D0F, 0x5110, 0x5932, 0x6153, 0x6555, 0x6D76}},
+    {156, {0x498F, 0x456E, 0x456E, 0x414D, 0x3D2C, 0x390B, 0x34EA, 0x34EA, 0x4DB0, 0x55D2, 0x5DF4, 0x6616, 0x6A37, 0x7259, 0x7A9B, 0x7EBD}},
+    {157, {0x4D50, 0x492F, 0x492F, 0x450E, 0x3CED, 0x38CC, 0x38CB, 0x34CB, 0x5171, 0x5993, 0x5DB5, 0x65D7, 0x6DF9, 0x721B, 0x7A3C, 0x7E5E}},
+    {159, {0x5933, 0x5512, 0x5111, 0x4CF0, 0x48CF, 0x44CE, 0x40AD, 0x40AD, 0x5D34, 0x6156, 0x6577, 0x6D99, 0x71BB, 0x75DC, 0x79FE, 0x7E1F}},
+    {170, {0x34EA, 0x30C9, 0x30C9, 0x2CA8, 0x28A8, 0x2887, 0x2486, 0x2466, 0x38EB, 0x410C, 0x452E, 0x4D4F, 0x5550, 0x5972, 0x6193, 0x65B5}},
+    {193, {0x1C61, 0x1841, 0x1840, 0x1840, 0x1420, 0x1420, 0x1420, 0x1020, 0x2061, 0x2482, 0x2883, 0x2C83, 0x30A4, 0x34A5, 0x3CC5, 0x40C6}},
+    {195, {0x24C2, 0x20A1, 0x20A1, 0x2081, 0x1C81, 0x1861, 0x1860, 0x1860, 0x28C2, 0x2CE3, 0x3104, 0x3905, 0x3D25, 0x4146, 0x4947, 0x4D68}},
+    {197, {0x3964, 0x3543, 0x3543, 0x3123, 0x2D02, 0x28E2, 0x28E2, 0x28C2, 0x3D84, 0x45A5, 0x4DC6, 0x51E7, 0x5A08, 0x6229, 0x664A, 0x6E6B}},
+    {198, {0x2466, 0x2045, 0x2045, 0x2045, 0x1C24, 0x1824, 0x1823, 0x1823, 0x2867, 0x2C88, 0x3089, 0x388A, 0x3CAB, 0x40AC, 0x48CD, 0x4CCE}},
+    {199, {0x30A9, 0x2C88, 0x2C88, 0x2887, 0x2867, 0x2446, 0x2046, 0x2045, 0x34AA, 0x3CCB, 0x40CC, 0x48EE, 0x4D0F, 0x5510, 0x5932, 0x6153}},
+    {201, {0x40AC, 0x3C8B, 0x3C8B, 0x388A, 0x3469, 0x3048, 0x2C48, 0x2C48, 0x44AD, 0x4CCF, 0x54D0, 0x5CF2, 0x6513, 0x6D15, 0x7136, 0x7958}},
+    {203, {0x4D50, 0x492F, 0x492F, 0x450E, 0x3CED, 0x38CC, 0x38CB, 0x34CB, 0x5171, 0x5993, 0x5DB5, 0x65D7, 0x6DF9, 0x721B, 0x7A3C, 0x7E5E}},
+    {205, {0x5933, 0x5512, 0x5111, 0x4CF0, 0x48CF, 0x44CE, 0x40AD, 0x40AD, 0x5D34, 0x6156, 0x6577, 0x6D99, 0x71BB, 0x75DC, 0x79FE, 0x7E1F}},
+    {206, {0x6DFA, 0x69D9, 0x65D8, 0x61B7, 0x5975, 0x5553, 0x5152, 0x4D32, 0x6E1A, 0x723B, 0x727C, 0x769D, 0x7ABD, 0x7AFE, 0x7F1F, 0x7F5F}},
+    {207, {0x7F3E, 0x7B1D, 0x76FC, 0x6EDA, 0x6698, 0x6257, 0x5E35, 0x5A35, 0x7F3E, 0x7F5E, 0x7F7E, 0x7F9F, 0x7FBF, 0x7FDF, 0x7FFF, 0x7FFF}},
+};
+
+#define FLARE_RISE  16 // frames
+#define FLARE_FALL  64
+
+static EWRAM_DATA u8 sOpeningFlareTimer = 0;
+static EWRAM_DATA u8 sOpeningBreathTimer = 0;
+
+static void SetOpeningGlow(u32 step)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sOpeningGlow); i++)
+    {
+        u32 index = sOpeningGlow[i].index;
+        u16 color = sOpeningGlow[i].colors[step];
+
+        // While the screen is faded or tinted the colors shown differ: then only the base is changed.
+        if (gPlttBufferFaded[index] == gPlttBufferUnfaded[index])
+            gPlttBufferFaded[index] = color;
+        gPlttBufferUnfaded[index] = color;
+    }
+}
+
+static void TilesetAnim_OpeningCrater(u16 timer)
+{
+    QueueAnimTiles_Opening(sTilesetAnims_OpeningCrater, OPENING_CRATER_TILES, timer);
+
+    if (sOpeningFlareTimer != 0)
+    {
+        u32 t = FLARE_RISE + FLARE_FALL - sOpeningFlareTimer--;
+
+        if (t < FLARE_RISE)
+            SetOpeningGlow(8 + t * 8 / FLARE_RISE);
+        else
+            SetOpeningGlow(15 - (t - FLARE_RISE) * 8 / FLARE_FALL);
+        sOpeningBreathTimer = 0; // breathe on from the painted picture
+    }
+    else
+    {
+        u32 step = sOpeningBreathTimer / 8;
+
+        if (sOpeningBreathTimer % 8 == 0)
+            SetOpeningGlow(step < 8 ? step : 15 - step);
+        sOpeningBreathTimer = (sOpeningBreathTimer + 1) % 128;
+    }
+}
+
+void InitTilesetAnim_OpeningCrater(void)
+{
+    sOpeningFlareTimer = 0;
+    sOpeningBreathTimer = 0;
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 8 * OPENING_WAVE_FRAMES;
+    sPrimaryTilesetAnimCallback = TilesetAnim_OpeningCrater;
+}
+
+// Script native (no waitstate): the core lights up and calms down again, 80 frames in the background.
+void Script_OpeningCoreFlare(void)
+{
+    sOpeningFlareTimer = FLARE_RISE + FLARE_FALL;
+}
+
+// Script native (no waitstate), for the warp-in script: the people on the map stand in the dark of the night.
+void Script_OpeningNightLight(void)
+{
+    BlendPalettesFine(PALETTES_OBJECTS, gPlttBufferUnfaded, gPlttBufferUnfaded, 4, RGB(4, 3, 12));
+}
+// ---- end of the opening cutscene ----

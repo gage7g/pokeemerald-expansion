@@ -720,3 +720,21 @@ const u16 gMetatileAttributes_VLeagueFame[] = INCBIN_U16("data/tilesets/primary/
 
 const u16 gMetatiles_VLeagueFameTwo[] = INCBIN_U16("data/tilesets/secondary/v_league_fame/metatiles.bin");
 const u16 gMetatileAttributes_VLeagueFameTwo[] = INCBIN_U16("data/tilesets/secondary/v_league_fame/metatile_attributes.bin");
+
+const u16 gMetatiles_OpeningSea[] = INCBIN_U16("data/tilesets/primary/opening_sea/metatiles.bin");
+const u16 gMetatileAttributes_OpeningSea[] = INCBIN_U16("data/tilesets/primary/opening_sea/metatile_attributes.bin");
+
+const u16 gMetatiles_OpeningSeaTwo[] = INCBIN_U16("data/tilesets/secondary/opening_sea_two/metatiles.bin");
+const u16 gMetatileAttributes_OpeningSeaTwo[] = INCBIN_U16("data/tilesets/secondary/opening_sea_two/metatile_attributes.bin");
+
+const u16 gMetatiles_OpeningCrater[] = INCBIN_U16("data/tilesets/primary/opening_crater/metatiles.bin");
+const u16 gMetatileAttributes_OpeningCrater[] = INCBIN_U16("data/tilesets/primary/opening_crater/metatile_attributes.bin");
+
+const u16 gMetatiles_OpeningCraterTwo[] = INCBIN_U16("data/tilesets/secondary/opening_crater_two/metatiles.bin");
+const u16 gMetatileAttributes_OpeningCraterTwo[] = INCBIN_U16("data/tilesets/secondary/opening_crater_two/metatile_attributes.bin");
+
+const u16 gMetatiles_OpeningLab[] = INCBIN_U16("data/tilesets/primary/opening_lab/metatiles.bin");
+const u16 gMetatileAttributes_OpeningLab[] = INCBIN_U16("data/tilesets/primary/opening_lab/metatile_attributes.bin");
+
+const u16 gMetatiles_OpeningLabTwo[] = INCBIN_U16("data/tilesets/secondary/opening_lab_two/metatiles.bin");
+const u16 gMetatileAttributes_OpeningLabTwo[] = INCBIN_U16("data/tilesets/secondary/opening_lab_two/metatile_attributes.bin");
