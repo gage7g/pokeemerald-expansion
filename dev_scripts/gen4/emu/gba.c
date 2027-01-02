@@ -52,6 +52,7 @@ static void go(void) { b8(2); uint32_t x = sym("sGlobalScriptContext"); c->busWr
     c->busWrite8(c, sym("sGlobalScriptContextStatus"), 0); }
 int main(int n, char **v) {
     if (n < 5) return 2;
+    setenv("TZ", "UTC", 1);
     mLogSetDefaultLogger(&L); out = v[3]; c = mCoreFind(v[1]); if (!c) return 2; c->init(c); mCoreInitConfig(c, NULL);
     c->desiredVideoDimensions(c, &W, &H); vb = calloc(W * H, sizeof *vb); c->setVideoBuffer(c, vb, W);
     if (!mCoreLoadFile(c, v[1])) return 2;

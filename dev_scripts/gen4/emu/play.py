@@ -1,6 +1,6 @@
 """play.py PART [FIRST [LAST]] [--norec]: films a part of the game scene by scene with walk.py (run in the test folder, WT = worktree).
 Every scene starts from a saved state (sv/p1_3) and makes one piece (show/p1_3.mkv), so a bad scene can be filmed again alone.
-play.py PART join: joins the pieces into show/partPART.mp4. Help given off camera is printed as OFF CAMERA and kept in show/helpPART.txt."""
+play.py PART join [FIRST LAST NAME]: joins the pieces into show/partPART.mp4 (or show/NAME.mp4). Help given off camera is printed as OFF CAMERA and kept in show/helpPART.txt."""
 import glob, os, subprocess, sys
 from walk import *
 
@@ -29,6 +29,9 @@ def ks(g, s, d=10):
 def fast(g): b = g.u32(g.a('gSaveBlock2Ptr')); v = g.rd((b + 0x14, 1))[0][0]; g.c('poke8 %x %x' % (b + 0x14, v & ~7 | 2)); g.sync()
 
 
+ORAN = enum('include/constants/items.h', 'ITEM_NONE')['ITEM_ORAN_BERRY']
+
+
 # ---------- part 1 ----------
 def p1_title(g):
     until(g, 'CB2_TitleScreenHelixRun', press=False); g.w(260); g.press('START', 20); until(g, 'CB2_MainMenu', press=False); g.w(70); g.press('A', 20)
@@ -55,7 +58,7 @@ def p1_tyler(g):
 
 def p1_route(g):
     g.trig = False; g.door('TidemarkTown'); g.trig = True; g.edge('up'); g.grass('SHINX', 3); g.talk(9); g.talk(7); g.w(20)
-p1_route.tries = 25; p1_route.first = 24
+p1_route.tries = 25
 def p1_woods(g):
     g.edge('left'); g.grass('SEWADDLE', 3); g.talk(1); g.w(60)
 p1_woods.pre = lambda g: (g.setmon(0, exp=exp(16) - 120, level=15, moves=['VINE_WHIP', 'ROLLOUT', 'BITE', 'LEECH_SEED']), g.setmon(1, level=11, moves=['TACKLE', 'LEER', 'THUNDER_SHOCK', 'CHARGE']))
@@ -69,7 +72,7 @@ p1_gym.pre = p1_gym_pre; p1_gym.card = 'More training, then the GYM!'; p1_gym.tr
 def p1_brooks(g):
     g.team = ['QUILLADIN', 'LUXIO', 'SWADLOON']; g.prefer = {'KRABBY': ['QUILLADIN'], 'PYUKUMUKU': ['LUXIO', 'SWADLOON'], 'STARYU': ['LUXIO', 'SWADLOON'], 'LANTURN': ['QUILLADIN', 'SWADLOON']}
     g.w(20); g.talk(2); g.w(150)
-p1_brooks.pre = lambda g: g.call('HealPlayerParty'); p1_brooks.tries = 6
+p1_brooks.pre = lambda g: [g.setmon(i, item=ORAN) for i in range(3)]; p1_brooks.tries = 14
 def warp(g, name, x, y):
     k = next(k for k, v in MAPS.items() if v == name); g.c('warp %d %d %d %d' % (*k, x, y)); g.w(200); g.settle(); g.say('OFF CAMERA warp', name)
 
@@ -79,7 +82,7 @@ PARTS = {'1': [p1_title, p1_opening, p1_house, p1_lab, p1_tyler, p1_route, p1_wo
 
 def main():
     part = sys.argv[1]; a = [x for x in sys.argv[2:] if x[0] != '-']; rec = '--norec' not in sys.argv; S = PARTS[part]; os.makedirs('sv', exist_ok=True); os.makedirs('show', exist_ok=True)
-    if a and a[0] == 'join': return join(part, S)
+    if a and a[0] == 'join': return join(part, S, int(a[1]) if len(a) > 1 else 0, int(a[2]) if len(a) > 2 else len(S) - 1, a[3] if len(a) > 3 else 'part' + part)
     i0 = int(a[0]) if a else 0; i1 = int(a[1]) if len(a) > 1 else len(S) - 1; g = G()
     if i0 or part != '1': g.load('sv/p%s_%d' % (part, i0))
     for i in range(i0, i1 + 1):
@@ -101,17 +104,17 @@ def main():
     g.close()
 
 
-def join(part, S):
+def join(part, S, i0, i1, name):
     """joins the pieces; a scene with .card gets a short black card with that text before it"""
     o = open('show/list%s.txt' % part, 'w')
-    for i, F in enumerate(S):
+    for i, F in list(enumerate(S))[i0:i1 + 1]:
         if hasattr(F, 'card'):
             c = 'card%s_%d.mkv' % (part, i); o.write("file '%s'\n" % c)
             subprocess.run(['ffmpeg', '-nostdin', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'color=black:s=720x480:r=16777216/280896:d=2.4', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-vf',
                             "drawtext=text='%s':fontcolor=white:fontsize=34:x=(w-tw)/2:y=(h-th)/2:alpha='min(1,min(t/0.4,(2.4-t)/0.4))',format=yuv420p" % F.card, '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
                             '-c:v', 'libx264', '-preset', 'veryfast', '-tune', 'animation', '-crf', '22', '-g', '240', '-c:a', 'pcm_s16le', '-t', '2.4', 'show/' + c], check=True)
         o.write("file 'p%s_%d.mkv'\n" % (part, i))
-    o.close(); subprocess.run('ffmpeg -nostdin -y -v error -f concat -safe 0 -i show/list%s.txt -c:v copy -c:a aac -b:a 128k -movflags +faststart show/part%s.mp4' % (part, part), shell=True, check=True)
+    o.close(); subprocess.run('ffmpeg -nostdin -y -v error -f concat -safe 0 -i show/list%s.txt -c:v copy -c:a aac -b:a 128k -movflags +faststart show/%s.mp4' % (part, name), shell=True, check=True)
 
 
 if __name__ == '__main__': main()

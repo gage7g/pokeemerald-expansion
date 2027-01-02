@@ -417,7 +417,7 @@ class G:
         """change a party Pokemon: level (+rate), species, moves, item. Only between recordings."""
         a = s.a('gParties') + 100 * i; buf = s.a('gStringVar4')
         def sd(f, v): s.c('poke32 %x %x' % (buf, v)); s.call('SetMonData', a, MD['MON_DATA_' + f], buf)
-        if 'species' in k: sd('SPECIES', SPECIES['SPECIES_' + k['species']])
+        if 'species' in k: n = SPECIES['SPECIES_' + k['species']]; sd('SPECIES', n); s.call('SetMonData', a, MD['MON_DATA_NICKNAME'], s.a('gSpeciesInfo') + 264 * n + 44)
         if 'level' in k: sd('EXP', k.get('exp') or exp(k['level'], k.get('rate', 'ms')))
         for j, m in enumerate(k.get('moves', [])):
             n = MOVES['MOVE_' + m]; sd('MOVE%d' % (j + 1), n); pp = s.rd((s.a('gMovesInfo') + 64 * n + 14, 1))[0][0]; sd('PP%d' % (j + 1), pp)
