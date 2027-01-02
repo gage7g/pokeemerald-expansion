@@ -22,7 +22,7 @@ PLACES = {
     'TidemarkRoute1':       (0, (3, 5), 'WINGULL PIKIPEK SKWOVET LECHONK BUNNELBY SHINX WOOPER PICHU CRABRAWLER MAREEP CORPHISH PYUKUMUKU',
                              {'YOUNGSTER_BEN': 'Pikipek 4, Skwovet 4', 'SWIMMER_MALE_REECE': 'Shellder 11, Staryu 12'}),
     'TidemarkWoods':        (0, (7, 10), 'GRUBBIN SEWADDLE CUTIEFLY FOMANTIS BLIPBUG HOOTHOOT BOUNSWEET NICKIT MORELULL SMOLIV SPINARAK HERACROSS',
-                             {'BUG_CATCHER_RICK': 'Weedle 9, Sewaddle 10', 'BUG_CATCHER_DOUG': 'Grubbin 10, Kakuna 10, Butterfree 12', 'BUG_CATCHER_JAMES': 'Spinarak 12, Dottler 13'}),
+                             {'BUG_CATCHER_RICK': 'Weedle 8, Sewaddle 9', 'BUG_CATCHER_DOUG': 'Grubbin 9, Kakuna 10, Cutiefly 11', 'BUG_CATCHER_JAMES': 'Spinarak 12, Dottler 12'}),
     'TidemarkPoint':        (0, (11, 14), 'WINGULL CRABRAWLER WATTREL PSYDUCK SHELLOS HELIOPTILE BUIZEL PICHU WOOPER CORPHISH MAREANIE SANDYGAST',
                              {'YOUNGSTER_CALVIN': 'Crabrawler 14, Wattrel 15'}),
     'TidemarkWoods_Cave':   (0, (13, 16), 'WOOBAT GEODUDE ROGGENROLA DIGLETT JOLTIK ROLYCOLY DWEBBLE NACLI NOIBAT NOSEPASS CARBINK TIMBURR', {}),

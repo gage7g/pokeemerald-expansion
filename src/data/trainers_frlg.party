@@ -246,14 +246,13 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint
 
 Weedle
-Level: 9
+Level: 8
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
-- Bug Bite
 - Poison Sting
 - String Shot
 
 Sewaddle
-Level: 10
+Level: 9
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Bug Bite
 - Tackle
@@ -270,25 +269,23 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint
 
 Grubbin
-Level: 10
+Level: 9
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
-- Bug Bite
 - Vise Grip
-- String Shot
 - Mud-Slap
+- String Shot
 
 Kakuna
 Level: 10
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 
 
-Butterfree
-Level: 12
+Cutiefly
+Level: 11
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
-- Bug Bite
-- Confusion
-- Gust
-- Sleep Powder
+- Fairy Wind
+- Absorb
+- Stun Spore
 
 
 === TRAINER_BUG_CATCHER_SAMMY ===
@@ -385,7 +382,7 @@ IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Absorb
 
 Dottler
-Level: 13
+Level: 12
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Confusion
 - Struggle Bug
