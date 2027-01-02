@@ -142,7 +142,7 @@ TidemarkTown_Gym_Text_ExplainTM:
 	.string "The ferry's waiting for you!$"
 
 TidemarkTown_Gym_Text_NoRoom:
-	.string "Your bag's full! Come back later.$"
+	.string "Your BAG's full! Come back later.$"
 
 TidemarkTown_Gym_Text_BrooksPostBattle:
 	.string "BROOKS: The other islands are tough.\n"

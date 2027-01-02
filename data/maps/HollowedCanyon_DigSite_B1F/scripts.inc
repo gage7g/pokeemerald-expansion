@@ -69,9 +69,9 @@ HollowedCanyon_DigSite_B1F_EventScript_Notes1::
 HollowedCanyon_DigSite_B1F_Text_Notes1:
 	.string "LAB LOG 12\p"
 	.string "“Fossil DNA joined to sample D.\n"
-	.string "Colour changed. Heart stopped.”\p"
+	.string "Color changed. Heart stopped.”\p"
 	.string "LAB LOG 19\p"
-	.string "“Colour changed. Heart beating.\n"
+	.string "“Color changed. Heart beating.\n"
 	.string "ADMIN GENE smiled today.”$"
 
 HollowedCanyon_DigSite_B1F_EventScript_Notes2::

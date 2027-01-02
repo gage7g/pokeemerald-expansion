@@ -459,7 +459,7 @@ Drakeshire_Gym_Text_HeadFull:
 
 Drakeshire_Gym_Text_HeadWrong:
 	.string "The stone jaws do not take it.\p"
-	.string "The colour does not match the\n"
+	.string "The color does not match the\n"
 	.string "plate below.$"
 
 Drakeshire_Gym_Text_Claws:
