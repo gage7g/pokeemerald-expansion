@@ -32,6 +32,12 @@ def fast(g): b = g.u32(g.a('gSaveBlock2Ptr')); v = g.rd((b + 0x14, 1))[0][0]; g.
 ORAN = enum('include/constants/items.h', 'ITEM_NONE')['ITEM_ORAN_BERRY']
 
 
+OPP = {a: int(b) for a, b in re.findall(r'#define (TRAINER_\w+)\s+(\d+)\b', open(WT + 'include/constants/opponents_frlg.h').read())}
+def beaten(g, *names):
+    """trainers fought off camera: they stand there, but do not fight again"""
+    for n in names: g.call('FlagSet', 0x500 + OPP['TRAINER_' + n]); g.help.append('fought off camera: ' + n)
+
+
 # ---------- part 1 ----------
 def p1_title(g):
     until(g, 'CB2_TitleScreenHelixRun', press=False); g.w(260); g.press('START', 20); until(g, 'CB2_MainMenu', press=False); g.w(70); g.press('A', 20)
@@ -77,7 +83,50 @@ def warp(g, name, x, y):
     k = next(k for k, v in MAPS.items() if v == name); g.c('warp %d %d %d %d' % (*k, x, y)); g.w(200); g.settle(); g.say('OFF CAMERA warp', name)
 
 
-PARTS = {'1': [p1_title, p1_opening, p1_house, p1_lab, p1_tyler, p1_route, p1_woods, p1_gym, p1_brooks]}
+# ---------- part 2 ----------
+T2 = ['QUILLADIN', 'LUXIO', 'LEAVANNY', 'THIEVUL', 'NOCTOWL', 'DUGTRIO']
+def p2_ferry(g): g.w(20); g.door('TidemarkTown_Harbor'); g.queue = ['A']; g.talk(2); g.w(10)
+p2_ferry.pre = lambda g: (g.call('HealPlayerParty'), fast(g), warp(g, 'TidemarkTown', 34, 38))
+def p2_bike(g):
+    g.door('DuskmurkTown'); g.talk(12); g.w(20); g.press('START', 30); ks(g, 'd d', 14); g.press('A', 80); g.press('LEFT', 50); ks(g, 'd d', 16); g.press('A', 30); g.press('A', 60); g.settle()
+    g.door('DuskmurkTown_Gym')
+def p2_gym(g):
+    g.team = T2; g.prefer = {'GLOOM': ['NOCTOWL'], 'ARBOK': ['DUGTRIO', 'NOCTOWL'], 'SHUPPET': ['THIEVUL'], 'HAUNTER': ['THIEVUL', 'DUGTRIO'], 'SKIPLOOM': ['NOCTOWL', 'LEAVANNY'], 'ROSELIA': ['NOCTOWL', 'LEAVANNY']}
+    g.w(10); g.talk(2); g.talk((11, 17)); g.talk((4, 8)); g.talk((18, 8)); g.w(20)
+def p2_gym_pre(g):
+    g.setmon(0, level=27, moves=['VINE_WHIP', 'SEED_BOMB', 'BITE', 'PIN_MISSILE']); g.setmon(1, level=27, moves=['ROAR', 'CHARGE', 'SPARK', 'BITE']); g.setmon(2, species='LEAVANNY', level=27, moves=['SLASH', 'STRUGGLE_BUG', 'BUG_BITE', 'RAZOR_LEAF'])
+    g.give('THIEVUL', 27, ['SNARL', 'ASSURANCE', 'THIEF', 'QUICK_ATTACK']); g.give('NOCTOWL', 27, ['EXTRASENSORY', 'AIR_SLASH', 'CONFUSION', 'REFLECT']); g.give('DUGTRIO', 27, ['BULLDOZE', 'SLASH', 'SUCKER_PUNCH', 'NIGHT_SLASH'])
+p2_gym.pre = lambda g: (p2_gym_pre(g), beaten(g, 'LASS_KAY', 'BEAUTY_BRIDGET')); p2_gym.tries = 4; p2_gym.card = 'New friends and some training later...'
+def p2_marley(g):
+    g.team = T2; g.prefer = {'GLOOM': ['NOCTOWL', 'LEAVANNY'], 'ROSELIA': ['NOCTOWL', 'LEAVANNY'], 'MISDREAVUS': ['THIEVUL', 'NOCTOWL'], 'SEVIPER': ['NOCTOWL', 'DUGTRIO'], 'GENGAR': ['DUGTRIO', 'THIEVUL']}
+    g.maxlen = 330; g.w(10); g.talk(1); g.w(60)
+EV = {'QUILLADIN': ('HP', 'ATK'), 'LUXIO': ('ATK', 'SPEED'), 'LEAVANNY': ('HP', 'ATK'), 'THIEVUL': ('SPATK', 'SPEED'), 'NOCTOWL': ('HP', 'SPATK'), 'DUGTRIO': ('ATK', 'SPEED')}
+RATE = {'THIEVUL': 'f', 'NOCTOWL': 'mf', 'DUGTRIO': 'mf'}
+p2_marley.pre = lambda g: [g.setmon(i, item=ORAN, ev=EV[n], level=31, rate=RATE.get(n, 'ms')) for i, n in enumerate(T2)]; p2_marley.tries = 9; p2_marley.card = 'A lot more training for MARLEY...'
+
+
+RIDE = lambda g: (g.press('START', 30), ks(g, 'd d', 14), g.press('A', 80), g.press('LEFT', 50), ks(g, 'd d', 16), g.press('A', 30), g.press('A', 60), g.settle())
+def p2_marsh(g): g.w(10); g.door('DuskmurkTown'); g.w(10); g.edge('up'); g.door('GloamreachTunnel'); g.w(60)
+p2_marsh.pre = lambda g: (g.call('HealPlayerParty'), g.enc(False), beaten(g, 'BUG_CATCHER_SAMMY', 'BUG_CATCHER_ANTHONY', 'BUG_CATCHER_GREG'))
+def p2_canyon(g):
+    g.w(20); g.talk(4); g.door('HollowedCanyon_DigSite'); g.w(20)
+def p2_team(g):
+    g.setmon(0, level=31, moves=['VINE_WHIP', 'SEED_BOMB', 'BITE', 'TAKE_DOWN']); g.setmon(1, species='LUXRAY', level=31, moves=['ROAR', 'CHARGE', 'SPARK', 'BITE']); g.setmon(2, level=31, moves=['SLASH', 'STRUGGLE_BUG', 'BUG_BITE', 'RAZOR_LEAF'])
+    g.setmon(3, level=31, rate='f', moves=['SNARL', 'ASSURANCE', 'SUCKER_PUNCH', 'QUICK_ATTACK']); g.setmon(4, level=31, rate='mf', moves=['EXTRASENSORY', 'AIR_SLASH', 'TAKE_DOWN', 'REFLECT']); g.setmon(5, level=31, rate='mf', moves=['BULLDOZE', 'SLASH', 'SUCKER_PUNCH', 'NIGHT_SLASH'])
+p2_canyon.pre = lambda g: (p2_team(g), warp(g, 'HollowedCanyon', 26, 14), g.enc(False)); p2_canyon.card = 'Through the tunnel, into HOLLOWED CANYON'
+G2 = ['TEAM_ROCKET_GRUNT' + x for x in ('_2', '_13', '_14', '_15', '_16', '_17', '_18')]
+def p2_dig(g):
+    g.team = [x.replace('LUXIO', 'LUXRAY') for x in T2]; g.prefer = {'GOLBAT': ['LUXRAY', 'NOCTOWL'], 'DRILBUR': ['QUILLADIN', 'DUGTRIO'], 'GRIMER': ['DUGTRIO', 'NOCTOWL'], 'ONIX': ['QUILLADIN', 'LEAVANNY']}
+    g.w(10); g.talk(1); g.door('HollowedCanyon_DigSite_B1F', 1); g.w(20)
+p2_dig.pre = lambda g: beaten(g, *G2)
+def p2_gene(g):
+    g.team = [x.replace('LUXIO', 'LUXRAY') for x in T2]; g.prefer = {'GOLBAT': ['LUXRAY', 'NOCTOWL'], 'WHIRLIPEDE': ['NOCTOWL', 'DUGTRIO'], 'CROAGUNK': ['NOCTOWL', 'DUGTRIO'], 'NIDORINO': ['DUGTRIO', 'NOCTOWL']}
+    g.w(10); g.talk(2); g.w(90)
+p2_gene.pre = lambda g: (beaten(g, 'TEAM_ROCKET_GRUNT_3'), [g.setmon(i, item=ORAN) for i in range(6)]); p2_gene.tries = 8
+
+
+PARTS = {'1': [p1_title, p1_opening, p1_house, p1_lab, p1_tyler, p1_route, p1_woods, p1_gym, p1_brooks],
+         '2': [p2_ferry, p2_bike, p2_gym, p2_marley, p2_marsh, p2_canyon, p2_dig, p2_gene]}
 
 
 def main():
@@ -90,7 +139,7 @@ def main():
         for k in range(getattr(F, 'first', 0), getattr(F, 'tries', 1)):
             try:
                 if k: g.load('sv/p%s_%d' % (part, i)); g.w(7 * k)
-                g.queue = []; g.team = []; g.prefer = {}; g.last = None; g.run = True; g.trig = True; g.wilds = 0; g.caught = []; g.balls = 0 if F is p1_route else 1; g.thr = 0; g.help = []
+                g.maxlen = 9999; g.queue = []; g.team = []; g.prefer = {}; g.last = None; g.run = True; g.trig = True; g.wilds = 0; g.caught = []; g.balls = 0 if F is p1_route else 1; g.thr = 0; g.k = k; g.help = []
                 if hasattr(F, 'pre'): F.pre(g)
                 g.sync(); f0 = g.f
                 if rec: g.c('rec show/p%s_%d.mkv' % (part, i))

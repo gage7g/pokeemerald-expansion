@@ -42,7 +42,7 @@ class G:
         s.sy = {}
         for l in open('syms.txt'):
             a, _, n = l.split(None, 2); s.sy.setdefault(n.strip(), []).append(int(a, 16))
-        s.v = verbose; s.f = 0; s.queue = []; s.wild = 'run'; s.wilds = 0; s.read = 36; s.nshot = 0; s.grid = None; s.avoid = set(); s.yes = True; s.help = []; s.run = True; s.trig = True; s.best = None; s.catch = set(); s.caught = []; s.balls = 0; s.texts = 0; s.fought = False; s.thr = 0; s.prefer = {}; s.team = []; s.last = None; s.stats = None
+        s.v = verbose; s.f = 0; s.queue = []; s.wild = 'run'; s.wilds = 0; s.read = 36; s.nshot = 0; s.grid = None; s.avoid = set(); s.yes = True; s.help = []; s.run = True; s.trig = True; s.best = None; s.catch = set(); s.caught = []; s.balls = 0; s.texts = 0; s.fought = False; s.maxlen = 9999; s.lastpick = (-999, 0); s.refused = set(); s.thr = 0; s.prefer = {}; s.team = []; s.last = None; s.stats = None
     def a(s, n): return s.sy[n][0]
     def c(s, t): s.p.stdin.write(t + '\n')
     def sync(s):
@@ -202,6 +202,7 @@ class G:
         """go through the door / stairs / cave mouth that leads to the map `dest` (MAP_ name without MAP_, or folder name)"""
         t = s.settle(); s.map(t); k = re.sub('[_ ]', '', dest).upper(); c = [(w['x'], w['y']) for w in s.grid[5]['warp_events'] if re.sub('_', '', w['dest_map'])[3:].upper().startswith(k)]
         if not c: raise Stuck('no door to %s on %s' % (dest, t.name))
+        c = [q for q in c if s.cell(*q)[2]] or c   # a warp on a plain tile is only a place to arrive
         if i: c = [c[i - 1]]
         m0 = t.map
         for _ in range(8):
@@ -320,10 +321,10 @@ class G:
         return 0 if imm.get(de.ab) == ty or de.ab == 25 and r <= 1 else r
     def score(s, me, de, mv):
         e, ty, cat, pw, acc, boom, hits = s.minfo(mv)
-        if not pw or cat == 2 or boom: return 0
+        if not pw or cat == 3 or boom: return 0
         if MOVE.get(mv) in ('FOCUS_PUNCH', 'DREAM_EATER', 'HYPER_BEAM', 'GIGA_IMPACT', 'SNORE', 'LAST_RESORT', 'SUCKER_PUNCH', 'FUTURE_SIGHT', 'FLING', 'BELCH', 'SPIT_UP', 'FALSE_SWIPE', 'ROLLOUT', 'ICE_BALL', 'OUTRAGE', 'THRASH', 'PETAL_DANCE'): return 0.01
         if pw == 1: pw = 40
-        st = lambda n: (2 + max(n, 0)) / (2 - min(n, 0)); a, d = (me.atk * st(me.st[1]), de.df * st(de.st[2])) if cat == 0 else (me.spa * st(me.st[4]), de.sdf * st(de.st[5]))
+        st = lambda n: (2 + max(n, 0)) / (2 - min(n, 0)); a, d = (me.atk * st(me.st[1]), de.df * st(de.st[2])) if cat == 1 else (me.spa * st(me.st[4]), de.sdf * st(de.st[5]))
         return ((2 * me.lv / 5 + 2) * pw * a / max(d, 1) / 50 + 2) * (1.5 if ty in me.types else 1) * s.eff(ty, de) * (acc or 100) / 100 * hits
     def act(s, b, ms, fl):
         """battle menu is open for battler b: choose FIGHT / RUN / BALL"""
@@ -336,7 +337,8 @@ class G:
             s.balls += 1; s.w(10); s.press('A', 40); s.press('A', 60); return
         if not trainer and s.wild == 'run' and b == 0: s.say('run from', SPN.get(foe.sp)); s.w(20); s.cursor('gActionSelectionCursor', b, 3); s.press('A', 30); return
         w = s.wish(foe)
-        if trainer and w is not None and s.nb == 2 and s.team[w] != SPN.get(me.sp) and s.last != (foe.sp, foe.hp == foe.max, w):
+        good = max(s.score(me, foe, m) for m in me.moves if m) >= .8 * foe.max and me.hp > .45 * me.max
+        if trainer and not good and w is not None and s.nb == 2 and s.team[w] != SPN.get(me.sp) and s.last != (foe.sp, foe.hp == foe.max, w):
             s.last = (foe.sp, foe.hp == foe.max, w); s.say('   switch to', s.team[w]); s.w(20); s.cursor('gActionSelectionCursor', b, 2); s.press('A', 60); return
         s.w(24); s.cursor('gActionSelectionCursor', b, 0); s.press('A', 16)
     def wish(s, foe):
@@ -352,13 +354,15 @@ class G:
             else: s.press('DOWN' if want & 2 else 'UP', 8)
     def pick(s, b, ms):
         me = ms[b]; foes = [i for i in (1, 3) if i < s.nb and ms[i].hp] or [1]; ml = s.learned(b)
-        r = [(s.score(me, ms[f], m) if pp else -1, -i, f) for f in foes for i, (m, pp) in enumerate(zip(me.moves, me.pp)) if m]
+        if s.f - s.lastpick[0] < 200: s.refused.add(s.lastpick[1]); s.say('   the game refused', MOVE.get(s.lastpick[1]))
+        else: s.refused = set()
+        r = [(-2 if m in s.refused else s.score(me, ms[f], m) if pp else -1, -i, f) for f in foes for i, (m, pp) in enumerate(zip(me.moves, me.pp)) if m]
         v, i, f = max(r); i = -i
         if s.best:
             q = s.best(s, me, ms[f]);
             if q is not None and MOVES['MOVE_' + q] in me.moves: i = me.moves.index(MOVES['MOVE_' + q])
         s.say('   %s L%d %d/%d: %s on %s L%d %d/%d (%.0f)' % (SPN.get(me.sp), me.lv, me.hp, me.max, MOVE.get(me.moves[i]), SPN.get(ms[f].sp), ms[f].lv, ms[f].hp, ms[f].max, v))
-        s.cursor('gMoveSelectionCursor', b, i); s.w(14); s.tgt = f; s.press('A', 12)
+        s.cursor('gMoveSelectionCursor', b, i); s.w(14); s.lastpick = (s.f, me.moves[i]); s.tgt = f; s.press('A', 12)
     def learned(s, b): pass
     def battle(s):
         ms, s.nb, fl = s.mons(); s.say('battle', 'trainer' if fl & 8 else 'wild', 'x%d' % s.nb); t0 = s.f; cho = {x & ~1 for x in s.sy['HandleInputChooseAction']}; mvs = {x & ~1 for n in ('HandleInputChooseMove', 'OakOldManHandleInputChooseMove') for x in s.sy.get(n, [])}; tg = s.a('HandleInputChooseTarget') & ~1
@@ -377,7 +381,10 @@ class G:
             done = False
             for b in (0, 2):
                 if t.ctl[b] in cho and b < 4:
-                    ms, s.nb, fl = s.mons(); s.act(b, ms, fl); done = True; turns += 1; break
+                    ms, s.nb, fl = s.mons(); s.act(b, ms, fl); done = True; turns += 1
+                    if s.f - t0 > s.maxlen * 60: raise Stuck('battle too long for the film')
+                    if turns > 90: raise Stuck('battle too long')
+                    break
                 if t.ctl[b] in mvs: ms, s.nb, fl = s.mons(); s.pick(b, ms); done = True; break
                 if t.ctl[b] == tg:
                     s.w(10); c = s.rd((s.a('gMultiUsePlayerCursor'), 1))[0][0]
@@ -421,8 +428,12 @@ class G:
         if 'level' in k: sd('EXP', k.get('exp') or exp(k['level'], k.get('rate', 'ms')))
         for j, m in enumerate(k.get('moves', [])):
             n = MOVES['MOVE_' + m]; sd('MOVE%d' % (j + 1), n); pp = s.rd((s.a('gMovesInfo') + 64 * n + 14, 1))[0][0]; sd('PP%d' % (j + 1), pp)
+        for q in k.get('ev', ()): sd(q + '_EV', 252)
         if 'item' in k: sd('HELD_ITEM', k['item'])
         s.call('CalculateMonStats', a); s.call('HealPlayerParty'); s.help.append((i, k)); s.say('OFF CAMERA', i, k, s.party())
+    def give(s, sp, lv, moves=()):
+        """a new team member, off camera"""
+        i = len(s.party()); s.call('ScriptGiveMon', SPECIES['SPECIES_' + sp], lv, 0); s.help.append(('NEW', sp, lv)); s.setmon(i, moves=list(moves))
     def enc(s, on):
         """wild encounters off or on (repel steps)"""
         b = s.u32(s.a('gSaveBlock1Ptr')); s.c('poke16 %x %x' % (b + 5008 + (s.vars()['VAR_REPEL_STEP_COUNT'] - 0x4000) * 2, 0 if on else 250)); s.sync()
