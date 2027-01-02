@@ -709,7 +709,9 @@ SHA_OldChampion_EventScript_OctavianBattle::
 	closemessage
 	call SHA_EventScript_Shake
 	playse SE_ICE_BREAK
+	callnative Script_KeepMapColors
 	fadescreenspeed FADE_TO_WHITE, 0
+	callnative Script_RestoreMapColors
 	removeobject LOCALID_AFTER_POD  @ sets FLAG_SHA_POD_OPEN: the broken pod of the map shows
 	clearflag FLAG_TEMP_1E
 	addobject LOCALID_AFTER_GENESECT
@@ -818,7 +820,9 @@ SHA_OldChampion_EventScript_GenesectBattle::
 	msgbox SHA_OldChampion_Text_Octavian7, MSGBOX_DEFAULT
 	msgbox SHA_OldChampion_Text_Pike2, MSGBOX_DEFAULT
 	closemessage
+	callnative Script_KeepMapColors
 	fadescreenspeed FADE_TO_BLACK, 4
+	callnative Script_RestoreMapColors
 	removeobject LOCALID_AFTER_OCTAVIAN  @ sets FLAG_SHA_ARRESTED: the four admins are gone, too
 	removeobject LOCALID_AFTER_PIKE
 	setflag FLAG_SHA_ARRESTED

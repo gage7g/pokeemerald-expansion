@@ -173,8 +173,9 @@ SHF_Lumara_EventScript_ShowPike::
 	clearflag FLAG_TEMP_17
 	return
 
-@ It is late in the evening when the ship leaves.
+@ It is evening when the ship leaves: dark weather over daylight, so you can always see who is there.
 SHF_Lumara_EventScript_ShowPier::
+	callnative Script_SH_Daytime
 	setweather WEATHER_SHADE
 	clearflag FLAG_TEMP_19
 	return
@@ -557,6 +558,7 @@ SHF_Magmaw_EventScript_CheckStone::
 	return
 
 SHF_Magmaw_EventScript_ShowTeam::
+	callnative Script_SH_Daytime
 	clearflag FLAG_TEMP_19
 	return
 
@@ -586,6 +588,7 @@ SHF_Magmaw_EventScript_CampGone::
 	return
 
 SHF_Magmaw_EventScript_ShowDawn::
+	callnative Script_SH_Daytime
 	clearflag FLAG_TEMP_1D
 	return
 
