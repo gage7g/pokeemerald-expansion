@@ -19,3 +19,18 @@ Open story questions: use the picks in wip/story and wip/finale.
 - [ ] polish: fossils, fog, Pokedex check, female player, every quest, all text
 ## Later
 - easier mode; before release link_victory.py --no-test and SH_TEST_ALWAYS_OBEY FALSE
+
+# Week plan (Jan 2 to Jan 8, 2027; two shifts a day, 10:05 and 18:05 Chicago)
+**The owner wants the full playthrough video above everything else.** He is away: do not wait for answers, take the picks.
+Every shift: 1. read the newest state here and on GitHub (backup/<worker>); if the machine is new, run dev_scripts/gen4/emu/setup.sh and recreate worktrees from the backup branches.
+2. Resume stopped workers (SendMessage, they keep their memory). 3. Merge finished work into maps-wip, build, tour.py check, push. 4. Start the next job. 5. Tick off here, short message to the owner.
+Usage: at most 2 workers at a time so the weekly limit lasts. Videos are never committed; send them to the owner at once (the machine can vanish).
+- [ ] story check, end to end on one save (worker raid)
+- [ ] levels, teams, shops (worker levels)
+- [ ] VIDEO with sound, parts: 1 opening to gym 1; 2 gym 2; 3 gym 3; 4 gym 4; 5 gym 5 and tower; 6 prison break; 7 gyms 6-8; 8 raid and Apex Deoxys; 9 League, credits, Old Victory Road; then one joined file (worker video)
+- [ ] polish: quests, fossils, fog, female player, text (worker polish)
+- [ ] towns under Helix after the prison: signs, prices, grunts, lines
+- [ ] late game balance: raid, Boss, League, post-game with a normal team
+- [ ] bugs found by the video; a second clean run of the weak spots
+- [ ] wrap-up on Jan 8: what is in, what is left, the build command
+Not without the owner: new-region, battle or trainer pictures, releases.
