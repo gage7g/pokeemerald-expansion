@@ -77,9 +77,24 @@ SH_EventScript_StarterKit::
 	special EnableNationalPokedex
 	setvar VAR_MAP_SCENE_POKEMON_CENTER_TEALA, 1
 	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 6
+	call SH_EventScript_KitExpShare	@ balance
 	giveitem ITEM_POKE_BALL, 5
 	goto SH_EventScript_StarterKitBook
 
+@ balance >>> made by dev_scripts/gen4/balance.py
+SH_EventScript_KitExpShare::
+	msgbox SH_Text_KitExpShare
+	giveitem ITEM_EXP_SHARE
+	setflag FLAG_GOT_EXP_SHARE_FROM_OAKS_AIDE
+	return
+
+SH_Text_KitExpShare:
+	.string "ALMOND: And this gadget. With it,\n"
+	.string "your whole team learns in battle.\p"
+	.string "It is switched on. Use it in the\n"
+	.string "KEY ITEMS to switch it off.$"
+
+@ balance <<<
 SH_EventScript_StarterKitBook::
 	checkitem ITEM_QUEST_BOOK
 	goto_if_eq VAR_RESULT, TRUE, SH_EventScript_Return
