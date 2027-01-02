@@ -10,7 +10,7 @@ Open story questions: use the picks in wip/story and wip/finale.
 - [x] megas: a Mega Ring in the story (nothing gives one today), the starters' stones, more stones across the region
 - [x] mapsC: Noxlight rooms, lighthouse and its inside, Ridge Hollow, Test Island banner
 ## Wave 2
-- [ ] levels: wild and trainer levels from start to gym 8 (Tidemark wild 2-8 against Brooks 20-22), items sold in Marts, money
+- [x] levels: wild and trainer levels from start to gym 8 (Tidemark wild 2-8 against Brooks 20-22), items sold in Marts, money
 - [ ] quest book: main steps for the new story; every quest can be finished
 - [ ] credits: tile and sprite artists in the game; text proofreading of every map
 - [ ] towns after the prison: Helix owns shops and harbors (FLAG_SH_HELIX_RULE), rain, people's lines
@@ -25,8 +25,8 @@ Open story questions: use the picks in wip/story and wip/finale.
 Every shift: 1. read the newest state here and on GitHub (backup/<worker>); if the machine is new, run dev_scripts/gen4/emu/setup.sh and recreate worktrees from the backup branches.
 2. Resume stopped workers (SendMessage, they keep their memory). 3. Merge finished work into maps-wip, build, tour.py check, push. 4. Start the next job. 5. Tick off here, short message to the owner.
 Usage: at most 2 workers at a time so the weekly limit lasts. Videos are never committed; send them to the owner at once (the machine can vanish).
-- [ ] story check, end to end on one save (worker raid)
-- [ ] levels, teams, shops (worker levels)
+- [x] story check, end to end on one save (worker raid)
+- [x] levels, teams, shops (worker levels)
 - [ ] VIDEO with sound, parts: 1 opening to gym 1; 2 gym 2; 3 gym 3; 4 gym 4; 5 gym 5 and tower; 6 prison break; 7 gyms 6-8; 8 raid and Apex Deoxys; 9 League, credits, Old Victory Road; then one joined file (worker video)
 - [ ] polish: quests, fossils, fog, female player, text (worker polish)
 - [ ] towns under Helix after the prison: signs, prices, grunts, lines

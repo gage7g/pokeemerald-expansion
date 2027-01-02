@@ -16542,7 +16542,7 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
 
 Whirlipede
-Level: 26
+Level: 29
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Def / 4 SpD
 Nature: Impish
@@ -16552,7 +16552,7 @@ Nature: Impish
 - Toxic
 
 Croagunk
-Level: 27
+Level: 30
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Nature: Adamant
@@ -16562,7 +16562,7 @@ Nature: Adamant
 - Sucker Punch
 
 Golbat
-Level: 27
+Level: 30
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Nature: Jolly
@@ -16573,7 +16573,7 @@ Shiny: Synthetic
 - Confuse Ray
 
 Nidorino
-Level: 28
+Level: 31
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Nature: Jolly
@@ -16582,6 +16582,7 @@ Shiny: Synthetic
 - Double Kick
 - Horn Attack
 - Toxic Spikes
+
 
 /* Shining Helix: Gene in the Magmaw raid (double battle beside a partner). */
 === TRAINER_HELIX_ADMIN_GENE_2 ===
@@ -16751,7 +16752,7 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
 
 Dugtrio
-Level: 32
+Level: 34
 Ability: Arena Trap
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
@@ -16762,7 +16763,7 @@ Nature: Jolly
 - Dig
 
 Donphan
-Level: 33
+Level: 35
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Atk / 4 Def
 Nature: Adamant
@@ -16772,7 +16773,7 @@ Nature: Adamant
 - Knock Off
 
 Claydol
-Level: 33
+Level: 35
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Def / 4 SpD
@@ -16784,7 +16785,7 @@ Shiny: Synthetic
 - Rapid Spin
 
 Sandaconda
-Level: 34
+Level: 36
 Ability: Shed Skin
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Def / 4 SpD
@@ -16794,6 +16795,7 @@ Shiny: Synthetic
 - Glare
 - High Horsepower
 - Rock Slide
+
 
 /* Shining Helix: Locus in the Magmaw raid (double battle beside a partner). */
 === TRAINER_HELIX_ADMIN_LOCUS_2 ===
