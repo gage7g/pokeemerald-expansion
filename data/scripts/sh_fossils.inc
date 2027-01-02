@@ -39,7 +39,8 @@ SH_EventScript_FossilAsk::
 	fadescreen FADE_FROM_BLACK
 	givemon VAR_0x8009, 20
 	goto_if_eq VAR_RESULT, MON_CANT_GIVE, SH_EventScript_FossilNoRoom
-	copyvar VAR_TEMP_1, VAR_RESULT
+	copyvar VAR_TEMP_2, VAR_RESULT
+	copyvar VAR_TEMP_1, VAR_0x8009	@ the PC message names this species
 	removeitem VAR_0x8008
 	bufferspeciesname STR_VAR_1, VAR_0x8009
 	playmoncry VAR_0x8009, CRY_MODE_NORMAL
@@ -51,7 +52,7 @@ SH_EventScript_FossilAsk::
 	waitfanfare
 	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SH_EventScript_FossilNamed
-	goto_if_eq VAR_TEMP_1, MON_GIVEN_TO_PC, SH_EventScript_FossilNamePC
+	goto_if_eq VAR_TEMP_2, MON_GIVEN_TO_PC, SH_EventScript_FossilNamePC
 	call Common_EventScript_GetGiftMonPartySlot
 	call Common_EventScript_NameReceivedPartyMon
 	goto SH_EventScript_FossilNamed
@@ -59,7 +60,7 @@ SH_EventScript_FossilAsk::
 SH_EventScript_FossilNamePC::
 	call Common_EventScript_NameReceivedBoxMon
 SH_EventScript_FossilNamed::
-	call_if_eq VAR_TEMP_1, MON_GIVEN_TO_PC, Common_EventScript_TransferredToPC
+	call_if_eq VAR_TEMP_2, MON_GIVEN_TO_PC, Common_EventScript_TransferredToPC
 	msgbox SH_Text_FossilBye
 	release
 	end
@@ -87,7 +88,7 @@ SH_Text_FossilAsk:
 	.string "Hold on. Is that a real\n"
 	.string "{STR_VAR_2} in your BAG?\p"
 	.string "Something is asleep in there. The\n"
-	.string "machine behind me can wake it.\p"
+	.string "machine over there can wake it.\p"
 	.string "Shall we try?$"
 
 SH_Text_FossilStart:
