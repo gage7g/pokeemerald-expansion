@@ -50,9 +50,7 @@ SHF_EventScript_BelowFromRight::
 SHF_EventScript_PickThree::
 	special HealPlayerParty
 	special SavePlayerParty
-	callnative Script_KeepMapColors
 	fadescreen FADE_TO_BLACK
-	callnative Script_RestoreMapColors
 	special ChooseHalfPartyForBattle
 	goto_if_ne VAR_RESULT, FALSE, SHF_EventScript_PickedThree
 	special LoadPlayerParty
