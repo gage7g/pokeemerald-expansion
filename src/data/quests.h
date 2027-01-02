@@ -233,8 +233,8 @@ static const struct MainQuestStep sMainQuest[MAIN_QUEST_COUNT] =
     [MAIN_QUEST_ESCAPE] =
     {
         .title = COMPOUND_STRING("Break Out"),
-        .where = COMPOUND_STRING("Escape from Magmaw."),
-        .done = 0,
+        .where = COMPOUND_STRING("Get off Magmaw!\nThe hole behind your cell\pleads down to the shore.\nTyler waits at the pier."),
+        .done = FLAG_SH_HELIX_RULE,
     },
     [MAIN_QUEST_GYM_6] =
     {

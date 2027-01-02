@@ -1,4 +1,6 @@
 CloudRidge_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, SH_CloudRidge_OnFrame	@ capture
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, SH_CloudRidge_OnWarp	@ capture
 	.byte 0
 
 CloudRidge_EventScript_TownSign::
@@ -151,6 +153,7 @@ CloudRidge_Text_Tablet3:
 CloudRidge_EventScript_Keeper::
 	lock
 	faceplayer
+	goto_if_set FLAG_SH_LUGIA_WAITS, SH_CloudRidge_EventScript_LugiaWaits	@ capture
 	goto_if_set FLAG_CLOUD_RIDGE_OFFERING, CloudRidge_EventScript_KeeperDone
 	checkitem ITEM_BIG_PEARL
 	goto_if_eq VAR_RESULT, TRUE, CloudRidge_EventScript_KeeperGive

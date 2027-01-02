@@ -436,6 +436,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
       "flag": "FLAG_TEMP_1F"
+    },
+    {
+      "local_id": "LOCALID_LUMARA_TYLER",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_RIVAL_TYLER",
+      "x": 48,
+      "y": 59,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_2"
     }
   ],
   "warp_events": [

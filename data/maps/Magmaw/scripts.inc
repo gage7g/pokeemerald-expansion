@@ -1,8 +1,11 @@
 Magmaw_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, SH_Magmaw_OnFrame	@ capture
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, SH_Magmaw_OnWarp	@ capture
 	map_script MAP_SCRIPT_ON_TRANSITION, Magmaw_OnTransition
 	.byte 0
 
 Magmaw_OnTransition:
+	call SH_Magmaw_OnTransition	@ capture
 	call SHA_Magmaw_Setup
 	end
 
