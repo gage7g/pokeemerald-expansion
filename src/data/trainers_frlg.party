@@ -15399,18 +15399,18 @@ Pyukumuku @ Oran Berry
 Level: 21
 Ability: Innards Out
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-EVs: 100 HP
+EVs: 20 HP
 Nature: Impish
-- Toxic
 - Soak
 - Counter
-- Protect
+- Mirror Coat
+- Taunt
 
-Lanturn @ Sitrus Berry
+Lanturn @ Oran Berry
 Level: 22
 Ability: Volt Absorb
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-EVs: 100 HP
+EVs: 20 HP
 Nature: Calm
 - Water Pulse
 - Charge Beam

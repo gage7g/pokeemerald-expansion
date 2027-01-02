@@ -140,8 +140,8 @@ LEADERS = {
     'BROOKS': (20, SMART + ' / Ace Pokemon', '''
         Krabby @ Oran Berry      | 20 | Hyper Cutter  | Adamant | 60 HP / 40 Spe             | Bubble Beam / Metal Claw / Rock Tomb / Protect
         Staryu @ Oran Berry      | 20 | Natural Cure  | Timid   | 100 Spe                    | Water Pulse / Psybeam / Confuse Ray / Rapid Spin
-        Pyukumuku @ Oran Berry   | 21 | Innards Out   | Impish  | 100 HP                     | Toxic / Soak / Counter / Protect
-        Lanturn @ Sitrus Berry   | 22 | Volt Absorb   | Calm    | 100 HP                     | Water Pulse / Charge Beam / Icy Wind / Confuse Ray'''),
+        Pyukumuku @ Oran Berry   | 21 | Innards Out   | Impish  | 20 HP                      | Soak / Counter / Mirror Coat / Taunt
+        Lanturn @ Oran Berry     | 22 | Volt Absorb   | Calm    | 20 HP                      | Water Pulse / Charge Beam / Icy Wind / Confuse Ray'''),
     'MARLEY': (22, BOSS, '''
         Gloom @ Oran Berry       | 26 | Chlorophyll   | Bold    | 100 HP / 80 Def            | Giga Drain / Acid / Stun Spore / Toxic
         Roselia @ Focus Sash     | 26 | Natural Cure  | Timid   | 100 SpA / 80 Spe           | Toxic Spikes / Giga Drain / Leech Seed / Venoshock
