@@ -80,6 +80,10 @@ int main(int n, char **v) {
         else if (!strcmp(a[0], "script")) { sb = ROMBUF; for (int i = 1; i < k; i++) if (a[i][0] == 'h' && a[i][1] == ':') b16(num(a[i] + 2)); else if (a[i][0] == 'w' && a[i][1] == ':') b32(num(a[i] + 2)); else b8(strtol(a[i], 0, 16)); go(); }
         else if (!strcmp(a[0], "goto")) { sb = ROMBUF; b8(5); b32(num(a[1])); go(); }                                        // run a script by its label
         else if (!strcmp(a[0], "warp")) { sb = ROMBUF; b8(0x39); b8(A(1, 0)); b8(A(2, 0)); b8(255); b16(A(3, 0)); b16(A(4, 0)); b8(0x27); go(); }  // decimal: group map x y
+        else if (!strcmp(a[0], "call")) { uint32_t t = ROMBUF + 0x100, x[5] = {0}; for (int i = 0; i < 4 && i + 2 < k; i++) x[i] = num(a[i + 2]); x[4] = num(a[1]) | 1;  // call Func r0 r1 r2 r3 (hex or symbols): runs a C function of the game
+            const uint16_t th[12] = {0xB510, 0x4805, 0x4905, 0x4A06, 0x4B06, 0x4C07, 0xF000, 0xF803, 0xBC10, 0xBC02, 0x4708, 0x4720};
+            for (int i = 0; i < 12; i++) c->rawWrite16(c, t + 2 * i, -1, th[i]); for (int i = 0; i < 5; i++) c->rawWrite32(c, t + 24 + 4 * i, -1, x[i]);
+            sb = ROMBUF; b8(0x23); b32(t | 1); b8(0x6b); go(); run(4, 0); }
         else if (!strcmp(a[0], "setvar")) { sb = ROMBUF; b8(0x16); b16(num(a[1])); b16(num(a[2])); b8(0x6b); go(); run(4, 0); }   // hex
         else if (!strcmp(a[0], "setflag")) { sb = ROMBUF; b8(0x29); b16(num(a[1])); b8(0x6b); go(); run(4, 0); }
         else { fprintf(stderr, "what? %s\n", raw); return 3; }
