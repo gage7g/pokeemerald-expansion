@@ -44,14 +44,14 @@ EventScript_ApexDeoxysSentToPC::
 	return
 
 EventScript_Text_ApexFades:
-	.string "The Apex energy drained out of\n"
-	.string "Deoxys…\p"
+	.string "The APEX energy drained out of\n"
+	.string "DEOXYS…\p"
 	.string "Its obsidian and gold faded away.\n"
-	.string "It became a shiny Deoxys!$"
+	.string "It became a shiny DEOXYS!$"
 
 EventScript_Text_DeoxysJoined:
-	.string "{PLAYER} caught the shiny Deoxys!$"
+	.string "{PLAYER} caught the shiny DEOXYS!$"
 
 EventScript_Text_DeoxysToPC:
-	.string "Your party is full, so Deoxys was\n"
+	.string "Your party is full, so DEOXYS was\n"
 	.string "sent to the PC.$"
