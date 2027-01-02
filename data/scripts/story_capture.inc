@@ -183,7 +183,9 @@ SH_TowerLab_EventScript_Ambush::
 	closemessage
 	fadeoutbgm 4
 	playse SE_M_VITAL_THROW2
+	callnative Script_KeepMapColors
 	fadescreenspeed FADE_TO_BLACK, 0
+	callnative Script_RestoreMapColors
 	waitse
 	delay 60
 	msgbox SH_TowerLab_Text_Down1, MSGBOX_DEFAULT
@@ -212,7 +214,9 @@ SH_TowerLab_EventScript_Ambush::
 	msgbox SH_TowerLab_Text_Stand2, MSGBOX_DEFAULT
 	msgbox SH_TowerLab_Text_Codon6, MSGBOX_DEFAULT
 	closemessage
+	callnative Script_KeepMapColors
 	fadescreenspeed FADE_TO_BLACK, 4
+	callnative Script_RestoreMapColors
 	delay 60
 	playmoncry VAR_SH_LOST_SPECIES, CRY_MODE_WEAK
 	waitmoncry
@@ -609,7 +613,9 @@ SH_Cells_EventScript_FirstDay::
 	waitmovement 0
 	msgbox SH_Cells_Text_Guard1, MSGBOX_DEFAULT
 	closemessage
+	callnative Script_KeepMapColors
 	fadescreenspeed FADE_TO_BLACK, 4
+	callnative Script_RestoreMapColors
 	removeobject LOCALID_CELL_GUARD
 	msgbox SH_Cells_Text_FirstShift, MSGBOX_DEFAULT
 	closemessage
@@ -1076,7 +1082,9 @@ SH_Cells_EventScript_Belt::
 	msgbox SH_Cells_Text_Belt3, MSGBOX_DEFAULT
 	call_if_ne VAR_SH_LOST_ITEM, ITEM_NONE, SH_Cells_EventScript_LostItem
 	closemessage
+	callnative Script_KeepMapColors
 	fadescreen FADE_TO_BLACK
+	callnative Script_RestoreMapColors
 	call SH_EventScript_PartnerLocalId
 	setobjectxyperm VAR_TEMP_3, 15, 30
 	addobject VAR_TEMP_3
@@ -1910,7 +1918,9 @@ SH_Flashback_EventScript_Scene::
 	msgbox SH_Flashback_Text_Octavian2, MSGBOX_DEFAULT
 	closemessage
 	playse SE_THUNDER
+	callnative Script_KeepMapColors
 	fadescreenspeed FADE_TO_WHITE, 2
+	callnative Script_RestoreMapColors
 	removeobject LOCALID_FLASHBACK_LUGIA
 	clearflag FLAG_TEMP_2
 	addobject LOCALID_FLASHBACK_SHADOW
