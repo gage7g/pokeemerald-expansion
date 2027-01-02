@@ -1,7 +1,7 @@
 # Work plan (Dec 30, 2026). Owner said "add everything" to the test branch maps-wip. new-region stays untouched until the owner says so.
 Open story questions: use the picks in wip/story and wip/finale.
 ## Wave 1
-- [ ] capture: tower lab, capture, prison, escape, Shadow Lugia, home (wip/story)
+- [x] capture: tower lab, capture, prison, escape, Shadow Lugia, home (wip/story)
 - [ ] raid: badge 7 to dawn, 4 admin fights with partners, Boss, Apex Deoxys (wip/finale scenes 1-12)
 - [x] after: one year later, New Victory Road, League, Old Victory Road, Genesect (wip/finale scenes 13-19)
 - [x] playA: play-test start to gym 3 and fix
