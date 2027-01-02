@@ -15,11 +15,18 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Wingull
+Pikipek
 Level: 4
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Peck
+- Growl
 
 Skwovet
-Level: 5
+Level: 4
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Tail Whip
+
 
 === TRAINER_YOUNGSTER_CALVIN ===
 Name: CALVIN
@@ -28,13 +35,23 @@ Pic: Youngster Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint
 
 Crabrawler
-Level: 7
+Level: 14
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Rock Smash
+- Vise Grip
+- Leer
 
-Pikipek
-Level: 7
+Wattrel
+Level: 15
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Thunder Shock
+- Pluck
+- Quick Attack
+- Growl
+
 
 === TRAINER_YOUNGSTER_JOSH ===
 Name: JOSH
@@ -226,15 +243,21 @@ Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint
 
 Weedle
-Level: 6
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Level: 8
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Poison Sting
+- String Shot
 
-Caterpie
-Level: 6
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Sewaddle
+Level: 9
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Bug Bite
+- Tackle
+- String Shot
+
 
 === TRAINER_BUG_CATCHER_DOUG ===
 Name: DOUG
@@ -243,19 +266,27 @@ Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint
 
-Weedle
-Level: 7
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Grubbin
+Level: 9
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Vise Grip
+- Mud-Slap
+- String Shot
 
 Kakuna
-Level: 7
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Level: 10
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 
-Weedle
-Level: 7
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+Cutiefly
+Level: 11
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Fairy Wind
+- Absorb
+- Stun Spore
+
 
 === TRAINER_BUG_CATCHER_SAMMY ===
 Name: SAMMY
@@ -264,13 +295,23 @@ Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Paras
-Level: 14
+Level: 21
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Absorb
+- Scratch
+- Stun Spore
 
-Yanma
-Level: 15
+Yanma @ Oran Berry
+Level: 22
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Air Cutter
+- Quick Attack
+- Supersonic
+- Tackle
+
 
 === TRAINER_BUG_CATCHER_COLTON ===
 Name: COLTON
@@ -279,13 +320,23 @@ Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Surskit
-Level: 14
+Level: 21
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Bubble Beam
+- Quick Attack
+- Water Gun
 
-Spinarak
-Level: 15
+Ariados @ Oran Berry
+Level: 22
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Bug Bite
+- Poison Sting
+- Shadow Sneak
+- Swords Dance
+
 
 === TRAINER_BUG_CATCHER_GREG ===
 Name: GREG
@@ -294,13 +345,24 @@ Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Volbeat
-Level: 15
+Level: 22
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Struggle Bug
+- Quick Attack
+- Confuse Ray
+- Tackle
 
-Illumise
-Level: 15
+Illumise @ Oran Berry
+Level: 22
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Struggle Bug
+- Quick Attack
+- Charm
+- Tackle
+
 
 === TRAINER_BUG_CATCHER_JAMES ===
 Name: JAMES
@@ -309,13 +371,23 @@ Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint
 
-Grubbin
-Level: 6
+Spinarak
+Level: 12
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Poison Sting
+- Infestation
+- Scary Face
+- Absorb
 
-Sewaddle
-Level: 6
+Dottler
+Level: 12
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Confusion
+- Struggle Bug
+- Reflect
+
 
 === TRAINER_BUG_CATCHER_KENT ===
 Name: KENT
@@ -633,16 +705,32 @@ Pic: Lass Frlg
 Gender: Male
 Music: Cute
 Double Battle: No
-AI: Check Bad Move
-
-Snom
-Level: 28
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Snover
-Level: 28
+Level: 30
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Giga Drain
+- Shadow Ball
+- Swords Dance
 
-Delibird
-Level: 29
+Vulpix-Alola
+Level: 30
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Extrasensory
+- Body Slam
+- Reflect
+
+Delibird @ Oran Berry
+Level: 31
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Drill Peck
+- Water Pulse
+- Ice Punch
+
 
 === TRAINER_LASS_PAIGE ===
 Name: PAIGE
@@ -735,13 +823,22 @@ Pic: Lass Frlg
 Gender: Male
 Music: Cute
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Shuppet
-Level: 23
+Level: 25
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Shadow Sneak
+- Will-O-Wisp
+- Astonish
 
-Gloom
-Level: 23
+Haunter @ Oran Berry
+Level: 25
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Shadow Punch
+- Hypnosis
+- Lick
+
 
 === TRAINER_LASS_LISA ===
 Name: LISA
@@ -903,13 +1000,24 @@ Pic: Camper Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
-
-Rockruff
-Level: 21
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Sandile
-Level: 22
+Level: 27
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Crunch
+- Sand Tomb
+- Bite
+- Scary Face
+
+Houndoom @ Oran Berry
+Level: 28
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Incinerate
+- Thunder Fang
+- Bite
+- Nasty Plot
+
 
 === TRAINER_CAMPER_SHANE ===
 Name: SHANE
@@ -1020,13 +1128,32 @@ Pic: Picnicker Frlg
 Gender: Male
 Music: Cute
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint
 
 Marill
 Level: 18
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Bubble Beam
+- Slam
+- Charm
+- Water Gun
+
+Lombre
+Level: 18
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Mega Drain
+- Water Gun
+- Knock Off
+- Growl
 
 Shellder
-Level: 18
+Level: 19
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Water Gun
+- Ice Shard
+- Tackle
+- Leer
+
 
 === TRAINER_PICNICKER_NANCY ===
 Name: NANCY
@@ -1200,13 +1327,24 @@ Pic: Picnicker Frlg
 Gender: Male
 Music: Cute
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Oddish
-Level: 22
+Gloom
+Level: 24
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Giga Drain
+- Acid
+- Sleep Powder
+- Mega Drain
 
-Ekans
-Level: 22
+Arbok @ Oran Berry
+Level: 24
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Acid
+- Crunch
+- Fire Fang
+- Glare
+
 
 === TRAINER_PICNICKER_HANNAH ===
 Name: HANNAH
@@ -1244,13 +1382,23 @@ Pic: Pokemaniac Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Goomy
-Level: 20
+Level: 24
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Dragon Breath
+- Water Gun
+- Tackle
+- Absorb
 
-Croagunk
-Level: 21
+Croagunk @ Oran Berry
+Level: 25
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Poison Sting
+- Astonish
+- Mud-Slap
+
 
 === TRAINER_POKEMANIAC_HERMAN ===
 Name: HERMAN
@@ -1259,13 +1407,22 @@ Pic: Pokemaniac Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Cranidos
-Level: 21
+Level: 28
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Rock Smash
+- Headbutt
+- Scary Face
+- Slam
 
-Shieldon
-Level: 22
+Shieldon @ Oran Berry
+Level: 28
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Ancient Power
+- Tackle
+
 
 === TRAINER_POKEMANIAC_COOPER ===
 Name: COOPER
@@ -1363,13 +1520,24 @@ Pic: Super Nerd Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Vanillite
-Level: 29
+Level: 30
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Water Pulse
+- Astonish
+- Light Screen
 
-Bergmite
-Level: 29
+Bergmite @ Oran Berry
+Level: 31
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Fang
+- Rock Slide
+- Bite
+- Recover
+
 
 === TRAINER_SUPER_NERD_MIGUEL ===
 Name: MIGUEL
@@ -1378,20 +1546,33 @@ Pic: Scientist Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Aegislash
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Shiny: Synthetic
+- Iron Head
+- Shadow Ball
+- Sacred Sword
+- Swords Dance
 
 Metang
 Level: 49
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Zen Headbutt
+- Flash Cannon
+- Earthquake
+- Reflect
 
-Bronzong
+Bronzong @ Sitrus Berry
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Psychic
+- Earthquake
+- Rock Slide
+- Hypnosis
+
 
 === TRAINER_SUPER_NERD_AIDAN ===
 Name: AIDAN
@@ -1400,13 +1581,24 @@ Pic: Super Nerd Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Magneton
-Level: 32
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Thunder Wave
 
-Sandslash
-Level: 33
+Sandslash @ Oran Berry
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earthquake
+- Brick Break
+- Iron Tail
+- Swords Dance
+
 
 === TRAINER_SUPER_NERD_GLENN ===
 Name: GLENN
@@ -1415,20 +1607,33 @@ Pic: Scientist Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Magneton
 Level: 46
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Shiny: Synthetic
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Thunder Wave
 
 Porygon2
 Level: 47
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Tri Attack
+- Ice Beam
+- Psychic
+- Thunder Wave
 
-Electrode
+Electrode @ Sitrus Berry
 Level: 46
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Thunderbolt
+- Thief
+- Swift
+- Thunder Wave
+
 
 === TRAINER_SUPER_NERD_LESLIE ===
 Name: LESLIE
@@ -1437,21 +1642,34 @@ Pic: Scientist Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Porygon-Z
 Level: 49
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Shiny: Synthetic
+- Tri Attack
+- Ice Beam
+- Psychic
+- Nasty Plot
 
 Reuniclus
 Level: 49
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Psychic
+- Shadow Ball
+- Thunder
+- Calm Mind
 
-Metang
+Metang @ Sitrus Berry
 Level: 49
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Shiny: Synthetic
+- Zen Headbutt
+- Flash Cannon
+- Earthquake
+- Reflect
+
 
 === TRAINER_SUPER_NERD_ERIK ===
 Name: ERIK
@@ -1460,16 +1678,25 @@ Pic: Scientist Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Starmie
 Level: 47
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Shiny: Synthetic
+- Psychic
+- Surf
+- Ice Beam
+- Thunder Wave
 
-Raichu
+Raichu @ Sitrus Berry
 Level: 47
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Thunderbolt
+- Surf
+- Brick Break
+- Thunder Wave
+
 
 === TRAINER_SUPER_NERD_AVERY ===
 Name: AVERY
@@ -1478,16 +1705,25 @@ Pic: Scientist Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Muk
 Level: 47
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Gunk Shot
+- Brick Break
+- Fire Punch
+- Toxic
 
-Weezing
+Weezing @ Sitrus Berry
 Level: 48
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Shiny: Synthetic
+- Sludge Bomb
+- Fire Blast
+- Thunderbolt
+- Toxic
+
 
 === TRAINER_SUPER_NERD_DEREK ===
 Name: DEREK
@@ -1496,16 +1732,25 @@ Pic: Scientist Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Alakazam
 Level: 48
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Psychic
+- Shadow Ball
+- Shock Wave
+- Calm Mind
 
-Claydol
+Claydol @ Sitrus Berry
 Level: 48
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Shiny: Synthetic
+- Earthquake
+- Psychic
+- Ice Beam
+- Reflect
+
 
 === TRAINER_SUPER_NERD_ZAC ===
 Name: ZAC
@@ -1514,20 +1759,33 @@ Pic: Scientist Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Klang
 Level: 47
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Gear Grind
+- Thunderbolt
+- Rock Smash
+- Thunder Wave
 
 Bronzong
 Level: 48
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Psychic
+- Earthquake
+- Rock Slide
+- Hypnosis
 
-Magnezone
+Magnezone @ Sitrus Berry
 Level: 48
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Shiny: Synthetic
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Thunder Wave
+
 
 === TRAINER_HIKER_MARCOS ===
 Name: MARCOS
@@ -1536,13 +1794,24 @@ Pic: Hiker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Roggenrola
-Level: 21
+Boldore
+Level: 26
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Power Gem
+- Headbutt
+- Mud-Slap
+- Stealth Rock
 
-Rhyhorn
-Level: 22
+Rhyhorn @ Oran Berry
+Level: 27
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Bulldoze
+- Stomp
+- Scary Face
+- Horn Attack
+
 
 === TRAINER_HIKER_FRANKLIN ===
 Name: FRANKLIN
@@ -1551,13 +1820,24 @@ Pic: Hiker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
-
-Swinub
-Level: 30
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Bergmite
-Level: 30
+Level: 32
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Fang
+- Rock Slide
+- Bite
+- Recover
+
+Sandslash-Alola @ Oran Berry
+Level: 32
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Iron Head
+- Icicle Crash
+- Brick Break
+- Swords Dance
+
 
 === TRAINER_HIKER_NOB ===
 Name: NOB
@@ -1566,16 +1846,32 @@ Pic: Hiker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Swinub
-Level: 28
+Level: 30
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Shard
+- Mud-Slap
+- Rock Slide
+- Reflect
 
 Snorunt
-Level: 28
+Level: 30
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Shadow Ball
+- Water Pulse
+- Light Screen
 
-Cryogonal
-Level: 29
+Cryogonal @ Oran Berry
+Level: 31
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Ancient Power
+- Water Pulse
+- Reflect
+
 
 === TRAINER_HIKER_WAYNE ===
 Name: WAYNE
@@ -1584,13 +1880,24 @@ Pic: Hiker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Rhyhorn
-Level: 34
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earthquake
+- Rock Slide
+- Iron Tail
+- Swords Dance
 
-Numel
-Level: 34
+Camerupt @ Oran Berry
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Fire Blast
+- Earth Power
+- Rock Slide
+- Growl
+
 
 === TRAINER_HIKER_ALAN ===
 Name: ALAN
@@ -1599,16 +1906,32 @@ Pic: Hiker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Hippopotas
-Level: 32
-
-Larvitar
-Level: 32
+Hippowdon
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earthquake
+- Crunch
+- Iron Tail
+- Yawn
 
 Onix
-Level: 33
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earthquake
+- Rock Slide
+- Iron Tail
+- Stealth Rock
+
+Krokorok @ Oran Berry
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earthquake
+- Foul Play
+- Dragon Claw
+- Scary Face
+
 
 === TRAINER_HIKER_BRICE ===
 Name: BRICE
@@ -1638,13 +1961,24 @@ Pic: Hiker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
-Graveler
-Level: 44
+Golem
+Level: 49
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Earthquake
+- Rock Slide
+- Brick Break
+- Stealth Rock
 
-Steelix
-Level: 45
+Steelix @ Sitrus Berry
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Earthquake
+- Iron Tail
+- Crunch
+- Stealth Rock
+
 
 === TRAINER_HIKER_TRENT ===
 Name: TRENT
@@ -1653,13 +1987,24 @@ Pic: Hiker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Coalossal
-Level: 55
+Level: 60
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fire Blast
+- Rock Slide
+- Earthquake
+- Stealth Rock
 
-Camerupt
-Level: 56
+Camerupt @ Sitrus Berry
+Level: 61
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fire Blast
+- Earth Power
+- Rock Slide
+- Yawn
+
 
 === TRAINER_HIKER_DUDLEY ===
 Name: DUDLEY
@@ -1668,16 +2013,32 @@ Pic: Hiker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Cubchoo
-Level: 28
+Level: 30
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Punch
+- Rock Slide
+- Surf
+- Charm
 
 Swinub
-Level: 28
+Level: 30
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Shard
+- Mud-Slap
+- Rock Slide
+- Reflect
 
-Sealeo
-Level: 29
+Spheal @ Oran Berry
+Level: 31
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Surf
+- Rock Slide
+- Growl
+
 
 === TRAINER_HIKER_ALLEN ===
 Name: ALLEN
@@ -1720,13 +2081,23 @@ Pic: Hiker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Geodude
-Level: 18
+Level: 23
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Bulldoze
+- Rock Throw
+- Tackle
+- Rock Polish
 
-Roggenrola
-Level: 19
+Roggenrola @ Oran Berry
+Level: 23
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Tackle
+- Mud-Slap
+- Stealth Rock
+
 
 === TRAINER_HIKER_OLIVER ===
 Name: OLIVER
@@ -1735,16 +2106,32 @@ Pic: Hiker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Tympole
-Level: 18
+Palpitoad
+Level: 25
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Bubble Beam
+- Mud Shot
+- Acid
+- Supersonic
 
-Geodude
-Level: 18
+Cufant
+Level: 23
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Bulldoze
+- Rock Smash
+- Stomp
+- Growl
 
-Nosepass
-Level: 19
+Nosepass @ Oran Berry
+Level: 24
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Rock Slide
+- Spark
+- Tackle
+- Thunder Wave
+
 
 === TRAINER_HIKER_LUCAS ===
 Name: LUCAS
@@ -1753,13 +2140,24 @@ Pic: Hiker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Rhyhorn
-Level: 19
+Level: 23
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Bulldoze
+- Horn Attack
+- Scary Face
+- Tackle
 
-Machop
-Level: 19
+Machop @ Oran Berry
+Level: 24
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Low Sweep
+- Knock Off
+- Scary Face
+- Vital Throw
+
 
 === TRAINER_BIKER_JARED ===
 Name: JARED
@@ -1768,13 +2166,32 @@ Pic: Biker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Weezing
-Level: 44
+Level: 49
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Sludge Bomb
+- Fire Blast
+- Thunderbolt
+- Toxic
 
-Scrafty
-Level: 45
+Toxtricity
+Level: 49
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Sludge Bomb
+- Thunderbolt
+- Brick Break
+- Thunder Wave
+
+Scrafty @ Sitrus Berry
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crunch
+- Brick Break
+- Dragon Claw
+- Swords Dance
+
 
 === TRAINER_BIKER_MALIK ===
 Name: MALIK
@@ -1783,13 +2200,32 @@ Pic: Biker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
-
-Toxicroak
-Level: 51
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Weezing
-Level: 51
+Level: 54
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Sludge Bomb
+- Fire Blast
+- Thunderbolt
+- Toxic
+
+Toxicroak
+Level: 54
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Poison Jab
+- Brick Break
+- Earthquake
+- Swords Dance
+
+Drapion @ Sitrus Berry
+Level: 55
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crunch
+- Cross Poison
+- Earthquake
+- Toxic Spikes
+
 
 === TRAINER_BIKER_ERNEST ===
 Name: ERNEST
@@ -1798,16 +2234,32 @@ Pic: Biker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
+
+Mightyena
+Level: 60
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crunch
+- Play Rough
+- Iron Tail
+- Yawn
 
 Houndoom
 Level: 61
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fire Blast
+- Foul Play
+- Sludge Bomb
+- Nasty Plot
 
-Mightyena
+Skuntank @ Sitrus Berry
 Level: 61
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Night Slash
+- Sludge Bomb
+- Iron Tail
+- Toxic
 
-Skuntank
-Level: 61
 
 === TRAINER_BIKER_ALEX ===
 Name: ALEX
@@ -1849,16 +2301,32 @@ Pic: Biker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
-
-Umbreon
-Level: 59
-
-Mienshao
-Level: 59
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Pelipper
 Level: 59
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Hurricane
+- Ice Beam
+- Agility
+
+Umbreon
+Level: 59
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Dark Pulse
+- Psychic
+- Iron Tail
+- Thunder Wave
+
+Mienshao @ Sitrus Berry
+Level: 60
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Brick Break
+- Rock Slide
+- U-turn
+- Swords Dance
+
 
 === TRAINER_BIKER_HIDEO ===
 Name: HIDEO
@@ -1880,13 +2348,32 @@ Pic: Biker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
+
+Crobat
+Level: 59
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Cross Poison
+- Aerial Ace
+- Steel Wing
+- Toxic
 
 Revavroom
-Level: 59
-
-Skuntank
 Level: 60
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Spin Out
+- Gunk Shot
+- Thief
+- Shift Gear
+
+Skuntank @ Sitrus Berry
+Level: 60
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Night Slash
+- Sludge Bomb
+- Iron Tail
+- Toxic
+
 
 === TRAINER_BIKER_BILLY ===
 Name: BILLY
@@ -1933,16 +2420,32 @@ Pic: Biker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Weezing
-Level: 58
+Level: 59
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Sludge Bomb
+- Fire Blast
+- Thunderbolt
+- Toxic
 
 Garbodor
-Level: 58
-
-Toxtricity
 Level: 59
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Gunk Shot
+- Thief
+- Metal Claw
+- Toxic Spikes
+
+Toxtricity @ Sitrus Berry
+Level: 60
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Sludge Bomb
+- Thunderbolt
+- Brick Break
+- Thunder Wave
+
 
 === TRAINER_BIKER_WILLIAM ===
 Name: WILLIAM
@@ -2099,13 +2602,24 @@ Pic: Burglar Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Growlithe
-Level: 35
+Arcanine
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Flare Blitz
+- Play Rough
+- Crunch
+- Agility
 
-Sandslash
-Level: 35
+Sandslash @ Oran Berry
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earthquake
+- Brick Break
+- Iron Tail
+- Swords Dance
+
 
 === TRAINER_BURGLAR_RAMON ===
 Name: RAMON
@@ -2144,13 +2658,24 @@ Pic: Burglar Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Magcargo
-Level: 55
+Level: 59
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fire Blast
+- Ancient Power
+- Earth Power
+- Shell Smash
 
-Houndoom
-Level: 56
+Houndoom @ Sitrus Berry
+Level: 60
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fire Blast
+- Foul Play
+- Sludge Bomb
+- Nasty Plot
+
 
 === TRAINER_BURGLAR_SIMON ===
 Name: SIMON
@@ -2159,13 +2684,24 @@ Pic: Burglar Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Ninetales
-Level: 56
+Level: 60
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fire Blast
+- Extrasensory
+- Shadow Ball
+- Nasty Plot
 
-Salazzle
-Level: 56
+Salazzle @ Sitrus Berry
+Level: 60
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fire Blast
+- Sludge Bomb
+- Dragon Pulse
+- Nasty Plot
+
 
 === TRAINER_BURGLAR_LEWIS ===
 Name: LEWIS
@@ -2174,13 +2710,24 @@ Pic: Burglar Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Heatmor
-Level: 56
+Level: 60
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fire Blast
+- Giga Drain
+- Thunder Punch
+- Flamethrower
 
-Coalossal
-Level: 57
+Coalossal @ Sitrus Berry
+Level: 61
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fire Blast
+- Rock Slide
+- Earthquake
+- Stealth Rock
+
 
 === TRAINER_ENGINEER_BAILY ===
 Name: BAILY
@@ -2189,13 +2736,24 @@ Pic: Engineer Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Magnemite
-Level: 34
+Magneton
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Thunder Wave
 
-Slugma
-Level: 35
+Torkoal @ Oran Berry
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Fire Blast
+- Earthquake
+- Sludge Bomb
+- Smokescreen
+
 
 === TRAINER_ENGINEER_BRAXTON ===
 Name: BRAXTON
@@ -2204,13 +2762,24 @@ Pic: Engineer Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
-Elekid
-Level: 43
+Electabuzz
+Level: 44
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Thunderbolt
+- Psychic
+- Brick Break
+- Thunder Wave
 
-Magneton
-Level: 43
+Magnezone @ Sitrus Berry
+Level: 45
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Thunder Wave
+
 
 === TRAINER_ENGINEER_BERNIE ===
 Name: BERNIE
@@ -2433,13 +3002,32 @@ Pic: Fisherman Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Seaking
-Level: 51
+Level: 53
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Waterfall
+- Megahorn
+- Ice Beam
+- Swords Dance
 
-Gyarados
-Level: 52
+Whiscash
+Level: 54
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Earthquake
+- Surf
+- Ice Beam
+- Waterfall
+
+Gyarados @ Sitrus Berry
+Level: 55
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Waterfall
+- Hurricane
+- Earthquake
+- Dragon Dance
+
 
 === TRAINER_FISHERMAN_ANDREW ===
 Name: ANDREW
@@ -2465,13 +3053,32 @@ Pic: Swimmer M Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
-
-Tentacool
-Level: 17
+AI: Check Bad Move / Try To Faint
 
 Wingull
+Level: 17
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Water Gun
+- Wing Attack
+- Quick Attack
+- Supersonic
+
+Tentacool
 Level: 18
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Water Pulse
+- Acid
+- Wrap
+- Supersonic
+
+Buizel
+Level: 18
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Water Gun
+- Bite
+- Quick Attack
+- Growl
+
 
 === TRAINER_SWIMMER_MALE_RICHARD ===
 Name: RICHARD
@@ -2480,13 +3087,24 @@ Pic: Swimmer M Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint
 
 Wingull
-Level: 6
+Level: 15
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Water Gun
+- Wing Attack
+- Quick Attack
+- Supersonic
 
 Shellos
-Level: 6
+Level: 16
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Water Pulse
+- Mud-Slap
+- Recover
+- Water Gun
+
 
 === TRAINER_SWIMMER_MALE_REECE ===
 Name: REECE
@@ -2495,13 +3113,23 @@ Pic: Swimmer M Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint
 
 Shellder
-Level: 7
+Level: 11
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Water Gun
+- Ice Shard
+- Tackle
 
 Staryu
-Level: 8
+Level: 12
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Water Gun
+- Rapid Spin
+- Confuse Ray
+- Tackle
+
 
 === TRAINER_SWIMMER_MALE_MATTHEW ===
 Name: MATTHEW
@@ -2742,13 +3370,32 @@ Pic: Cue Ball Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Hariyama
-Level: 52
+Level: 54
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Close Combat
+- Earthquake
+- Fire Punch
+- Bulk Up
 
-Pangoro
-Level: 52
+Scrafty
+Level: 54
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crunch
+- Brick Break
+- Dragon Claw
+- Swords Dance
+
+Pangoro @ Sitrus Berry
+Level: 55
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crunch
+- Brick Break
+- Earthquake
+- Swords Dance
+
 
 === TRAINER_CUE_BALL_LUKE ===
 Name: LUKE
@@ -2757,13 +3404,32 @@ Pic: Cue Ball Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
-
-Machoke
-Level: 49
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Hitmonchan
-Level: 49
+Level: 51
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Close Combat
+- Earthquake
+- Fire Punch
+- Swords Dance
+
+Poliwrath
+Level: 51
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Waterfall
+- Brick Break
+- Earthquake
+- Hypnosis
+
+Machamp @ Sitrus Berry
+Level: 52
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Brick Break
+- Earthquake
+- Fire Punch
+- Bulk Up
+
 
 === TRAINER_CUE_BALL_CAMRON ===
 Name: CAMRON
@@ -2789,13 +3455,24 @@ Pic: Cue Ball Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Pangoro
 Level: 60
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crunch
+- Brick Break
+- Earthquake
+- Swords Dance
 
-Obstagoon
+Obstagoon @ Sitrus Berry
 Level: 61
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Double-Edge
+- Night Slash
+- Cross Chop
+- Thunder Wave
+
 
 === TRAINER_CUE_BALL_ISAIAH ===
 Name: ISAIAH
@@ -2821,13 +3498,24 @@ Pic: Cue Ball Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
-
-Incineroar
-Level: 63
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Obstagoon
-Level: 63
+Level: 62
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Double-Edge
+- Night Slash
+- Cross Chop
+- Thunder Wave
+
+Incineroar @ Sitrus Berry
+Level: 62
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Flare Blitz
+- Darkest Lariat
+- Earthquake
+- Swords Dance
+
 
 === TRAINER_CUE_BALL_JAMAL ===
 Name: JAMAL
@@ -2861,13 +3549,24 @@ Pic: Cue Ball Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Scrafty
-Level: 58
-
-Machamp
 Level: 59
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crunch
+- Brick Break
+- Dragon Claw
+- Swords Dance
+
+Machamp @ Sitrus Berry
+Level: 60
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Cross Chop
+- Earthquake
+- Fire Punch
+- Bulk Up
+
 
 === TRAINER_CUE_BALL_CHASE ===
 Name: CHASE
@@ -3003,13 +3702,24 @@ Pic: Beauty Frlg
 Gender: Male
 Music: Cute
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Skiploom
-Level: 23
+Level: 25
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Mega Drain
+- Fairy Wind
+- Tackle
+- Sleep Powder
 
-Croagunk
-Level: 24
+Roselia @ Oran Berry
+Level: 26
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Magical Leaf
+- Poison Sting
+- Toxic Spikes
+- Mega Drain
+
 
 === TRAINER_BEAUTY_TAMIA ===
 Name: TAMIA
@@ -3018,13 +3728,24 @@ Pic: Beauty Frlg
 Gender: Male
 Music: Cute
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Snover
-Level: 29
+Level: 31
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Giga Drain
+- Shadow Ball
+- Swords Dance
 
-Snorunt
-Level: 30
+Snorunt @ Oran Berry
+Level: 32
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Shadow Ball
+- Water Pulse
+- Light Screen
+
 
 === TRAINER_BEAUTY_LORI ===
 Name: LORI
@@ -3033,13 +3754,24 @@ Pic: Beauty Frlg
 Gender: Male
 Music: Cute
 Double Battle: No
-AI: Check Bad Move
-
-Spheal
-Level: 30
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Vanillite
-Level: 31
+Level: 32
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Water Pulse
+- Astonish
+- Light Screen
+
+Sealeo @ Oran Berry
+Level: 32
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Surf
+- Rock Slide
+- Growl
+
 
 === TRAINER_BEAUTY_LOLA ===
 Name: LOLA
@@ -3048,13 +3780,23 @@ Pic: Beauty Frlg
 Gender: Male
 Music: Cute
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Snom
-Level: 28
+Level: 30
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Icy Wind
+- Struggle Bug
+- Powder Snow
 
-Smoochum
-Level: 29
+Jynx @ Oran Berry
+Level: 31
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Psychic
+- Shadow Ball
+- Calm Mind
+
 
 === TRAINER_BEAUTY_SHEILA ===
 Name: SHEILA
@@ -3063,13 +3805,24 @@ Pic: Beauty Frlg
 Gender: Male
 Music: Cute
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Cacnea
-Level: 32
+Cacturne
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Giga Drain
+- Thief
+- Shadow Ball
+- Spikes
 
-Maractus
-Level: 33
+Maractus @ Oran Berry
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Giga Drain
+- Aerial Ace
+- Pin Missile
+- Leech Seed
+
 
 === TRAINER_SWIMMER_FEMALE_TIFFANY ===
 Name: TIFFANY
@@ -3091,13 +3844,29 @@ Pic: Swimmer F Frlg
 Gender: Male
 Music: Cute
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint
 
 Finneon
-Level: 7
+Level: 15
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Water Gun
+- Pound
+
+Luvdisc
+Level: 15
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Water Gun
+- Tackle
+- Agility
 
 Corphish
-Level: 7
+Level: 16
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Bubble Beam
+- Knock Off
+- Leer
+- Water Gun
+
 
 === TRAINER_SWIMMER_FEMALE_MELISSA ===
 Name: MELISSA
@@ -3123,13 +3892,32 @@ Pic: Beauty Frlg
 Gender: Male
 Music: Cute
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Altaria
-Level: 51
+Level: 54
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Dragon Pulse
+- Pluck
+- Earthquake
+- Sing
 
-Milotic
-Level: 52
+Gardevoir
+Level: 54
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Moonblast
+- Psychic
+- Ice Beam
+- Calm Mind
+
+Milotic @ Sitrus Berry
+Level: 55
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Ice Beam
+- Twister
+- Recover
+
 
 === TRAINER_BEAUTY_OLIVIA ===
 Name: OLIVIA
@@ -3328,13 +4116,24 @@ Pic: Psychic M Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Baltoy
-Level: 33
+Claydol
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earthquake
+- Psychic
+- Ice Beam
+- Reflect
 
-Sigilyph
-Level: 33
+Sigilyph @ Oran Berry
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psychic
+- Air Slash
+- Ice Beam
+- Calm Mind
+
 
 === TRAINER_PSYCHIC_CAMERON ===
 Name: CAMERON
@@ -3343,13 +4142,24 @@ Pic: Psychic M Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
-Kadabra
-Level: 45
+Medicham
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Psychic
+- Brick Break
+- Shadow Ball
+- Bulk Up
 
-Meditite
-Level: 45
+Alakazam @ Sitrus Berry
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Psychic
+- Shadow Ball
+- Shock Wave
+- Calm Mind
+
 
 === TRAINER_PSYCHIC_PRESTON ===
 Name: PRESTON
@@ -3358,13 +4168,32 @@ Pic: Psychic M Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
-
-Gallade
-Level: 50
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Medicham
-Level: 50
+Level: 51
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Psychic
+- Brick Break
+- Shadow Ball
+- Bulk Up
+
+Reuniclus
+Level: 52
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Psychic
+- Shadow Ball
+- Thunder
+- Calm Mind
+
+Gallade @ Sitrus Berry
+Level: 52
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Sacred Sword
+- Psycho Cut
+- Earthquake
+- Swords Dance
+
 
 === TRAINER_ROCKER_RANDALL ===
 Name: RANDALL
@@ -3373,15 +4202,24 @@ Pic: Rocker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Electrode
 Level: 46
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Thunderbolt
+- Thief
+- Swift
+- Thunder Wave
 
-Toxtricity
+Toxtricity @ Sitrus Berry
 Level: 47
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Sludge Bomb
+- Thunderbolt
+- Brick Break
+- Thunder Wave
+
 
 === TRAINER_ROCKER_LUCA ===
 Name: LUCA
@@ -3407,16 +4245,32 @@ Pic: Juggler Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
-Magnemite
-Level: 42
+Magneton
+Level: 44
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Thunder Wave
 
-Pawmi
-Level: 42
+Pawmot
+Level: 44
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Close Combat
+- Thunder Punch
+- Fire Punch
+- Thunder Wave
 
-Voltorb
-Level: 43
+Electrode @ Sitrus Berry
+Level: 45
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Thunderbolt
+- Thief
+- Swift
+- Thunder Wave
+
 
 === TRAINER_JUGGLER_NELSON ===
 Name: NELSON
@@ -3450,16 +4304,32 @@ Pic: Juggler Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Electrode
 Level: 43
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Thunderbolt
+- Thief
+- Swift
+- Thunder Wave
 
 Mr. Mime
 Level: 43
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Psychic
+- Thunderbolt
+- Shadow Ball
+- Calm Mind
 
-Kadabra
+Alakazam @ Sitrus Berry
 Level: 44
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Psychic
+- Shadow Ball
+- Shock Wave
+- Calm Mind
+
 
 === TRAINER_JUGGLER_SHAWN ===
 Name: SHAWN
@@ -3573,13 +4443,32 @@ Pic: Tamer Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Shelgon
 Level: 55
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Dragon Claw
+- Crunch
+- Brick Break
+- Scary Face
 
-Gabite
-Level: 55
+Drampa
+Level: 56
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Hyper Voice
+- Dragon Pulse
+- Fire Blast
+- Calm Mind
+
+Tyrantrum @ Sitrus Berry
+Level: 56
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Dragon Claw
+- Rock Slide
+- Earthquake
+- Charm
+
 
 === TRAINER_TAMER_EDGAR ===
 Name: EDGAR
@@ -3588,13 +4477,32 @@ Pic: Tamer Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
+
+Gabite
+Level: 55
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Earthquake
+- Dragon Claw
+- Brick Break
+- Swords Dance
 
 Flygon
-Level: 55
-
-Hakamo-o
 Level: 56
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Earthquake
+- Dragon Claw
+- Crunch
+- Dragon Dance
+
+Kommo-o @ Sitrus Berry
+Level: 57
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Clanging Scales
+- Brick Break
+- Earthquake
+- Dragon Dance
+
 
 === TRAINER_TAMER_JASON ===
 Name: JASON
@@ -3603,13 +4511,24 @@ Pic: Tamer Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Turtonator
-Level: 56
+Level: 60
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fire Blast
+- Dragon Pulse
+- Earthquake
+- Shell Smash
 
-Pyroar
-Level: 57
+Pyroar @ Sitrus Berry
+Level: 61
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fire Blast
+- Hyper Voice
+- Crunch
+- Work Up
+
 
 === TRAINER_TAMER_COLE ===
 Name: COLE
@@ -3618,13 +4537,32 @@ Pic: Tamer Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Arbok
-Level: 51
+Level: 54
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Sludge Bomb
+- Earthquake
+- Crunch
+- Glare
 
-Tauros
-Level: 52
+Ursaring
+Level: 54
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Double-Edge
+- Earthquake
+- Play Rough
+- Swords Dance
+
+Tauros @ Sitrus Berry
+Level: 55
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Double-Edge
+- Earthquake
+- Iron Tail
+- Work Up
+
 
 === TRAINER_TAMER_VINCENT ===
 Name: VINCENT
@@ -3675,13 +4613,24 @@ Pic: Bird Keeper Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Vibrava
-Level: 33
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earthquake
+- Dragon Claw
+- Crunch
+- Supersonic
 
-Swellow
-Level: 33
+Swellow @ Oran Berry
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Brave Bird
+- Double-Edge
+- Steel Wing
+- Agility
+
 
 === TRAINER_BIRD_KEEPER_PERRY ===
 Name: PERRY
@@ -4057,13 +5006,24 @@ Pic: Black Belt Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Hitmonlee
-Level: 45
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Close Combat
+- Earthquake
+- Blaze Kick
+- Swords Dance
 
-Machoke
-Level: 45
+Machamp @ Sitrus Berry
+Level: 51
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Brick Break
+- Earthquake
+- Fire Punch
+- Bulk Up
+
 
 === TRAINER_BLACK_BELT_MIKE ===
 Name: MIKE
@@ -4093,13 +5053,32 @@ Pic: Black Belt Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
-
-Machoke
-Level: 47
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Hitmontop
-Level: 48
+Level: 51
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Close Combat
+- Earthquake
+- Rock Slide
+- Bulk Up
+
+Machamp
+Level: 51
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Brick Break
+- Earthquake
+- Fire Punch
+- Bulk Up
+
+Mienshao @ Sitrus Berry
+Level: 52
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Brick Break
+- Rock Slide
+- U-turn
+- Swords Dance
+
 
 === TRAINER_BLACK_BELT_AARON ===
 Name: AARON
@@ -4108,13 +5087,32 @@ Pic: Black Belt Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Primeape
-Level: 45
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Close Combat
+- Earthquake
+- Fire Punch
+- Bulk Up
 
 Hariyama
-Level: 45
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Close Combat
+- Earthquake
+- Fire Punch
+- Bulk Up
+
+Breloom @ Sitrus Berry
+Level: 51
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Seed Bomb
+- Brick Break
+- Iron Tail
+- Swords Dance
+
 
 === TRAINER_BLACK_BELT_HITOSHI ===
 Name: HITOSHI
@@ -4494,16 +5492,32 @@ Pic: Scientist Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
-
-Metagross
-Level: 59
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Smart Switching
 
 Clefable
-Level: 58
+Level: 64
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Moonblast
+- Fire Blast
+- Ice Beam
+- Calm Mind
 
 Reuniclus
-Level: 59
+Level: 65
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Psychic
+- Shadow Ball
+- Thunder
+- Calm Mind
+
+Metagross @ Sitrus Berry
+Level: 65
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Meteor Mash
+- Zen Headbutt
+- Earthquake
+- Reflect
+
 
 === TRAINER_SCIENTIST_JOSE ===
 Name: JOSE
@@ -4745,16 +5759,32 @@ Pic: Scientist Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Vanilluxe
-Level: 32
+Vanillish
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Water Pulse
+- Astonish
+- Light Screen
 
 Magneton
-Level: 32
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Thunder Wave
 
-Porygon2
-Level: 33
+Porygon2 @ Oran Berry
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Double-Edge
+- Ice Beam
+- Psychic
+- Thunder Wave
+
 
 === TRAINER_BOSS_GIOVANNI ===
 Name: GIOVANNI
@@ -4859,13 +5889,24 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Zubat
-Level: 23
+Golbat
+Level: 28
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Poison Fang
+- Air Cutter
+- Astonish
+- Supersonic
 
-Drilbur
-Level: 24
+Drilbur @ Oran Berry
+Level: 28
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Mud-Slap
+- Rock Slide
+- Metal Claw
+- Crush Claw
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_2 ===
 Name: GRUNT
@@ -4874,13 +5915,24 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Koffing
-Level: 23
+Level: 28
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Sludge
+- Tackle
+- Smokescreen
+- Clear Smog
 
-Sandile
-Level: 24
+Krokorok @ Oran Berry
+Level: 29
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Crunch
+- Sand Tomb
+- Bite
+- Scary Face
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_3 ===
 Name: GRUNT
@@ -4889,16 +5941,32 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Grimer
-Level: 24
+Level: 28
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Sludge
+- Pound
+- Mud Shot
+- Toxic
 
 Golbat
-Level: 24
+Level: 28
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Poison Fang
+- Air Cutter
+- Astonish
+- Supersonic
 
-Onix
-Level: 25
+Onix @ Oran Berry
+Level: 29
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Rock Slide
+- Sand Tomb
+- Dragon Breath
+- Rock Polish
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_4 ===
 Name: GRUNT
@@ -4907,13 +5975,24 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Sneasel
-Level: 30
+Level: 34
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Punch
+- Thief
+- Brick Break
+- Swords Dance
 
-Koffing
-Level: 30
+Koffing @ Oran Berry
+Level: 34
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Sludge Bomb
+- Fire Blast
+- Thunderbolt
+- Smokescreen
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_5 ===
 Name: GRUNT
@@ -4922,13 +6001,24 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Golbat
-Level: 30
+Level: 34
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Sludge Bomb
+- Aerial Ace
+- Steel Wing
+- Supersonic
 
-Snorunt
-Level: 31
+Froslass @ Oran Berry
+Level: 34
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Shadow Ball
+- Psychic
+- Thunder Wave
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_6 ===
 Name: GRUNT
@@ -4937,13 +6027,24 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Muk
-Level: 31
+Grimer
+Level: 34
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Sludge Wave
+- Fire Punch
+- Ice Punch
+- Toxic
 
-Glalie
-Level: 31
+Cryogonal @ Oran Berry
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Ancient Power
+- Water Pulse
+- Reflect
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_7 ===
 Name: GRUNT
@@ -4952,13 +6053,24 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
-Sandile
-Level: 34
+Weezing
+Level: 38
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Sludge Bomb
+- Fire Blast
+- Thunderbolt
+- Toxic
 
-Koffing
-Level: 34
+Krookodile @ Sitrus Berry
+Level: 40
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Earthquake
+- Foul Play
+- Dragon Claw
+- Bulk Up
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_8 ===
 Name: GRUNT
@@ -4967,13 +6079,24 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
-Golbat
-Level: 34
+Crobat
+Level: 39
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Cross Poison
+- Aerial Ace
+- Steel Wing
+- Toxic
 
-Krokorok
-Level: 35
+Drapion @ Sitrus Berry
+Level: 40
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Cross Poison
+- Night Slash
+- Earthquake
+- Toxic Spikes
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_9 ===
 Name: GRUNT
@@ -4982,13 +6105,24 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Magneton
-Level: 35
+Level: 39
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Thunder Wave
 
-Claydol
-Level: 35
+Claydol @ Sitrus Berry
+Level: 39
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Earthquake
+- Psychic
+- Ice Beam
+- Reflect
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_10 ===
 Name: GRUNT
@@ -4997,13 +6131,32 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Smart Switching
 
 Houndoom
-Level: 56
+Level: 62
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Fire Blast
+- Foul Play
+- Sludge Bomb
+- Nasty Plot
 
 Muk
-Level: 56
+Level: 62
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Gunk Shot
+- Brick Break
+- Fire Punch
+- Toxic
+
+Krookodile @ Sitrus Berry
+Level: 63
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Earthquake
+- Foul Play
+- Dragon Claw
+- Bulk Up
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_11 ===
 Name: GRUNT
@@ -5012,13 +6165,32 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Smart Switching
 
 Weezing
-Level: 56
+Level: 62
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Sludge Bomb
+- Fire Blast
+- Thunderbolt
+- Toxic
 
-Crobat
-Level: 57
+Drapion
+Level: 62
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Crunch
+- Cross Poison
+- Earthquake
+- Toxic Spikes
+
+Crobat @ Sitrus Berry
+Level: 63
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Cross Poison
+- Aerial Ace
+- Steel Wing
+- Toxic
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_12 ===
 Name: GRUNT
@@ -5027,13 +6199,24 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Smart Switching
 
 Magnezone
-Level: 57
+Level: 62
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Thunder Wave
 
-Porygon-Z
-Level: 57
+Porygon-Z @ Sitrus Berry
+Level: 63
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Tri Attack
+- Ice Beam
+- Psychic
+- Nasty Plot
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_13 ===
 Name: GRUNT
@@ -5042,13 +6225,24 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Rattata
-Level: 22
+Raticate
+Level: 28
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Quick Attack
+- Crunch
+- Bite
+- Swords Dance
 
-Rhyhorn
-Level: 23
+Rhyhorn @ Oran Berry
+Level: 28
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Bulldoze
+- Stomp
+- Scary Face
+- Horn Attack
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_14 ===
 Name: GRUNT
@@ -5057,13 +6251,24 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Zubat
-Level: 23
+Mightyena
+Level: 28
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Crunch
+- Fire Fang
+- Ice Fang
+- Scary Face
 
-Koffing
-Level: 23
+Koffing @ Oran Berry
+Level: 28
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Sludge
+- Tackle
+- Smokescreen
+- Clear Smog
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_15 ===
 Name: GRUNT
@@ -5072,13 +6277,23 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Cubone
-Level: 23
+Marowak
+Level: 28
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Mud-Slap
+- Headbutt
+- Growl
 
-Grimer
-Level: 24
+Grimer @ Oran Berry
+Level: 29
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Sludge Bomb
+- Pound
+- Mud Shot
+- Toxic
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_16 ===
 Name: GRUNT
@@ -5087,13 +6302,24 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Drilbur
-Level: 24
+Level: 29
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Mud-Slap
+- Rock Slide
+- Metal Claw
+- Crush Claw
 
-Koffing
-Level: 24
+Koffing @ Oran Berry
+Level: 29
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Sludge
+- Tackle
+- Smokescreen
+- Clear Smog
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_17 ===
 Name: GRUNT
@@ -5102,13 +6328,24 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Golbat
-Level: 24
+Level: 29
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Poison Fang
+- Air Cutter
+- Astonish
+- Supersonic
 
-Krokorok
-Level: 25
+Krokorok @ Oran Berry
+Level: 30
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Crunch
+- Sand Tomb
+- Bite
+- Scary Face
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_18 ===
 Name: GRUNT
@@ -5117,13 +6354,23 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Magnemite
-Level: 24
+Magneton
+Level: 30
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Thunder Shock
+- Tri Attack
+- Thunder Wave
+- Spark
 
-Porygon
-Level: 25
+Porygon @ Oran Berry
+Level: 29
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Tackle
+- Psybeam
+- Thunder Shock
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_19 ===
 Name: GRUNT
@@ -5132,13 +6379,24 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
-Golbat
-Level: 34
+Skuntank
+Level: 38
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Night Slash
+- Sludge Bomb
+- Iron Tail
+- Toxic
 
-Weezing
-Level: 35
+Weezing @ Sitrus Berry
+Level: 39
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Sludge Bomb
+- Fire Blast
+- Thunderbolt
+- Toxic
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_20 ===
 Name: GRUNT
@@ -5147,13 +6405,24 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
-Krokorok
-Level: 34
+Krookodile
+Level: 40
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Earthquake
+- Foul Play
+- Dragon Claw
+- Bulk Up
 
-Muk
-Level: 35
+Muk @ Sitrus Berry
+Level: 40
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Gunk Shot
+- Brick Break
+- Fire Punch
+- Toxic
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_21 ===
 Name: GRUNT
@@ -5162,13 +6431,24 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
-Houndoom
-Level: 35
+Crobat
+Level: 39
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Cross Poison
+- Aerial Ace
+- Steel Wing
+- Toxic
 
-Golbat
-Level: 35
+Houndoom @ Sitrus Berry
+Level: 40
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Fire Blast
+- Thief
+- Sludge Bomb
+- Nasty Plot
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_22 ===
 Name: GRUNT
@@ -5177,13 +6457,24 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Magneton
-Level: 35
+Level: 40
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Thunder Wave
 
-Porygon2
-Level: 36
+Porygon2 @ Sitrus Berry
+Level: 40
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Double-Edge
+- Ice Beam
+- Psychic
+- Thunder Wave
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_23 ===
 Name: GRUNT
@@ -5192,13 +6483,24 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Klang
-Level: 35
+Level: 40
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Gear Grind
+- Thunderbolt
+- Rock Smash
+- Thunder Wave
 
-Krokorok
-Level: 36
+Scrafty @ Sitrus Berry
+Level: 40
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Brick Break
+- Thief
+- Dragon Claw
+- Swords Dance
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_24 ===
 Name: GRUNT
@@ -5252,171 +6554,364 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_26 ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Weavile
-Level: 32
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Punch
+- Thief
+- Brick Break
+- Swords Dance
 
-Weezing
-Level: 32
+Weezing @ Oran Berry
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Sludge Bomb
+- Fire Blast
+- Thunderbolt
+- Smokescreen
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_27 ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Crobat
-Level: 32
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Cross Poison
+- Aerial Ace
+- Steel Wing
+- Toxic
 
-Mamoswine
-Level: 33
+Mamoswine @ Oran Berry
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earthquake
+- Ice Fang
+- Rock Slide
+- Reflect
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_28 ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
-
-Drapion
-Level: 57
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Smart Switching
 
 Seviper
-Level: 57
+Level: 62
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Sludge Bomb
+- Earthquake
+- Flamethrower
+- Swords Dance
+
+Arbok
+Level: 62
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Sludge Bomb
+- Earthquake
+- Crunch
+- Glare
+
+Scolipede @ Sitrus Berry
+Level: 63
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Bug Bite
+- Poison Tail
+- Earthquake
+- Swords Dance
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_29 ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
-
-Electivire
-Level: 57
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Smart Switching
 
 Rotom
-Level: 57
+Level: 63
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Thunderbolt
+- Shadow Ball
+- Swift
+- Thunder Wave
+
+Electivire @ Sitrus Berry
+Level: 63
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Thunder Punch
+- Earthquake
+- Brick Break
+- Thunder Wave
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_30 ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Smart Switching
 
 Muk
-Level: 57
+Level: 63
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Gunk Shot
+- Brick Break
+- Fire Punch
+- Toxic
 
-Snorlax
-Level: 58
+Snorlax @ Sitrus Berry
+Level: 64
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Double-Edge
+- Earthquake
+- Crunch
+- Yawn
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_31 ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Smart Switching
+
+Swalot
+Level: 63
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Gunk Shot
+- Earthquake
+- Ice Beam
+- Swords Dance
 
 Houndoom
-Level: 58
+Level: 64
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Fire Blast
+- Foul Play
+- Sludge Bomb
+- Nasty Plot
 
-Arbok
-Level: 58
+Gengar @ Sitrus Berry
+Level: 64
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Sludge Bomb
+- Shadow Ball
+- Psychic
+- Hypnosis
 
-Gengar
-Level: 58
 
 === TRAINER_TEAM_ROCKET_GRUNT_32 ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Smart Switching
 
 Krookodile
-Level: 58
+Level: 64
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Earthquake
+- Foul Play
+- Dragon Claw
+- Bulk Up
 
-Bisharp
-Level: 58
+Machamp
+Level: 64
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Cross Chop
+- Earthquake
+- Fire Punch
+- Bulk Up
+
+Bisharp @ Sitrus Berry
+Level: 64
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Iron Head
+- Night Slash
+- Brick Break
+- Swords Dance
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_33 ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Smart Switching
 
 Weavile
-Level: 58
+Level: 64
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Ice Punch
+- Night Slash
+- Brick Break
+- Swords Dance
 
 Toxicroak
-Level: 58
+Level: 64
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Poison Jab
+- Brick Break
+- Earthquake
+- Swords Dance
 
-Honchkrow
-Level: 58
+Honchkrow @ Sitrus Berry
+Level: 64
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Foul Play
+- Aerial Ace
+- Psychic
+- Thunder Wave
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_34 ===
 Name: GRUNT
-Class: Team Rocket Frlg
-Pic: Rocket Grunt M Frlg
-Gender: Male
+Class: Helix Grunt
+Pic: Rocket Grunt F Frlg
+Gender: Female
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching
 
-Sandshrew
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Weezing @ Black Sludge
+Level: 49
+Ability: Levitate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+- Will-O-Wisp
+- Sludge Bomb
+- Flamethrower
+- Toxic Spikes
 
-Sandslash
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Drapion
+Level: 49
+Ability: Battle Armor
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Nature: Careful
+Shiny: Synthetic
+- Knock Off
+- Poison Jab
+- Earthquake
+- Swords Dance
+
+Honchkrow
+Level: 50
+Ability: Insomnia
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Nature: Jolly
+- Brave Bird
+- Sucker Punch
+- Night Slash
+- Heat Wave
+
+Houndoom @ Charcoal
+Level: 50
+Ability: Flash Fire
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Nature: Timid
+Shiny: Synthetic
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
+- Nasty Plot
 
 === TRAINER_TEAM_ROCKET_GRUNT_35 ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching
 
-Raticate
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Krookodile
+Level: 50
+Ability: Intimidate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Nature: Jolly
+- Stealth Rock
+- Earthquake
+- Crunch
+- Stone Edge
 
-Zubat
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Toxicroak
+Level: 50
+Ability: Dry Skin
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Nature: Adamant
+Shiny: Synthetic
+- Drain Punch
+- Poison Jab
+- Sucker Punch
+- Swords Dance
 
-Golbat
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Magnezone
+Level: 50
+Ability: Sturdy
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Modest
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Thunder Wave
 
-Rattata
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Crobat
+Level: 51
+Ability: Inner Focus
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Nature: Jolly
+Shiny: Synthetic
+- Brave Bird
+- Cross Poison
+- U-turn
+- Roost
+
+Bisharp @ Sitrus Berry
+Level: 51
+Ability: Defiant
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Nature: Adamant
+- Iron Head
+- Knock Off
+- Sucker Punch
+- Swords Dance
 
 === TRAINER_TEAM_ROCKET_GRUNT_36 ===
 Name: GRUNT
@@ -5425,15 +6920,24 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Golbat
 Level: 46
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Sludge Bomb
+- Aerial Ace
+- Steel Wing
+- Supersonic
 
-Drapion
+Drapion @ Sitrus Berry
 Level: 47
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Cross Poison
+- Night Slash
+- Earthquake
+- Toxic Spikes
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_37 ===
 Name: GRUNT
@@ -5442,19 +6946,32 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Houndoom
 Level: 46
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Fire Blast
+- Foul Play
+- Sludge Bomb
+- Nasty Plot
 
 Swalot
 Level: 46
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Gunk Shot
+- Earthquake
+- Ice Beam
+- Swords Dance
 
-Golbat
+Golbat @ Sitrus Berry
 Level: 47
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Sludge Bomb
+- Aerial Ace
+- Steel Wing
+- Supersonic
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_38 ===
 Name: GRUNT
@@ -5484,15 +7001,24 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Scrafty
 Level: 48
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Crunch
+- Brick Break
+- Dragon Claw
+- Swords Dance
 
-Bisharp
+Pangoro @ Sitrus Berry
 Level: 49
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Crunch
+- Brick Break
+- Earthquake
+- Swords Dance
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_40 ===
 Name: GRUNT
@@ -5501,19 +7027,32 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Honchkrow
 Level: 49
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Foul Play
+- Aerial Ace
+- Psychic
+- Thunder Wave
 
 Houndoom
 Level: 49
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Fire Blast
+- Foul Play
+- Sludge Bomb
+- Nasty Plot
 
-Drapion
+Drapion @ Sitrus Berry
 Level: 49
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Cross Poison
+- Night Slash
+- Earthquake
+- Toxic Spikes
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_41 ===
 Name: GRUNT
@@ -5522,16 +7061,25 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Crobat
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Shiny: Synthetic
+- Cross Poison
+- Aerial Ace
+- Steel Wing
+- Toxic
 
-Krookodile
+Krookodile @ Sitrus Berry
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Earthquake
+- Foul Play
+- Dragon Claw
+- Bulk Up
+
 
 === TRAINER_COOLTRAINER_SAMUEL ===
 Name: SAMUEL
@@ -5605,13 +7153,32 @@ Gender: Male
 Music: Serious
 Items: Hyper Potion
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Smart Switching
+
+Flygon
+Level: 55
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Earthquake
+- Dragon Claw
+- Crunch
+- Dragon Dance
 
 Noivern
-Level: 51
+Level: 55
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Dragon Pulse
+- Air Slash
+- Flamethrower
+- Roost
 
-Drampa
-Level: 51
+Drampa @ Sitrus Berry
+Level: 56
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Hyper Voice
+- Dragon Pulse
+- Fire Blast
+- Calm Mind
+
 
 === TRAINER_COOLTRAINER_COLBY ===
 Name: COLBY
@@ -5621,13 +7188,32 @@ Gender: Male
 Music: Serious
 Items: Hyper Potion
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Smart Switching
 
 Coalossal
-Level: 58
+Level: 61
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fire Blast
+- Rock Slide
+- Earthquake
+- Stealth Rock
 
-Ceruledge
-Level: 58
+Arcanine
+Level: 61
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Flare Blitz
+- Play Rough
+- Crunch
+- Agility
+
+Ceruledge @ Sitrus Berry
+Level: 62
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Flare Blitz
+- Shadow Claw
+- Dragon Claw
+- Swords Dance
+
 
 === TRAINER_COOLTRAINER_PAUL ===
 Name: PAUL
@@ -5776,16 +7362,32 @@ Gender: Male
 Music: Serious
 Items: Hyper Potion
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching
 
 Sealeo
-Level: 31
+Level: 34
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Surf
+- Earthquake
+- Growl
 
-Beartic
-Level: 32
+Weavile
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Punch
+- Thief
+- Brick Break
+- Swords Dance
 
-Sneasel
-Level: 32
+Piloswine @ Oran Berry
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earthquake
+- Ice Fang
+- Rock Slide
+- Reflect
+
 
 === TRAINER_COOLTRAINER_OWEN ===
 Name: OWEN
@@ -5870,13 +7472,24 @@ Gender: Male
 Music: Serious
 Items: Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Smart Switching
 
 Liepard
 Level: 61
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Night Slash
+- Play Rough
+- Shadow Ball
+- Thunder Wave
 
-Drapion
+Drapion @ Sitrus Berry
 Level: 61
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crunch
+- Cross Poison
+- Earthquake
+- Toxic Spikes
+
 
 === TRAINER_COOLTRAINER_YUJI ===
 Name: YUJI
@@ -5961,16 +7574,32 @@ Gender: Male
 Music: Serious
 Items: Hyper Potion
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching
 
 Sneasel
-Level: 30
-
-Glalie
-Level: 30
-
-Piloswine
 Level: 31
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Punch
+- Thief
+- Brick Break
+- Swords Dance
+
+Froslass
+Level: 31
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Shadow Ball
+- Psychic
+- Thunder Wave
+
+Piloswine @ Oran Berry
+Level: 33
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Fang
+- Mud-Slap
+- Rock Slide
+- Reflect
+
 
 === TRAINER_COOLTRAINER_MARY ===
 Name: MARY
@@ -6119,16 +7748,32 @@ Gender: Male
 Music: Serious
 Items: Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching
 
 Glaceon
-Level: 30
+Level: 32
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Shadow Ball
+- Water Pulse
+- Calm Mind
 
-Mamoswine
-Level: 30
+Ninetales-Alola
+Level: 32
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Dazzling Gleam
+- Extrasensory
+- Nasty Plot
 
-Weavile
-Level: 31
+Weavile @ Oran Berry
+Level: 33
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Punch
+- Thief
+- Brick Break
+- Swords Dance
+
 
 === TRAINER_COOLTRAINER_SHANNON ===
 Name: SHANNON
@@ -6202,16 +7847,32 @@ Gender: Male
 Music: Serious
 Items: Hyper Potion
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
-
-Dragonair
-Level: 50
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Smart Switching
 
 Altaria
-Level: 51
+Level: 55
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Dragon Pulse
+- Pluck
+- Earthquake
+- Sing
 
-Haxorus
-Level: 52
+Kingdra
+Level: 55
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Dragon Pulse
+- Ice Beam
+- Yawn
+
+Haxorus @ Sitrus Berry
+Level: 56
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Dragon Claw
+- Earthquake
+- Crunch
+- Dragon Dance
+
 
 === TRAINER_COOLTRAINER_BROOKE ===
 Name: BROOKE
@@ -6296,16 +7957,32 @@ Gender: Male
 Music: Serious
 Items: Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Smart Switching
 
 Chandelure
-Level: 57
+Level: 61
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fire Blast
+- Shadow Ball
+- Psychic
+- Calm Mind
 
 Salazzle
-Level: 57
+Level: 61
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fire Blast
+- Sludge Bomb
+- Dragon Pulse
+- Nasty Plot
 
-Volcarona
-Level: 58
+Volcarona @ Sitrus Berry
+Level: 62
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fire Blast
+- Bug Buzz
+- Psychic
+- Quiver Dance
+
 
 === TRAINER_COOLTRAINER_JULIE ===
 Name: JULIE
@@ -6315,13 +7992,24 @@ Gender: Male
 Music: Serious
 Items: Hyper Potion
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Smart Switching
 
 Umbreon
 Level: 61
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Dark Pulse
+- Psychic
+- Iron Tail
+- Thunder Wave
 
-Honchkrow
+Honchkrow @ Sitrus Berry
 Level: 62
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Foul Play
+- Aerial Ace
+- Psychic
+- Thunder Wave
+
 
 === TRAINER_ELITE_FOUR_LORELEI ===
 Name: LORELEI
@@ -6836,13 +8524,24 @@ Pic: Gentleman Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Persian
 Level: 44
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Double-Edge
+- Thunderbolt
+- Iron Tail
+- Thunder Wave
 
-Arcanine
+Arcanine @ Sitrus Berry
 Level: 45
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Flare Blitz
+- Play Rough
+- Crunch
+- Agility
+
 
 === TRAINER_RIVAL_SS_ANNE_SQUIRTLE ===
 Name: TERRY
@@ -7680,16 +9379,32 @@ Pic: Hiker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Shroomish
-Level: 19
+Parasect
+Level: 24
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Absorb
+- Cross Poison
+- Scratch
+- Spore
 
-Paras
-Level: 19
+Shiinotic
+Level: 24
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Mega Drain
+- Astonish
+- Sleep Powder
+- Absorb
 
-Morelull
-Level: 20
+Breloom @ Oran Berry
+Level: 25
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Mach Punch
+- Mega Drain
+- Headbutt
+- Spore
+
 
 === TRAINER_PICNICKER_ALMA ===
 Name: ALMA
@@ -7698,13 +9413,23 @@ Pic: Picnicker Frlg
 Gender: Male
 Music: Cute
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Sandshrew
-Level: 21
+Sandslash
+Level: 26
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Bulldoze
+- Crush Claw
+- Poison Sting
+- Sand Attack
 
-Cubone
-Level: 21
+Cubone @ Oran Berry
+Level: 27
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Mud-Slap
+- Headbutt
+- Growl
+
 
 === TRAINER_PICNICKER_SUSIE ===
 Name: SUSIE
@@ -7784,13 +9509,32 @@ Pic: Biker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
-
-Muk
-Level: 60
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Weezing
 Level: 60
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Sludge Bomb
+- Fire Blast
+- Thunderbolt
+- Toxic
+
+Toxicroak
+Level: 60
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Poison Jab
+- Brick Break
+- Earthquake
+- Swords Dance
+
+Muk @ Sitrus Berry
+Level: 61
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Gunk Shot
+- Brick Break
+- Fire Punch
+- Toxic
+
 
 === TRAINER_CAMPER_FLINT ===
 Name: FLINT
@@ -7799,13 +9543,32 @@ Pic: Camper Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Numel
-Level: 21
+Level: 26
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Earth Power
+- Lava Plume
+- Tackle
+- Growl
 
 Trapinch
-Level: 22
+Level: 26
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Bulldoze
+- Bite
+- Astonish
+- Sand Attack
+
+Fletchinder @ Oran Berry
+Level: 27
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Flame Charge
+- Peck
+- Quick Attack
+- Growl
+
 
 === TRAINER_PICNICKER_MISSY ===
 Name: MISSY
@@ -8463,16 +10226,25 @@ Pic: Rocket Grunt F Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Skuntank
 Level: 47
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Shiny: Synthetic
+- Night Slash
+- Sludge Bomb
+- Iron Tail
+- Toxic
 
-Cacturne
+Cacturne @ Sitrus Berry
 Level: 47
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Energy Ball
+- Thief
+- Shadow Ball
+- Spikes
+
 
 === TRAINER_PSYCHIC_JACLYN ===
 Name: JACLYN
@@ -8684,16 +10456,32 @@ Pic: Ruin Maniac Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Baltoy
-Level: 32
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earthquake
+- Psychic
+- Ice Beam
+- Reflect
 
 Nosepass
-Level: 32
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Power Gem
+- Earthquake
+- Thunderbolt
+- Thunder Wave
 
-Yamask
-Level: 33
+Cofagrigus @ Oran Berry
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Shadow Ball
+- Psychic
+- Shock Wave
+- Calm Mind
+
 
 === TRAINER_LADY_JACKI ===
 Name: JACKI
@@ -8792,13 +10580,24 @@ Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Dewpider
-Level: 14
+Level: 21
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Bubble Beam
+- Bug Bite
+- Bite
+- Aqua Ring
 
-Venonat
-Level: 15
+Venonat @ Oran Berry
+Level: 22
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Psybeam
+- Tackle
+- Supersonic
+- Confusion
+
 
 === TRAINER_BUG_CATCHER_CHARLIE ===
 Name: CHARLIE
@@ -8916,16 +10715,25 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Machamp
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Brick Break
+- Earthquake
+- Fire Punch
+- Bulk Up
 
-Skuntank
+Skuntank @ Sitrus Berry
 Level: 49
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Shiny: Synthetic
+- Night Slash
+- Sludge Bomb
+- Iron Tail
+- Toxic
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_44 ===
 Name: GRUNT
@@ -8934,19 +10742,32 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Weezing
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Sludge Bomb
+- Fire Blast
+- Thunderbolt
+- Toxic
 
 Honchkrow
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Foul Play
+- Aerial Ace
+- Psychic
+- Thunder Wave
 
-Krookodile
+Krookodile @ Sitrus Berry
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Earthquake
+- Foul Play
+- Dragon Claw
+- Bulk Up
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_45 ===
 Name: GRUNT
@@ -8955,15 +10776,24 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Drapion
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Cross Poison
+- Night Slash
+- Earthquake
+- Toxic Spikes
 
-Machamp
+Machamp @ Sitrus Berry
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Brick Break
+- Earthquake
+- Fire Punch
+- Bulk Up
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_46 ===
 Name: GRUNT
@@ -8972,19 +10802,32 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
-
-Bisharp
-Level: 51
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-
-Houndoom
-Level: 51
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Swalot
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Gunk Shot
+- Earthquake
+- Ice Beam
+- Swords Dance
+
+Houndoom
+Level: 51
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Fire Blast
+- Foul Play
+- Sludge Bomb
+- Nasty Plot
+
+Honchkrow @ Sitrus Berry
+Level: 51
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Foul Play
+- Aerial Ace
+- Psychic
+- Thunder Wave
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_47 ===
 Name: GRUNT
@@ -8993,20 +10836,33 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Crobat
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Shiny: Synthetic
+- Cross Poison
+- Aerial Ace
+- Steel Wing
+- Toxic
 
 Scrafty
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Crunch
+- Brick Break
+- Dragon Claw
+- Swords Dance
 
-Bisharp
+Bisharp @ Sitrus Berry
 Level: 52
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Night Slash
+- Metal Claw
+- Brick Break
+- Swords Dance
+
 
 === TRAINER_TEAM_ROCKET_GRUNT_48 ===
 Name: GRUNT
@@ -9100,16 +10956,32 @@ Pic: Scientist Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
-
-Magnezone
-Level: 58
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Smart Switching
 
 Electrode
-Level: 57
+Level: 63
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Thunderbolt
+- Thief
+- Swift
+- Thunder Wave
 
-Porygon-Z
-Level: 58
+Magnezone
+Level: 64
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Thunder Wave
+
+Porygon-Z @ Sitrus Berry
+Level: 64
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Tri Attack
+- Ice Beam
+- Psychic
+- Nasty Plot
+
 
 === TRAINER_SWIMMER_FEMALE_AMARA ===
 Name: AMARA
@@ -9240,13 +11112,24 @@ Pic: Crush Girl Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Medicham
-Level: 45
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Psychic
+- Brick Break
+- Shadow Ball
+- Bulk Up
 
-Hitmontop
-Level: 46
+Hitmontop @ Sitrus Berry
+Level: 51
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Close Combat
+- Earthquake
+- Rock Slide
+- Bulk Up
+
 
 === TRAINER_BLACK_BELT_SHEA ===
 Name: SHEA
@@ -9785,16 +11668,32 @@ Pic: Ruin Maniac Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Golett
-Level: 33
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earthquake
+- Shadow Punch
+- Brick Break
+- Reflect
 
 Onix
-Level: 33
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earthquake
+- Rock Slide
+- Iron Tail
+- Stealth Rock
 
-Bronzor
-Level: 34
+Bronzong @ Oran Berry
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psychic
+- Earthquake
+- Rock Slide
+- Hypnosis
+
 
 === TRAINER_RUIN_MANIAC_LARRY ===
 Name: LARRY
@@ -9803,13 +11702,32 @@ Pic: Ruin Maniac Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Sandslash
-Level: 34
+Level: 38
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Earthquake
+- Brick Break
+- Iron Tail
+- Swords Dance
 
 Cofagrigus
-Level: 35
+Level: 39
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Shadow Ball
+- Psychic
+- Shock Wave
+- Calm Mind
+
+Excadrill @ Sitrus Berry
+Level: 39
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Earthquake
+- Metal Claw
+- Brick Break
+- Swords Dance
+
 
 === TRAINER_HIKER_DARYL ===
 Name: DARYL
@@ -9818,16 +11736,32 @@ Pic: Hiker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Gigalith
-Level: 45
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Stone Edge
+- Earthquake
+- Rock Smash
+- Stealth Rock
 
-Lairon
-Level: 45
+Golem
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Earthquake
+- Rock Slide
+- Brick Break
+- Stealth Rock
 
-Graveler
-Level: 46
+Aggron @ Sitrus Berry
+Level: 51
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Iron Head
+- Rock Slide
+- Earthquake
+- Thunder Wave
+
 
 === TRAINER_POKEMANIAC_HECTOR ===
 Name: HECTOR
@@ -10197,16 +12131,32 @@ Gender: Male
 Music: Serious
 Items: Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
-
-Magmortar
-Level: 57
-
-Emboar
-Level: 57
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Smart Switching
 
 Torkoal
-Level: 56
+Level: 60
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fire Blast
+- Earthquake
+- Sludge Bomb
+- Shell Smash
+
+Magmortar
+Level: 61
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fire Blast
+- Psychic
+- Thunderbolt
+- Confuse Ray
+
+Emboar @ Sitrus Berry
+Level: 61
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Brick Break
+- Fire Punch
+- Earthquake
+- Bulk Up
+
 
 === TRAINER_COOLTRAINER_MICHELLE ===
 Name: MICHELLE
@@ -10422,16 +12372,32 @@ Pic: Ruin Maniac Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Sigilyph
-Level: 34
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psychic
+- Air Slash
+- Ice Beam
+- Calm Mind
 
 Golett
-Level: 34
-
-Claydol
 Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earthquake
+- Shadow Punch
+- Brick Break
+- Reflect
+
+Claydol @ Oran Berry
+Level: 37
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earthquake
+- Psychic
+- Ice Beam
+- Reflect
+
 
 === TRAINER_PSYCHIC_LAURA ===
 Name: LAURA
@@ -10440,16 +12406,32 @@ Pic: Psychic F Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Chimecho
-Level: 45
+Level: 50
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Psychic
+- Shadow Ball
+- Shock Wave
+- Calm Mind
 
 Bronzong
-Level: 46
+Level: 51
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Psychic
+- Earthquake
+- Rock Slide
+- Hypnosis
 
-Kadabra
-Level: 46
+Alakazam @ Sitrus Berry
+Level: 51
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Psychic
+- Shadow Ball
+- Shock Wave
+- Calm Mind
+
 
 === TRAINER_PKMN_BREEDER_BETHANY ===
 Name: BETHANY
@@ -11199,21 +13181,34 @@ Pic: Scientist Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
 
 Alakazam
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Psychic
+- Shadow Ball
+- Shock Wave
+- Calm Mind
 
 Vikavolt
 Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Shiny: Synthetic
+- Bug Buzz
+- Thunderbolt
+- Crunch
+- Sticky Web
 
-Magnezone
+Magnezone @ Sitrus Berry
 Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Shiny: Synthetic
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Thunder Wave
+
 
 === TRAINER_GAMER_RICH_2 ===
 Name: RICH
@@ -12702,13 +14697,24 @@ Gender: Male
 Music: Serious
 Items: Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Smart Switching
 
 Malamar
 Level: 62
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Foul Play
+- Psycho Cut
+- Rock Slide
+- Hypnosis
 
-Sharpedo
+Sharpedo @ Sitrus Berry
 Level: 62
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Liquidation
+- Crunch
+- Earthquake
+- Agility
+
 
 === TRAINER_COOLTRAINER_MICHELLE_2 ===
 Name: MICHELLE
@@ -12718,13 +14724,24 @@ Gender: Male
 Music: Serious
 Items: Hyper Potion
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
-
-Absol
-Level: 62
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Smart Switching
 
 Scrafty
+Level: 61
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crunch
+- Brick Break
+- Dragon Claw
+- Swords Dance
+
+Absol @ Sitrus Berry
 Level: 62
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Night Slash
+- Iron Tail
+- Rock Slide
+- Swords Dance
+
 
 === TRAINER_COOL_COUPLE_LEX_NYA_2 ===
 Name: LEX & NYA
@@ -13353,21 +15370,53 @@ Pic: Leader Brooks
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Ace Pokemon
 Starting Status: Weather Rain
 
-Krabby
+Krabby @ Oran Berry
 Level: 20
+Ability: Hyper Cutter
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+EVs: 60 HP / 40 Spe
+Nature: Adamant
+- Bubble Beam
+- Metal Claw
+- Rock Tomb
+- Protect
 
-Staryu
+Staryu @ Oran Berry
 Level: 20
+Ability: Natural Cure
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+EVs: 100 Spe
+Nature: Timid
+- Water Pulse
+- Psybeam
+- Confuse Ray
+- Rapid Spin
 
-Pyukumuku
+Pyukumuku @ Oran Berry
 Level: 21
+Ability: Innards Out
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+EVs: 20 HP
+Nature: Impish
+- Soak
+- Counter
+- Mirror Coat
+- Taunt
 
-Lanturn
+Lanturn @ Oran Berry
 Level: 22
 Ability: Volt Absorb
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+EVs: 20 HP
+Nature: Calm
+- Water Pulse
+- Charge Beam
+- Icy Wind
+- Confuse Ray
+
 
 === TRAINER_LEADER_MARLEY ===
 Name: MARLEY
@@ -13376,24 +15425,64 @@ Pic: Leader Marley
 Gender: Female
 Music: Serious
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware / Ace Pokemon
 Starting Status: Swamp Player
 
-Gloom
+Gloom @ Oran Berry
 Level: 26
+Ability: Chlorophyll
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+EVs: 100 HP / 80 Def
+Nature: Bold
+- Giga Drain
+- Acid
+- Stun Spore
+- Toxic
 
-Roselia
+Roselia @ Focus Sash
 Level: 26
+Ability: Natural Cure
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+EVs: 100 SpA / 80 Spe
+Nature: Timid
+- Toxic Spikes
+- Giga Drain
+- Leech Seed
+- Venoshock
 
 Misdreavus @ Eviolite
 Level: 27
+Ability: Levitate
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+EVs: 100 HP / 80 Def
+Nature: Bold
+- Will-O-Wisp
+- Hex
+- Dazzling Gleam
+- Confuse Ray
 
-Seviper
+Seviper @ Sitrus Berry
 Level: 27
+Ability: Shed Skin
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+EVs: 100 Atk / 80 Spe
+Nature: Adamant
+- Poison Jab
+- Night Slash
+- Glare
+- Sucker Punch
 
-Gengar
+Gengar @ Spell Tag
 Level: 28
 Ability: Cursed Body
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+EVs: 100 SpA / 80 Spe
+Nature: Timid
+- Shadow Ball
+- Sludge Bomb
+- Icy Wind
+- Confuse Ray
+
 
 === TRAINER_LEADER_GIDEON ===
 Name: GIDEON
@@ -13402,24 +15491,64 @@ Pic: Leader Gideon
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware / Ace Pokemon
 Starting Status: Weather Snow
 
-Sneasel
+Snorunt @ Focus Sash
 Level: 32
+Ability: Inner Focus
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 128 HP / 128 Spe
+Nature: Timid
+- Spikes
+- Icy Wind
+- Hex
+- Protect
 
-Snorunt
+Sneasel @ Never-Melt Ice
 Level: 32
+Ability: Inner Focus
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 128 Atk / 128 Spe
+Nature: Jolly
+- Fake Out
+- Ice Punch
+- Knock Off
+- Brick Break
 
-Vanillish
+Vanillish @ Eviolite
 Level: 33
+Ability: Snow Cloak
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 128 HP / 128 SpD
+Nature: Calm
+- Aurora Veil
+- Ice Beam
+- Flash Cannon
+- Taunt
 
-Froslass
+Froslass @ Spell Tag
 Level: 33
+Ability: Cursed Body
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 128 SpA / 128 Spe
+Nature: Timid
+- Ice Beam
+- Shadow Ball
+- Will-O-Wisp
+- Confuse Ray
 
-Mamoswine
+Mamoswine @ Sitrus Berry
 Level: 34
 Ability: Thick Fat
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 128 HP / 128 Atk
+Nature: Adamant
+- Icicle Crash
+- Bulldoze
+- Ice Shard
+- Rock Slide
+
 
 === TRAINER_LEADER_APOLLO ===
 Name: APOLLO
@@ -13428,24 +15557,64 @@ Pic: Leader Apollo
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware / Ace Pokemon
 Starting Status: Weather Sun
 
-Rhyhorn
+Rhyhorn @ Eviolite
 Level: 36
+Ability: Rock Head
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+EVs: 200 HP / 128 Def
+Nature: Impish
+- Stealth Rock
+- Earthquake
+- Rock Slide
+- Fire Fang
 
-Coalossal
+Coalossal @ Passho Berry
 Level: 36
+Ability: Steam Engine
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+EVs: 200 SpA / 128 Spe
+Nature: Modest
+- Flamethrower
+- Power Gem
+- Earth Power
+- Will-O-Wisp
 
-Torkoal
+Torkoal @ Leftovers
 Level: 37
-Ability: Shell Armor
+Ability: Drought
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+EVs: 200 HP / 128 Def
+Nature: Bold
+- Lava Plume
+- Solar Beam
+- Earth Power
+- Yawn
 
-Runerigus
+Runerigus @ Sitrus Berry
 Level: 37
+Ability: Wandering Spirit
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+EVs: 200 HP / 128 Def
+Nature: Impish
+- Shadow Claw
+- Earthquake
+- Will-O-Wisp
+- Protect
 
 Camerupt @ Cameruptite
 Level: 38
+Ability: Solid Rock
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+EVs: 200 HP / 128 SpA
+Nature: Modest
+- Flamethrower
+- Earth Power
+- Ancient Power
+- Yawn
+
 
 === TRAINER_LEADER_ROYCE ===
 Name: ROYCE
@@ -13454,25 +15623,65 @@ Pic: Leader Royce
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware / Ace Pokemon
 Starting Status: Electric Terrain
 
-Emolga
+Emolga @ Electric Seed
 Level: 45
+Ability: Motor Drive
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Acrobatics
+- Nuzzle
+- Taunt
+- Volt Switch
 
-Kilowattrel
+Kilowattrel @ Sharp Beak
 Level: 45
+Ability: Volt Absorb
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Thunderbolt
+- Hurricane
+- Volt Switch
+- Roost
 
-Electrode
+Electrode @ Light Clay
 Level: 45
+Ability: Static
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+EVs: 252 HP / 4 SpA / 252 Spe
+Nature: Timid
 Shiny: Yes
+- Light Screen
+- Thunderbolt
+- Foul Play
+- Taunt
 
 Eelektross @ Eelektrossite
 Level: 46
+Ability: Levitate
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+EVs: 252 HP / 252 SpD / 4 SpA
+Nature: Modest
+- Thunderbolt
+- Crunch
+- Giga Drain
+- Drain Punch
 
-Toxtricity
+Toxtricity @ Throat Spray
 Level: 47
 Ability: Punk Rock
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Modest
+- Overdrive
+- Sludge Bomb
+- Hyper Voice
+- Shift Gear
+
 
 === TRAINER_LEADER_TOBIAS ===
 Name: TOBIAS
@@ -13481,27 +15690,75 @@ Pic: Leader Tobias
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware / Ace Pokemon
 Starting Status: Psychic Terrain
 
-Hitmontop
+Hitmontop @ Leftovers
 Level: 52
+Ability: Intimidate
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 4 Atk / 252 Def
+Nature: Impish
+- Close Combat
+- Triple Axel
+- Stone Edge
+- Rapid Spin
 
-Lucario
+Lucario @ Life Orb
 Level: 52
+Ability: Inner Focus
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Nasty Plot
+- Aura Sphere
+- Flash Cannon
+- Dark Pulse
 
 Conkeldurr @ Flame Orb
 Level: 53
 Ability: Guts
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Nature: Adamant
+- Drain Punch
+- Facade
+- Knock Off
+- Ice Punch
 
-Metagross
+Metagross @ Assault Vest
 Level: 53
+Ability: Clear Body
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Nature: Adamant
+- Meteor Mash
+- Zen Headbutt
+- Earthquake
+- Rock Slide
 
-Alakazam
+Alakazam @ Focus Sash
 Level: 53
+Ability: Magic Guard
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Psychic
+- Focus Blast
+- Shadow Ball
+- Dazzling Gleam
 
 Gallade @ Galladite
 Level: 54
+Ability: Justified
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Swords Dance
+- Psycho Cut
+- Close Combat
+- Night Slash
+
 
 === TRAINER_LEADER_VENESSA ===
 Name: VENESSA
@@ -13510,12 +15767,15 @@ Pic: Leader Venessa
 Gender: Female
 Music: Serious
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware / Ace Pokemon
 Starting Status: Stealth Rock Player
 
 Archaludon @ Power Herb
 Level: 57
 Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Modest
 - Body Press
 - Electro Shot
 - Draco Meteor
@@ -13524,6 +15784,9 @@ Ability: Sturdy
 Noivern @ Choice Specs
 Level: 57
 Ability: Infiltrator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
 - Boomburst
 - Draco Meteor
 - Hurricane
@@ -13532,6 +15795,9 @@ Ability: Infiltrator
 Hydrapple @ Assault Vest
 Level: 58
 Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Modest
 - Draco Meteor
 - Fickle Beam
 - Giga Drain
@@ -13540,6 +15806,9 @@ Ability: Regenerator
 Dragalge @ Black Sludge
 Level: 58
 Ability: Adaptability
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Modest
 - Sludge Bomb
 - Draco Meteor
 - Flip Turn
@@ -13548,6 +15817,9 @@ Ability: Adaptability
 Haxorus @ Lum Berry
 Level: 58
 Ability: Mold Breaker
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
 - Dragon Dance
 - Outrage
 - Earthquake
@@ -13555,10 +15827,14 @@ Ability: Mold Breaker
 
 Garchomp @ Garchompite Z
 Level: 59
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 Atk / 252 SpA / 252 Spe
+Nature: Naive
 - Draco Meteor
 - Earthquake
 - Fire Blast
 - Stone Edge
+
 
 === TRAINER_LEADER_TYLER ===
 Name: TYLER
@@ -13567,12 +15843,15 @@ Pic: Leader Tyler
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware / Ace Pokemon
 Starting Status: Magic Room / Dark Move Boost
 
 Grimmsnarl
 Level: 61
 Ability: Prankster
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Atk / 252 SpD
+Nature: Careful
 - Reflect
 - Light Screen
 - Spirit Break
@@ -13581,6 +15860,9 @@ Ability: Prankster
 Zoroark
 Level: 61
 Ability: Illusion
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
 - Nasty Plot
 - Dark Pulse
 - Focus Blast
@@ -13589,6 +15871,9 @@ Ability: Illusion
 Kingambit
 Level: 62
 Ability: Supreme Overlord
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Nature: Adamant
 - Swords Dance
 - Kowtow Cleave
 - Sucker Punch
@@ -13597,6 +15882,9 @@ Ability: Supreme Overlord
 Weavile
 Level: 62
 Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
 - Swords Dance
 - Triple Axel
 - Knock Off
@@ -13605,6 +15893,9 @@ Ability: Pressure
 Krookodile
 Level: 62
 Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
 - Stealth Rock
 - Taunt
 - Earthquake
@@ -13613,10 +15904,14 @@ Ability: Intimidate
 Greninja @ Greninjite
 Level: 63
 Ability: Protean
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
 - Hydro Pump
 - Dark Pulse
 - Ice Beam
 - Gunk Shot
+
 
 /*
 Shining Helix: Elite Four, champion, ex-champion, Helix Boss and admins (from the design doc).
@@ -14084,7 +16379,7 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
 
-Metagross
+Metagross @ Occa Berry
 Level: 64
 Ability: Clear Body
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14096,7 +16391,7 @@ Shiny: Synthetic
 - Earthquake
 - Bullet Punch
 
-Minior
+Minior @ White Herb
 Level: 65
 Ability: Shields Down
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14108,7 +16403,7 @@ Shiny: Synthetic
 - Power Gem
 - Earthquake
 
-Starmie
+Starmie @ Life Orb
 Level: 65
 Ability: Analytic
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14120,7 +16415,7 @@ Shiny: Synthetic
 - Ice Beam
 - Recover
 
-Porygon-Z
+Porygon-Z @ Expert Belt
 Level: 65
 Ability: Adaptability
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14247,7 +16542,7 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
 
 Whirlipede
-Level: 26
+Level: 29
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Def / 4 SpD
 Nature: Impish
@@ -14257,7 +16552,7 @@ Nature: Impish
 - Toxic
 
 Croagunk
-Level: 27
+Level: 30
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Nature: Adamant
@@ -14267,7 +16562,7 @@ Nature: Adamant
 - Sucker Punch
 
 Golbat
-Level: 27
+Level: 30
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Nature: Jolly
@@ -14278,7 +16573,7 @@ Shiny: Synthetic
 - Confuse Ray
 
 Nidorino
-Level: 28
+Level: 31
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Nature: Jolly
@@ -14288,6 +16583,7 @@ Shiny: Synthetic
 - Horn Attack
 - Toxic Spikes
 
+
 /* Shining Helix: Gene in the Magmaw raid (double battle beside a partner). */
 === TRAINER_HELIX_ADMIN_GENE_2 ===
 Name: GENE
@@ -14296,9 +16592,10 @@ Pic: Rocket Grunt F Frlg
 Gender: Female
 Music: Serious
 Double Battle: Yes
+Multi Party: Half
 AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
 
-Crobat
+Crobat @ Focus Sash
 Level: 63
 Ability: Infiltrator
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14310,7 +16607,7 @@ Shiny: Synthetic
 - Super Fang
 - Taunt
 
-Amoonguss
+Amoonguss @ Rocky Helmet
 Level: 63
 Ability: Regenerator
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14321,7 +16618,7 @@ Nature: Bold
 - Pollen Puff
 - Clear Smog
 
-Toxicroak
+Toxicroak @ Black Sludge
 Level: 64
 Ability: Dry Skin
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14332,18 +16629,18 @@ Nature: Adamant
 - Drain Punch
 - Sucker Punch
 
-Drapion
+Drapion @ Scope Lens
 Level: 64
 Ability: Sniper
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Nature: Jolly
 - Knock Off
-- Poison Jab
-- Earthquake
+- Cross Poison
+- Protect
 - Taunt
 
-Scolipede
+Scolipede @ Lum Berry
 Level: 64
 Ability: Speed Boost
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14455,7 +16752,7 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
 
 Dugtrio
-Level: 32
+Level: 34
 Ability: Arena Trap
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
@@ -14466,7 +16763,7 @@ Nature: Jolly
 - Dig
 
 Donphan
-Level: 33
+Level: 35
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Atk / 4 Def
 Nature: Adamant
@@ -14476,7 +16773,7 @@ Nature: Adamant
 - Knock Off
 
 Claydol
-Level: 33
+Level: 35
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Def / 4 SpD
@@ -14488,7 +16785,7 @@ Shiny: Synthetic
 - Rapid Spin
 
 Sandaconda
-Level: 34
+Level: 36
 Ability: Shed Skin
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Def / 4 SpD
@@ -14499,6 +16796,7 @@ Shiny: Synthetic
 - High Horsepower
 - Rock Slide
 
+
 /* Shining Helix: Locus in the Magmaw raid (double battle beside a partner). */
 === TRAINER_HELIX_ADMIN_LOCUS_2 ===
 Name: LOCUS
@@ -14507,9 +16805,10 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Serious
 Double Battle: Yes
+Multi Party: Half
 AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
 
-Claydol
+Claydol @ Mental Herb
 Level: 63
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14520,7 +16819,7 @@ Nature: Sassy
 - Psychic
 - Light Screen
 
-Gastrodon
+Gastrodon @ Leftovers
 Level: 63
 Ability: Storm Drain
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14531,7 +16830,7 @@ Nature: Calm
 - Recover
 - Yawn
 
-Flygon
+Flygon @ Yache Berry
 Level: 64
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14543,7 +16842,7 @@ Shiny: Synthetic
 - U-turn
 - Tailwind
 
-Donphan
+Donphan @ Sitrus Berry
 Level: 64
 Ability: Sturdy
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14554,7 +16853,7 @@ Nature: Adamant
 - Ice Shard
 - Knock Off
 
-Mudsdale
+Mudsdale @ Assault Vest
 Level: 64
 Ability: Stamina
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14565,7 +16864,7 @@ Nature: Brave
 - Rock Slide
 - Close Combat
 
-Sandaconda
+Sandaconda @ Rocky Helmet
 Level: 65
 Ability: Shed Skin
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14666,7 +16965,7 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
 
 Magneton
-Level: 36
+Level: 41
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 4 SpD / 252 Spe
 Nature: Modest
@@ -14676,7 +16975,7 @@ Nature: Modest
 - Magnet Bomb
 
 Klang
-Level: 37
+Level: 42
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Nature: Adamant
@@ -14686,7 +16985,7 @@ Nature: Adamant
 - Metal Sound
 
 Charjabug
-Level: 37
+Level: 42
 Ability: Battery
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 SpA / 4 SpD
@@ -14698,7 +16997,7 @@ Shiny: Synthetic
 - Crunch
 
 Rotom
-Level: 38
+Level: 43
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 4 SpD / 252 Spe
@@ -14709,6 +17008,7 @@ Shiny: Synthetic
 - Will-O-Wisp
 - Hex
 
+
 /* Shining Helix: Vector in the Magmaw raid (double battle beside a partner). */
 === TRAINER_HELIX_ADMIN_VECTOR_2 ===
 Name: VECTOR
@@ -14717,9 +17017,10 @@ Pic: Engineer Frlg
 Gender: Male
 Music: Serious
 Double Battle: Yes
+Multi Party: Half
 AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
 
-Rotom-Wash
+Rotom-Wash @ Sitrus Berry
 Level: 63
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14731,7 +17032,7 @@ Shiny: Synthetic
 - Will-O-Wisp
 - Protect
 
-Vikavolt
+Vikavolt @ Life Orb
 Level: 63
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14742,7 +17043,7 @@ Nature: Modest
 - Energy Ball
 - Sticky Web
 
-Klinklang
+Klinklang @ Leftovers
 Level: 64
 Ability: Clear Body
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14751,8 +17052,9 @@ Nature: Adamant
 - Shift Gear
 - Gear Grind
 - Wild Charge
+- Protect
 
-Galvantula
+Galvantula @ Focus Sash
 Level: 64
 Ability: Compound Eyes
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14761,9 +17063,9 @@ Nature: Timid
 - Electroweb
 - Thunder
 - Bug Buzz
-- Sticky Web
+- Protect
 
-Electivire
+Electivire @ Expert Belt
 Level: 64
 Ability: Motor Drive
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14772,9 +17074,9 @@ Nature: Jolly
 - Wild Charge
 - Ice Punch
 - Cross Chop
-- Earthquake
+- Fire Punch
 
-Magnezone
+Magnezone @ Air Balloon
 Level: 65
 Ability: Analytic
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14938,9 +17240,10 @@ Pic: Scientist Frlg
 Gender: Male
 Music: Serious
 Double Battle: Yes
+Multi Party: Half
 AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
 
-Bronzong
+Bronzong @ Mental Herb
 Level: 63
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14948,10 +17251,10 @@ EVs: 252 HP / 252 Def / 4 SpD
 Nature: Relaxed
 - Trick Room
 - Gyro Ball
-- Earthquake
+- Body Press
 - Reflect
 
-Ferrothorn
+Ferrothorn @ Leftovers
 Level: 63
 Ability: Iron Barbs
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14962,7 +17265,7 @@ Nature: Relaxed
 - Gyro Ball
 - Protect
 
-Aegislash
+Aegislash @ Weakness Policy
 Level: 64
 Ability: Stance Change
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14974,7 +17277,7 @@ Shiny: Synthetic
 - Flash Cannon
 - Shadow Sneak
 
-Copperajah
+Copperajah @ Assault Vest
 Level: 64
 Ability: Sheer Force
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14985,7 +17288,7 @@ Nature: Brave
 - Play Rough
 - Superpower
 
-Orthworm
+Orthworm @ Sitrus Berry
 Level: 64
 Ability: Earth Eater
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe

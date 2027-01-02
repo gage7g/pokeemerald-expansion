@@ -1,4 +1,5 @@
 LumaraCity_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, SH_Lumara_OnFrame	@ capture
 	map_script MAP_SCRIPT_ON_TRANSITION, LumaraCity_OnTransition
 	.byte 0
 
@@ -85,6 +86,8 @@ LumaraCity_Text_Kid:
 
 @ --- helix tower ---
 LumaraCity_OnTransition:
+	call SHF_Lumara_Setup	@ raid
+	call SH_Lumara_OnTransition	@ capture
 	call SHA_Lumara_Setup
 	call_if_set FLAG_BADGE05_GET, LumaraCity_EventScript_TowerGuardAside
 	end

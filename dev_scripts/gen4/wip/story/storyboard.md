@@ -1,4 +1,5 @@
-# Shining Helix: central story part, storyboard (DRAFT, owner has not approved it)
+# Shining Helix: central story part, storyboard (approved; IN THE GAME)
+Live files: data/scripts/story_capture.inc, src/helix_story.c, dev_scripts/gen4/story_capture.py. scenes.inc and placeholders.h here are only the old draft.
 Short version of script.md for whoever writes the parts before and after. Full dialogue: script.md. Code: scenes.inc (not hooked in).
 D = decided by the owner. P = proposed by me, may still change.
 

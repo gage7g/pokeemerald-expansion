@@ -3367,3 +3367,25 @@ const struct Tileset gTileset_CaveRidgeLow =
     .metatileAttributes = gMetatileAttributes_CaveRidgeLow,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_HelixCore =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_HelixCore,
+    .palettes = gTilesetPalettes_HelixCore,
+    .metatiles = gMetatiles_HelixCore,
+    .metatileAttributes = gMetatileAttributes_HelixCore,
+    .callback = InitTilesetAnim_HelixCore,
+};
+
+const struct Tileset gTileset_HelixCoreTwo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HelixCoreTwo,
+    .palettes = gTilesetPalettes_HelixCoreTwo,
+    .metatiles = gMetatiles_HelixCoreTwo,
+    .metatileAttributes = gMetatileAttributes_HelixCoreTwo,
+    .callback = NULL,
+};

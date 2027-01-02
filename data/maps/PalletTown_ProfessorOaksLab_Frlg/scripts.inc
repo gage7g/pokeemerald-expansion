@@ -481,6 +481,7 @@ PalletTown_ProfessorOaksLab_EventScript_ProfOak::
 	faceplayer
 	call_if_set FLAG_SHF_GENESECT_WAITS, SHA_Lab_EventScript_Waiting
 	call SH_EventScript_AlmondQuests	@ quest book
+	call SHF_Lab_EventScript_WaitingDeoxys	@ raid
 	goto_if_set SHOWED_OAK_COMPLETE_DEX, PalletTown_ProfessorOaksLab_EventScript_OakJustShownCompleteDex
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 9, PalletTown_ProfessorOaksLab_EventScript_RatePokedex
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 8, PalletTown_ProfessorOaksLab_EventScript_MonsAroundWorldWait

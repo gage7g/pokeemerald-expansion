@@ -233,8 +233,8 @@ static const struct MainQuestStep sMainQuest[MAIN_QUEST_COUNT] =
     [MAIN_QUEST_ESCAPE] =
     {
         .title = COMPOUND_STRING("Break Out"),
-        .where = COMPOUND_STRING("Escape from Magmaw."),
-        .done = 0,
+        .where = COMPOUND_STRING("Get off Magmaw!\nThe hole behind your cell\pleads down to the shore.\nTyler waits at the pier."),
+        .done = FLAG_SH_HELIX_RULE,
     },
     [MAIN_QUEST_GYM_6] =
     {
@@ -248,6 +248,12 @@ static const struct MainQuestStep sMainQuest[MAIN_QUEST_COUNT] =
         .where = COMPOUND_STRING("Take the east road from\nLumara City.\pGo through Drake's Pass to\nDrakeshire.\pChallenge Venessa at the\nGym."),
         .done = FLAG_BADGE07_GET,
     },
+    [MAIN_QUEST_TELL_PIKE] =
+    {
+        .title = COMPOUND_STRING("One Drop"),
+        .where = COMPOUND_STRING("Find Chief Pike in Lumara\nCity.\pTell the police everything\nabout Helix."),
+        .done = FLAG_SH_TOLD_PIKE,
+    },
     [MAIN_QUEST_GYM_8] =
     {
         .title = COMPOUND_STRING("Neon Nights"),
@@ -257,7 +263,7 @@ static const struct MainQuestStep sMainQuest[MAIN_QUEST_COUNT] =
     [MAIN_QUEST_RAID] =
     {
         .title = COMPOUND_STRING("The Raid"),
-        .where = COMPOUND_STRING("Join the raid on Magmaw\nand stop Helix for good."),
+        .where = COMPOUND_STRING("Meet everybody at the pier\nin Lumara City.\pSail to Magmaw and stop\nHelix for good."),
         .done = 0,
     },
     [MAIN_QUEST_LEAGUE] =

@@ -1,4 +1,7 @@
 #include "global.h"
+#include "battle.h"
+#include "battle_main.h"
+#include "battle_setup.h"
 #include "main.h"
 #include "data.h"
 #include "move.h"
@@ -16,7 +19,7 @@ rng_value_t GeneratePartySeed(const struct Trainer *trainer)
     return LocalRandomSeed(seed);
 }
 
-static void CustomTrainerPartyAssignMoves(struct Pokemon *mon, const struct TrainerMon *partyEntry)
+void CustomTrainerPartyAssignMoves(struct Pokemon *mon, const struct TrainerMon *partyEntry)
 {
     bool32 noMoveSet = TRUE;
     u32 j;
@@ -94,12 +97,41 @@ bool32 SetCorrectAbilityNum(struct Pokemon *mon, enum Species species, enum Abil
     return TRUE;
 }
 
+// Shining Helix: in the raid and in the rematches after it, the Boss and his admins keep up with you. The strongest
+// Pokemon of their team gets the level of your strongest one, the others move up with it. Never below the .party file.
+u32 GetHelixBossLevelBonus(const struct Trainer *trainer)
+{
+    u32 i, ace = 0, highest = 0;
+
+    // the first meetings with the admins are single battles, they stay as they are
+    if (trainer->trainerClass != TRAINER_CLASS_HELIX_BOSS
+     && !(trainer->trainerClass == TRAINER_CLASS_HELIX_ADMIN && trainer->battleType == TRAINER_BATTLE_TYPE_DOUBLES))
+        return 0;
+
+    for (i = 0; i < trainer->partySize; i++)
+        ace = max(ace, trainer->party[i].lvl);
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE && !GetMonData(mon, MON_DATA_IS_EGG))
+            highest = max(highest, GetMonData(mon, MON_DATA_LEVEL));
+        if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER) // you only brought 3: count the ones you left out, too
+        {
+            mon = &gSaveBlock1Ptr->playerParty[i];
+            if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE && !GetMonData(mon, MON_DATA_IS_EGG))
+                highest = max(highest, GetMonData(mon, MON_DATA_LEVEL));
+        }
+    }
+    return highest > ace ? highest - ace : 0;
+}
+
 void MakeTrainerGenerator(struct TrainerGenerator *trainerGen, const struct Trainer *trainer)
 {
     trainerGen->gender = trainer->gender;
     if (trainer->aiFlags & AI_FLAG_SMART_TERA)
         trainerGen->smartTera = TRUE;
     trainerGen->isFrontier = FALSE;
+    trainerGen->levelBonus = GetHelixBossLevelBonus(trainer);
     StringCopyN(trainerGen->name, trainer->trainerName, TRAINER_NAME_LENGTH + 1);
     trainerGen->trainerClass = trainer->trainerClass;
     trainerGen->otID = OTID_STRUCT_RANDOM_NO_SHINY;
@@ -113,6 +145,7 @@ void MakePartnerGenerator(struct TrainerGenerator *trainerGen, const struct Trai
     if (partner->aiFlags & AI_FLAG_SMART_TERA)
         trainerGen->smartTera = TRUE;
     trainerGen->isFrontier = FALSE;
+    trainerGen->levelBonus = GetHelixBossLevelBonus(GetTrainerStructFromId(TRAINER_BATTLE_PARAM.opponentA)); // as strong as the enemy
     StringCopyN(trainerGen->name, partner->trainerName, TRAINER_NAME_LENGTH + 1);
     trainerGen->trainerClass = partner->trainerClass;
     otID = Crc32B((const u8 *)partner, sizeof(struct Trainer));
@@ -135,7 +168,7 @@ void GenerateMonFromTrainerMon(struct Pokemon *mon, const struct TrainerMon *tra
         errorf("Unkwown trainer mon gender value %d", trainerMon->gender);
     personality |= genderValue;
     ModifyPersonalityForNature(&personality, trainerMon->nature);
-    CreateMon(mon, trainerMon->species, trainerMon->lvl, personality, trainer->otID);
+    CreateMon(mon, trainerMon->species, min(trainerMon->lvl + trainer->levelBonus, MAX_LEVEL), personality, trainer->otID);
     if (trainerMon->nickname != NULL)
         SetMonData(mon, MON_DATA_NICKNAME, trainerMon->nickname);
     if (trainerMon->ev) //ev in struct TrainerMon are stored in Showdown order not vanilla Emerald order

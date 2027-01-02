@@ -37,6 +37,7 @@
 #include "script.h"
 #include "sound.h"
 #include "sprite.h"
+#include "synthetic_shiny.h"
 #include "task.h"
 #include "trainer_see.h"
 #include "trainer_hill.h"
@@ -530,6 +531,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_BirthIslandStone,      OBJ_EVENT_PAL_TAG_BIRTH_ISLAND_STONE},
     {gObjectEventPal_GenesectPod,           OBJ_EVENT_PAL_TAG_GENESECT_POD},
     {gObjectEventPal_DeoxysChamber,         OBJ_EVENT_PAL_TAG_DEOXYS_CHAMBER},
+    {gObjectEventPal_RaidThings, OBJ_EVENT_PAL_TAG_RAID_THINGS},
     {gObjectEventPal_LeaderMarley, OBJ_EVENT_PAL_TAG_LEADER_MARLEY},
     {gObjectEventPal_Lighthouse, OBJ_EVENT_PAL_TAG_LIGHTHOUSE},
     {gObjectEventPal_LeaderBrooks, OBJ_EVENT_PAL_TAG_LEADER_BROOKS},
@@ -2237,6 +2239,8 @@ static u32 LoadDynamicFollowerPalette(enum Species species, bool32 shiny, bool32
             else
                 spritePalette.data = gSpeciesInfo[species].overworldPalette;
         }
+        if (shiny && GetSyntheticOverworldPaletteForMap(species) != NULL) // Shining Helix
+            spritePalette.data = GetSyntheticOverworldPaletteForMap(species);
 
         paletteNum = LoadSpritePalette(&spritePalette);
     }

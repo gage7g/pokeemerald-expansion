@@ -2,7 +2,7 @@
 #define GUARD_CONSTANTS_HELIX_STORY_H
 
 // Shining Helix: save data of the main story after gym 5. Used by C and by scripts: only #defines here.
-// Free for more story flags: FLAG_0x3A0-FLAG_0x3BF. Free vars: VAR_0x40A2-VAR_0x40A9.
+// Free for more story flags: FLAG_0x3A0-FLAG_0x3BF. Free vars: VAR_0x40A3-VAR_0x40A9.
 
 // ---- the capture, the prison, Shadow Lugia ----
 #define VAR_SH_STORY             VAR_0x4097   // stage of this whole part, see SH_ST_*
@@ -15,6 +15,7 @@
 #define VAR_SH_PARTNER           VAR_0x409E   // 1-4: who comes with you
 #define VAR_SH_LOST_SPECIES      VAR_0x409F   // species of the Pokemon you lost
 #define VAR_SH_LOST_ITEM         VAR_0x40A0   // its held item, handed back in the guard room
+#define VAR_SH_LOSSES            VAR_0x40A2   // losses in the breakout, then against Shadow Lugia (nobody can train or shop there)
 #define FLAG_SH_PRISON           FLAG_0x390   // locked up: no BAG, no registered item, no eggs hatching
 #define FLAG_SH_ETERNAL_RAIN     FLAG_0x391   // rain outdoors
 #define FLAG_SH_CAUGHT_LUGIA     FLAG_0x392   // Shadow Lugia beaten and caught
@@ -52,6 +53,9 @@
 #define FLAG_SHF_OLD_CODON       FLAG_0x39C
 #define FLAG_SHF_DEOXYS_WAITS    FLAG_0x39D   // party and PC were full: Almond keeps it for you
 #define FLAG_SHF_GENESECT_WAITS  FLAG_0x39E
+#define FLAG_SH_TOLD_PIKE        FLAG_0x3A8   // Chief Pike and Kairi know everything: gym 8 opens
+// The camp at the Magmaw pier: where you wake up during the raid. The slot of the unused Cinnabar Island.
+#define HEAL_LOCATION_MAGMAW_CAMP HEAL_LOCATION_CINNABAR_ISLAND
 #define SHF_ST_BEFORE     0
 #define SHF_ST_PIKE       1    // badge 7: Pike waits in Lumara
 #define SHF_ST_GYM8       2    // everybody knows; the eighth leader is missing

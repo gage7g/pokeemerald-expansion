@@ -113,6 +113,7 @@ NightfallCity_Gym_EventScript_Leader::
 	trainerbattle_single TRAINER_LEADER_TYLER, NightfallCity_Gym_Text_LeaderIntro, NightfallCity_Gym_Text_LeaderDefeat, NightfallCity_Gym_EventScript_Defeated, NO_MUSIC
 	goto_if_unset FLAG_GOT_TM_FROM_TYLER, NightfallCity_Gym_EventScript_GiveTM
 	msgbox NightfallCity_Gym_Text_LeaderPost
+	goto_if_lt VAR_SH_FINALE, SHF_ST_PIER, SHF_EventScript_TylerCall	@ raid
 	release
 	end
 
@@ -131,11 +132,13 @@ NightfallCity_Gym_EventScript_GiveTM::
 	giveitem ITEM_TM_TAUNT
 	setflag FLAG_GOT_TM_FROM_TYLER
 	msgbox NightfallCity_Gym_Text_ExplainTM
+	goto_if_lt VAR_SH_FINALE, SHF_ST_PIER, SHF_EventScript_TylerCall	@ raid
 	release
 	end
 
 NightfallCity_Gym_EventScript_NoRoom::
 	msgbox NightfallCity_Gym_Text_NoRoom
+	goto_if_lt VAR_SH_FINALE, SHF_ST_PIER, SHF_EventScript_TylerCall	@ raid
 	release
 	end
 

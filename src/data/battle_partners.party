@@ -42,3 +42,168 @@ EVs: 252 Atk / 252 SpA / 6 SpD
 - Protect
 - Solar Beam
 - Dragon Claw
+
+/* Shining Helix: the raid on Magmaw */
+=== PARTNER_MARLEY ===
+Name: MARLEY
+Class: Leader Frlg
+Pic: Leader Marley
+Gender: Female
+Music: Serious
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Roserade @ Black Sludge
+Level: 64
+Ability: Natural Cure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Sludge Bomb
+- Energy Ball
+- Sleep Powder
+- Protect
+
+Mismagius @ Colbur Berry
+Level: 64
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Shadow Ball
+- Mystical Fire
+- Will-O-Wisp
+- Protect
+
+Gengar @ Gengarite
+Level: 65
+Ability: Cursed Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Shadow Ball
+- Psychic
+- Icy Wind
+- Protect
+
+=== PARTNER_GIDEON ===
+Name: GIDEON
+Class: Leader Frlg
+Pic: Leader Gideon
+Gender: Male
+Music: Serious
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Froslass @ Focus Sash
+Level: 64
+Ability: Cursed Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Icy Wind
+- Shadow Ball
+- Will-O-Wisp
+- Protect
+
+Weavile @ Life Orb
+Level: 64
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Jolly
+- Fake Out
+- Triple Axel
+- Knock Off
+- Ice Shard
+
+Mamoswine @ Never-Melt Ice
+Level: 65
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Nature: Adamant
+- Icicle Crash
+- High Horsepower
+- Ice Shard
+- Protect
+
+=== PARTNER_APOLLO ===
+Name: APOLLO
+Class: Leader Frlg
+Pic: Leader Apollo
+Gender: Male
+Music: Serious
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Torkoal @ Heat Rock
+Level: 64
+Ability: Drought
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Quiet
+- Flamethrower
+- Earth Power
+- Will-O-Wisp
+- Protect
+
+Rhyperior @ Assault Vest
+Level: 64
+Ability: Solid Rock
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Adamant
+- High Horsepower
+- Rock Slide
+- Fire Punch
+- Megahorn
+
+Camerupt @ Cameruptite
+Level: 65
+Ability: Solid Rock
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Quiet
+- Heat Wave
+- Earth Power
+- Flash Cannon
+- Protect
+
+=== PARTNER_TYLER ===
+Name: TYLER
+Class: Leader Frlg
+Pic: Leader Tyler
+Gender: Male
+Music: Serious
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+
+Grimmsnarl @ Light Clay
+Level: 65
+Ability: Prankster
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Impish
+- Reflect
+- Light Screen
+- Spirit Break
+- Taunt
+
+Kingambit @ Black Glasses
+Level: 65
+Ability: Supreme Overlord
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Nature: Adamant
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Protect
+
+Greninja @ Greninjite
+Level: 66
+Ability: Protean
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Nature: Timid
+- Hydro Pump
+- Dark Pulse
+- Ice Beam
+- Protect

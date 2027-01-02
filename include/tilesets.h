@@ -83,6 +83,8 @@ extern const struct Tileset gTileset_BattleFrontierOutsideWest;
 extern const struct Tileset gTileset_BattleTent;
 extern const struct Tileset gTileset_TrainerHill;
 extern const struct Tileset gTileset_General_Frlg;
+extern const struct Tileset gTileset_HelixCoreTwo;
+extern const struct Tileset gTileset_HelixCore;
 extern const struct Tileset gTileset_OpeningLabTwo;
 extern const struct Tileset gTileset_OpeningLab;
 extern const struct Tileset gTileset_OpeningCraterTwo;
