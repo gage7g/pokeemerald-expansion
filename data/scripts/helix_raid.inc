@@ -50,7 +50,9 @@ SHF_EventScript_BelowFromRight::
 SHF_EventScript_PickThree::
 	special HealPlayerParty
 	special SavePlayerParty
+	callnative Script_KeepMapColors
 	fadescreen FADE_TO_BLACK
+	callnative Script_RestoreMapColors
 	special ChooseHalfPartyForBattle
 	goto_if_ne VAR_RESULT, FALSE, SHF_EventScript_PickedThree
 	special LoadPlayerParty
@@ -231,7 +233,9 @@ SHF_Lumara_EventScript_Pike::
 	msgbox SHF_Lumara_Text_Pike1, MSGBOX_DEFAULT
 	closemessage
 	fadeoutbgm 4
+	callnative Script_KeepMapColors
 	fadescreenspeed FADE_TO_BLACK, 4
+	callnative Script_RestoreMapColors
 	call SHF_Lumara_EventScript_ToPike
 	msgbox SHF_Lumara_Text_Tell, MSGBOX_DEFAULT
 	closemessage
@@ -278,7 +282,9 @@ SHF_Lumara_EventScript_Pike::
 	setvar VAR_SH_FINALE, SHF_ST_GYM8
 	setflag FLAG_SH_TOLD_PIKE
 	setmainquest MAIN_QUEST_GYM_8
+	callnative Script_KeepMapColors
 	fadescreenspeed FADE_TO_BLACK, 4
+	callnative Script_RestoreMapColors
 	removeobject LOCALID_RAID_LUM_KAIRI
 	removeobject LOCALID_RAID_LUM_PIKE
 	removeobject LOCALID_RAID_LUM_ROOKIE
@@ -607,7 +613,9 @@ SHF_Magmaw_EventScript_Landing::
 	playmoncry SPECIES_GARCHOMP, CRY_MODE_ENCOUNTER
 	waitmoncry
 	call SHF_EventScript_Shake
+	callnative Script_KeepMapColors
 	fadescreenspeed FADE_TO_BLACK, 2
+	callnative Script_RestoreMapColors
 	removeobject LOCALID_RAID_CAMP_KAIRI
 	removeobject LOCALID_RAID_CAMP_VENESSA
 	removeobject LOCALID_RAID_CAMP_APOLLO
@@ -1878,7 +1886,9 @@ SHF_Core_EventScript_Shutdown::
 	msgbox SHF_Core_Text_Console, MSGBOX_DEFAULT
 	msgbox SHF_Core_Text_Deoxys3, MSGBOX_DEFAULT
 	closemessage
+	callnative Script_KeepMapColors
 	fadescreenspeed FADE_TO_WHITE, 4
+	callnative Script_RestoreMapColors
 	clearflag FLAG_TEMP_16
 	addobject LOCALID_RAID_CORE_SHAPE
 	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
@@ -1911,7 +1921,9 @@ SHF_Core_EventScript_Pressed::
 	closemessage
 	fadeoutbgm 0
 	playse SE_PC_OFF
+	callnative Script_KeepMapColors
 	fadescreenspeed FADE_TO_BLACK, 0
+	callnative Script_RestoreMapColors
 	removeobject LOCALID_RAID_CORE_SHAPE
 	removeobject LOCALID_RAID_CORE_OCTAVIAN  @ Tyler pulls Octavian out in the dark
 	call SHF_Core_EventScript_PowerOff
@@ -1936,7 +1948,9 @@ SHF_Core_EventScript_Pressed::
 	playbgm MUS_RAYQUAZA_APPEARS, FALSE
 	call SHF_EventScript_Shake
 	playse SE_ICE_BREAK
+	callnative Script_KeepMapColors
 	fadescreenspeed FADE_TO_WHITE, 0
+	callnative Script_RestoreMapColors
 	removeobject LOCALID_RAID_CORE_CHAMBER
 	call SHF_Core_EventScript_GlassBroken
 	special DrawWholeMapView
@@ -1987,7 +2001,9 @@ SHF_Core_EventScript_ApexBattle::
 	call_if_eq VAR_0x8002, MON_CANT_GIVE, SHF_Core_EventScript_DeoxysWaits  @ the existing script would lose it here
 	setvar VAR_SH_FINALE, SHF_ST_DAWN
 	fadeoutbgm 4
+	callnative Script_KeepMapColors
 	fadescreenspeed FADE_TO_BLACK, 4
+	callnative Script_RestoreMapColors
 	removeobject LOCALID_RAID_CORE_DEOXYS
 	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_SPECIES_SHINY(DEOXYS)  @ no more black and gold
 	clearflag FLAG_TEMP_17
