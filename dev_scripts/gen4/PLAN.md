@@ -28,7 +28,8 @@ Usage: at most 2 workers at a time so the weekly limit lasts. Videos are never c
 - [x] story check, end to end on one save (worker raid)
 - [x] levels, teams, shops (worker levels)
 - [ ] VIDEO with sound, parts: 1 opening to gym 1; 2 gym 2; 3 gym 3; 4 gym 4; 5 gym 5 and tower; 6 prison break; 7 gyms 6-8; 8 raid and Apex Deoxys; 9 League, credits, Old Victory Road; then one joined file (worker video)
-- [ ] polish: quests, fossils, fog, female player, text (worker polish)
+- [x] polish: quests, fossils, fog, female player, text (worker polish)
+- [ ] region map: own Marea map for Town Map and Fly (still Kanto), and a bike in the story (worker polish)
 - [ ] towns under Helix after the prison: signs, prices, grunts, lines
 - [ ] late game balance: raid, Boss, League, post-game with a normal team
 - [ ] bugs found by the video; a second clean run of the weak spots
