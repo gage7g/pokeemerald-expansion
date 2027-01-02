@@ -10,7 +10,7 @@ def maps(pre=OURS):
         n = f.split('/')[-2]
         if any(n.startswith(p) for p in pre) and n in ID and not n.startswith('Dusk_'): r.append((n, json.load(open(f))))
     return r
-def boot(): return open('boot.txt').read() + 'press UP 5 20\npress A 5 200\n' + 'save st_go\n'
+def boot(): return open('boot.txt').read() + 'wait 300\nmash DOWN 7 12\npress A 5 300\nmash DOWN 7 12\npress A 5 200\n' + 'save st_go\n'
 if __name__ == '__main__':
     k = int(sys.argv[1]); s = boot()
     for n, m in maps(sys.argv[2:] or OURS):

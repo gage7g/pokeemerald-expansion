@@ -499,6 +499,14 @@ const u8 gTrainerBackPic_Steven[] = INCGFX_U8("graphics/trainers/back_pics/steve
 const u8 gTrainerBackPic_Pokedude[] = INCGFX_U8("graphics/trainers/back_pics/pokedude.png", ".4bpp");
 const u8 gTrainerBackPic_OldMan[] = INCGFX_U8("graphics/trainers/back_pics/old_man.png", ".4bpp");
 
+const u8 gTrainerBackPic_LeaderMarley[] = INCGFX_U8("graphics/trainers/back_pics/leader_marley.png", ".4bpp");
+const u16 gTrainerBackPicPalette_LeaderMarley[] = INCGFX_U16("graphics/trainers/back_pics/leader_marley.png", ".gbapal");
+const u8 gTrainerBackPic_LeaderGideon[] = INCGFX_U8("graphics/trainers/back_pics/leader_gideon.png", ".4bpp");
+const u16 gTrainerBackPicPalette_LeaderGideon[] = INCGFX_U16("graphics/trainers/back_pics/leader_gideon.png", ".gbapal");
+const u8 gTrainerBackPic_LeaderApollo[] = INCGFX_U8("graphics/trainers/back_pics/leader_apollo.png", ".4bpp");
+const u16 gTrainerBackPicPalette_LeaderApollo[] = INCGFX_U16("graphics/trainers/back_pics/leader_apollo.png", ".gbapal");
+const u8 gTrainerBackPic_LeaderTyler[] = INCGFX_U8("graphics/trainers/back_pics/leader_tyler.png", ".4bpp");
+const u16 gTrainerBackPicPalette_LeaderTyler[] = INCGFX_U16("graphics/trainers/back_pics/leader_tyler.png", ".gbapal");
 const u16 gTrainerBackPicPalette_Red[] = INCGFX_U16("graphics/trainers/back_pics/red.png", ".gbapal");
 const u16 gTrainerBackPicPalette_Leaf[] = INCGFX_U16("graphics/trainers/back_pics/leaf.png", ".gbapal");
 const u16 gTrainerBackPicPalette_Pokedude[] = INCGFX_U16("graphics/trainers/back_pics/pokedude.png", ".gbapal");
@@ -1251,14 +1259,17 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_LEADER_MARLEY] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderMarley, gTrainerPalette_LeaderMarley),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_LeaderMarley, gTrainerBackPicPalette_LeaderMarley, sBackAnims_Hoenn),
     },
     [TRAINER_PIC_LEADER_GIDEON] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderGideon, gTrainerPalette_LeaderGideon),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_LeaderGideon, gTrainerBackPicPalette_LeaderGideon, sBackAnims_Hoenn),
     },
     [TRAINER_PIC_LEADER_APOLLO] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderApollo, gTrainerPalette_LeaderApollo),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_LeaderApollo, gTrainerBackPicPalette_LeaderApollo, sBackAnims_Hoenn),
     },
     [TRAINER_PIC_LEADER_ROYCE] =
     {
@@ -1275,5 +1286,6 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_LEADER_TYLER] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderTyler, gTrainerPalette_LeaderTyler),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_LeaderTyler, gTrainerBackPicPalette_LeaderTyler, sBackAnims_Hoenn),
     },
 };

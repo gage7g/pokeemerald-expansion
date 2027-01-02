@@ -19,6 +19,7 @@ import gymkit as K
 
 STATES = 3
 NAME, TS, LAYOUT = 'HelixOpening_Lab', 'OpeningLab', 'LAYOUT_HELIX_OPENING_LAB'
+SNAKE, MARK = 'opening_lab', ('hidden laboratory of the opening (dev_scripts/gen4/opening_lab.py)', 'end of the hidden laboratory')     # core_room.py sets its own
 W, H, NF = 15, 22, 8
 PW, PH = W * 16, H * 16
 Y, X = np.mgrid[0:PH, 0:PW]
@@ -507,7 +508,7 @@ class Lab:
 
 # =================================================================================================== game files
 def write_tiles(l):
-    snake = 'opening_lab'; dirs = ('data/tilesets/primary/' + snake, 'data/tilesets/secondary/' + snake + '_two')
+    snake = SNAKE; dirs = ('data/tilesets/primary/' + snake, 'data/tilesets/secondary/' + snake + '_two')
     def sheet(path, tiles):
         rows = max(1, (len(tiles) + 15) // 16); g = np.zeros((rows * 8, 128), np.uint8)
         for i, q in enumerate(tiles): g[i // 16 * 8:i // 16 * 8 + 8, i % 16 * 8:i % 16 * 8 + 8] = q
@@ -533,9 +534,9 @@ def patch(path, fn):
 
 def write_anim(n):
     """our block in src/tileset_anims.c (between two marks) and one line in its header"""
-    A, Z = '// Shining Helix: hidden laboratory of the opening (dev_scripts/gen4/opening_lab.py)', '// end of the hidden laboratory'
+    A, Z = '// Shining Helix: ' + MARK[0], '// ' + MARK[1]
     c = A + '\n'
-    for f in range(NF): c += 'static const u16 sTilesetAnims_%s_Frame%d[] = INCGFX_U16("data/tilesets/primary/opening_lab/anim/%d.png", ".4bpp");\n' % (TS, f, f)
+    for f in range(NF): c += 'static const u16 sTilesetAnims_%s_Frame%d[] = INCGFX_U16("data/tilesets/primary/%s/anim/%d.png", ".4bpp");\n' % (TS, f, SNAKE, f)
     h = n // 2
     c += """
 static const u16 *const sTilesetAnims_%(t)s[] = {

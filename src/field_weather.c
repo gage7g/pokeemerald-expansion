@@ -8,6 +8,7 @@
 #include "field_weather.h"
 #include "fieldmap.h"
 #include "main.h"
+#include "malloc.h"
 #include "menu.h"
 #include "palette.h"
 #include "random.h"
@@ -822,6 +823,29 @@ void FadeSelectedPals(u8 mode, s8 delay, u32 selectedPalettes)
 // Note: This enables blending in all windows;
 // These bits may need to be disabled later
 // (i.e if blending lighting effects using WINOBJ)
+// Shining Helix: a fade to black or white and back on the same map. The fade copies the colors of the screen (with night or
+// shade already in them) over the real ones, so after fading back they would be tinted twice. Scripts call the first function before
+// fading out and the second one right after it.
+static EWRAM_DATA u16 *sKeptMapColors = NULL;
+
+void Script_KeepMapColors(void)
+{
+    if (sKeptMapColors == NULL)
+        sKeptMapColors = Alloc(PLTT_SIZE);
+    if (sKeptMapColors != NULL)
+        CpuCopy16(gPlttBufferUnfaded, sKeptMapColors, PLTT_SIZE);
+}
+
+void Script_RestoreMapColors(void)
+{
+    if (sKeptMapColors != NULL)
+    {
+        CpuCopy16(sKeptMapColors, gPlttBufferUnfaded, PLTT_SIZE);
+        Free(sKeptMapColors);
+        sKeptMapColors = NULL;
+    }
+}
+
 void FadeScreenHardware(u32 mode, s32 delay)
 {
     u32 bldCnt = GetGpuReg(REG_OFFSET_BLDCNT) & BLDCNT_TGT2_ALL;

@@ -20,7 +20,12 @@ DuskmurkTown_Mart_Items::
 	.2byte ITEM_ANTIDOTE
 	.2byte ITEM_PARALYZE_HEAL
 	.2byte ITEM_AWAKENING
+	.2byte ITEM_BURN_HEAL
+	.2byte ITEM_REVIVE
 	.2byte ITEM_REPEL
+	.2byte ITEM_TM_ROCK_TOMB
+	.2byte ITEM_TM_AERIAL_ACE
+	.2byte ITEM_TM_THIEF
 	.2byte ITEM_NONE
 	release
 	end

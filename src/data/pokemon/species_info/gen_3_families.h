@@ -13694,7 +13694,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
             SHADOW_SIZE_M,
             TRACKS_FOOT,
             sAnimTable_Following_Asym,
-            gOverworldPalette_DeoxysNormal,
+            gOverworldPalette_DeoxysApex,
             gShinyOverworldPalette_DeoxysNormal
         )
         .isMythical = TRUE,

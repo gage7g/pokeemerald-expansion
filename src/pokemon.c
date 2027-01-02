@@ -5102,6 +5102,9 @@ u16 GetBattleBGM(void)
         {
         case SPECIES_RAYQUAZA:
             return MUS_VS_RAYQUAZA;
+        case SPECIES_DEOXYS: // Shining Helix
+        case SPECIES_DEOXYS_APEX ... SPECIES_DEOXYS_APEX_SPEED:
+            return MUS_RG_VS_DEOXYS;
         case SPECIES_KYOGRE:
         case SPECIES_GROUDON:
             return MUS_VS_KYOGRE_GROUDON;
