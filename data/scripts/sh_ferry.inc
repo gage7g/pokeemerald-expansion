@@ -51,10 +51,10 @@ SH_EventScript_FerryAsk4::
 	end
 
 SH_EventScript_FerryAsk5::
-	goto_if_eq VAR_0x8004, 5, SH_EventScript_FerryAsk6
-	goto_if_unset FLAG_BADGE04_GET, SH_EventScript_FerryAsk6
+	goto_if_eq VAR_0x8004, 5, SHF_EventScript_FerryAsk6
+	goto_if_unset FLAG_BADGE04_GET, SHF_EventScript_FerryAsk6
 	msgbox SH_Text_FerrySail5, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SH_EventScript_FerryAsk6
+	goto_if_eq VAR_RESULT, NO, SHF_EventScript_FerryAsk6
 	msgbox SH_Text_FerryAllAboard
 	closemessage
 	warp MAP_LUMARA_CITY, 48, 60

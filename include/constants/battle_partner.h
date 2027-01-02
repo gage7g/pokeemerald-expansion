@@ -4,6 +4,11 @@
 
 #define PARTNER_NONE 0
 #define PARTNER_STEVEN 1
-#define PARTNER_COUNT 2
+// Shining Helix: gym leaders beside you in the raid on Magmaw
+#define PARTNER_MARLEY 2
+#define PARTNER_GIDEON 3
+#define PARTNER_APOLLO 4
+#define PARTNER_TYLER 5
+#define PARTNER_COUNT 6
 
 #endif  // GUARD_CONSTANTS_BATTLE_PARTNERS_H

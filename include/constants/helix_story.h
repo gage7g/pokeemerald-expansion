@@ -53,6 +53,9 @@
 #define FLAG_SHF_OLD_CODON       FLAG_0x39C
 #define FLAG_SHF_DEOXYS_WAITS    FLAG_0x39D   // party and PC were full: Almond keeps it for you
 #define FLAG_SHF_GENESECT_WAITS  FLAG_0x39E
+#define FLAG_SH_TOLD_PIKE        FLAG_0x3A8   // Chief Pike and Kairi know everything: gym 8 opens
+// The camp at the Magmaw pier: where you wake up during the raid. The slot of the unused Cinnabar Island.
+#define HEAL_LOCATION_MAGMAW_CAMP HEAL_LOCATION_CINNABAR_ISLAND
 #define SHF_ST_BEFORE     0
 #define SHF_ST_PIKE       1    // badge 7: Pike waits in Lumara
 #define SHF_ST_GYM8       2    // everybody knows; the eighth leader is missing

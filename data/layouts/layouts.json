@@ -10831,6 +10831,19 @@
       "border_filepath": "data/layouts/RidgeHollow_B1F/border.bin",
       "blockdata_filepath": "data/layouts/RidgeHollow_B1F/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_MAGMAW_HIDEOUT_CORE",
+      "name": "Magmaw_Hideout_Core_Layout",
+      "width": 21,
+      "height": 21,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HelixCore",
+      "secondary_tileset": "gTileset_HelixCoreTwo",
+      "border_filepath": "data/layouts/Magmaw_Hideout_Core/border.bin",
+      "blockdata_filepath": "data/layouts/Magmaw_Hideout_Core/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }

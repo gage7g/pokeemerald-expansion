@@ -14163,7 +14163,7 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
 
-Metagross
+Metagross @ Occa Berry
 Level: 64
 Ability: Clear Body
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14175,7 +14175,7 @@ Shiny: Synthetic
 - Earthquake
 - Bullet Punch
 
-Minior
+Minior @ White Herb
 Level: 65
 Ability: Shields Down
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14187,7 +14187,7 @@ Shiny: Synthetic
 - Power Gem
 - Earthquake
 
-Starmie
+Starmie @ Life Orb
 Level: 65
 Ability: Analytic
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14199,7 +14199,7 @@ Shiny: Synthetic
 - Ice Beam
 - Recover
 
-Porygon-Z
+Porygon-Z @ Expert Belt
 Level: 65
 Ability: Adaptability
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14375,9 +14375,10 @@ Pic: Rocket Grunt F Frlg
 Gender: Female
 Music: Serious
 Double Battle: Yes
+Multi Party: Half
 AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
 
-Crobat
+Crobat @ Focus Sash
 Level: 63
 Ability: Infiltrator
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14389,7 +14390,7 @@ Shiny: Synthetic
 - Super Fang
 - Taunt
 
-Amoonguss
+Amoonguss @ Rocky Helmet
 Level: 63
 Ability: Regenerator
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14400,7 +14401,7 @@ Nature: Bold
 - Pollen Puff
 - Clear Smog
 
-Toxicroak
+Toxicroak @ Black Sludge
 Level: 64
 Ability: Dry Skin
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14411,18 +14412,18 @@ Nature: Adamant
 - Drain Punch
 - Sucker Punch
 
-Drapion
+Drapion @ Scope Lens
 Level: 64
 Ability: Sniper
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Nature: Jolly
 - Knock Off
-- Poison Jab
-- Earthquake
+- Cross Poison
+- Protect
 - Taunt
 
-Scolipede
+Scolipede @ Lum Berry
 Level: 64
 Ability: Speed Boost
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14586,9 +14587,10 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Serious
 Double Battle: Yes
+Multi Party: Half
 AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
 
-Claydol
+Claydol @ Mental Herb
 Level: 63
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14599,7 +14601,7 @@ Nature: Sassy
 - Psychic
 - Light Screen
 
-Gastrodon
+Gastrodon @ Leftovers
 Level: 63
 Ability: Storm Drain
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14610,7 +14612,7 @@ Nature: Calm
 - Recover
 - Yawn
 
-Flygon
+Flygon @ Yache Berry
 Level: 64
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14622,7 +14624,7 @@ Shiny: Synthetic
 - U-turn
 - Tailwind
 
-Donphan
+Donphan @ Sitrus Berry
 Level: 64
 Ability: Sturdy
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14633,7 +14635,7 @@ Nature: Adamant
 - Ice Shard
 - Knock Off
 
-Mudsdale
+Mudsdale @ Assault Vest
 Level: 64
 Ability: Stamina
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14644,7 +14646,7 @@ Nature: Brave
 - Rock Slide
 - Close Combat
 
-Sandaconda
+Sandaconda @ Rocky Helmet
 Level: 65
 Ability: Shed Skin
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14796,9 +14798,10 @@ Pic: Engineer Frlg
 Gender: Male
 Music: Serious
 Double Battle: Yes
+Multi Party: Half
 AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
 
-Rotom-Wash
+Rotom-Wash @ Sitrus Berry
 Level: 63
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14810,7 +14813,7 @@ Shiny: Synthetic
 - Will-O-Wisp
 - Protect
 
-Vikavolt
+Vikavolt @ Life Orb
 Level: 63
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14821,7 +14824,7 @@ Nature: Modest
 - Energy Ball
 - Sticky Web
 
-Klinklang
+Klinklang @ Leftovers
 Level: 64
 Ability: Clear Body
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14830,8 +14833,9 @@ Nature: Adamant
 - Shift Gear
 - Gear Grind
 - Wild Charge
+- Protect
 
-Galvantula
+Galvantula @ Focus Sash
 Level: 64
 Ability: Compound Eyes
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14840,9 +14844,9 @@ Nature: Timid
 - Electroweb
 - Thunder
 - Bug Buzz
-- Sticky Web
+- Protect
 
-Electivire
+Electivire @ Expert Belt
 Level: 64
 Ability: Motor Drive
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -14851,9 +14855,9 @@ Nature: Jolly
 - Wild Charge
 - Ice Punch
 - Cross Chop
-- Earthquake
+- Fire Punch
 
-Magnezone
+Magnezone @ Air Balloon
 Level: 65
 Ability: Analytic
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -15017,9 +15021,10 @@ Pic: Scientist Frlg
 Gender: Male
 Music: Serious
 Double Battle: Yes
+Multi Party: Half
 AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
 
-Bronzong
+Bronzong @ Mental Herb
 Level: 63
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -15027,10 +15032,10 @@ EVs: 252 HP / 252 Def / 4 SpD
 Nature: Relaxed
 - Trick Room
 - Gyro Ball
-- Earthquake
+- Body Press
 - Reflect
 
-Ferrothorn
+Ferrothorn @ Leftovers
 Level: 63
 Ability: Iron Barbs
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -15041,7 +15046,7 @@ Nature: Relaxed
 - Gyro Ball
 - Protect
 
-Aegislash
+Aegislash @ Weakness Policy
 Level: 64
 Ability: Stance Change
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -15053,7 +15058,7 @@ Shiny: Synthetic
 - Flash Cannon
 - Shadow Sneak
 
-Copperajah
+Copperajah @ Assault Vest
 Level: 64
 Ability: Sheer Force
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -15064,7 +15069,7 @@ Nature: Brave
 - Play Rough
 - Superpower
 
-Orthworm
+Orthworm @ Sitrus Berry
 Level: 64
 Ability: Earth Eater
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe

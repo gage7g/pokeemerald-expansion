@@ -98,6 +98,36 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EventScript_RockSmash",
       "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_RAID_LOCUS",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HELIX_LOCUS",
+      "x": 30,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SHF_Hideout1F_EventScript_Locus",
+      "flag": "FLAG_TEMP_16"
+    },
+    {
+      "local_id": "LOCALID_RAID_GIDEON",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LEADER_GIDEON",
+      "x": 31,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SHF_Hideout1F_EventScript_Gideon",
+      "flag": "FLAG_TEMP_17"
     }
   ],
   "warp_events": [

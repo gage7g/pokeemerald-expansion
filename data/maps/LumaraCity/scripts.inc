@@ -86,6 +86,7 @@ LumaraCity_Text_Kid:
 
 @ --- helix tower ---
 LumaraCity_OnTransition:
+	call SHF_Lumara_Setup	@ raid
 	call SH_Lumara_OnTransition	@ capture
 	call SHA_Lumara_Setup
 	call_if_set FLAG_BADGE05_GET, LumaraCity_EventScript_TowerGuardAside

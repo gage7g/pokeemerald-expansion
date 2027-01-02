@@ -7,7 +7,7 @@ struct TrainerGenerator
     u8 smartTera:1;
     u8 isFrontier:1;
     u8 trainerClass;
-    u8 padding;
+    u8 levelBonus; // Shining Helix: added to every level of the team
     u8 name[TRAINER_NAME_LENGTH + 1];
     struct OriginalTrainerId otID;
     rng_value_t localRngState;
@@ -18,6 +18,7 @@ void GenerateMonFromTrainerMon(struct Pokemon *mon, const struct TrainerMon *tra
 u32 GeneratePersonalityForGender(u32 gender, u32 species, u32 genderRng);
 void ModifyPersonalityForNature(u32 *personality, s32 newNature);
 bool32 SetCorrectAbilityNum(struct Pokemon *mon, enum Species species, enum Ability ability);
+u32 GetHelixBossLevelBonus(const struct Trainer *trainer);
 void MakeTrainerGenerator(struct TrainerGenerator *trainerGen, const struct Trainer *trainer);
 void MakePartnerGenerator(struct TrainerGenerator *trainerGen, const struct Trainer *partner);
 

@@ -232,6 +232,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Leaf;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Deoxys;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GenesectPod;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DeoxysChamber;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AlmondLaptop;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WhiteStone;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SteelGate;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderMarley;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LighthouseTop;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LighthouseBottom;
@@ -707,6 +710,9 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_LEAF] =                     &gObjectEventGraphicsInfo_Leaf,
     [OBJ_EVENT_GFX_DEOXYS] =                   &gObjectEventGraphicsInfo_Deoxys,
     [OBJ_EVENT_GFX_GENESECT_POD] =              &gObjectEventGraphicsInfo_GenesectPod,
+    [OBJ_EVENT_GFX_STEEL_GATE] = &gObjectEventGraphicsInfo_SteelGate,
+    [OBJ_EVENT_GFX_WHITE_STONE] = &gObjectEventGraphicsInfo_WhiteStone,
+    [OBJ_EVENT_GFX_ALMOND_LAPTOP] = &gObjectEventGraphicsInfo_AlmondLaptop,
     [OBJ_EVENT_GFX_DEOXYS_CHAMBER] =           &gObjectEventGraphicsInfo_DeoxysChamber,
     [OBJ_EVENT_GFX_LEADER_MARLEY] = &gObjectEventGraphicsInfo_LeaderMarley,
     [OBJ_EVENT_GFX_LIGHTHOUSE_TOP] = &gObjectEventGraphicsInfo_LighthouseTop,

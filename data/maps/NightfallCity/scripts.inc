@@ -1,4 +1,5 @@
 NightfallCity_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, SHF_NightfallCity_OnTransition	@ raid
 	.byte 0
 
 NightfallCity_EventScript_TownSign::
@@ -249,3 +250,7 @@ NightfallCity_Text_RadioPart:
 	.string "behind the bollard!\p"
 	.string "It hums very quietly.$"
 
+@ ---- raid (dev_scripts/gen4/story_raid.py), keep this block at the end of the file
+SHF_NightfallCity_OnTransition:
+	call SHF_Noxlight_Setup
+	end

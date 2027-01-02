@@ -1,10 +1,12 @@
 Magmaw_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, SHF_Magmaw_OnLoadMap	@ raid
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, SH_Magmaw_OnFrame	@ capture
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, SH_Magmaw_OnWarp	@ capture
 	map_script MAP_SCRIPT_ON_TRANSITION, Magmaw_OnTransition
 	.byte 0
 
 Magmaw_OnTransition:
+	call SHF_Magmaw_Setup	@ raid
 	call SH_Magmaw_OnTransition	@ capture
 	call SHA_Magmaw_Setup
 	end
@@ -33,6 +35,7 @@ Magmaw_Text_Sign:
 
 Magmaw_EventScript_Boatman::
 	goto_if_ge VAR_SH_FINALE, SHF_ST_LEAGUE, SHA_Magmaw_EventScript_Boatman
+	goto_if_ge VAR_SH_FINALE, SHF_ST_GENE, SHF_Magmaw_EventScript_Boatman	@ raid
 	msgbox Magmaw_Text_Boatman, MSGBOX_NPC
 	end
 
@@ -211,4 +214,9 @@ Magmaw_Text_CraterGuard:
 
 Magmaw_EventScript_ItemMegaHoundoominite::
 	finditem ITEM_HOUNDOOMINITE
+	end
+
+@ ---- raid (dev_scripts/gen4/story_raid.py), keep this block at the end of the file
+SHF_Magmaw_OnLoadMap:
+	call SHF_Magmaw_OnLoad
 	end

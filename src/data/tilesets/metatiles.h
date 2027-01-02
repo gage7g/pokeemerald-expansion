@@ -771,3 +771,9 @@ const u16 gMetatileAttributes_CaveRidge[] = INCBIN_U16("data/tilesets/secondary/
 
 const u16 gMetatiles_CaveRidgeLow[] = INCBIN_U16("data/tilesets/secondary/cave_ridge_low/metatiles.bin");
 const u16 gMetatileAttributes_CaveRidgeLow[] = INCBIN_U16("data/tilesets/secondary/cave_ridge_low/metatile_attributes.bin");
+
+const u16 gMetatiles_HelixCore[] = INCBIN_U16("data/tilesets/primary/helix_core/metatiles.bin");
+const u16 gMetatileAttributes_HelixCore[] = INCBIN_U16("data/tilesets/primary/helix_core/metatile_attributes.bin");
+
+const u16 gMetatiles_HelixCoreTwo[] = INCBIN_U16("data/tilesets/secondary/helix_core_two/metatiles.bin");
+const u16 gMetatileAttributes_HelixCoreTwo[] = INCBIN_U16("data/tilesets/secondary/helix_core_two/metatile_attributes.bin");

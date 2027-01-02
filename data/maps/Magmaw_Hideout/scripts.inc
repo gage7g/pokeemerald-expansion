@@ -1,4 +1,5 @@
 Magmaw_Hideout_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, SHF_Magmaw_Hideout_OnTransition	@ raid
 	.byte 0
 
 Magmaw_Hideout_EventScript_Grunt1::
@@ -90,4 +91,9 @@ Magmaw_Hideout_EventScript_ItemFullRestore::
 
 Magmaw_Hideout_EventScript_ItemPpMax::
 	finditem ITEM_PP_MAX
+	end
+
+@ ---- raid (dev_scripts/gen4/story_raid.py), keep this block at the end of the file
+SHF_Magmaw_Hideout_OnTransition:
+	call SHF_Hideout1F_Setup
 	end

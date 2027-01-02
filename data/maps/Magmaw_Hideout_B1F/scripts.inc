@@ -1,4 +1,5 @@
 Magmaw_Hideout_B1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, SHF_Magmaw_Hideout_B1F_OnTransition	@ raid
 	.byte 0
 
 Magmaw_Hideout_B1F_EventScript_Grunt5::
@@ -127,3 +128,8 @@ Magmaw_Hideout_B1F_Text_Log:
 	.string "GUARD LOG: The ones in the cells\n"
 	.string "dig from six to six.\p"
 	.string "If one falls, wake another.$"
+
+@ ---- raid (dev_scripts/gen4/story_raid.py), keep this block at the end of the file
+SHF_Magmaw_Hideout_B1F_OnTransition:
+	call SHF_HideoutB1F_Setup
+	end

@@ -1992,6 +1992,8 @@ SH_Magmaw_EventScript_HideLocals::
 	end
 
 SH_Magmaw_OnFrame::
+	map_script_2 VAR_SH_FINALE, SHF_ST_CAMP, SHF_Magmaw_EventScript_Landing	@ raid
+	map_script_2 VAR_SH_FINALE, SHF_ST_DAWN, SHF_Magmaw_EventScript_Dawn	@ raid
 	map_script_2 VAR_SH_STORY, SH_ST_PIER, SH_Magmaw_EventScript_Pier
 	map_script_2 VAR_SH_STORY, SH_ST_LUGIA, SH_Magmaw_EventScript_Lugia
 	map_script_2 VAR_SH_STORY, SH_ST_LUGIA_RETRY, SH_Magmaw_EventScript_LugiaAgain
