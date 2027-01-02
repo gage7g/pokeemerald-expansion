@@ -1,6 +1,6 @@
 """Last polish over the finished maps: the bone digger in Almond's lab, town weather, the desert traveler, small text fixes.
 Runs right before balance; safe to run twice. Every fix looks the thing up first and stops if it is gone.
-  python3 dev_scripts/gen4/polish.py [fossils weather traveler texts]      (no name = all)"""
+  python3 dev_scripts/gen4/polish.py [fossils weather traveler ropes texts]      (no name = all)"""
 import json, sys
 sys.path.insert(0, 'dev_scripts/maps')
 import shmap
@@ -46,6 +46,12 @@ def traveler():
     wr(SC % n, s)
 
 
+# ESCAPE ROPE and DIG work in every real cave, like on the later islands
+def ropes():
+    for n in ('TidemarkWoods_Cave', 'TidemarkWoods_CaveSecret', 'GloamreachTunnel', 'GloamreachTunnel_B1F', 'HollowedCanyon_DigSite', 'HollowedCanyon_DigSite_B1F'):
+        j = mapj(n); j['allow_escaping'] = True; save(n, j)
+
+
 # (map, old, new): spelling, names in capitals, texts about things this game does not have
 TEXT = [
     ('Drakeshire_Gym', 'The colour does not match', 'The color does not match'),
@@ -70,5 +76,5 @@ def texts():
 
 
 if __name__ == '__main__':
-    for f in sys.argv[1:] or ('fossils', 'weather', 'traveler', 'texts'): globals()[f]()
+    for f in sys.argv[1:] or ('fossils', 'weather', 'traveler', 'ropes', 'texts'): globals()[f]()
     print('polish: done')
