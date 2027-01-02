@@ -100,6 +100,8 @@ SH_EventScript_StarterKitBook::
 	goto_if_eq VAR_RESULT, TRUE, SH_EventScript_Return
 	msgbox SH_Text_KitBook
 	call EventScript_GiveQuestBook
+	msgbox SH_Text_KitMap
+	giveitem ITEM_TOWN_MAP
 	setflag FLAG_SYS_B_DASH
 	msgbox SH_Text_KitGo
 	return
@@ -114,7 +116,8 @@ SH_EventScript_AlmondQuests::
 	giveitem ITEM_POKE_BALL, 5
 	goto_if_eq VAR_RESULT, FALSE, SH_EventScript_FirstEntriesFull
 	completequest QUEST_FIRST_ENTRIES
-	return
+	release
+	end	@ no Pokedex check in the same talk
 
 SH_EventScript_FirstEntriesFull::
 	msgbox SH_Text_FirstEntriesFull
@@ -126,6 +129,13 @@ SH_EventScript_GiveHmCut::
 	goto_if_eq VAR_RESULT, TRUE, SH_EventScript_Return
 	msgbox SH_Text_HmCut
 	giveitem ITEM_HM_CUT
+	return
+
+SH_EventScript_GiveHmFly::
+	checkitem ITEM_HM_FLY
+	goto_if_eq VAR_RESULT, TRUE, SH_EventScript_Return
+	msgbox SH_Text_HmFly
+	giveitem ITEM_HM_FLY
 	return
 
 SH_EventScript_GiveHmStrength::
@@ -166,6 +176,10 @@ SH_Text_KitBook:
 	.string "You will find it with your\l"
 	.string "KEY ITEMS.$"
 
+SH_Text_KitMap:
+	.string "ALMOND: And a map of MAREA. Five\n"
+	.string "islands, and a lot in between!$"
+
 SH_Text_KitGo:
 	.string "ALMOND: Catch 5 kinds of POKéMON\n"
 	.string "and come back to show me!\p"
@@ -185,6 +199,10 @@ SH_Text_HmCut:
 	.string "MARLEY: One more thing. CUT clears\n"
 	.string "the small trees off old trails.\p"
 	.string "Teach it to a POKéMON. Quietly.$"
+
+SH_Text_HmFly:
+	.string "GIDEON: And FLY. A strong bird can\n"
+	.string "carry you to any town you know.$"
 
 SH_Text_HmStrength:
 	.string "APOLLO: And this. With STRENGTH\n"

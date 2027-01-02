@@ -49,8 +49,7 @@ PokedexRating_EventScript_SetTextColor::
 	textcolor NPC_TEXT_COLOR_MALE
 	return
 
-PokedexRating_EventScript_DexIncomplete::
-	msgbox PokedexRating_Text_LookForwardToFilledNationalDex
+PokedexRating_EventScript_DexIncomplete::	@ Shining Helix: one count, one comment
 	goto PokedexRating_EventScript_EndRating
 	end
 

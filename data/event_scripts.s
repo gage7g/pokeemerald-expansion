@@ -1871,6 +1871,8 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/wild_encounter.inc"
 	.include "data/scripts/apex_deoxys.inc"
 	.include "data/scripts/quest_book.inc"
+	.include "data/scripts/sh_bike.inc"
+	.include "data/scripts/sh_fossils.inc"
 	.include "data/scripts/megas.inc"
 	.include "data/scripts/player_appearance.inc"
 	.include "data/scripts/casino.inc"

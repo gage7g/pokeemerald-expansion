@@ -91,10 +91,40 @@ static void FillPalBufferBlack(void)
     CpuFastFill16(RGB_BLACK, gPlttBufferFaded, PLTT_SIZE);
 }
 
+// Shining Helix: a script already faded the screen out before it warps. Without this the old map flashed up again for a moment.
+#define WARP_FADE_BY_MAP   0
+#define WARP_FADE_IS_BLACK 1
+#define WARP_FADE_IS_WHITE 2
+static EWRAM_DATA u8 sWarpFadeDone = WARP_FADE_BY_MAP;
+
+static u32 GetFullyFadedColor(void)
+{
+    u32 i, color = gPlttBufferFaded[1];
+
+    if (color != RGB_BLACK && color != RGB_WHITE)
+        return WARP_FADE_BY_MAP;
+    for (i = 2; i < PLTT_BUFFER_SIZE; i++)
+    {
+        if (gPlttBufferFaded[i] != color)
+            return WARP_FADE_BY_MAP;
+    }
+    return color == RGB_BLACK ? WARP_FADE_IS_BLACK : WARP_FADE_IS_WHITE;
+}
+
+bool32 IsWarpFadeDoneByScript(void)
+{
+    return sWarpFadeDone != WARP_FADE_BY_MAP;
+}
+
 void WarpFadeInScreen(void)
 {
     enum MapType previousMapType = GetLastUsedWarpMapType();
-    switch (GetMapPairFadeFromType(previousMapType, GetCurrentMapType()))
+    bool32 white = GetMapPairFadeFromType(previousMapType, GetCurrentMapType());
+
+    if (sWarpFadeDone != WARP_FADE_BY_MAP)
+        white = (sWarpFadeDone == WARP_FADE_IS_WHITE);
+    sWarpFadeDone = WARP_FADE_BY_MAP;
+    switch (white)
     {
     case 0:
         FillPalBufferBlack();
@@ -121,6 +151,10 @@ void FadeInFromBlack(void)
 void WarpFadeOutScreen(void)
 {
     enum MapType currentMapType = GetCurrentMapType();
+
+    sWarpFadeDone = gPaletteFade.active ? WARP_FADE_BY_MAP : GetFullyFadedColor();
+    if (sWarpFadeDone != WARP_FADE_BY_MAP)
+        return;
     switch (GetMapPairFadeToType(currentMapType, GetDestinationWarpMapHeader()->mapType))
     {
     case 0:

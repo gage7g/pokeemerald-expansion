@@ -159,7 +159,7 @@ HelixOpening_Movement_Sea_CameraBack:
 HelixOpening_Text_YearsAgo:
 	.string "Years ago…\p"
 	.string "On a lonely island, far out in\n"
-	.string "the Azura Sea…$"
+	.string "the AZURA SEA…$"
 
 HelixOpening_Text_Smoke:
 	.string "Before the smoke had cleared,\n"

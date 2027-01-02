@@ -1365,7 +1365,7 @@ SHF_HideoutB1F_Text_Vector1:
 SHF_HideoutB1F_Text_Vector2:
 	.string "VECTOR: I saw you that night. I\n"
 	.string "did not log it.\p"
-	.string "I still can not find the error\n"
+	.string "I still cannot find the error\n"
 	.string "that made me do that.$"
 
 SHF_HideoutB1F_Text_Apollo1:
@@ -2174,7 +2174,7 @@ SHF_Core_Text_AllOverMarea:
 
 SHF_Core_Text_Deoxys5:
 	.string "…NO. WE ARE NOT FINISHED.\p"
-	.string "WE CAN NOT SEE. WE CAN NOT SEE!$"
+	.string "WE CANNOT SEE. WE CANNOT SEE!$"
 
 SHF_Core_Text_Apex:
 	.string "The glass is gone. So are the\n"

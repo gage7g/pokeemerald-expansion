@@ -104,60 +104,38 @@ u16 GetFrlgPokedexCount(void)
     return IsNationalPokedexEnabled();
 }
 
+// Shining Helix: the Pokedex holds every region, so the steps go far beyond the 151 of the original.
 static const u8 *GetProfOaksRatingMessageByCount(u16 count)
 {
-    gSpecialVar_Result = FALSE;
+    static const struct { u16 below; const u8 *text; } sRatings[] =
+    {
+        {10, PokedexRating_Text_LessThan10},
+        {20, PokedexRating_Text_LessThan20},
+        {30, PokedexRating_Text_LessThan30},
+        {40, PokedexRating_Text_LessThan40},
+        {50, PokedexRating_Text_LessThan50},
+        {60, PokedexRating_Text_LessThan60},
+        {70, PokedexRating_Text_LessThan70},
+        {80, PokedexRating_Text_LessThan80},
+        {90, PokedexRating_Text_LessThan90},
+        {100, PokedexRating_Text_LessThan100},
+        {125, PokedexRating_Text_LessThan110},
+        {160, PokedexRating_Text_LessThan120},
+        {200, PokedexRating_Text_LessThan130},
+        {300, PokedexRating_Text_LessThan140},
+    };
+    u32 i;
 
-    if (count > 0 && GetSetPokedexFlag(NATIONAL_DEX_MEW, FLAG_GET_CAUGHT))
-        count--;
+    gSpecialVar_Result = HasAllMons();
+    if (gSpecialVar_Result)
+        return PokedexRating_Text_Complete;
 
-    if (count < 10)
-        return PokedexRating_Text_LessThan10;
-
-    if (count < 20)
-        return PokedexRating_Text_LessThan20;
-
-    if (count < 30)
-        return PokedexRating_Text_LessThan30;
-
-    if (count < 40)
-        return PokedexRating_Text_LessThan40;
-
-    if (count < 50)
-        return PokedexRating_Text_LessThan50;
-
-    if (count < 60)
-        return PokedexRating_Text_LessThan60;
-
-    if (count < 70)
-        return PokedexRating_Text_LessThan70;
-
-    if (count < 80)
-        return PokedexRating_Text_LessThan80;
-
-    if (count < 90)
-        return PokedexRating_Text_LessThan90;
-
-    if (count < 100)
-        return PokedexRating_Text_LessThan100;
-
-    if (count < 110)
-        return PokedexRating_Text_LessThan110;
-
-    if (count < 120)
-        return PokedexRating_Text_LessThan120;
-
-    if (count < 130)
-        return PokedexRating_Text_LessThan130;
-
-    if (count < 140)
-        return PokedexRating_Text_LessThan140;
-
-    if (count < KANTO_DEX_COUNT - 1)
-        return PokedexRating_Text_LessThan150;
-
-    gSpecialVar_Result = TRUE;
-    return PokedexRating_Text_Complete;
+    for (i = 0; i < ARRAY_COUNT(sRatings); i++)
+    {
+        if (count < sRatings[i].below)
+            return sRatings[i].text;
+    }
+    return PokedexRating_Text_LessThan150;
 }
 
 void GetProfOaksRatingMessage(void)

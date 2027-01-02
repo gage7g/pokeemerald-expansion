@@ -406,7 +406,7 @@ HelixOpening_Text_Codon1:
 	.string "not even cracked. Careful.$"
 
 HelixOpening_Text_Codon2:
-	.string "CODON: Octavian! Get back!$"
+	.string "CODON: OCTAVIAN! Get back!$"
 
 HelixOpening_Text_Gene2:
 	.string "GENE: Did you feel that?\n"

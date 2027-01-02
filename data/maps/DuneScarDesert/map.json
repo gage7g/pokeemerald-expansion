@@ -160,7 +160,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "DuneScarDesert_EventScript_Traveler",
-      "flag": "0"
+      "flag": "FLAG_DUNE_SCAR_DESERT_GAVE_WATER"
     },
     {
       "type": "object",

@@ -206,6 +206,12 @@ DuneScarDesert_EventScript_Traveler::
 	setflag FLAG_DUNE_SCAR_DESERT_GAVE_WATER
 	completequest QUEST_THIRSTY_TRAVELER	@ quest book
 	msgbox DuneScarDesert_Text_TravelerDone
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	playse SE_EXIT
+	delay 30
+	fadescreen FADE_FROM_BLACK
 	release
 	end
 

@@ -28,6 +28,7 @@ GlaciaCity_Gym_EventScript_GymGuyWon::
 GlaciaCity_Gym_EventScript_Gideon::
 	trainerbattle_single TRAINER_LEADER_GIDEON, GlaciaCity_Gym_Text_GideonIntro, GlaciaCity_Gym_Text_GideonDefeat, GlaciaCity_Gym_EventScript_DefeatedGideon, NO_MUSIC
 	goto_if_unset FLAG_GOT_TM_FROM_GIDEON, GlaciaCity_Gym_EventScript_GiveTM
+	call SH_EventScript_GiveHmFly	@ quest book
 	msgbox GlaciaCity_Gym_Text_GideonPost
 	release
 	end
@@ -47,6 +48,7 @@ GlaciaCity_Gym_EventScript_GiveTM::
 	giveitem ITEM_TM_HAIL
 	setflag FLAG_GOT_TM_FROM_GIDEON
 	msgbox GlaciaCity_Gym_Text_ExplainTM
+	call SH_EventScript_GiveHmFly	@ quest book
 	release
 	end
 

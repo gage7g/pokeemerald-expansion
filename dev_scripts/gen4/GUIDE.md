@@ -46,11 +46,12 @@ Moves of ordinary trainers are picked by balance_moves.py. The leaders' levels b
 ## Rebuild order (run from the repo root)
 import_tiles, maps_tidemark, maps_gloam, maps_frisk, maps_dune, maps_lumara, maps_drake, caves_a, caves_b, ridge, rooms, lighthouse, tower, maps_gym8,
 noxlight_rooms, gyms, victory, link_victory, victory (again), walkers `--place`, hook_scenes, quests, tide_quests, player_appearance/stylists, opening_crater, opening_lab,
-battle_ground, playtest_a, play_fixes, starters, megas, story_capture, raid_art, core_room, story_raid, story_after (last: it only patches, run it again after any map merge).
+battle_ground, playtest_a, play_fixes, starters, megas, story_capture, raid_art, core_room, story_raid, story_after (it only patches, run it again after any map merge), polish.
 raid: scenes by hand in data/scripts/helix_raid.inc; story_raid only connects maps, people and gates.
 Always the very last one: balance (wild levels, trainer teams, leaders, shops). Run it again after any of the scripts above.
 Any script that is run again needs the ones after it to run again too.
 
+region_map.py = the picture of the Town Map / FLY / Pokedex areas and the place of every name on it. New town: add it there and in SetVisitedTownFlag (src/region_map.c).
 ridge = Ridge Hollow (two floors), lighthouse = tower on Tidemark Point + its three floors (own tile set 97), noxlight_rooms = houses, Mart, Center of the gym 8 town.
 
 Before release: `link_victory.py --no-test` removes the test helper from Tidemark, and SH_TEST_ALWAYS_OBEY goes to FALSE.

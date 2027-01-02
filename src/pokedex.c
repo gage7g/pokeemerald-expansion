@@ -1181,8 +1181,12 @@ static const u8 sSearchMovementMap_ShiftHoennDex[SEARCH_COUNT][4] =
 
 static const struct SearchOptionText sDexModeOptions[] =
 {
+#if IS_FRLG // Shining Helix: one dex for everything
+    {COMPOUND_STRING("The whole POKéDEX"), COMPOUND_STRING("ALL")},
+#else
     [DEX_MODE_HOENN]    = {COMPOUND_STRING("HOENN region's POKéDEX"),   COMPOUND_STRING("HOENN DEX")},
     [DEX_MODE_NATIONAL] = {COMPOUND_STRING("National edition POKéDEX"), COMPOUND_STRING("NATIONAL DEX")},
+#endif
     {},
 };
 
@@ -1252,7 +1256,11 @@ static const struct SearchOptionText sDexSearchTypeOptions[] =
     {},
 };
 
+#if IS_FRLG
+static const u8 sPokedexModes[] = {DEX_MODE_NATIONAL};
+#else
 static const u8 sPokedexModes[] = {DEX_MODE_HOENN, DEX_MODE_NATIONAL};
+#endif
 static const u8 sOrderOptions[] =
 {
     ORDER_NUMERICAL,
@@ -2762,7 +2770,10 @@ static void CreateInterfaceSprites(u8 page)
     {
         bool32 drawNextDigit;
 
-        if (!IsNationalPokedexEnabled())
+        // Shining Helix: one dex for everything, so one count (there is no HOENN)
+        u32 seenCount = min(sPokedexView->seenCount, 999), ownCount = min(sPokedexView->ownCount, 999);
+
+        if (IS_FRLG || !IsNationalPokedexEnabled())
         {
             // Seen text
             CreateSprite(&sSeenOwnTextSpriteTemplate, 32, 40, 1);
@@ -2773,7 +2784,7 @@ static void CreateInterfaceSprites(u8 page)
             // Seen value - 100s
             drawNextDigit = FALSE;
             spriteId = CreateSprite(&sHoennDexSeenOwnNumberSpriteTemplate, 24, 48, 1);
-            digitNum = sPokedexView->seenCount / 100;
+            digitNum = seenCount / 100;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
             if (digitNum != 0)
                 drawNextDigit = TRUE;
@@ -2782,7 +2793,7 @@ static void CreateInterfaceSprites(u8 page)
 
             // Seen value - 10s
             spriteId = CreateSprite(&sHoennDexSeenOwnNumberSpriteTemplate, 32, 48, 1);
-            digitNum = (sPokedexView->seenCount % 100) / 10;
+            digitNum = (seenCount % 100) / 10;
             if (digitNum != 0 || drawNextDigit)
                 StartSpriteAnim(&gSprites[spriteId], digitNum);
             else
@@ -2790,13 +2801,13 @@ static void CreateInterfaceSprites(u8 page)
 
             // Seen value - 1s
             spriteId = CreateSprite(&sHoennDexSeenOwnNumberSpriteTemplate, 40, 48, 1);
-            digitNum = (sPokedexView->seenCount % 100) % 10;
+            digitNum = (seenCount % 100) % 10;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
 
             // Owned value - 100s
             drawNextDigit = FALSE;
             spriteId = CreateSprite(&sHoennDexSeenOwnNumberSpriteTemplate, 24, 80, 1);
-            digitNum = sPokedexView->ownCount / 100;
+            digitNum = ownCount / 100;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
             if (digitNum != 0)
                 drawNextDigit = TRUE;
@@ -2805,7 +2816,7 @@ static void CreateInterfaceSprites(u8 page)
 
             // Owned value - 10s
             spriteId = CreateSprite(&sHoennDexSeenOwnNumberSpriteTemplate, 32, 80, 1);
-            digitNum = (sPokedexView->ownCount % 100) / 10;
+            digitNum = (ownCount % 100) / 10;
             if (digitNum != 0 || drawNextDigit)
                 StartSpriteAnim(&gSprites[spriteId], digitNum);
             else
@@ -2813,7 +2824,7 @@ static void CreateInterfaceSprites(u8 page)
 
             // Owned value - 1s
             spriteId = CreateSprite(&sHoennDexSeenOwnNumberSpriteTemplate, 40, 80, 1);
-            digitNum = (sPokedexView->ownCount % 100) % 10;
+            digitNum = (ownCount % 100) % 10;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
         }
         else
@@ -5772,6 +5783,8 @@ void SetDefaultSearchModeAndOrder(u8 taskId)
         selected = DEX_MODE_NATIONAL;
         break;
     }
+    if (IS_FRLG)
+        selected = 0; // only one dex to pick
     gTasks[taskId].tCursorPos_Mode = selected;
 
     switch (sPokedexView->dexOrderBackup)
