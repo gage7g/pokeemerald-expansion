@@ -42,7 +42,7 @@ class G:
         s.sy = {}
         for l in open('syms.txt'):
             a, _, n = l.split(None, 2); s.sy.setdefault(n.strip(), []).append(int(a, 16))
-        s.v = verbose; s.f = 0; s.queue = []; s.wild = 'run'; s.wilds = 0; s.read = 36; s.nshot = 0; s.grid = None; s.avoid = set(); s.yes = True; s.help = []; s.run = True; s.trig = True; s.best = None; s.catch = set(); s.caught = []; s.balls = 0
+        s.v = verbose; s.f = 0; s.queue = []; s.wild = 'run'; s.wilds = 0; s.read = 36; s.nshot = 0; s.grid = None; s.avoid = set(); s.yes = True; s.help = []; s.run = True; s.trig = True; s.best = None; s.catch = set(); s.caught = []; s.balls = 0; s.texts = 0; s.fought = False; s.thr = 0; s.prefer = {}; s.team = []; s.last = None; s.stats = None
     def a(s, n): return s.sy[n][0]
     def c(s, t): s.p.stdin.write(t + '\n')
     def sync(s):
@@ -240,6 +240,7 @@ class G:
             s.press(d.upper(), 12, 2)
     def talk(s, who, settle=True):
         """walk up to a person (local id) or a cell (x, y) and press A"""
+        s.fought = False; s.thr = 0
         for _ in range(40):
             t = s.settle(); s.map(t); c = None
             if isinstance(who, tuple): c = who
@@ -253,12 +254,18 @@ class G:
                 if s.cell(x, y)[2] == MB['MB_COUNTER']: x -= dx; y -= dy
                 if not s.cell(x, y)[0] and s.cell(x, y)[2] not in WATER: g.append(((x, y), d))
             here = [d for p, d in g if p == (t.x, t.y)]
+            if not here and not s.path(t, [p for p, d in g]): s.say('no way to', who, c, 'from', (t.x, t.y, t.z), [p for p, d in g], [(o[0], o[1], o[2]) for o in t.obs])
             if not here:
                 if not s.path(t, [p for p, d in g]): s.w(20); continue
                 # go next to where the person is now; look again when we are close
-                t2 = s.walk([p for p, d in g], tries=6); continue
+                n = s.texts; t2 = s.walk([p for p, d in g], tries=6)
+                if s.texts > n and not s.fought and (t2.x, t2.y) in [p for p, d in g]: s.say('talk (by itself)', who, t2.name); s.grid = None; return t2
+                s.fought = False; continue
             s.face(here[0]); s.w(6); s.press('A', 8); t = s.st()
-            if t.lock or not t.ow: s.say('talk', who, t.name); s.grid = None; return s.settle() if settle else t
+            for _ in range(8):
+                if t.lock or not t.ow: break
+                s.w(4); t = s.st()
+            if t.lock or not t.ow: s.say('talk', who, t.name); s.grid = None; s.fought = False; return s.settle() if settle else t
         s.shot('stuck'); raise Stuck('cannot talk to %s' % (who,))
 
     # ---- text, menus, scenes ----
@@ -278,7 +285,7 @@ class G:
     def step(s, t):
         """one look at a scene: waits a little or answers"""
         y = s.a; pr = s.printer(t)
-        if pr == 2: s.w(s.read); s.press('A', 6); return 'text'
+        if pr == 2: s.w(s.read); s.press('A', 6); s.texts += 1; return 'text'
         if t.ow:
             if s.active('Task_HandleYesNoInput', 'Task_HandleMultichoiceInput', 'Task_HandleMultichoiceGridInput'):
                 a = s.queue.pop(0) if s.queue else ('A' if s.yes else 'B'); s.w(34); s.say('answer', a)
@@ -314,7 +321,7 @@ class G:
     def score(s, me, de, mv):
         e, ty, cat, pw, acc, boom, hits = s.minfo(mv)
         if not pw or cat == 2 or boom: return 0
-        if MOVE.get(mv) in ('FOCUS_PUNCH', 'DREAM_EATER', 'HYPER_BEAM', 'GIGA_IMPACT', 'SNORE', 'LAST_RESORT', 'SUCKER_PUNCH', 'FUTURE_SIGHT', 'FLING', 'BELCH', 'SPIT_UP', 'FALSE_SWIPE'): return 0.01
+        if MOVE.get(mv) in ('FOCUS_PUNCH', 'DREAM_EATER', 'HYPER_BEAM', 'GIGA_IMPACT', 'SNORE', 'LAST_RESORT', 'SUCKER_PUNCH', 'FUTURE_SIGHT', 'FLING', 'BELCH', 'SPIT_UP', 'FALSE_SWIPE', 'ROLLOUT', 'ICE_BALL', 'OUTRAGE', 'THRASH', 'PETAL_DANCE'): return 0.01
         if pw == 1: pw = 40
         st = lambda n: (2 + max(n, 0)) / (2 - min(n, 0)); a, d = (me.atk * st(me.st[1]), de.df * st(de.st[2])) if cat == 0 else (me.spa * st(me.st[4]), de.sdf * st(de.st[5]))
         return ((2 * me.lv / 5 + 2) * pw * a / max(d, 1) / 50 + 2) * (1.5 if ty in me.types else 1) * s.eff(ty, de) * (acc or 100) / 100 * hits
@@ -322,11 +329,21 @@ class G:
         """battle menu is open for battler b: choose FIGHT / RUN / BALL"""
         me = ms[b]; foes = [i for i in (1, 3) if i < s.nb and ms[i].hp]; trainer = fl & 8; foe = ms[foes[0]] if foes else ms[1]
         if not trainer and SPN.get(foe.sp) in s.catch:
-            s.say('throw a ball at', SPN.get(foe.sp)); s.w(20); s.cursor('gActionSelectionCursor', b, 1); s.press('A', 90)
+            s.thrown = SPN.get(foe.sp); s.say('throw a ball at', s.thrown); s.w(20); s.cursor('gActionSelectionCursor', b, 1); s.press('A', 90)
             if not s.balls: s.press('RIGHT', 40)
+            s.thr += 1
+            if s.thr > 6: raise Stuck('balls gone')
             s.balls += 1; s.w(10); s.press('A', 40); s.press('A', 60); return
         if not trainer and s.wild == 'run' and b == 0: s.say('run from', SPN.get(foe.sp)); s.w(20); s.cursor('gActionSelectionCursor', b, 3); s.press('A', 30); return
+        w = s.wish(foe)
+        if trainer and w is not None and s.nb == 2 and s.team[w] != SPN.get(me.sp) and s.last != (foe.sp, foe.hp == foe.max, w):
+            s.last = (foe.sp, foe.hp == foe.max, w); s.say('   switch to', s.team[w]); s.w(20); s.cursor('gActionSelectionCursor', b, 2); s.press('A', 60); return
         s.w(24); s.cursor('gActionSelectionCursor', b, 0); s.press('A', 16)
+    def wish(s, foe):
+        """party number of the best healthy Pokemon against foe: s.prefer = {'LANTURN': ['QUILLADIN', ..]}, s.team = names in party order"""
+        p = s.party(); s.stats = p
+        for n in s.prefer.get(SPN.get(foe.sp), []):
+            if n in s.team and p[s.team.index(n)][1]: return s.team.index(n)
     def cursor(s, sym, b, want, grid=2):
         for _ in range(6):
             c = s.rd((s.a(sym) + b, 1))[0][0]
@@ -349,6 +366,7 @@ class G:
         while 1:
             t = s.st()
             if not t.battle:
+                if fl & 8 and not t.ow and not any(m[1] for m in s.party()): raise Stuck('LOST the battle')
                 if t.cb == s.a('CB2_UpdatePartyMenu') & ~1: s.sendout(t); continue
                 if t.ow or s.f - t0 > 60000: break
                 if t.cb in s.screens: s.screens[t.cb](s, t); continue
@@ -375,13 +393,19 @@ class G:
             s.w(4); idle += 4
             if idle and idle % 120 == 0: s.press('A', 4, 2)
             if idle > 4000: s.shot('stuck'); raise Stuck('battle hangs op %x ctl %x' % (op, t.ctl[0]))
-        o = s.rd((s.a('gBattleOutcome'), 1))[0][0]; p = s.party(); s.say('battle over, outcome', o, 'party', p, '%d s' % ((s.f - t0) / 60)); s.outcome = o
+        s.fought = True; o = s.rd((s.a('gBattleOutcome'), 1))[0][0]; p = s.party(); s.say('battle over, outcome', o, 'party', p, '%d s' % ((s.f - t0) / 60)); s.outcome = o
         if not fl & 8: s.wilds += 1
-        if o & 127 == 7: n = SPN.get(s.mons()[0][1].sp); s.caught.append(n); s.catch.discard(n); s.say('CAUGHT', n)
+        if o & 127 == 7: n = s.thrown; s.caught.append(n); s.catch.discard(n); s.say('CAUGHT', n)
         if o & 127 in (2, 3): s.shot('lost'); raise Stuck('LOST the battle')
     def sendout(s, t):
         """party menu in a battle: next healthy Pokemon"""
-        s.w(40); p = s.party(); i = next(i for i, m in enumerate(p) if m[1] and i > 0)
+        s.w(40); p = s.party(); i = None; f = s.mons()[0][1]
+        if not any(m[1] for m in p): raise Stuck('LOST the battle')
+        # the menu shows the party in battle order: find the wished one by its level and max HP
+        for n in s.prefer.get(SPN.get(f.sp), []):
+            m = s.stats[s.team.index(n)] if n in s.team and s.stats else None; r = [k for k, q in enumerate(p) if k and m and q[1] and q[2] == m[2]]
+            if r: i = r[0]; break
+        if i is None: i = next((k for k, m in enumerate(p) if m[1] and k > 0), 0)
         for _ in range(8):
             c = s.rd((s.a('gPartyMenu') + 9, 1))[0][0]
             if c == i: break

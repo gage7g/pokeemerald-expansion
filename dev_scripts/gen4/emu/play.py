@@ -55,7 +55,7 @@ def p1_tyler(g):
 
 def p1_route(g):
     g.trig = False; g.door('TidemarkTown'); g.trig = True; g.edge('up'); g.grass('SHINX', 3); g.talk(9); g.talk(7); g.w(20)
-p1_route.tries = 25
+p1_route.tries = 25; p1_route.first = 24
 def p1_woods(g):
     g.edge('left'); g.grass('SEWADDLE', 3); g.talk(1); g.w(60)
 p1_woods.pre = lambda g: (g.setmon(0, exp=exp(16) - 120, level=15, moves=['VINE_WHIP', 'ROLLOUT', 'BITE', 'LEECH_SEED']), g.setmon(1, level=11, moves=['TACKLE', 'LEER', 'THUNDER_SHOCK', 'CHARGE']))
@@ -63,10 +63,12 @@ p1_woods.tries = 25; p1_woods.card = 'Some training later...'
 def p1_gym(g):
     g.w(30); g.door('TidemarkTown_Gym'); g.talk(1); g.talk((7, 22)); g.talk((17, 14)); g.talk((7, 22)); g.talk(3); g.talk(4); g.w(40)
 def p1_gym_pre(g):
-    g.setmon(0, level=21, moves=['VINE_WHIP', 'SEED_BOMB', 'BITE', 'LEECH_SEED']); g.setmon(1, species='LUXIO', level=20, moves=['TACKLE', 'LEER', 'SPARK', 'BITE']); g.setmon(2, level=20, moves=['TACKLE', 'STRING_SHOT', 'BUG_BITE', 'RAZOR_LEAF'])
+    g.setmon(0, level=21, moves=['VINE_WHIP', 'SEED_BOMB', 'BITE', 'LEECH_SEED']); g.setmon(1, species='LUXIO', level=20, moves=['TACKLE', 'LEER', 'SPARK', 'BITE']); g.setmon(2, species='SWADLOON', level=20, moves=['PROTECT', 'STRING_SHOT', 'BUG_BITE', 'RAZOR_LEAF'])
     warp(g, 'TidemarkTown', 32, 27)
 p1_gym.pre = p1_gym_pre; p1_gym.card = 'More training, then the GYM!'; p1_gym.tries = 4
-def p1_brooks(g): g.w(20); g.talk(2); g.w(150)
+def p1_brooks(g):
+    g.team = ['QUILLADIN', 'LUXIO', 'SWADLOON']; g.prefer = {'KRABBY': ['QUILLADIN'], 'PYUKUMUKU': ['LUXIO', 'SWADLOON'], 'STARYU': ['LUXIO', 'SWADLOON'], 'LANTURN': ['QUILLADIN', 'SWADLOON']}
+    g.w(20); g.talk(2); g.w(150)
 p1_brooks.pre = lambda g: g.call('HealPlayerParty'); p1_brooks.tries = 6
 def warp(g, name, x, y):
     k = next(k for k, v in MAPS.items() if v == name); g.c('warp %d %d %d %d' % (*k, x, y)); g.w(200); g.settle(); g.say('OFF CAMERA warp', name)
@@ -82,16 +84,16 @@ def main():
     if i0 or part != '1': g.load('sv/p%s_%d' % (part, i0))
     for i in range(i0, i1 + 1):
         F = S[i]; g.say('===== scene', i, F.__name__); g.help = []
-        for k in range(getattr(F, 'tries', 1)):
+        for k in range(getattr(F, 'first', 0), getattr(F, 'tries', 1)):
             try:
                 if k: g.load('sv/p%s_%d' % (part, i)); g.w(7 * k)
-                g.queue = []; g.run = True; g.trig = True; g.wilds = 0; g.caught = []; g.balls = 0; g.help = []
+                g.queue = []; g.team = []; g.prefer = {}; g.last = None; g.run = True; g.trig = True; g.wilds = 0; g.caught = []; g.balls = 0 if F is p1_route else 1; g.thr = 0; g.help = []
                 if hasattr(F, 'pre'): F.pre(g)
                 g.sync(); f0 = g.f
                 if rec: g.c('rec show/p%s_%d.mkv' % (part, i))
                 F(g); break
             except Stuck as e:
-                print('TRY', k, 'failed:', e, flush=True)
+                print('TRY', k, 'failed:', e, flush=True); g.save('sv/fail')
                 if k + 1 >= getattr(F, 'tries', 1): raise
         g.sync(); g.say('===== %s: %d s' % (F.__name__, (g.f - f0) / 60))
         if rec: g.c('recstop'); g.sync()
