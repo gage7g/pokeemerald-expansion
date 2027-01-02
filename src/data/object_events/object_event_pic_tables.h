@@ -1384,6 +1384,18 @@ static const struct SpriteFrameImage sPicTable_GenesectPod[] = {
     obj_frame_tiles(gObjectEventPic_GenesectPod),
 };
 
+static const struct SpriteFrameImage sPicTable_SteelGate[] = {
+    obj_frame_tiles(gObjectEventPic_SteelGate),
+};
+
+static const struct SpriteFrameImage sPicTable_WhiteStone[] = {
+    obj_frame_tiles(gObjectEventPic_WhiteStone),
+};
+
+static const struct SpriteFrameImage sPicTable_AlmondLaptop[] = {
+    obj_frame_tiles(gObjectEventPic_AlmondLaptop),
+};
+
 static const struct SpriteFrameImage sPicTable_DeoxysChamber[] = {
     obj_frame_tiles(gObjectEventPic_DeoxysChamber),
 };
