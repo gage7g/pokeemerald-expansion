@@ -143,10 +143,10 @@ LEADERS = {
         Pyukumuku @ Oran Berry   | 21 | Innards Out   | Impish  | 20 HP                      | Soak / Counter / Mirror Coat / Taunt
         Lanturn @ Oran Berry     | 22 | Volt Absorb   | Calm    | 20 HP                      | Bubble Beam / Charge Beam / Icy Wind / Flail'''),
     'MARLEY': (22, BOSS, '''
-        Gloom @ Oran Berry       | 26 | Chlorophyll   | Bold    | 100 HP / 80 Def            | Giga Drain / Acid / Stun Spore / Toxic
-        Roselia @ Focus Sash     | 26 | Natural Cure  | Timid   | 100 SpA / 80 Spe           | Toxic Spikes / Giga Drain / Leech Seed / Venoshock
-        Misdreavus @ Eviolite    | 27 | Levitate      | Bold    | 100 HP / 80 Def            | Will-O-Wisp / Hex / Dazzling Gleam / Confuse Ray
-        Seviper @ Sitrus Berry   | 27 | Shed Skin     | Adamant | 100 Atk / 80 Spe           | Poison Jab / Night Slash / Glare / Sucker Punch
+        Gloom @ Oran Berry       | 24 | Chlorophyll   | Bold    | 100 HP / 80 Def            | Giga Drain / Acid / Stun Spore / Moonlight
+        Roselia @ Oran Berry     | 25 | Natural Cure  | Timid   | 100 SpA / 80 Spe           | Toxic Spikes / Mega Drain / Leech Seed / Stun Spore
+        Misdreavus @ Oran Berry  | 25 | Levitate      | Bold    | 100 HP / 80 Def            | Will-O-Wisp / Hex / Dazzling Gleam / Confuse Ray
+        Seviper @ Sitrus Berry   | 26 | Shed Skin     | Adamant | 100 Atk / 80 Spe           | Poison Jab / Night Slash / Glare / Sucker Punch
         Gengar @ Spell Tag       | 28 | Cursed Body   | Timid   | 100 SpA / 80 Spe           | Shadow Ball / Sludge Bomb / Icy Wind / Confuse Ray'''),
     'GIDEON': (24, BOSS, '''
         Snorunt @ Focus Sash     | 32 | Inner Focus   | Timid   | 128 HP / 128 Spe           | Spikes / Icy Wind / Hex / Protect

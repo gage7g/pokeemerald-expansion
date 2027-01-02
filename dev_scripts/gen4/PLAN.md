@@ -38,7 +38,9 @@ Owner, Jan 2: "i pre approve everything" = the work in this plan goes into maps-
 Not without the owner asking for it by name: new-region, battle or trainer pictures, releases.
 
 ## Video log and small bugs it found
-- [x] Part 1 (part1a 8 min, part1b 17 min) sent Jan 2. Next: Part 2 (gym 2, Gene)
+- [x] Part 1 (part1a 8 min, part1b 17 min) sent Jan 2. 
+- [x] Part 2 (part2, 18 min) sent Jan 2. Next: Part 3 (gym 3, Locus)
+- [x] Marley made easier (robot lost 7 of 7 at the cap)
 - [x] "gained 0 Exp. Points!" at the level cap: hide it
 - [x] Brooks thanks the player for the PYUKUMUKU although that did not happen
 - [x] title screen shows "SEL New Game" in the corner (test shortcut?)

@@ -15429,7 +15429,7 @@ AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mo
 Starting Status: Swamp Player
 
 Gloom @ Oran Berry
-Level: 26
+Level: 24
 Ability: Chlorophyll
 IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 EVs: 100 HP / 80 Def
@@ -15437,21 +15437,21 @@ Nature: Bold
 - Giga Drain
 - Acid
 - Stun Spore
-- Toxic
+- Moonlight
 
-Roselia @ Focus Sash
-Level: 26
+Roselia @ Oran Berry
+Level: 25
 Ability: Natural Cure
 IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 EVs: 100 SpA / 80 Spe
 Nature: Timid
 - Toxic Spikes
-- Giga Drain
+- Mega Drain
 - Leech Seed
-- Venoshock
+- Stun Spore
 
-Misdreavus @ Eviolite
-Level: 27
+Misdreavus @ Oran Berry
+Level: 25
 Ability: Levitate
 IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 EVs: 100 HP / 80 Def
@@ -15462,7 +15462,7 @@ Nature: Bold
 - Confuse Ray
 
 Seviper @ Sitrus Berry
-Level: 27
+Level: 26
 Ability: Shed Skin
 IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 EVs: 100 Atk / 80 Spe
