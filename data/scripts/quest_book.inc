@@ -114,7 +114,8 @@ SH_EventScript_AlmondQuests::
 	giveitem ITEM_POKE_BALL, 5
 	goto_if_eq VAR_RESULT, FALSE, SH_EventScript_FirstEntriesFull
 	completequest QUEST_FIRST_ENTRIES
-	return
+	release
+	end	@ no Pokedex check in the same talk
 
 SH_EventScript_FirstEntriesFull::
 	msgbox SH_Text_FirstEntriesFull

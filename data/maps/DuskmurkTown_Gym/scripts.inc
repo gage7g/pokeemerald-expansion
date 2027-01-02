@@ -127,7 +127,7 @@ DuskmurkTown_Gym_Text_ExplainTM:
 	.string "the marsh. Something's wrong there.$"
 
 DuskmurkTown_Gym_Text_NoRoom:
-	.string "Your bag is full.$"
+	.string "Your BAG is full.$"
 
 DuskmurkTown_Gym_Text_MarleyPostBattle:
 	.string "MARLEY: The marsh will remember you.$"

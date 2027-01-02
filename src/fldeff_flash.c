@@ -4,6 +4,7 @@
 #include "event_data.h"
 #include "event_scripts.h"
 #include "field_effect.h"
+#include "field_screen_effect.h"
 #include "fldeff.h"
 #include "gpu_regs.h"
 #include "main.h"
@@ -157,6 +158,9 @@ static bool8 TryDoMapTransition(void)
         RunMapPreviewScreenNonFade(gMapHeader.regionMapSectionId);
         return TRUE;
     }
+
+    if (IsWarpFadeDoneByScript()) // Shining Helix: no cave flash in story scenes that are already black or white
+        return FALSE;
 
     for (i = 0; sTransitionTypes[i].fromType; i++)
     {

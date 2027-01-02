@@ -4,6 +4,7 @@
 extern const s32 gMaxFlashLevel;
 
 void WarpFadeInScreen(void);
+bool32 IsWarpFadeDoneByScript(void);
 void WarpFadeOutScreen(void);
 void FadeInFromBlack(void);
 void FadeInFromWhite(void);

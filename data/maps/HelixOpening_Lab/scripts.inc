@@ -892,7 +892,7 @@ HelixOpening_Movement_CodonLooksAtNidorino:
 
 HelixOpening_Text_Scientist1:
 	.string "SCIENTIST: The micro-dose is set.\n"
-	.string "Deoxys DNA, then the radiation.$"
+	.string "DEOXYS DNA, then the radiation.$"
 
 HelixOpening_Text_LabGene1:
 	.string "GENE: Then what are we waiting\n"
@@ -904,7 +904,7 @@ HelixOpening_Text_LabGene2:
 
 HelixOpening_Text_Scientist2:
 	.string "SCIENTIST: The readings are\n"
-	.string "spiking! It's Deoxys!\p"
+	.string "spiking! It's DEOXYS!\p"
 	.string "We have to shut it down!$"
 
 HelixOpening_Text_LabGene3:
@@ -913,7 +913,7 @@ HelixOpening_Text_LabGene3:
 HelixOpening_Text_Scientist3:
 	.string "SCIENTIST: Its colors… changed!\p"
 	.string "The DNA rewrote its pigment.\n"
-	.string "It's a shiny Pokémon!$"
+	.string "It's a shiny POKéMON!$"
 
 HelixOpening_Text_LabGene4:
 	.string "GENE: Collectors on every island\n"
@@ -930,7 +930,7 @@ HelixOpening_Text_LabGene5:
 	.string "As many as we want.$"
 
 HelixOpening_Text_LabCodon3:
-	.string "CODON: Then this is where Helix\n"
+	.string "CODON: Then this is where HELIX\n"
 	.string "begins.$"
 
 HelixOpening_Text_Title:

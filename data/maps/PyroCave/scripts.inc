@@ -67,4 +67,4 @@ PyroCave_EventScript_Rig::
 
 PyroCave_Text_Rig:
 	.string "A HELIX drilling rig. The meter\n"
-	.string "is stuck on 1200 metres.$"
+	.string "is stuck on 1200 meters.$"
