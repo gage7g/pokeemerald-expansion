@@ -43,6 +43,9 @@ CloudRidge_Gym_EventScript_GymGuyWon::
 	end
 
 CloudRidge_Gym_EventScript_Leader::
+	goto_if_set FLAG_BADGE06_GET, CloudRidge_Gym_EventScript_LeaderReady	@ capture
+	goto_if_unset FLAG_SH_HELIX_RULE, SH_EventScript_TobiasWaits	@ capture
+CloudRidge_Gym_EventScript_LeaderReady::	@ capture
 	trainerbattle_single TRAINER_LEADER_TOBIAS, CloudRidge_Gym_Text_LeaderIntro, CloudRidge_Gym_Text_LeaderDefeat, CloudRidge_Gym_EventScript_Defeated, NO_MUSIC
 	goto_if_unset FLAG_GOT_TM_FROM_TOBIAS, CloudRidge_Gym_EventScript_GiveTM
 	call SH_EventScript_GiveHmRockSmash	@ quest book

@@ -9571,6 +9571,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     const u16 gOverworldPalette_Larvitar[] = INCGFX_U16("graphics/pokemon/larvitar/overworld_normal.pal", ".gbapal");
     const u16 gShinyOverworldPalette_Larvitar[] = INCGFX_U16("graphics/pokemon/larvitar/overworld_shiny.pal", ".gbapal");
+    const u16 gSyntheticOverworldPalette_Larvitar[] = INCGFX_U16("graphics/pokemon/larvitar/overworld_synthetic.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
@@ -9598,6 +9599,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     const u16 gOverworldPalette_Pupitar[] = INCGFX_U16("graphics/pokemon/pupitar/overworld_normal.pal", ".gbapal");
     const u16 gShinyOverworldPalette_Pupitar[] = INCGFX_U16("graphics/pokemon/pupitar/overworld_shiny.pal", ".gbapal");
+    const u16 gSyntheticOverworldPalette_Pupitar[] = INCGFX_U16("graphics/pokemon/pupitar/overworld_synthetic.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
@@ -11448,6 +11450,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     const u16 gOverworldPalette_Aron[] = INCGFX_U16("graphics/pokemon/aron/overworld_normal.pal", ".gbapal");
     const u16 gShinyOverworldPalette_Aron[] = INCGFX_U16("graphics/pokemon/aron/overworld_shiny.pal", ".gbapal");
+    const u16 gSyntheticOverworldPalette_Aron[] = INCGFX_U16("graphics/pokemon/aron/overworld_synthetic.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
@@ -11475,6 +11478,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     const u16 gOverworldPalette_Lairon[] = INCGFX_U16("graphics/pokemon/lairon/overworld_normal.pal", ".gbapal");
     const u16 gShinyOverworldPalette_Lairon[] = INCGFX_U16("graphics/pokemon/lairon/overworld_shiny.pal", ".gbapal");
+    const u16 gSyntheticOverworldPalette_Lairon[] = INCGFX_U16("graphics/pokemon/lairon/overworld_synthetic.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
@@ -11546,6 +11550,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     const u16 gOverworldPalette_Meditite[] = INCGFX_U16("graphics/pokemon/meditite/overworld_normal.pal", ".gbapal");
     const u16 gShinyOverworldPalette_Meditite[] = INCGFX_U16("graphics/pokemon/meditite/overworld_shiny.pal", ".gbapal");
+    const u16 gSyntheticOverworldPalette_Meditite[] = INCGFX_U16("graphics/pokemon/meditite/overworld_synthetic.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
@@ -11581,6 +11586,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     const u16 gOverworldPalette_Medicham[] = INCGFX_U16("graphics/pokemon/medicham/overworld_normal.pal", ".gbapal");
     const u16 gShinyOverworldPalette_Medicham[] = INCGFX_U16("graphics/pokemon/medicham/overworld_shiny.pal", ".gbapal");
+    const u16 gSyntheticOverworldPalette_Medicham[] = INCGFX_U16("graphics/pokemon/medicham/overworld_synthetic.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
@@ -15411,6 +15417,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     const u16 gOverworldPalette_Riolu[] = INCGFX_U16("graphics/pokemon/riolu/overworld_normal.pal", ".gbapal");
     const u16 gShinyOverworldPalette_Riolu[] = INCGFX_U16("graphics/pokemon/riolu/overworld_shiny.pal", ".gbapal");
+    const u16 gSyntheticOverworldPalette_Riolu[] = INCGFX_U16("graphics/pokemon/riolu/overworld_synthetic.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
@@ -15427,6 +15434,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     const u16 gOverworldPalette_Lucario[] = INCGFX_U16("graphics/pokemon/lucario/overworld_normal.pal", ".gbapal");
     const u16 gShinyOverworldPalette_Lucario[] = INCGFX_U16("graphics/pokemon/lucario/overworld_shiny.pal", ".gbapal");
+    const u16 gSyntheticOverworldPalette_Lucario[] = INCGFX_U16("graphics/pokemon/lucario/overworld_synthetic.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 

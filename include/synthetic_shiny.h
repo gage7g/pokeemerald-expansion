@@ -14,4 +14,7 @@ void Script_MakePartyMonSynthetic(void);
 // Recolors that object with its synthetic overworld palette (cutscenes).
 void Script_MakeObjectSynthetic(void);
 
+// The synthetic overworld palette if the current map shows its shinies that way (cells of Magmaw), or NULL.
+const u16 *GetSyntheticOverworldPaletteForMap(u16 species);
+
 #endif // GUARD_SYNTHETIC_SHINY_H

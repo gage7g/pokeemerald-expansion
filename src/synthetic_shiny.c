@@ -73,9 +73,18 @@ void Script_HighestPartyLevel(void)
 #include "event_object_movement.h"
 #include "palette.h"
 #include "sprite.h"
+#include "constants/maps.h"
 
 #if OW_POKEMON_OBJECT_EVENTS && OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
 extern const u16 gSyntheticOverworldPalette_Nidorino[];
+extern const u16 gSyntheticOverworldPalette_Aron[];
+extern const u16 gSyntheticOverworldPalette_Lairon[];
+extern const u16 gSyntheticOverworldPalette_Riolu[];
+extern const u16 gSyntheticOverworldPalette_Lucario[];
+extern const u16 gSyntheticOverworldPalette_Larvitar[];
+extern const u16 gSyntheticOverworldPalette_Pupitar[];
+extern const u16 gSyntheticOverworldPalette_Meditite[];
+extern const u16 gSyntheticOverworldPalette_Medicham[];
 extern const u16 gSyntheticOverworldPalette_Genesect[];
 #endif
 
@@ -86,11 +95,35 @@ static const u16 *GetSyntheticOverworldPalette(u16 species)
     {
     case SPECIES_NIDORINO:
         return gSyntheticOverworldPalette_Nidorino;
+    case SPECIES_ARON:
+        return gSyntheticOverworldPalette_Aron;
+    case SPECIES_LAIRON:
+        return gSyntheticOverworldPalette_Lairon;
+    case SPECIES_RIOLU:
+        return gSyntheticOverworldPalette_Riolu;
+    case SPECIES_LUCARIO:
+        return gSyntheticOverworldPalette_Lucario;
+    case SPECIES_LARVITAR:
+        return gSyntheticOverworldPalette_Larvitar;
+    case SPECIES_PUPITAR:
+        return gSyntheticOverworldPalette_Pupitar;
+    case SPECIES_MEDITITE:
+        return gSyntheticOverworldPalette_Meditite;
+    case SPECIES_MEDICHAM:
+        return gSyntheticOverworldPalette_Medicham;
     case SPECIES_GENESECT:
         return gSyntheticOverworldPalette_Genesect;
     }
 #endif
     return NULL;
+}
+
+// The workers in the cells of Magmaw are failed Helix shinies: every shiny Pokemon on that map has the wrong colors.
+const u16 *GetSyntheticOverworldPaletteForMap(u16 species)
+{
+    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_MAGMAW_CELLS) || gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_MAGMAW_CELLS))
+        return NULL;
+    return GetSyntheticOverworldPalette(species);
 }
 
 void Script_MakeObjectSynthetic(void)
