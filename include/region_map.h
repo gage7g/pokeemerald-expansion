@@ -139,6 +139,7 @@ enum RegionMapType GetRegionMapType(u32 mapSecId);
 
 //Pokenav Fly funcs
 u32 FilterFlyDestination(struct RegionMap* regionMap);
+void SetVisitedTownFlag(void);
 void SetFlyDestination(struct RegionMap* regionMap);
 
 extern const struct RegionMapLocation gRegionMapEntries[];

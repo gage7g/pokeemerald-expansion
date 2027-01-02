@@ -23,6 +23,7 @@
 #include "region_map.h"
 #include "decompress.h"
 #include "constants/region_map_sections.h"
+#include "constants/helix_story.h"
 #include "heal_location.h"
 #include "constants/field_specials.h"
 #include "constants/heal_locations.h"
@@ -440,7 +441,7 @@ static const u8 sMapHealLocations[][3] =
     [MAPSEC_CELADON_CITY] = {MAP_GROUP(MAP_CELADON_CITY), MAP_NUM(MAP_CELADON_CITY), HEAL_LOCATION_CELADON_CITY},
     [MAPSEC_FUCHSIA_CITY] = {MAP_GROUP(MAP_FUCHSIA_CITY), MAP_NUM(MAP_FUCHSIA_CITY), HEAL_LOCATION_FUCHSIA_CITY},
     [MAPSEC_CINNABAR_ISLAND] = {MAP_GROUP(MAP_CINNABAR_ISLAND), MAP_NUM(MAP_CINNABAR_ISLAND), HEAL_LOCATION_CINNABAR_ISLAND},
-    [MAPSEC_INDIGO_PLATEAU] = {MAP_GROUP(MAP_INDIGO_PLATEAU_EXTERIOR), MAP_NUM(MAP_INDIGO_PLATEAU_EXTERIOR), HEAL_LOCATION_INDIGO_PLATEAU},
+    [MAPSEC_POKEMON_LEAGUE] = {MAP_GROUP(MAP_MAREA_LEAGUE_PLAZA), MAP_NUM(MAP_MAREA_LEAGUE_PLAZA), HEAL_LOCATION_INDIGO_PLATEAU},
     [MAPSEC_SAFFRON_CITY] = {MAP_GROUP(MAP_SAFFRON_CITY), MAP_NUM(MAP_SAFFRON_CITY), HEAL_LOCATION_SAFFRON_CITY},
     [MAPSEC_ROUTE_4_POKECENTER] = {MAP_GROUP(MAP_ROUTE4), MAP_NUM(MAP_ROUTE4), HEAL_LOCATION_ROUTE4},
     [MAPSEC_ROUTE_10_POKECENTER] = {MAP_GROUP(MAP_ROUTE10), MAP_NUM(MAP_ROUTE10), HEAL_LOCATION_ROUTE10},
@@ -1162,6 +1163,9 @@ void PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(s16 x, s16 y)
 
 enum RegionMapType GetRegionMapType(u32 mapSecId)
 {
+    if (IS_FRLG) // Shining Helix: Marea is one page, whatever name slot a map uses
+        return REGION_MAP_KANTO;
+
     switch (GetRegionForSectionId(mapSecId))
     {
     case REGION_KANTO:
@@ -1191,6 +1195,9 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
     }
     y -= MAPCURSOR_Y_MIN;
     x -= MAPCURSOR_X_MIN;
+
+    if (IS_FRLG) // Shining Helix: one page
+        return sRegionMapSections_Kanto[y][x];
 
     switch (GetCurrentRegion())
     {
@@ -1480,7 +1487,7 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
         return FlagGet(FLAG_WORLD_MAP_FUCHSIA_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_CINNABAR_ISLAND:
         return FlagGet(FLAG_WORLD_MAP_CINNABAR_ISLAND) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
-    case MAPSEC_INDIGO_PLATEAU:
+    case MAPSEC_POKEMON_LEAGUE: // Shining Helix: the League on Magmaw. MAPSEC_INDIGO_PLATEAU is the old Victory Road.
         return FlagGet(FLAG_WORLD_MAP_INDIGO_PLATEAU_EXTERIOR) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_SAFFRON_CITY:
         return FlagGet(FLAG_WORLD_MAP_SAFFRON_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
@@ -2241,11 +2248,6 @@ static const struct FlyLocation sFlyLocations[] =
     },
     {
         .regionMapType = REGION_MAP_KANTO,
-        .mapsec = MAPSEC_LAVENDER_TOWN,
-        .flag = FLAG_WORLD_MAP_LAVENDER_TOWN,
-    },
-    {
-        .regionMapType = REGION_MAP_KANTO,
         .mapsec = MAPSEC_VERMILION_CITY,
         .flag = FLAG_WORLD_MAP_VERMILION_CITY,
     },
@@ -2266,7 +2268,7 @@ static const struct FlyLocation sFlyLocations[] =
     },
     {
         .regionMapType = REGION_MAP_KANTO,
-        .mapsec = MAPSEC_INDIGO_PLATEAU,
+        .mapsec = MAPSEC_POKEMON_LEAGUE,
         .flag = FLAG_WORLD_MAP_INDIGO_PLATEAU_EXTERIOR,
     },
     {
@@ -2309,18 +2311,35 @@ static const struct FlyLocation sFlyLocations[] =
         .mapsec = MAPSEC_SIX_ISLAND,
         .flag = FLAG_WORLD_MAP_SIX_ISLAND,
     },
-    {
-        .regionMapType = REGION_MAP_KANTO,
-        .mapsec = MAPSEC_ROUTE_4_POKECENTER,
-        .flag = FLAG_WORLD_MAP_ROUTE4_POKEMON_CENTER_1F,
-    },
-    {
-        .regionMapType = REGION_MAP_KANTO,
-        .mapsec = MAPSEC_ROUTE_10_POKECENTER,
-        .flag = FLAG_WORLD_MAP_ROUTE10_POKEMON_CENTER_1F,
-    },
 };
 
+
+// Shining Helix: called on every map change. Coming to a town lets you FLY back to it.
+void SetVisitedTownFlag(void)
+{
+    static const struct { u16 map; u16 flag; } sTowns[] =
+    {
+        {MAP_TIDEMARK_TOWN,      FLAG_WORLD_MAP_PALLET_TOWN},
+        {MAP_DUSKMURK_TOWN,      FLAG_WORLD_MAP_VIRIDIAN_CITY},
+        {MAP_GLACIA_CITY,        FLAG_WORLD_MAP_PEWTER_CITY},
+        {MAP_DUNE_SCAR,          FLAG_WORLD_MAP_CERULEAN_CITY},
+        {MAP_LUMARA_CITY,        FLAG_WORLD_MAP_CELADON_CITY},
+        {MAP_CLOUD_RIDGE,        FLAG_WORLD_MAP_SAFFRON_CITY},
+        {MAP_DRAKESHIRE,         FLAG_WORLD_MAP_FUCHSIA_CITY},
+        {MAP_NIGHTFALL_CITY,     FLAG_WORLD_MAP_VERMILION_CITY},
+        {MAP_MAGMAW,             FLAG_WORLD_MAP_CINNABAR_ISLAND},
+        {MAP_MAREA_LEAGUE_PLAZA, FLAG_WORLD_MAP_INDIGO_PLATEAU_EXTERIOR},
+    };
+    u32 i, map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+
+    if (map == MAP_MAGMAW && VarGet(VAR_SH_FINALE) < SHF_ST_LEAGUE)
+        return; // still HELIX's island: open one year after the raid, like the ferry
+    for (i = 0; i < ARRAY_COUNT(sTowns); i++)
+    {
+        if (sTowns[i].map == map)
+            FlagSet(sTowns[i].flag);
+    }
+}
 
 // Sprite data for SpriteCB_FlyDestIcon
 #define sIconMapSec   data[0]

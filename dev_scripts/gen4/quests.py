@@ -68,7 +68,7 @@ HOOKS = [
 # No map gives the HMs either, so no cut tree, boulder, water or cracked rock could ever be passed. Set to False to turn it off.
 HM_GIFTS = True
 if HM_GIFTS:
-    for m, leader, hm in (('DuskmurkTown_Gym', 'Marley', 'Cut'), ('DuneScar_Gym', 'Apollo', 'Strength'),
+    for m, leader, hm in (('DuskmurkTown_Gym', 'Marley', 'Cut'), ('GlaciaCity_Gym', 'Gideon', 'Fly'), ('DuneScar_Gym', 'Apollo', 'Strength'),
                           ('LumaraCity_Gym', 'Leader', 'Surf'), ('CloudRidge_Gym', 'Leader', 'RockSmash')):
         call = 'call SH_EventScript_GiveHm' + hm
         HOOKS += [(m, 'GiveTM', 'msgbox %s_Text_ExplainTM' % m, call), (m, leader, 'goto_if_unset FLAG_GOT_TM_FROM_', call)]

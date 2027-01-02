@@ -51,6 +51,7 @@
 #include "palette.h"
 #include "play_time.h"
 #include "random.h"
+#include "region_map.h"
 #include "roamer.h"
 #include "rotating_gate.h"
 #include "rtc.h"
@@ -883,6 +884,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     LoadCurrentMapData();
     LoadObjEventTemplatesFromHeader();
     TrySetMapSaveWarpStatus();
+    SetVisitedTownFlag();
     ClearTempFieldEventData();
     ResetDexNavSearch();
     ResetCyclingRoadChallengeData();
@@ -948,6 +950,7 @@ static void LoadMapFromWarp(bool32 a1)
 
     CheckLeftFriendsSecretBase();
     TrySetMapSaveWarpStatus();
+    SetVisitedTownFlag();
     ClearTempFieldEventData();
     ResetDexNavSearch();
     // reset hours override on every warp
