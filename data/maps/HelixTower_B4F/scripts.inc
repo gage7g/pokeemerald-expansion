@@ -9,8 +9,9 @@ HelixTower_B4F_OnLoad:
 	end
 
 HelixTower_B4F_OnTransition:
+	call SH_TowerLab_OnTransition	@ capture
 	setvar VAR_ELEVATOR_FLOOR, 0
-	call_if_set FLAG_HELIX_TOWER_CODON_BEATEN, HelixTower_B4F_EventScript_NoCodonScene
+	call_if_ge VAR_SH_STORY, SH_ST_CODON_BEATEN, HelixTower_B4F_EventScript_NoCodonScene
 	end
 
 HelixTower_B4F_EventScript_MonPoochyena::
@@ -219,16 +220,17 @@ HelixTower_B4F_EventScript_CodonScene::
 	applymovement LOCALID_PLAYER, HelixTower_B4F_Movement_WalkIn
 	waitmovement 0
 	delay 30
-	msgbox HelixTower_B4F_Text_Codon1
+	msgbox SH_TowerLab_Text_Codon1
 	closemessage
 	applymovement LOCALID_HELIX_TOWER_CODON, HelixTower_B4F_Movement_Turn
 	waitmovement 0
 	playbgm MUS_RG_ENCOUNTER_ROCKET, FALSE
-	msgbox HelixTower_B4F_Text_Codon2
+	msgbox SH_TowerLab_Text_Codon2
+	msgbox SH_TowerLab_Text_Codon3
 	closemessage
-	trainerbattle_no_intro TRAINER_HELIX_ADMIN_CODON_1, HelixTower_B4F_Text_CodonDefeat
+	trainerbattle_no_intro TRAINER_HELIX_ADMIN_CODON_1, SH_TowerLab_Text_CodonDefeat
 	setflag FLAG_HELIX_TOWER_CODON_BEATEN
-	goto HelixTower_EventScript_AfterCodon
+	goto SH_TowerLab_EventScript_AfterCodon
 
 @ ################################################################
 @ ###  HOOK: the capture scene starts here.                    ###

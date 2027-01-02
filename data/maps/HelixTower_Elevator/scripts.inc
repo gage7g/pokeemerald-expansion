@@ -63,6 +63,7 @@ HelixTower_Elevator_EventScript_To4F::
 	goto HelixTower_Elevator_EventScript_Exit
 
 HelixTower_Elevator_EventScript_ToB4F::
+	goto_if_ge VAR_SH_STORY, SH_ST_CODON_BEATEN, SH_Tower_EventScript_PanelDead	@ capture
 	goto_if_eq VAR_ELEVATOR_FLOOR, 0, HelixTower_Elevator_EventScript_Exit
 	goto_if_unset FLAG_HELIX_TOWER_LIFT_UNLOCKED, HelixTower_Elevator_EventScript_Locked
 	specialvar VAR_RESULT, CountPartyNonEggMons
