@@ -124,7 +124,7 @@ PLACES = {
 #        AI (names as in trainers.party)                                       IVs   TM moves?  item of the last POKéMON
 BASIC = 'Check Bad Move / Try To Faint / Check Viability'
 SMART = BASIC + ' / Smart Mon Choices'
-BOSS = BASIC + ' / Smart Switching / Smart Mon Choices / HP Aware'
+BOSS = BASIC + ' / Smart Switching / Smart Mon Choices / HP Aware / Ace Pokemon'
 TIERS = {0: ('Check Bad Move / Try To Faint',                                  8,    False,     None),
          1: (BASIC,                                                            14,   False,     'Oran Berry'),
          2: (BASIC,                                                            18,   True,      'Oran Berry'),
@@ -137,23 +137,23 @@ GENTLE = ['YOUNGSTER_BEN']                                                     #
 # name: (IVs, AI, team). One line per POKéMON: Name @ item | level | ability | nature | EVs | four moves
 ATK, SPA, HP_A, HP_S = '252 Atk / 4 SpD / 252 Spe', '252 SpA / 4 SpD / 252 Spe', '252 HP / 252 Atk / 4 SpD', '252 HP / 252 SpA / 4 SpD'
 LEADERS = {
-    'BROOKS': (20, SMART, '''
-        Krabby @ Mystic Water    | 20 | Hyper Cutter  | Adamant | 60 Atk / 40 Spe            | Razor Shell / Metal Claw / Rock Tomb / Protect
-        Staryu @ Oran Berry      | 20 | Natural Cure  | Timid   | 60 SpA / 40 Spe            | Water Pulse / Psybeam / Confuse Ray / Rapid Spin
+    'BROOKS': (20, SMART + ' / Ace Pokemon', '''
+        Krabby @ Oran Berry      | 20 | Hyper Cutter  | Adamant | 60 HP / 40 Spe             | Bubble Beam / Metal Claw / Rock Tomb / Protect
+        Staryu @ Oran Berry      | 20 | Natural Cure  | Timid   | 100 Spe                    | Water Pulse / Psybeam / Confuse Ray / Rapid Spin
         Pyukumuku @ Oran Berry   | 21 | Innards Out   | Impish  | 100 HP                     | Toxic / Soak / Counter / Protect
-        Lanturn @ Sitrus Berry   | 22 | Volt Absorb   | Modest  | 100 SpA                    | Bubble Beam / Charge Beam / Icy Wind / Confuse Ray'''),
+        Lanturn @ Sitrus Berry   | 22 | Volt Absorb   | Calm    | 100 HP                     | Water Pulse / Charge Beam / Icy Wind / Confuse Ray'''),
     'MARLEY': (22, BOSS, '''
-        Gloom @ Black Sludge     | 26 | Chlorophyll   | Bold    | 100 HP / 80 Def            | Giga Drain / Sludge Bomb / Sleep Powder / Moonlight
-        Roselia @ Focus Sash     | 26 | Natural Cure  | Timid   | 100 SpA / 80 Spe           | Toxic Spikes / Giga Drain / Leech Seed / Sludge Bomb
+        Gloom @ Oran Berry       | 26 | Chlorophyll   | Bold    | 100 HP / 80 Def            | Giga Drain / Acid / Stun Spore / Toxic
+        Roselia @ Focus Sash     | 26 | Natural Cure  | Timid   | 100 SpA / 80 Spe           | Toxic Spikes / Giga Drain / Leech Seed / Venoshock
         Misdreavus @ Eviolite    | 27 | Levitate      | Bold    | 100 HP / 80 Def            | Will-O-Wisp / Hex / Dazzling Gleam / Confuse Ray
         Seviper @ Sitrus Berry   | 27 | Shed Skin     | Adamant | 100 Atk / 80 Spe           | Poison Jab / Night Slash / Glare / Sucker Punch
-        Gengar @ Spell Tag       | 28 | Cursed Body   | Timid   | 100 SpA / 80 Spe           | Shadow Ball / Sludge Bomb / Icy Wind / Hypnosis'''),
+        Gengar @ Spell Tag       | 28 | Cursed Body   | Timid   | 100 SpA / 80 Spe           | Shadow Ball / Sludge Bomb / Icy Wind / Confuse Ray'''),
     'GIDEON': (24, BOSS, '''
         Snorunt @ Focus Sash     | 32 | Inner Focus   | Timid   | 128 HP / 128 Spe           | Spikes / Icy Wind / Hex / Protect
         Sneasel @ Never-Melt Ice | 32 | Inner Focus   | Jolly   | 128 Atk / 128 Spe          | Fake Out / Ice Punch / Knock Off / Brick Break
         Vanillish @ Eviolite     | 33 | Snow Cloak    | Calm    | 128 HP / 128 SpD           | Aurora Veil / Ice Beam / Flash Cannon / Taunt
         Froslass @ Spell Tag     | 33 | Cursed Body   | Timid   | 128 SpA / 128 Spe          | Ice Beam / Shadow Ball / Will-O-Wisp / Confuse Ray
-        Mamoswine @ Sitrus Berry | 34 | Thick Fat     | Adamant | 128 HP / 128 Atk           | Icicle Crash / Earthquake / Ice Shard / Rock Slide'''),
+        Mamoswine @ Sitrus Berry | 34 | Thick Fat     | Adamant | 128 HP / 128 Atk           | Icicle Crash / Bulldoze / Ice Shard / Rock Slide'''),
     'APOLLO': (26, BOSS, '''
         Rhyhorn @ Eviolite       | 36 | Rock Head     | Impish  | 200 HP / 128 Def           | Stealth Rock / Earthquake / Rock Slide / Fire Fang
         Coalossal @ Passho Berry | 36 | Steam Engine  | Modest  | 200 SpA / 128 Spe          | Flamethrower / Power Gem / Earth Power / Will-O-Wisp
@@ -164,7 +164,7 @@ LEADERS = {
         Emolga @ Electric Seed   | 45 | Motor Drive   | Jolly   | 252 Atk / 4 SpD / 252 Spe  | Acrobatics / Nuzzle / Taunt / Volt Switch
         Kilowattrel @ Sharp Beak | 45 | Volt Absorb   | Timid   | 252 SpA / 4 SpD / 252 Spe  | Thunderbolt / Hurricane / Volt Switch / Roost
         Electrode @ Light Clay   | 45 | Static        | Timid   | 252 HP / 4 SpA / 252 Spe   | Light Screen / Thunderbolt / Foul Play / Taunt
-        Eelektross @ Eelektrossite | 46 | Levitate    | Modest  | 252 HP / 252 SpA / 4 SpD   | Thunderbolt / Flamethrower / Giga Drain / Drain Punch
+        Eelektross @ Eelektrossite | 46 | Levitate    | Modest  | 252 HP / 252 SpD / 4 SpA   | Thunderbolt / Crunch / Giga Drain / Drain Punch
         Toxtricity @ Throat Spray | 47 | Punk Rock    | Modest  | 252 SpA / 4 SpD / 252 Spe  | Overdrive / Sludge Bomb / Hyper Voice / Shift Gear'''),
     'TOBIAS': (30, BOSS, '''
         Hitmontop @ Leftovers    | 52 | Intimidate    | Impish  | 252 HP / 4 Atk / 252 Def   | Close Combat / Triple Axel / Stone Edge / Rapid Spin

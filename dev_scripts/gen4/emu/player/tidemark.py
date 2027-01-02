@@ -14,7 +14,6 @@ def fight(*people):
             g.heal(.7); m, q = g.map, g.pos; r = g.person(p)
             if not home(m, q): break
 lost = []
-if len(sys.argv) > 4: g.run(600)
 g.run(600)
 for i in range(4): g.press('START', 5, 60)
 for i in range(600):
@@ -36,11 +35,12 @@ g.use('MAP_TIDEMARK_WOODS_CAVE'); wild(4, ('JOLTIK', 'GEODUDE', 'WOOBAT'), 5); g
 g.heal(.9); g.edge('down', 'TidemarkPoint'); wild(3, ('HELIOPTILE', 'WATTREL', 'PICHU'), 5); fight('Calvin'); wild(2, (), 5)
 g.heal(.9); g.warp('MAP_TIDEMARK_TOWN', 32, 12); fight('Richard', 'Nora'); g.save('town_%d' % ST)
 print('== at the GYM door: levels', [m[0] for m in g.party()], 'lost', lost, 'heals', g.heals)
-g.use('MAP_TIDEMARK_TOWN_GYM'); fight('Luis', 'Diana'); g.heal(); g.save('gym_%d' % ST)
-print('== before BROOKS: levels', [m[0] for m in g.party()]); 
+g.use('MAP_TIDEMARK_TOWN_GYM'); g.talk(7, 22); g.talk(17, 14); g.talk(7, 22); fight('Luis', 'Diana'); g.heal(); g.save('gym_%d' % ST)   # the two cranks move the rafts
+print('== before BROOKS: levels', [m[0] for m in g.party()], g.pos)
 for t in range(4):
-    g.person('Brooks'); print('\n'.join(l for l in g.battles[-1]['log'] if l.startswith('--'))); print('badge', g.flag('FLAG_BADGE01_GET'), 'try', t + 1, [m for m in g.party()])
+    random.random(); n = len(g.battles); m, q = g.map, g.pos; r = g.person('Brooks')
+    if len(g.battles) == n: print('no battle:', r); break
+    print('\n'.join(l for l in g.battles[-1]['log'] if l.startswith('--'))); print('badge', g.flag('FLAG_BADGE01_GET'), 'try', t + 1, g.party())
     if g.flag('FLAG_BADGE01_GET'): break
-    g.heal()
-    if g.name != 'TidemarkTown_Gym': break
+    g.heal(); g.warp(m, *q); g.run(17 * t + 5)
 g.shot('brooks%d' % ST); print('lost to', lost)

@@ -15370,16 +15370,16 @@ Pic: Leader Brooks
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices / Ace Pokemon
 Starting Status: Weather Rain
 
-Krabby @ Mystic Water
+Krabby @ Oran Berry
 Level: 20
 Ability: Hyper Cutter
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-EVs: 60 Atk / 40 Spe
+EVs: 60 HP / 40 Spe
 Nature: Adamant
-- Razor Shell
+- Bubble Beam
 - Metal Claw
 - Rock Tomb
 - Protect
@@ -15388,7 +15388,7 @@ Staryu @ Oran Berry
 Level: 20
 Ability: Natural Cure
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-EVs: 60 SpA / 40 Spe
+EVs: 100 Spe
 Nature: Timid
 - Water Pulse
 - Psybeam
@@ -15410,9 +15410,9 @@ Lanturn @ Sitrus Berry
 Level: 22
 Ability: Volt Absorb
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-EVs: 100 SpA
-Nature: Modest
-- Bubble Beam
+EVs: 100 HP
+Nature: Calm
+- Water Pulse
 - Charge Beam
 - Icy Wind
 - Confuse Ray
@@ -15425,19 +15425,19 @@ Pic: Leader Marley
 Gender: Female
 Music: Serious
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware / Ace Pokemon
 Starting Status: Swamp Player
 
-Gloom @ Black Sludge
+Gloom @ Oran Berry
 Level: 26
 Ability: Chlorophyll
 IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 EVs: 100 HP / 80 Def
 Nature: Bold
 - Giga Drain
-- Sludge Bomb
-- Sleep Powder
-- Moonlight
+- Acid
+- Stun Spore
+- Toxic
 
 Roselia @ Focus Sash
 Level: 26
@@ -15448,7 +15448,7 @@ Nature: Timid
 - Toxic Spikes
 - Giga Drain
 - Leech Seed
-- Sludge Bomb
+- Venoshock
 
 Misdreavus @ Eviolite
 Level: 27
@@ -15481,7 +15481,7 @@ Nature: Timid
 - Shadow Ball
 - Sludge Bomb
 - Icy Wind
-- Hypnosis
+- Confuse Ray
 
 
 === TRAINER_LEADER_GIDEON ===
@@ -15491,7 +15491,7 @@ Pic: Leader Gideon
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware / Ace Pokemon
 Starting Status: Weather Snow
 
 Snorunt @ Focus Sash
@@ -15545,7 +15545,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 EVs: 128 HP / 128 Atk
 Nature: Adamant
 - Icicle Crash
-- Earthquake
+- Bulldoze
 - Ice Shard
 - Rock Slide
 
@@ -15557,7 +15557,7 @@ Pic: Leader Apollo
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware / Ace Pokemon
 Starting Status: Weather Sun
 
 Rhyhorn @ Eviolite
@@ -15623,7 +15623,7 @@ Pic: Leader Royce
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware / Ace Pokemon
 Starting Status: Electric Terrain
 
 Emolga @ Electric Seed
@@ -15664,10 +15664,10 @@ Eelektross @ Eelektrossite
 Level: 46
 Ability: Levitate
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
-EVs: 252 HP / 252 SpA / 4 SpD
+EVs: 252 HP / 252 SpD / 4 SpA
 Nature: Modest
 - Thunderbolt
-- Flamethrower
+- Crunch
 - Giga Drain
 - Drain Punch
 
@@ -15690,7 +15690,7 @@ Pic: Leader Tobias
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware / Ace Pokemon
 Starting Status: Psychic Terrain
 
 Hitmontop @ Leftovers
@@ -15767,7 +15767,7 @@ Pic: Leader Venessa
 Gender: Female
 Music: Serious
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware / Ace Pokemon
 Starting Status: Stealth Rock Player
 
 Archaludon @ Power Herb
@@ -15843,7 +15843,7 @@ Pic: Leader Tyler
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices / HP Aware / Ace Pokemon
 Starting Status: Magic Room / Dark Move Boost
 
 Grimmsnarl

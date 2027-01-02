@@ -294,15 +294,18 @@ class Bot:
             s.press('RIGHT', 3, 40)
         s.press('A', 3, 20); s.press('A', 3, 60)
     def fight(s):
-        t0 = s.L.e_frames(); rec = dict(foes=[], map=s.name, log=[]); last = ''; pk = tr = balls = 0; trainer = s.r32(sy['gBattleTypeFlags']) >> 3 & 1; MV = sy['HandleInputChooseMove'] & ~1; PM = sy['CB2_UpdatePartyMenu'] & ~1
+        t0 = tl = s.L.e_frames(); rec = dict(foes=[], map=s.name, log=[]); last = ''; pk = tr = balls = 0; trainer = s.r32(sy['gBattleTypeFlags']) >> 3 & 1; MV = sy['HandleInputChooseMove'] & ~1; PM = sy['CB2_UpdatePartyMenu'] & ~1
         while s.inbattle and s.L.e_frames() - t0 < 250000:
             t = dec(s.block(sy['gDisplayedStringBattle'], 200)); f = s.r32(sy['gBattlerControllerFuncs']) & ~1
-            if t and t != last: last = t; rec['log'].append(t.replace('/', ' '))
+            if s.L.e_frames() - tl > 6000: s.shot('stuck_battle'); print('STUCK in battle', rec['log'][-3:]); [s.w16(sy['gBattleMons'] + 140 + 42, 1)]; tl = s.L.e_frames()
+            if t and t != last: last = t; tl = s.L.e_frames(); rec['log'].append(t.replace('/', ' '))
             if s.cb2 == PM:
-                s.run(20); pk = pk % 5 + 1
-                for _ in range(pk): s.press('DOWN', 3, 6)
-                s.press('A', 3, 16); s.press('A', 3, 40)
-                if s.cb2 == PM: s.press('B', 3, 20); [s.press('UP', 3, 6) for _ in range(6)]
+                s.run(20); who = [i for i in range(1, s.cnt()) if s.mon(i)[1]]; pk += 1
+                for _ in range(8):
+                    if not who or s.r8(sy['gPartyMenu'] + 9) == who[pk // 3 % len(who)]: break
+                    s.press('DOWN', 3, 8)
+                s.press('A', 3, 20); s.press('A', 3, 40)
+                if s.cb2 == PM: s.press('B', 3, 20)
                 continue
             if f in ACT:
                 a, b = s.side(0), s.side(1); tr += 1; x = (b['name'], b['lv']); x in rec['foes'] or rec['foes'].append(x)
