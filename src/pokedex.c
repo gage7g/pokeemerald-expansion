@@ -2793,7 +2793,7 @@ static void CreateInterfaceSprites(u8 page)
 
             // Seen value - 10s
             spriteId = CreateSprite(&sHoennDexSeenOwnNumberSpriteTemplate, 32, 48, 1);
-            digitNum = (sPokedexView->seenCount % 100) / 10;
+            digitNum = (seenCount % 100) / 10;
             if (digitNum != 0 || drawNextDigit)
                 StartSpriteAnim(&gSprites[spriteId], digitNum);
             else
@@ -2801,13 +2801,13 @@ static void CreateInterfaceSprites(u8 page)
 
             // Seen value - 1s
             spriteId = CreateSprite(&sHoennDexSeenOwnNumberSpriteTemplate, 40, 48, 1);
-            digitNum = (sPokedexView->seenCount % 100) % 10;
+            digitNum = (seenCount % 100) % 10;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
 
             // Owned value - 100s
             drawNextDigit = FALSE;
             spriteId = CreateSprite(&sHoennDexSeenOwnNumberSpriteTemplate, 24, 80, 1);
-            digitNum = sPokedexView->ownCount / 100;
+            digitNum = ownCount / 100;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
             if (digitNum != 0)
                 drawNextDigit = TRUE;
@@ -2816,7 +2816,7 @@ static void CreateInterfaceSprites(u8 page)
 
             // Owned value - 10s
             spriteId = CreateSprite(&sHoennDexSeenOwnNumberSpriteTemplate, 32, 80, 1);
-            digitNum = (sPokedexView->ownCount % 100) / 10;
+            digitNum = (ownCount % 100) / 10;
             if (digitNum != 0 || drawNextDigit)
                 StartSpriteAnim(&gSprites[spriteId], digitNum);
             else
@@ -2824,7 +2824,7 @@ static void CreateInterfaceSprites(u8 page)
 
             // Owned value - 1s
             spriteId = CreateSprite(&sHoennDexSeenOwnNumberSpriteTemplate, 40, 80, 1);
-            digitNum = (sPokedexView->ownCount % 100) % 10;
+            digitNum = (ownCount % 100) % 10;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
         }
         else
