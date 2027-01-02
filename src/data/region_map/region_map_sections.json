@@ -694,32 +694,32 @@
     {
       "id": "MAPSEC_PALLET_TOWN",
       "name": "TIDEMARK",
-      "x": 4,
-      "y": 11,
+      "x": 5,
+      "y": 12,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_VIRIDIAN_CITY",
       "name": "DUSKMURK",
-      "x": 4,
-      "y": 8,
+      "x": 2,
+      "y": 6,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_PEWTER_CITY",
       "name": "GLACIA CITY",
-      "x": 4,
-      "y": 4,
+      "x": 24,
+      "y": 7,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_CERULEAN_CITY",
       "name": "DUNE SCAR",
-      "x": 14,
-      "y": 3,
+      "x": 22,
+      "y": 11,
       "width": 1,
       "height": 1
     },
@@ -734,48 +734,48 @@
     {
       "id": "MAPSEC_VERMILION_CITY",
       "name": "NOXLIGHT CITY",
-      "x": 14,
-      "y": 9,
+      "x": 15,
+      "y": 10,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_CELADON_CITY",
       "name": "LUMARA CITY",
-      "x": 11,
-      "y": 6,
+      "x": 12,
+      "y": 7,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_FUCHSIA_CITY",
       "name": "DRAKESHIRE",
-      "x": 12,
-      "y": 12,
+      "x": 18,
+      "y": 7,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_CINNABAR_ISLAND",
       "name": "MAGMAW",
-      "x": 4,
-      "y": 14,
+      "x": 18,
+      "y": 4,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_INDIGO_PLATEAU",
       "name": "OLD VICTORY RD.",
-      "x": 2,
-      "y": 3,
+      "x": 11,
+      "y": 6,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_SAFFRON_CITY",
       "name": "CLOUD RIDGE",
-      "x": 14,
-      "y": 6,
+      "x": 12,
+      "y": 3,
       "width": 1,
       "height": 1
     },
@@ -800,65 +800,65 @@
     {
       "id": "MAPSEC_ROUTE_1",
       "name": "ROUTE 1",
-      "x": 4,
-      "y": 9,
+      "x": 5,
+      "y": 10,
       "width": 1,
       "height": 2
     },
     {
       "id": "MAPSEC_ROUTE_2",
       "name": "TIDEMARK POINT",
-      "x": 4,
-      "y": 5,
-      "width": 1,
-      "height": 3
+      "x": 3,
+      "y": 12,
+      "width": 2,
+      "height": 1
     },
     {
       "id": "MAPSEC_ROUTE_3",
       "name": "DUSKMURK MARSH",
-      "x": 5,
-      "y": 4,
-      "width": 4,
-      "height": 1
+      "x": 1,
+      "y": 3,
+      "width": 2,
+      "height": 3
     },
     {
       "id": "MAPSEC_ROUTE_4",
       "name": "HOLLOWED CANYON",
-      "x": 8,
-      "y": 3,
-      "width": 6,
-      "height": 1
+      "x": 4,
+      "y": 2,
+      "width": 2,
+      "height": 3
     },
     {
       "id": "MAPSEC_ROUTE_5",
       "name": "FROSTBITE ROUTE",
-      "x": 14,
+      "x": 24,
       "y": 4,
       "width": 1,
-      "height": 2
+      "height": 3
     },
     {
       "id": "MAPSEC_ROUTE_6",
       "name": "DUNE SCAR DESERT",
-      "x": 14,
-      "y": 7,
-      "width": 1,
+      "x": 23,
+      "y": 10,
+      "width": 3,
       "height": 2
     },
     {
       "id": "MAPSEC_ROUTE_7",
       "name": "LUMARA NORTH ROAD",
       "x": 12,
-      "y": 6,
-      "width": 2,
-      "height": 1
+      "y": 4,
+      "width": 1,
+      "height": 3
     },
     {
       "id": "MAPSEC_ROUTE_8",
       "name": "LUMARA EAST ROAD",
-      "x": 15,
-      "y": 6,
-      "width": 3,
+      "x": 13,
+      "y": 7,
+      "width": 5,
       "height": 1
     },
     {
@@ -880,10 +880,10 @@
     {
       "id": "MAPSEC_ROUTE_11",
       "name": "DUSK ROAD",
-      "x": 15,
-      "y": 9,
-      "width": 3,
-      "height": 1
+      "x": 18,
+      "y": 8,
+      "width": 1,
+      "height": 3
     },
     {
       "id": "MAPSEC_ROUTE_12",
@@ -1000,15 +1000,15 @@
     {
       "id": "MAPSEC_VIRIDIAN_FOREST",
       "name": "TIDEMARK WOODS",
-      "x": 4,
-      "y": 6,
-      "width": 1,
-      "height": 1
+      "x": 3,
+      "y": 10,
+      "width": 2,
+      "height": 2
     },
     {
       "id": "MAPSEC_MT_MOON",
       "name": "GLOAMREACH TUNNEL",
-      "x": 9,
+      "x": 3,
       "y": 3,
       "width": 1,
       "height": 1
@@ -1041,16 +1041,16 @@
     {
       "id": "MAPSEC_DIGLETTS_CAVE",
       "name": "HARBOR TUNNEL",
-      "x": 15,
-      "y": 9,
-      "width": 1,
+      "x": 16,
+      "y": 10,
+      "width": 2,
       "height": 1
     },
     {
       "id": "MAPSEC_KANTO_VICTORY_ROAD",
       "name": "VICTORY ROAD",
-      "x": 2,
-      "y": 4,
+      "x": 18,
+      "y": 3,
       "width": 1,
       "height": 1
     },
@@ -1089,7 +1089,7 @@
     {
       "id": "MAPSEC_POKEMON_LEAGUE",
       "name": "MAREA LEAGUE",
-      "x": 2,
+      "x": 19,
       "y": 3,
       "width": 1,
       "height": 1
@@ -1097,24 +1097,24 @@
     {
       "id": "MAPSEC_ROCK_TUNNEL",
       "name": "FROSTBITE CAVERN",
-      "x": 18,
-      "y": 5,
+      "x": 24,
+      "y": 3,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_SEAFOAM_ISLANDS",
       "name": "PYRO CAVE",
-      "x": 8,
-      "y": 14,
+      "x": 17,
+      "y": 4,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_POKEMON_TOWER",
       "name": "AEGIS RUINS",
-      "x": 18,
-      "y": 6,
+      "x": 26,
+      "y": 10,
       "width": 1,
       "height": 1
     },
@@ -1265,10 +1265,10 @@
     {
       "id": "MAPSEC_OUTCAST_ISLAND",
       "name": "TEST ISLAND",
-      "x": 15,
-      "y": 0,
+      "x": 0,
+      "y": 14,
       "width": 1,
-      "height": 3
+      "height": 1
     },
     {
       "id": "MAPSEC_GREEN_PATH",
@@ -1458,8 +1458,8 @@
     {
       "id": "MAPSEC_BIRTH_ISLAND_FRLG",
       "name": "BIRTH ISLAND",
-      "x": 18,
-      "y": 13,
+      "x": 0,
+      "y": 0,
       "width": 1,
       "height": 1
     },

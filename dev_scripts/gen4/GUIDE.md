@@ -51,6 +51,7 @@ raid: scenes by hand in data/scripts/helix_raid.inc; story_raid only connects ma
 Always the very last one: balance (wild levels, trainer teams, leaders, shops). Run it again after any of the scripts above.
 Any script that is run again needs the ones after it to run again too.
 
+region_map.py = the picture of the Town Map / FLY / Pokedex areas and the place of every name on it. New town: add it there and in SetVisitedTownFlag (src/region_map.c).
 ridge = Ridge Hollow (two floors), lighthouse = tower on Tidemark Point + its three floors (own tile set 97), noxlight_rooms = houses, Mart, Center of the gym 8 town.
 
 Before release: `link_victory.py --no-test` removes the test helper from Tidemark, and SH_TEST_ALWAYS_OBEY goes to FALSE.

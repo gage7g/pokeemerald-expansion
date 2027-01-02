@@ -1,6 +1,6 @@
 """Last polish over the finished maps: the bone digger in Almond's lab, town weather, the desert traveler, small text fixes.
 Runs right before balance; safe to run twice. Every fix looks the thing up first and stops if it is gone.
-  python3 dev_scripts/gen4/polish.py [fossils weather traveler ropes texts]      (no name = all)"""
+  python3 dev_scripts/gen4/polish.py [fossils bike weather traveler ropes texts]      (no name = all)"""
 import json, sys
 sys.path.insert(0, 'dev_scripts/maps')
 import shmap
@@ -27,6 +27,15 @@ def fossils():
         j['object_events'].append(shmap.obj('OBJ_EVENT_GFX_HIKER_FRLG', 11, 6, 'SH_EventScript_FossilDigger', 'MOVEMENT_TYPE_LOOK_AROUND')); save(n, j)
     p = 'data/event_scripts.s'; s = rd(p); a = '\t.include "data/scripts/quest_book.inc"\n'; assert a in s
     if 'sh_fossils.inc' not in s: wr(p, s.replace(a, a + '\t.include "data/scripts/sh_fossils.inc"\n', 1))
+
+
+# The bike: a bike maker on the way up from the Duskmurk harbor (data/scripts/sh_bike.inc)
+def bike():
+    n = 'DuskmurkTown'; j = mapj(n)
+    if not any(o['script'] == 'SH_EventScript_BikeMaker' for o in j['object_events']):
+        j['object_events'].append(shmap.obj('OBJ_EVENT_GFX_CYCLING_TRIATHLETE_F', 30, 27, 'SH_EventScript_BikeMaker', 'MOVEMENT_TYPE_FACE_LEFT')); save(n, j)
+    p = 'data/event_scripts.s'; s = rd(p); a = '\t.include "data/scripts/quest_book.inc"\n'; assert a in s
+    if 'sh_bike.inc' not in s: wr(p, s.replace(a, a + '\t.include "data/scripts/sh_bike.inc"\n', 1))
 
 
 # Fog only covers the lower tile layer, so houses looked cut in half. The wetland town gets the same grey light as the marsh.
@@ -76,5 +85,5 @@ def texts():
 
 
 if __name__ == '__main__':
-    for f in sys.argv[1:] or ('fossils', 'weather', 'traveler', 'ropes', 'texts'): globals()[f]()
+    for f in sys.argv[1:] or ('fossils', 'bike', 'weather', 'traveler', 'ropes', 'texts'): globals()[f]()
     print('polish: done')
