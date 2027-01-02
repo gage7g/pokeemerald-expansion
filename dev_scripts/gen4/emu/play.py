@@ -105,7 +105,10 @@ RATE = {'THIEVUL': 'f', 'NOCTOWL': 'mf', 'DUGTRIO': 'mf'}
 p2_marley.pre = lambda g: [g.setmon(i, item=ORAN, ev=EV[n], level=31, rate=RATE.get(n, 'ms')) for i, n in enumerate(T2)]; p2_marley.tries = 9; p2_marley.card = 'A lot more training for MARLEY...'
 
 
-RIDE = lambda g: (g.press('START', 30), ks(g, 'd d', 14), g.press('A', 80), g.press('LEFT', 50), ks(g, 'd d', 16), g.press('A', 30), g.press('A', 60), g.settle())
+def menu(g, row):
+    g.press('START', 30)
+    while g.rd((g.a('sStartMenuCursorPos'), 1))[0][0] != row: g.press('DOWN', 14)
+RIDE = lambda g: (menu(g, 2), g.press('A', 80), g.press('LEFT', 50), ks(g, 'd d', 16), g.press('A', 30), g.press('A', 60), g.settle())
 def p2_marsh(g): g.w(10); g.door('DuskmurkTown'); g.w(10); g.edge('up'); g.door('GloamreachTunnel'); g.w(60)
 p2_marsh.pre = lambda g: (g.call('HealPlayerParty'), g.enc(False), beaten(g, 'BUG_CATCHER_SAMMY', 'BUG_CATCHER_ANTHONY', 'BUG_CATCHER_GREG'))
 def p2_canyon(g):
@@ -125,8 +128,33 @@ def p2_gene(g):
 p2_gene.pre = lambda g: (beaten(g, 'TEAM_ROCKET_GRUNT_3'), [g.setmon(i, item=ORAN) for i in range(6)]); p2_gene.tries = 8
 
 
+# ---------- part 3 ----------
+T3 = ['CHESNAUGHT', 'LUXRAY', 'LEAVANNY', 'THIEVUL', 'NOCTOWL', 'DUGTRIO']
+RATE3 = {'THIEVUL': 'f', 'NOCTOWL': 'mf', 'DUGTRIO': 'mf'}
+def p3_ferry(g): g.w(20); g.queue = ['B', 'A']; g.talk(2); g.door('GlaciaCity'); g.w(10); g.door('GlaciaCity_Gym')
+p3_ferry.pre = lambda g: (g.call('HealPlayerParty'), warp(g, 'DuskmurkTown_Harbor', 8, 4))
+def p3_gym(g): g.w(10); g.talk(2); g.talk(5); g.w(40)
+def team3(g, lv, **k):
+    mv = [['HAMMER_ARM', 'SEED_BOMB', 'BITE', 'TAKE_DOWN'], ['SPARK', 'BITE', 'VOLT_SWITCH', 'CHARGE'], ['SLASH', 'LEAF_BLADE', 'BUG_BITE', 'FELL_STINGER'], ['SNARL', 'NIGHT_SLASH', 'ASSURANCE', 'QUICK_ATTACK'], ['EXTRASENSORY', 'AIR_SLASH', 'TAKE_DOWN', 'REFLECT'], ['BULLDOZE', 'SLASH', 'NIGHT_SLASH', 'SUCKER_PUNCH']]
+    for i, n in enumerate(T3): g.setmon(i, level=lv, rate=RATE3.get(n, 'ms'), moves=mv[i], item=ORAN, ev=EV[{'CHESNAUGHT': 'QUILLADIN', 'LUXRAY': 'LUXIO'}.get(n, n)], **k)
+p3_gym.pre = lambda g: (g.setmon(0, level=33, moves=['VINE_WHIP', 'SEED_BOMB', 'BITE', 'TAKE_DOWN']), beaten(g, 'BEAUTY_TAMIA', 'HIKER_FRANKLIN')); p3_gym.tries = 3; p3_gym.card = 'The next badge: the ice GYM'
+def p3_gideon(g):
+    g.team = T3; c = ['CHESNAUGHT', 'LUXRAY']; g.prefer = {'SNORUNT': c, 'SNEASEL': c, 'VANILLISH': c, 'FROSLASS': ['THIEVUL', 'LUXRAY'], 'MAMOSWINE': ['CHESNAUGHT', 'LEAVANNY']}
+    g.maxlen = 360; g.w(10); g.talk(1); g.w(60)
+p3_gideon.pre = lambda g: (g.setmon(0, species='CHESNAUGHT'), team3(g, 43)); p3_gideon.tries = 8; p3_gideon.card = 'A lot more training...'
+def p3_route(g): g.w(10); g.edge('up'); g.talk(9); g.door('FrostbiteCavern'); g.w(40)
+p3_route.pre = lambda g: (g.call('HealPlayerParty'), warp(g, 'GlaciaCity', 24, 12), g.enc(False), beaten(g, 'HIKER_NOB', 'BEAUTY_LOLA', 'SUPER_NERD_JOVAN', 'HIKER_DUDLEY', 'LASS_DAWN', 'COOLTRAINER_WARREN'))
+def p3_cavern(g): g.w(10); g.door('FrostbiteCavern_B1F'); g.talk((33, 10)); g.door('FrostbiteCavern_B2F'); g.w(20)
+p3_cavern.pre = lambda g: (g.enc(False), beaten(g, 'COOLTRAINER_GILBERT', 'SCIENTIST_IVAN', *['TEAM_ROCKET_GRUNT_' + x for x in ('4', '5', '6', '26', '27')]))
+def p3_locus(g):
+    g.team = T3; g.prefer = {'DUGTRIO': ['CHESNAUGHT', 'LEAVANNY'], 'DONPHAN': ['CHESNAUGHT', 'LEAVANNY'], 'CLAYDOL': ['THIEVUL', 'LEAVANNY'], 'SANDACONDA': ['CHESNAUGHT', 'LEAVANNY', 'NOCTOWL']}
+    g.w(10); g.talk(1); g.w(90)
+p3_locus.pre = lambda g: team3(g, 43); p3_locus.tries = 8
+
+
 PARTS = {'1': [p1_title, p1_opening, p1_house, p1_lab, p1_tyler, p1_route, p1_woods, p1_gym, p1_brooks],
-         '2': [p2_ferry, p2_bike, p2_gym, p2_marley, p2_marsh, p2_canyon, p2_dig, p2_gene]}
+         '2': [p2_ferry, p2_bike, p2_gym, p2_marley, p2_marsh, p2_canyon, p2_dig, p2_gene],
+         '3': [p3_ferry, p3_gym, p3_gideon, p3_route, p3_cavern, p3_locus]}
 
 
 def main():
@@ -160,7 +188,7 @@ def join(part, S, i0, i1, name):
         if hasattr(F, 'card'):
             c = 'card%s_%d.mkv' % (part, i); o.write("file '%s'\n" % c)
             subprocess.run(['ffmpeg', '-nostdin', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'color=black:s=720x480:r=16777216/280896:d=2.4', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-vf',
-                            "drawtext=text='%s':fontcolor=white:fontsize=34:x=(w-tw)/2:y=(h-th)/2:alpha='min(1,min(t/0.4,(2.4-t)/0.4))',format=yuv420p" % F.card, '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+                            "drawtext=text='%s':fontcolor=white:fontsize=%d:x=(w-tw)/2:y=(h-th)/2:alpha='min(1,min(t/0.4,(2.4-t)/0.4))',format=yuv420p" % (F.card, min(34, 1150 // len(F.card))), '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
                             '-c:v', 'libx264', '-preset', 'veryfast', '-tune', 'animation', '-crf', '22', '-g', '240', '-c:a', 'pcm_s16le', '-t', '2.4', 'show/' + c], check=True)
         o.write("file 'p%s_%d.mkv'\n" % (part, i))
     o.close(); subprocess.run('ffmpeg -nostdin -y -v error -f concat -safe 0 -i show/list%s.txt -c:v copy -c:a aac -b:a 128k -movflags +faststart show/%s.mp4' % (part, name), shell=True, check=True)

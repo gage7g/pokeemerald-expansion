@@ -148,6 +148,12 @@ class G:
                     if 'IMPASSABLE' in b0 and o[d] in b0 or 'IMPASSABLE' in bn and op[d] in bn: continue
                     nz = z if e == 15 else e
                 if (X, Y) in bad and (X, Y) not in goals: continue
+                if b == MB['MB_ICE']:                                   # ice: you slide on until something stops you or the ice ends
+                    while 1:
+                        c2, e2, b2 = s.cell(X + dx, Y + dy)
+                        if c2 or b2 in WATER or (X + dx, Y + dy) in bad or nz and e2 not in (0, 15) and e2 != nz: break
+                        X += dx; Y += dy; b = b2; nz = nz if e2 == 15 else e2; cost += .4
+                        if b2 != MB['MB_ICE']: break
                 if b in GRASS: cost += 4
                 cost += sight.get((X, Y), 0); n += 1
                 if pr and (x - pr[0], y - pr[1]) != (dx, dy): cost += .3
@@ -177,11 +183,15 @@ class G:
                 s.w(15); t = s.settle(); continue
             k = 1
             while k < len(p):
-                a, b = p[k - 1], p[k]; d = next(n for n, v in D.items() if (b[0] - a[0], b[1] - a[1]) in (v, (2 * v[0], 2 * v[1]))); key = d.upper() + ('+B' if s.run else ''); i = 0
+                a, b = p[k - 1], p[k]; far = max(abs(b[0] - a[0]), abs(b[1] - a[1])); d = next(n for n, v in D.items() if (b[0] - a[0], b[1] - a[1]) == (far * v[0], far * v[1])); ice = s.cell(a[0] + D[d][0], a[1] + D[d][1])[2] == MB['MB_ICE']; key = d.upper() + ('+B' if s.run else ''); i = 0
                 while 1:
                     s.c('hold %s 2' % key); i += 2; t = s.st()
                     if not t.ow or t.lock or t.map != m0 or (t.x, t.y) != a: break
                     if i > 50: break
+                if ice and t.ow and not t.lock and t.map == m0:         # let it slide
+                    q = None; n = 0
+                    while n < 5 and t.ow and not t.lock: s.w(4); t = s.st(); n = n + 1 if q == (t.x, t.y) else 0; q = (t.x, t.y)
+                    if (t.x, t.y) != b: s.say('slid to', (t.x, t.y), 'not', b)
                 if (t.x, t.y) == b and t.ow and not t.lock and t.map == m0:
                     k += 1
                     if k < len(p) and k % 3 == 0 and {(o[1], o[2]) for o in t.obs} & set(p[k:k + 5]): break
