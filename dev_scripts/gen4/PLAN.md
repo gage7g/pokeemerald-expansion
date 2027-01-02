@@ -33,4 +33,5 @@ Usage: at most 2 workers at a time so the weekly limit lasts. Videos are never c
 - [ ] late game balance: raid, Boss, League, post-game with a normal team
 - [ ] bugs found by the video; a second clean run of the weak spots
 - [ ] wrap-up on Jan 8: what is in, what is left, the build command
-Not without the owner: new-region, battle or trainer pictures, releases.
+Owner, Jan 2: "i pre approve everything" = the work in this plan goes into maps-wip without waiting for picture approval; still show pictures afterwards.
+Not without the owner asking for it by name: new-region, battle or trainer pictures, releases.
