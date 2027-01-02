@@ -1570,6 +1570,46 @@ void InitTilesetAnim_G4Main(void)
     sPrimaryTilesetAnimCallback = TilesetAnim_G4Main;
 }
 
+// Shining Helix: the core of Magmaw (dev_scripts/gen4/core_room.py)
+static const u16 sTilesetAnims_HelixCore_Frame0[] = INCGFX_U16("data/tilesets/primary/helix_core/anim/0.png", ".4bpp");
+static const u16 sTilesetAnims_HelixCore_Frame1[] = INCGFX_U16("data/tilesets/primary/helix_core/anim/1.png", ".4bpp");
+static const u16 sTilesetAnims_HelixCore_Frame2[] = INCGFX_U16("data/tilesets/primary/helix_core/anim/2.png", ".4bpp");
+static const u16 sTilesetAnims_HelixCore_Frame3[] = INCGFX_U16("data/tilesets/primary/helix_core/anim/3.png", ".4bpp");
+static const u16 sTilesetAnims_HelixCore_Frame4[] = INCGFX_U16("data/tilesets/primary/helix_core/anim/4.png", ".4bpp");
+static const u16 sTilesetAnims_HelixCore_Frame5[] = INCGFX_U16("data/tilesets/primary/helix_core/anim/5.png", ".4bpp");
+static const u16 sTilesetAnims_HelixCore_Frame6[] = INCGFX_U16("data/tilesets/primary/helix_core/anim/6.png", ".4bpp");
+static const u16 sTilesetAnims_HelixCore_Frame7[] = INCGFX_U16("data/tilesets/primary/helix_core/anim/7.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_HelixCore[] = {
+    sTilesetAnims_HelixCore_Frame0,
+    sTilesetAnims_HelixCore_Frame1,
+    sTilesetAnims_HelixCore_Frame2,
+    sTilesetAnims_HelixCore_Frame3,
+    sTilesetAnims_HelixCore_Frame4,
+    sTilesetAnims_HelixCore_Frame5,
+    sTilesetAnims_HelixCore_Frame6,
+    sTilesetAnims_HelixCore_Frame7
+};
+
+// Light helix, sparks in the glass, tanks, lamps, screens: tiles 1-180, in two halves
+static void TilesetAnim_HelixCore(u16 timer)
+{
+    const u16 *frame = sTilesetAnims_HelixCore[timer / 8 % 8];
+
+    if (timer % 8 == 0)
+        AppendTilesetAnimToBuffer(frame, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1)), 90 * TILE_SIZE_4BPP);
+    if (timer % 8 == 1)
+        AppendTilesetAnimToBuffer(frame + 90 * TILE_SIZE_4BPP / sizeof(u16), (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(91)), 90 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_HelixCore(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 64;
+    sPrimaryTilesetAnimCallback = TilesetAnim_HelixCore;
+}
+// end of the core
+
 // Shining Helix: hidden laboratory of the opening (dev_scripts/gen4/opening_lab.py)
 static const u16 sTilesetAnims_OpeningLab_Frame0[] = INCGFX_U16("data/tilesets/primary/opening_lab/anim/0.png", ".4bpp");
 static const u16 sTilesetAnims_OpeningLab_Frame1[] = INCGFX_U16("data/tilesets/primary/opening_lab/anim/1.png", ".4bpp");
