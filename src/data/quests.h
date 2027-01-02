@@ -257,7 +257,7 @@ static const struct MainQuestStep sMainQuest[MAIN_QUEST_COUNT] =
     [MAIN_QUEST_GYM_8] =
     {
         .title = COMPOUND_STRING("Neon Nights"),
-        .where = COMPOUND_STRING("Find the Gym hidden in\nNoxlight."),
+        .where = COMPOUND_STRING("Leave Drakeshire by the\nsouth gate. Dusk Road and\pthe Harbor Tunnel lead to\nNoxlight City.\pChallenge its secret Gym\nLeader."),
         .done = FLAG_BADGE08_GET,
     },
     [MAIN_QUEST_RAID] =
