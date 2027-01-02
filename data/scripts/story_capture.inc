@@ -1787,6 +1787,7 @@ SH_CloudRidge_OnWarp::
 	.2byte 0
 
 SH_CloudRidge_EventScript_HidePlayer::
+	callnative Script_SH_Daytime
 	hideobjectat LOCALID_PLAYER, MAP_CLOUD_RIDGE
 	end
 
@@ -1973,6 +1974,7 @@ SH_Magmaw_EventScript_ShowAll::
 SH_Magmaw_EventScript_ShowTylerLugia::
 	clearflag FLAG_TEMP_4
 SH_Magmaw_EventScript_ShowTyler::
+	callnative Script_SH_Daytime
 	clearflag FLAG_TEMP_2
 	return
 
@@ -2297,6 +2299,7 @@ SH_Lumara_OnTransition::
 	return
 
 SH_Lumara_EventScript_ShowTyler::
+	callnative Script_SH_Daytime
 	clearflag FLAG_TEMP_2
 	return
 

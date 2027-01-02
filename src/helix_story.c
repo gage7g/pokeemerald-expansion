@@ -4,6 +4,7 @@
 #include "event_data.h"
 #include "mail.h"
 #include "malloc.h"
+#include "overworld.h"
 #include "palette.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
@@ -103,4 +104,10 @@ void Script_SH_RestoreColors(void)
             CpuCopy16(&sKept->colors[OBJ_PLTT_ID(i)], &gPlttBufferUnfaded[OBJ_PLTT_ID(i)], PLTT_SIZE_4BPP);
     }
     TRY_FREE_AND_SET_NULL(sKept);
+}
+
+// "The sun comes out", "Good morning": these scenes play by day, whatever the real clock says. The next warp ends it.
+void Script_SH_Daytime(void)
+{
+    SetTimeOfDay(11);
 }
