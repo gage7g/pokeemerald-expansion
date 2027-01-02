@@ -33,6 +33,7 @@ GRASS = {MB['MB_TALL_GRASS'], MB['MB_LONG_GRASS']}
 
 
 class Stuck(Exception): pass
+BOP = enum('include/constants/battle_script_commands.h', 'B_SCR_OP_ATTACKCANCELER')
 
 
 class G:
@@ -41,7 +42,7 @@ class G:
         s.sy = {}
         for l in open('syms.txt'):
             a, _, n = l.split(None, 2); s.sy.setdefault(n.strip(), []).append(int(a, 16))
-        s.v = verbose; s.f = 0; s.queue = []; s.wild = 'run'; s.wilds = 0; s.read = 34; s.nshot = 0; s.grid = None; s.avoid = set(); s.yes = True; s.help = []; s.run = True; s.trig = True; s.best = None
+        s.v = verbose; s.f = 0; s.queue = []; s.wild = 'run'; s.wilds = 0; s.read = 36; s.nshot = 0; s.grid = None; s.avoid = set(); s.yes = True; s.help = []; s.run = True; s.trig = True; s.best = None; s.catch = set(); s.caught = []; s.balls = 0
     def a(s, n): return s.sy[n][0]
     def c(s, t): s.p.stdin.write(t + '\n')
     def sync(s):
@@ -168,7 +169,7 @@ class G:
         t = s.settle(); m0 = t.map; fails = 0
         while 1:
             if t.map != m0: return t
-            if (t.x, t.y) in goals: return t
+            if (t.x, t.y) in goals or (t.x, t.y) in enter: return t
             s.map(t); p = s.path(t, goals, enter=enter)
             if not p:
                 fails += 1
@@ -213,6 +214,17 @@ class G:
             r = s.wait_map(m0, 200)
             if r: return r
         s.shot('stuck'); raise Stuck('door %s did not open from %s %s' % (dest, (t.x, t.y), b))
+    def grass(s, who, tries=3, near=None):
+        """walk around in the grass until `who` is caught; gives up (Stuck) after some other encounters"""
+        s.catch = {who}; n0 = s.wilds
+        t = s.settle(); s.map(t); _, w, h = s.grid[:3]; c0 = near or (t.x, t.y)
+        gr = sorted((abs(x - c0[0]) + abs(y - c0[1]), x, y) for x in range(w - 15) for y in range(h - 14) if s.cell(x, y)[2] in GRASS and not s.cell(x, y)[0] and s.path(t, [(x, y)]))[:10] if near is None else \
+            sorted((abs(x - c0[0]) + abs(y - c0[1]), x, y) for x in range(w - 15) for y in range(h - 14) if s.cell(x, y)[2] in GRASS and not s.cell(x, y)[0])[:10]
+        for i in range(60):
+            t = s.st(); far = max(gr, key=lambda q: (abs(q[1] - t.x) + abs(q[2] - t.y), q)) if i else gr[0]; s.go(far[1], far[2])
+            if who in s.caught: return
+            if s.wilds - n0 >= tries: raise Stuck('no ' + who)
+        raise Stuck('no encounters')
     def edge(s, d, dest=None):
         """walk off the map to the next one (up, down, left, right)"""
         t = s.settle(); s.map(t); w, h = s.grid[1] - 15, s.grid[2] - 14; m0 = t.map
@@ -246,7 +258,7 @@ class G:
                 # go next to where the person is now; look again when we are close
                 t2 = s.walk([p for p, d in g], tries=6); continue
             s.face(here[0]); s.w(6); s.press('A', 8); t = s.st()
-            if t.lock or not t.ow: s.say('talk', who, t.name); return s.settle() if settle else t
+            if t.lock or not t.ow: s.say('talk', who, t.name); s.grid = None; return s.settle() if settle else t
         s.shot('stuck'); raise Stuck('cannot talk to %s' % (who,))
 
     # ---- text, menus, scenes ----
@@ -260,7 +272,7 @@ class G:
                 if calm > (1 if calm_ok(last) else 3): return t
                 s.w(2); last = 'free'; continue
             calm = 0
-            if t.battle: s.battle(); last = 'battle'; continue
+            if t.battle: s.battle(); last = 'battle'; start = s.f; continue
             k = s.step(t); key = (t.cb, t.native, k); same = same + 1 if key == last else 0; last = key
             if s.f - start > limit: s.shot('stuck'); raise Stuck('scene does not end: %s %s native %x' % (t.name, (t.x, t.y), t.native))
     def step(s, t):
@@ -309,6 +321,10 @@ class G:
     def act(s, b, ms, fl):
         """battle menu is open for battler b: choose FIGHT / RUN / BALL"""
         me = ms[b]; foes = [i for i in (1, 3) if i < s.nb and ms[i].hp]; trainer = fl & 8; foe = ms[foes[0]] if foes else ms[1]
+        if not trainer and SPN.get(foe.sp) in s.catch:
+            s.say('throw a ball at', SPN.get(foe.sp)); s.w(20); s.cursor('gActionSelectionCursor', b, 1); s.press('A', 90)
+            if not s.balls: s.press('RIGHT', 40)
+            s.balls += 1; s.w(10); s.press('A', 40); s.press('A', 60); return
         if not trainer and s.wild == 'run' and b == 0: s.say('run from', SPN.get(foe.sp)); s.w(20); s.cursor('gActionSelectionCursor', b, 3); s.press('A', 30); return
         s.w(24); s.cursor('gActionSelectionCursor', b, 0); s.press('A', 16)
     def cursor(s, sym, b, want, grid=2):
@@ -328,7 +344,7 @@ class G:
         s.cursor('gMoveSelectionCursor', b, i); s.w(14); s.tgt = f; s.press('A', 12)
     def learned(s, b): pass
     def battle(s):
-        ms, s.nb, fl = s.mons(); s.say('battle', 'trainer' if fl & 8 else 'wild', 'x%d' % s.nb); t0 = s.f; cho = {x & ~1 for x in s.sy['HandleInputChooseAction']}; mvs = s.a('HandleInputChooseMove') & ~1; tg = s.a('HandleInputChooseTarget') & ~1
+        ms, s.nb, fl = s.mons(); s.say('battle', 'trainer' if fl & 8 else 'wild', 'x%d' % s.nb); t0 = s.f; cho = {x & ~1 for x in s.sy['HandleInputChooseAction']}; mvs = {x & ~1 for n in ('HandleInputChooseMove', 'OakOldManHandleInputChooseMove') for x in s.sy.get(n, [])}; tg = s.a('HandleInputChooseTarget') & ~1
         idle = 0; turns = 0
         while 1:
             t = s.st()
@@ -344,7 +360,7 @@ class G:
             for b in (0, 2):
                 if t.ctl[b] in cho and b < 4:
                     ms, s.nb, fl = s.mons(); s.act(b, ms, fl); done = True; turns += 1; break
-                if t.ctl[b] == mvs: ms, s.nb, fl = s.mons(); s.pick(b, ms); done = True; break
+                if t.ctl[b] in mvs: ms, s.nb, fl = s.mons(); s.pick(b, ms); done = True; break
                 if t.ctl[b] == tg:
                     s.w(10); c = s.rd((s.a('gMultiUsePlayerCursor'), 1))[0][0]
                     if c != s.tgt: s.press('RIGHT', 8)
@@ -355,11 +371,13 @@ class G:
             if op == 0x4f: s.w(40); s.press('B', 20); idle = 0; continue
             if op == 0x50: s.w(30); s.press('A', 20); idle = 0; continue
             if op == 0x5c and idle > 20: s.w(20); s.press('B', 20); idle = 0; continue
+            if op == BOP.get('B_SCR_OP_TRYGIVECAUGHTMONNICK') and idle > 30: s.w(30); s.press('B', 20); idle = 0; continue
             s.w(4); idle += 4
             if idle and idle % 120 == 0: s.press('A', 4, 2)
             if idle > 4000: s.shot('stuck'); raise Stuck('battle hangs op %x ctl %x' % (op, t.ctl[0]))
         o = s.rd((s.a('gBattleOutcome'), 1))[0][0]; p = s.party(); s.say('battle over, outcome', o, 'party', p, '%d s' % ((s.f - t0) / 60)); s.outcome = o
         if not fl & 8: s.wilds += 1
+        if o & 127 == 7: n = SPN.get(s.mons()[0][1].sp); s.caught.append(n); s.catch.discard(n); s.say('CAUGHT', n)
         if o & 127 in (2, 3): s.shot('lost'); raise Stuck('LOST the battle')
     def sendout(s, t):
         """party menu in a battle: next healthy Pokemon"""

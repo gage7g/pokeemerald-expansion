@@ -36,7 +36,7 @@ static void recstart(const char *f, int scale) { char m[900]; snprintf(rname, 30
     snprintf(m, 900, "ffmpeg -y -v error -f rawvideo -pix_fmt rgb24 -s %ux%u -r 16777216/280896 -i - -vf scale=%u:%u:flags=neighbor:out_color_matrix=bt709:out_range=tv,format=yuv420p "
         "-colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -preset veryfast -tune animation -crf 22 -g 240 '%s.v.mkv'", W, H, W * scale, H * scale, f); rv = popen(m, "w"); }
 static void recstop(void) { if (!rv) return; char m[1600]; pclose(rv); fclose(ra); rv = ra = 0; int mp4 = strstr(rname, ".mp4") != 0;
-    snprintf(m, 1600, "ffmpeg -y -v error -i '%s.v.mkv' -f s16le -ar %d -ac 2 -i '%s.pcm' -map 0:v -map 1:a -c:v copy %s '%s' && rm '%s.v.mkv' '%s.pcm'", rname, RATE, rname,
+    snprintf(m, 1600, "ffmpeg -nostdin -y -v error -i '%s.v.mkv' -f s16le -ar %d -ac 2 -i '%s.pcm' -map 0:v -map 1:a -c:v copy %s '%s' && rm '%s.v.mkv' '%s.pcm'", rname, RATE, rname,
         mp4 ? "-c:a aac -b:a 128k -movflags +faststart" : "-c:a pcm_s16le", rname, rname, rname); int r = system(m);
     printf("REC %s %ld frames %ld samples, video %.3f s sound %.3f s%s\n", rname, rframes, rsamples, rframes * 280896. / 16777216, rsamples / (double) RATE, r ? " FAILED" : ""); }
 static void run(int n, int k) { c->setKeys(c, k); while (n-- > 0) { c->runFrame(c); frames++; sound(); if (rv) recframe(); } c->setKeys(c, 0); }
@@ -55,7 +55,7 @@ int main(int n, char **v) {
     mLogSetDefaultLogger(&L); out = v[3]; c = mCoreFind(v[1]); if (!c) return 2; c->init(c); mCoreInitConfig(c, NULL);
     c->desiredVideoDimensions(c, &W, &H); vb = calloc(W * H, sizeof *vb); c->setVideoBuffer(c, vb, W);
     if (!mCoreLoadFile(c, v[1])) return 2;
-    c->loadSave(c, VFileOpen(v[4], O_CREAT | O_RDWR)); c->setAudioBufferSize(c, 2048); c->reset(c); soundrate();
+    c->loadSave(c, VFileOpen(v[4], O_CREAT | O_RDWR)); c->rtc.override = RTC_FAKE_EPOCH; c->rtc.value = 1782561600000LL;  /* the clock always starts at midday */ c->setAudioBufferSize(c, 2048); c->reset(c); soundrate();
     char p[400], l[4000]; snprintf(p, 400, "%s", v[1]); char *s = strrchr(p, '/'); strcpy(s ? s + 1 : p, "syms.txt"); FILE *f = fopen(p, "r");
     if (f) { sy = malloc(sizeof *sy * 900000); while (fgets(l, 400, f) && ns < 900000) { char t; if (sscanf(l, "%x %c %71[^\n]", &sy[ns].a, &t, sy[ns].n) == 3) ns++; } fclose(f); }
     f = fopen(v[2], "r"); if (!f) return 2;

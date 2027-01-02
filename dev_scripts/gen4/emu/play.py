@@ -46,35 +46,70 @@ def p1_opening(g):
     g.w(40); pick(0, 2); pick(2, 3); pick(3, 2); ks(g, 'd d d d d'); g.w(20); g.press('A', 10); g.settle()
 def p1_house(g):
     g.run = False; g.w(20); g.door('PalletTown_PlayersHouse_1F'); g.talk(1); g.door('TidemarkTown')
+p1_house.pre = fast
 def p1_lab(g):
-    g.run = False; g.w(20); g.door('PalletTown_ProfessorOaksLab'); g.settle(); g.queue = ['A', 'B']; g.talk(7); g.settle()
+    g.run = False; g.w(20); g.door('PalletTown_ProfessorOaksLab'); g.settle(); g.queue = ['A', 'B']; g.talk(5); g.settle()
 def p1_tyler(g):
     g.trig = False; g.go(6, 7); g.go(6, 8); g.trig = True; g.settle()
 
 
-PARTS = {'1': [p1_title, p1_opening, p1_house, p1_lab, p1_tyler]}
+def p1_route(g):
+    g.trig = False; g.door('TidemarkTown'); g.trig = True; g.edge('up'); g.grass('SHINX', 3); g.talk(9); g.talk(7); g.w(20)
+p1_route.tries = 25
+def p1_woods(g):
+    g.edge('left'); g.grass('SEWADDLE', 3); g.talk(1); g.w(60)
+p1_woods.pre = lambda g: (g.setmon(0, exp=exp(16) - 120, level=15, moves=['VINE_WHIP', 'ROLLOUT', 'BITE', 'LEECH_SEED']), g.setmon(1, level=11, moves=['TACKLE', 'LEER', 'THUNDER_SHOCK', 'CHARGE']))
+p1_woods.tries = 25; p1_woods.card = 'Some training later...'
+def p1_gym(g):
+    g.w(30); g.door('TidemarkTown_Gym'); g.talk(1); g.talk((7, 22)); g.talk((17, 14)); g.talk((7, 22)); g.talk(3); g.talk(4); g.w(40)
+def p1_gym_pre(g):
+    g.setmon(0, level=21, moves=['VINE_WHIP', 'SEED_BOMB', 'BITE', 'LEECH_SEED']); g.setmon(1, species='LUXIO', level=20, moves=['TACKLE', 'LEER', 'SPARK', 'BITE']); g.setmon(2, level=20, moves=['TACKLE', 'STRING_SHOT', 'BUG_BITE', 'RAZOR_LEAF'])
+    warp(g, 'TidemarkTown', 32, 27)
+p1_gym.pre = p1_gym_pre; p1_gym.card = 'More training, then the GYM!'; p1_gym.tries = 4
+def p1_brooks(g): g.w(20); g.talk(2); g.w(150)
+p1_brooks.pre = lambda g: g.call('HealPlayerParty'); p1_brooks.tries = 6
+def warp(g, name, x, y):
+    k = next(k for k, v in MAPS.items() if v == name); g.c('warp %d %d %d %d' % (*k, x, y)); g.w(200); g.settle(); g.say('OFF CAMERA warp', name)
+
+
+PARTS = {'1': [p1_title, p1_opening, p1_house, p1_lab, p1_tyler, p1_route, p1_woods, p1_gym, p1_brooks]}
 
 
 def main():
     part = sys.argv[1]; a = [x for x in sys.argv[2:] if x[0] != '-']; rec = '--norec' not in sys.argv; S = PARTS[part]; os.makedirs('sv', exist_ok=True); os.makedirs('show', exist_ok=True)
-    if a and a[0] == 'join': return join(part, len(S))
+    if a and a[0] == 'join': return join(part, S)
     i0 = int(a[0]) if a else 0; i1 = int(a[1]) if len(a) > 1 else len(S) - 1; g = G()
     if i0 or part != '1': g.load('sv/p%s_%d' % (part, i0))
     for i in range(i0, i1 + 1):
-        g.say('===== scene', i, S[i].__name__); g.help = []; f0 = g.f; g.film = lambda on=True, n='show/p%s_%d' % (part, i): None
-        pre = getattr(S[i], 'pre', None)
-        if pre: pre(g)
-        if rec: g.c('rec show/p%s_%d.mkv' % (part, i))
-        S[i](g); g.sync()
+        F = S[i]; g.say('===== scene', i, F.__name__); g.help = []
+        for k in range(getattr(F, 'tries', 1)):
+            try:
+                if k: g.load('sv/p%s_%d' % (part, i)); g.w(7 * k)
+                g.queue = []; g.run = True; g.trig = True; g.wilds = 0; g.caught = []; g.balls = 0; g.help = []
+                if hasattr(F, 'pre'): F.pre(g)
+                g.sync(); f0 = g.f
+                if rec: g.c('rec show/p%s_%d.mkv' % (part, i))
+                F(g); break
+            except Stuck as e:
+                print('TRY', k, 'failed:', e, flush=True)
+                if k + 1 >= getattr(F, 'tries', 1): raise
+        g.sync(); g.say('===== %s: %d s' % (F.__name__, (g.f - f0) / 60))
         if rec: g.c('recstop'); g.sync()
-        g.say('===== %s: %d s' % (S[i].__name__, (g.f - f0) / 60)); g.save('sv/p%s_%d' % (part, i + 1))
-        open('show/p%s_%d.help' % (part, i), 'w').write('\n'.join(map(str, g.help)))
+        g.save('sv/p%s_%d' % (part, i + 1)); open('show/p%s_%d.help' % (part, i), 'w').write('\n'.join(map(str, g.help)))
     g.close()
 
 
-def join(part, n):
-    open('show/list.txt', 'w').write(''.join("file 'p%s_%d.mkv'\n" % (part, i) for i in range(n)))
-    subprocess.run('ffmpeg -y -v error -f concat -safe 0 -i show/list.txt -c:v copy -c:a aac -b:a 128k -movflags +faststart show/part%s.mp4' % part, shell=True, check=True)
+def join(part, S):
+    """joins the pieces; a scene with .card gets a short black card with that text before it"""
+    o = open('show/list%s.txt' % part, 'w')
+    for i, F in enumerate(S):
+        if hasattr(F, 'card'):
+            c = 'card%s_%d.mkv' % (part, i); o.write("file '%s'\n" % c)
+            subprocess.run(['ffmpeg', '-nostdin', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'color=black:s=720x480:r=16777216/280896:d=2.4', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-vf',
+                            "drawtext=text='%s':fontcolor=white:fontsize=34:x=(w-tw)/2:y=(h-th)/2:alpha='min(1,min(t/0.4,(2.4-t)/0.4))',format=yuv420p" % F.card, '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+                            '-c:v', 'libx264', '-preset', 'veryfast', '-tune', 'animation', '-crf', '22', '-g', '240', '-c:a', 'pcm_s16le', '-t', '2.4', 'show/' + c], check=True)
+        o.write("file 'p%s_%d.mkv'\n" % (part, i))
+    o.close(); subprocess.run('ffmpeg -nostdin -y -v error -f concat -safe 0 -i show/list%s.txt -c:v copy -c:a aac -b:a 128k -movflags +faststart show/part%s.mp4' % (part, part), shell=True, check=True)
 
 
 if __name__ == '__main__': main()
