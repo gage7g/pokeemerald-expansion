@@ -5378,45 +5378,124 @@ Level: 58
 
 === TRAINER_TEAM_ROCKET_GRUNT_34 ===
 Name: GRUNT
-Class: Team Rocket Frlg
-Pic: Rocket Grunt M Frlg
-Gender: Male
+Class: Helix Grunt
+Pic: Rocket Grunt F Frlg
+Gender: Female
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching
 
-Sandshrew
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Weezing @ Black Sludge
+Level: 49
+Ability: Levitate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Nature: Bold
+- Will-O-Wisp
+- Sludge Bomb
+- Flamethrower
+- Toxic Spikes
 
-Sandslash
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Drapion
+Level: 49
+Ability: Battle Armor
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Nature: Careful
+Shiny: Synthetic
+- Knock Off
+- Poison Jab
+- Earthquake
+- Swords Dance
+
+Honchkrow
+Level: 50
+Ability: Insomnia
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Nature: Jolly
+- Brave Bird
+- Sucker Punch
+- Night Slash
+- Heat Wave
+
+Houndoom @ Charcoal
+Level: 50
+Ability: Flash Fire
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Nature: Timid
+Shiny: Synthetic
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
+- Nasty Plot
 
 === TRAINER_TEAM_ROCKET_GRUNT_35 ===
 Name: GRUNT
-Class: Team Rocket Frlg
+Class: Helix Grunt
 Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching
 
-Raticate
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Krookodile
+Level: 50
+Ability: Intimidate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Nature: Jolly
+- Stealth Rock
+- Earthquake
+- Crunch
+- Stone Edge
 
-Zubat
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Toxicroak
+Level: 50
+Ability: Dry Skin
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Nature: Adamant
+Shiny: Synthetic
+- Drain Punch
+- Poison Jab
+- Sucker Punch
+- Swords Dance
 
-Golbat
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Magnezone
+Level: 50
+Ability: Sturdy
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Nature: Modest
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Thunder Wave
 
-Rattata
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Crobat
+Level: 51
+Ability: Inner Focus
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Nature: Jolly
+Shiny: Synthetic
+- Brave Bird
+- Cross Poison
+- U-turn
+- Roost
+
+Bisharp @ Sitrus Berry
+Level: 51
+Ability: Defiant
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Nature: Adamant
+- Iron Head
+- Knock Off
+- Sucker Punch
+- Swords Dance
 
 === TRAINER_TEAM_ROCKET_GRUNT_36 ===
 Name: GRUNT

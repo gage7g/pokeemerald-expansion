@@ -765,7 +765,7 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
             return TRUE;
         }
     #endif
-        if (ShouldEggHatch())
+        if (!FlagGet(FLAG_SH_PRISON) && ShouldEggHatch()) // Shining Helix: not while your party is taken away
         {
             IncrementGameStat(GAME_STAT_HATCHED_EGGS);
             ScriptContext_SetupScript(EventScript_EggHatch);

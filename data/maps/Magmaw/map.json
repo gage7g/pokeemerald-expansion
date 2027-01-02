@@ -44,6 +44,7 @@
       "flag": "FLAG_ITEM_MAGMAW_FIRE_STONE"
     },
     {
+      "local_id": "LOCALID_MAGMAW_DESERTER",
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
       "x": 36,
@@ -58,6 +59,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_MAGMAW_BOATMAN",
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SAILOR_FRLG",
       "x": 29,
@@ -267,6 +269,51 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SHA_League_EventScript_Officer",
       "flag": "FLAG_TEMP_1F"
+    },
+    {
+      "local_id": "LOCALID_MAGMAW_TYLER",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_RIVAL_TYLER",
+      "x": 31,
+      "y": 54,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_2"
+    },
+    {
+      "local_id": "LOCALID_MAGMAW_CODON",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HELIX_CODON",
+      "x": 36,
+      "y": 54,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_3"
+    },
+    {
+      "local_id": "LOCALID_MAGMAW_LUGIA",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(LUGIA_SHADOW)",
+      "x": 32,
+      "y": 58,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_4"
     }
   ],
   "warp_events": [
