@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle_anim.h"
+#include "event_data.h"
 #include "event_object_movement.h"
 #include "fieldmap.h"
 #include "field_weather.h"
@@ -2528,6 +2529,8 @@ void SetSavedWeatherFromCurrMapHeader(void)
 {
     enum OverworldWeather oldWeather = gSaveBlock1Ptr->weather;
     gSaveBlock1Ptr->weather = TranslateWeatherNum(gMapHeader.weather);
+    if (FlagGet(FLAG_SH_ETERNAL_RAIN) && IsMapTypeOutdoors(gMapHeader.mapType)) // Shining Helix: Lugia's rain
+        gSaveBlock1Ptr->weather = WEATHER_RAIN_THUNDERSTORM;
     UpdateRainCounter(gSaveBlock1Ptr->weather, oldWeather);
 }
 

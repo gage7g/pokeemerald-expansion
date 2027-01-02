@@ -37,6 +37,7 @@
 #include "script.h"
 #include "sound.h"
 #include "sprite.h"
+#include "synthetic_shiny.h"
 #include "task.h"
 #include "trainer_see.h"
 #include "trainer_hill.h"
@@ -2237,6 +2238,8 @@ static u32 LoadDynamicFollowerPalette(enum Species species, bool32 shiny, bool32
             else
                 spritePalette.data = gSpeciesInfo[species].overworldPalette;
         }
+        if (shiny && GetSyntheticOverworldPaletteForMap(species) != NULL) // Shining Helix
+            spritePalette.data = GetSyntheticOverworldPaletteForMap(species);
 
         paletteNum = LoadSpritePalette(&spritePalette);
     }
