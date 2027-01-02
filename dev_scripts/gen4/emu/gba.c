@@ -9,6 +9,7 @@
 #include <mgba/core/core.h>
 #include <mgba/core/log.h>
 #include <mgba/core/serialize.h>
+#include <mgba/core/blip_buf.h>
 #include <mgba-util/vfs.h>
 static struct mCore *c; static color_t *vb; static unsigned W, H; static const char *out; static long frames, logs;
 static struct { char n[72]; uint32_t a; } *sy; static int ns;
@@ -20,7 +21,25 @@ static uint32_t num(const char *s) { char b[90]; strcpy(b, s); int off = 0; char
     char *e; int der = b[0] == '*'; uint32_t v = strtoul(b + der, &e, 16); if (*e || !b[der]) v = sym(b + der); if (der) v = c->busRead32(c, v); return v + off; }
 static int key(const char *k) { const char *n[] = {"A","B","SELECT","START","RIGHT","LEFT","UP","DOWN","R","L"}; int r = 0; char b[60]; strcpy(b, k);
     for (char *t = strtok(b, "+"); t; t = strtok(0, "+")) { int i; for (i = 0; i < 10; i++) if (!strcmp(t, n[i])) break; if (i == 10) { fprintf(stderr, "key %s?\n", t); exit(3); } r |= 1 << i; } return r; }
-static void run(int n, int k) { c->setKeys(c, k); while (n-- > 0) { c->runFrame(c); frames++; } c->setKeys(c, 0); }
+// recorder: `rec file.mkv [scale]` ... `recstop`. Every emulated frame goes to ffmpeg (59.7275 fps), the sound to a wav-like temp file; recstop joins them.
+// A .mkv piece keeps the sound uncompressed (good for joining pieces), a .mp4 piece is ready to watch (aac, faststart).
+#define RATE 48000
+static FILE *rv, *ra; static char rname[300]; static int rscale; static long rframes, rsamples;
+static void soundrate(void) { for (int i = 0; i < 2; i++) { struct blip_t *b = c->getAudioChannel(c, i); blip_set_rates(b, c->frequency(c), RATE); blip_clear(b); } }
+static void sound(void) { struct blip_t *l = c->getAudioChannel(c, 0), *r = c->getAudioChannel(c, 1); short b[2 * 4096]; int k;
+    while ((k = blip_samples_avail(l)) > 0) { if (k > 4096) k = 4096; blip_read_samples(l, b, k, 1); blip_read_samples(r, b + 1, k, 1);
+        if (ra) { fwrite(b, 4, k, ra); rsamples += k; } } }
+static void recframe(void) { static unsigned char b[240 * 160 * 3]; unsigned char *o = b;
+    for (unsigned i = 0; i < W * H; i++) { uint32_t v = vb[i]; *o++ = v; *o++ = v >> 8; *o++ = v >> 16; } fwrite(b, 1, W * H * 3, rv); rframes++; }
+static void recstart(const char *f, int scale) { char m[900]; snprintf(rname, 300, "%s", f); rscale = scale; rframes = rsamples = 0; sound();
+    snprintf(m, 900, "%s.pcm", f); ra = fopen(m, "wb");
+    snprintf(m, 900, "ffmpeg -y -v error -f rawvideo -pix_fmt rgb24 -s %ux%u -r 16777216/280896 -i - -vf scale=%u:%u:flags=neighbor:out_color_matrix=bt709:out_range=tv,format=yuv420p "
+        "-colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -preset veryfast -tune animation -crf 22 -g 240 '%s.v.mkv'", W, H, W * scale, H * scale, f); rv = popen(m, "w"); }
+static void recstop(void) { if (!rv) return; char m[1600]; pclose(rv); fclose(ra); rv = ra = 0; int mp4 = strstr(rname, ".mp4") != 0;
+    snprintf(m, 1600, "ffmpeg -y -v error -i '%s.v.mkv' -f s16le -ar %d -ac 2 -i '%s.pcm' -map 0:v -map 1:a -c:v copy %s '%s' && rm '%s.v.mkv' '%s.pcm'", rname, RATE, rname,
+        mp4 ? "-c:a aac -b:a 128k -movflags +faststart" : "-c:a pcm_s16le", rname, rname, rname); int r = system(m);
+    printf("REC %s %ld frames %ld samples, video %.3f s sound %.3f s%s\n", rname, rframes, rsamples, rframes * 280896. / 16777216, rsamples / (double) RATE, r ? " FAILED" : ""); }
+static void run(int n, int k) { c->setKeys(c, k); while (n-- > 0) { c->runFrame(c); frames++; sound(); if (rv) recframe(); } c->setKeys(c, 0); }
 static void shot(const char *n) { char p[400]; snprintf(p, 400, "%s/%s.png", out, n); FILE *f = fopen(p, "wb"); if (!f) { perror(p); return; }
     png_structp s = png_create_write_struct(PNG_LIBPNG_VER_STRING, 0, 0, 0); png_infop i = png_create_info_struct(s); png_init_io(s, f); png_set_compression_level(s, 3);
     png_set_IHDR(s, i, W, H, 8, PNG_COLOR_TYPE_RGB, 0, 0, 0); png_write_info(s, i); unsigned char r[1024];
@@ -36,7 +55,7 @@ int main(int n, char **v) {
     mLogSetDefaultLogger(&L); out = v[3]; c = mCoreFind(v[1]); if (!c) return 2; c->init(c); mCoreInitConfig(c, NULL);
     c->desiredVideoDimensions(c, &W, &H); vb = calloc(W * H, sizeof *vb); c->setVideoBuffer(c, vb, W);
     if (!mCoreLoadFile(c, v[1])) return 2;
-    c->loadSave(c, VFileOpen(v[4], O_CREAT | O_RDWR)); c->reset(c);
+    c->loadSave(c, VFileOpen(v[4], O_CREAT | O_RDWR)); c->setAudioBufferSize(c, 2048); c->reset(c); soundrate();
     char p[400], l[4000]; snprintf(p, 400, "%s", v[1]); char *s = strrchr(p, '/'); strcpy(s ? s + 1 : p, "syms.txt"); FILE *f = fopen(p, "r");
     if (f) { sy = malloc(sizeof *sy * 900000); while (fgets(l, 400, f) && ns < 900000) { char t; if (sscanf(l, "%x %c %71[^\n]", &sy[ns].a, &t, sy[ns].n) == 3) ns++; } fclose(f); }
     f = fopen(v[2], "r"); if (!f) return 2;
@@ -50,7 +69,9 @@ int main(int n, char **v) {
         else if (!strcmp(a[0], "shot")) shot(a[1]);
         else if (!strcmp(a[0], "film")) for (int i = 0; i < A(2, 10); i++) { char q[200]; if (k > 4) run(5, key(a[4])); run(A(3, 10), 0); snprintf(q, 200, "%s_%03d", a[1], i); shot(q); }
         else if (!strcmp(a[0], "save")) { struct VFile *q = VFileOpen(a[1], O_CREAT | O_TRUNC | O_RDWR); mCoreSaveStateNamed(c, q, SAVESTATE_SAVEDATA | SAVESTATE_RTC); q->close(q); }
-        else if (!strcmp(a[0], "load")) { struct VFile *q = VFileOpen(a[1], O_RDONLY); if (!q || !mCoreLoadStateNamed(c, q, SAVESTATE_SAVEDATA | SAVESTATE_RTC)) printf("LOAD FAILED %s\n", a[1]); if (q) q->close(q); }
+        else if (!strcmp(a[0], "load")) { struct VFile *q = VFileOpen(a[1], O_RDONLY); if (!q || !mCoreLoadStateNamed(c, q, SAVESTATE_SAVEDATA | SAVESTATE_RTC)) printf("LOAD FAILED %s\n", a[1]); if (q) q->close(q); soundrate(); }
+        else if (!strcmp(a[0], "rec")) { recstop(); recstart(a[1], A(2, 3)); }
+        else if (!strcmp(a[0], "recstop")) recstop();
         else if (!strcmp(a[0], "peek")) { uint32_t x = num(a[1]); printf("f%ld %08x:", frames, x); for (int i = 0; i < A(2, 4); i++) printf(" %02x", c->busRead8(c, x + i)); puts(""); }
         else if (!strncmp(a[0], "poke", 4)) { uint32_t x = num(a[1]), d = num(a[2]); int z = atoi(a[0] + 4); if (z == 8) c->busWrite8(c, x, d); else if (z == 16) c->busWrite16(c, x, d); else c->busWrite32(c, x, d); }
         else if (!strcmp(a[0], "echo")) printf("f%ld %s", frames, raw);
@@ -63,4 +84,4 @@ int main(int n, char **v) {
         else if (!strcmp(a[0], "setflag")) { sb = ROMBUF; b8(0x29); b16(num(a[1])); b8(0x6b); go(); run(4, 0); }
         else { fprintf(stderr, "what? %s\n", raw); return 3; }
         fflush(stdout); }
-    printf("frames %ld, log lines %ld\n", frames, logs); c->deinit(c); return 0; }
+    recstop(); printf("frames %ld, log lines %ld\n", frames, logs); c->deinit(c); return 0; }
