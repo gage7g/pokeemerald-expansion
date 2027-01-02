@@ -102,7 +102,7 @@ def p2_marley(g):
     g.maxlen = 330; g.w(10); g.talk(1); g.w(60)
 EV = {'QUILLADIN': ('HP', 'ATK'), 'LUXIO': ('ATK', 'SPEED'), 'LEAVANNY': ('HP', 'ATK'), 'THIEVUL': ('SPATK', 'SPEED'), 'NOCTOWL': ('HP', 'SPATK'), 'DUGTRIO': ('ATK', 'SPEED')}
 RATE = {'THIEVUL': 'f', 'NOCTOWL': 'mf', 'DUGTRIO': 'mf'}
-p2_marley.pre = lambda g: [g.setmon(i, item=ORAN, ev=EV[n], level=31, rate=RATE.get(n, 'ms')) for i, n in enumerate(T2)]; p2_marley.tries = 9
+p2_marley.pre = lambda g: [g.setmon(i, item=ORAN, ev=EV[n], level=31, rate=RATE.get(n, 'ms')) for i, n in enumerate(T2)]; p2_marley.tries = 9; p2_marley.card = 'A lot more training for MARLEY...'
 
 
 RIDE = lambda g: (g.press('START', 30), ks(g, 'd d', 14), g.press('A', 80), g.press('LEFT', 50), ks(g, 'd d', 16), g.press('A', 30), g.press('A', 60), g.settle())
