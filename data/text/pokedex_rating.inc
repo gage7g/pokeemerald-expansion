@@ -122,11 +122,8 @@ PokedexRating_Text_HowIsPokedexComingAlong::
 	.string "Here, let me take a look.$"
 
 PokedexRating_Text_SeenXOwnedY::
-	.string "The amount of progress you've made\n"
-	.string "on your POKéDEX is:\p"
-	.string "{STR_VAR_1} POKéMON seen and\n"
-	.string "{STR_VAR_2} POKéMON owned.\p"
-	.string "{FONT_NORMAL}PROF. ALMOND's rating:$"
+	.string "You have seen {STR_VAR_1} kinds of\n"
+	.string "POKéMON and caught {STR_VAR_2}.$"
 
 PokedexRating_Text_LessThan10::
 	.string "You still have lots to do.\p"
@@ -136,8 +133,8 @@ PokedexRating_Text_LessThan10::
 PokedexRating_Text_LessThan20::
 	.string "It looks as if you're getting on\n"
 	.string "the right track!\p"
-	.string "I've given one of my AIDES a FLASH\n"
-	.string "HM. Make sure you go get it!$"
+	.string "Every island has POKéMON that live\n"
+	.string "nowhere else. Look around!$"
 
 PokedexRating_Text_LessThan30::
 	.string "Your POKéDEX could use a bit more\n"
@@ -148,20 +145,19 @@ PokedexRating_Text_LessThan30::
 PokedexRating_Text_LessThan40::
 	.string "Good, it's apparent that you're\n"
 	.string "trying hard!\p"
-	.string "I've given one of my AIDES an\n"
-	.string "ITEMFINDER. Be sure to collect it!$"
+	.string "Did you look in the caves, too?$"
 
 PokedexRating_Text_LessThan50::
 	.string "Your POKéDEX is coming along quite\n"
 	.string "well!\p"
-	.string "I've given one of my AIDES an\n"
-	.string "AMULET COIN. Be sure to get it!$"
+	.string "Some POKéMON only live in one\n"
+	.string "single spot. Look twice!$"
 
 PokedexRating_Text_LessThan60::
 	.string "Ah, you've finally topped 50\n"
 	.string "species!\p"
-	.string "I've given one of my AIDES an EXP.\n"
-	.string "SHARE. Be sure to go get it!$"
+	.string "I gave that POKéDEX to the right\n"
+	.string "person!$"
 
 PokedexRating_Text_LessThan70::
 	.string "Hoho! This is turning into quite the\n"
@@ -189,8 +185,8 @@ PokedexRating_Text_LessThan120::
 	.string "of POKéMON! Super!$"
 
 PokedexRating_Text_LessThan130::
-	.string "Excellent! Trade with friends to\n"
-	.string "get some more!$"
+	.string "Excellent! I had to buy a bigger\n"
+	.string "notebook because of you!$"
 
 PokedexRating_Text_LessThan140::
 	.string "Outstanding!\n"
