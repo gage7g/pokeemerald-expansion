@@ -139,9 +139,9 @@ ATK, SPA, HP_A, HP_S = '252 Atk / 4 SpD / 252 Spe', '252 SpA / 4 SpD / 252 Spe',
 LEADERS = {
     'BROOKS': (20, SMART + ' / Ace Pokemon', '''
         Krabby @ Oran Berry      | 20 | Hyper Cutter  | Adamant | 60 HP / 40 Spe             | Bubble Beam / Metal Claw / Rock Tomb / Protect
-        Staryu @ Oran Berry      | 20 | Natural Cure  | Timid   | 100 Spe                    | Water Pulse / Psybeam / Confuse Ray / Rapid Spin
+        Staryu @ Oran Berry      | 19 | Natural Cure  | Timid   | 60 Spe                     | Water Pulse / Psybeam / Swift / Rapid Spin
         Pyukumuku @ Oran Berry   | 21 | Innards Out   | Impish  | 20 HP                      | Soak / Counter / Mirror Coat / Taunt
-        Lanturn @ Oran Berry     | 22 | Volt Absorb   | Calm    | 20 HP                      | Water Pulse / Charge Beam / Icy Wind / Confuse Ray'''),
+        Lanturn @ Oran Berry     | 22 | Volt Absorb   | Calm    | 20 HP                      | Bubble Beam / Charge Beam / Icy Wind / Flail'''),
     'MARLEY': (22, BOSS, '''
         Gloom @ Oran Berry       | 26 | Chlorophyll   | Bold    | 100 HP / 80 Def            | Giga Drain / Acid / Stun Spore / Toxic
         Roselia @ Focus Sash     | 26 | Natural Cure  | Timid   | 100 SpA / 80 Spe           | Toxic Spikes / Giga Drain / Leech Seed / Venoshock

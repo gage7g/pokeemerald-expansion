@@ -39,8 +39,8 @@ Not without the owner asking for it by name: new-region, battle or trainer pictu
 
 ## Video log and small bugs it found
 - [x] Part 1 (part1a 8 min, part1b 17 min) sent Jan 2. Next: Part 2 (gym 2, Gene)
-- [ ] "gained 0 Exp. Points!" at the level cap: hide it
-- [ ] Brooks thanks the player for the PYUKUMUKU although that did not happen
-- [ ] title screen shows "SEL New Game" in the corner (test shortcut?)
+- [x] "gained 0 Exp. Points!" at the level cap: hide it
+- [x] Brooks thanks the player for the PYUKUMUKU although that did not happen
+- [x] title screen shows "SEL New Game" in the corner (test shortcut?)
 - [ ] in battle the player's back picture is always the red cap boy, whatever look (owner's call: needs new pictures)
-- [ ] Brooks: robot wins 1 of 9 with three Pokemon; make him a bit easier
+- [x] Brooks: robot wins 1 of 9 with three Pokemon; make him a bit easier

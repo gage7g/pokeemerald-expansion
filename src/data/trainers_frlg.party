@@ -15385,14 +15385,14 @@ Nature: Adamant
 - Protect
 
 Staryu @ Oran Berry
-Level: 20
+Level: 19
 Ability: Natural Cure
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-EVs: 100 Spe
+EVs: 60 Spe
 Nature: Timid
 - Water Pulse
 - Psybeam
-- Confuse Ray
+- Swift
 - Rapid Spin
 
 Pyukumuku @ Oran Berry
@@ -15412,10 +15412,10 @@ Ability: Volt Absorb
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 EVs: 20 HP
 Nature: Calm
-- Water Pulse
+- Bubble Beam
 - Charge Beam
 - Icy Wind
-- Confuse Ray
+- Flail
 
 
 === TRAINER_LEADER_MARLEY ===

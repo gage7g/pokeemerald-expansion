@@ -142,7 +142,7 @@ def fix_text():
     text('DuskmurkTown', 'TownSign', 'but the hearts are warm.', 'DUSKMURK TOWN/Low light, warm hearts.')
     text('DuskmurkTown_Gym', 'GymGuy', 'dark. The whole field turns to swamp,', "Hey, champ in the making!|MARLEY's team loves the damp and/the dark.|The whole field turns to swamp, so/your POKéMON will slow down!|Hit hard and hit fast!")
     text('DuskmurkTown_House2', 'OldMan', 'of the marsh. GRASS, POISON, GHOST...', "MARLEY's POKéMON feed on the gloom/of the marsh.|GRASS, POISON, GHOST...|FIRE and FLYING moves will serve/you well in that GYM.")
-    text('TidemarkTown_Gym', 'BrooksIntro', 'Hey, little buddy! Thanks for', "BROOKS: Hey, little buddy! Thanks/for helping me with those PYUKUMUKU.|But don't think I'll go easy on you./The tide's coming in, and it's/bringing the rain with it!")
+    text('TidemarkTown_Gym', 'BrooksIntro', 'Hey, little buddy! Thanks for', "BROOKS: Hey, little buddy! You made/it across my rafts. Nice!|But don't think I'll go easy on you./The tide's coming in, and it's/bringing the rain with it!")
 
 
 def fix_party():
