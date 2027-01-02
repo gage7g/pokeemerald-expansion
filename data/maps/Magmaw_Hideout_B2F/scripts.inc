@@ -1,4 +1,6 @@
 Magmaw_Hideout_B2F_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, SHF_Magmaw_Hideout_B2F_OnLoadMap	@ raid
+	map_script MAP_SCRIPT_ON_TRANSITION, SHF_Magmaw_Hideout_B2F_OnTransition	@ raid
 	.byte 0
 
 Magmaw_Hideout_B2F_EventScript_Keeper::
@@ -27,10 +29,12 @@ Magmaw_Hideout_B2F_EventScript_Scholar::
 	end
 
 Magmaw_Hideout_B2F_Text_Scholar:
-	.string "LUGIA guarded MAREA from a star\n"
-	.string "that fell long ago.\p"
-	.string "HELIX dug that star up. Now it is\n"
-	.string "wide awake, behind the red door.$"
+	.string "I kept the books in the HELIX\n"
+	.string "tower. Every number, every night.\p"
+	.string "Then I asked where one payment\n"
+	.string "went. The next day I was here.\p"
+	.string "All of it goes to one place.\n"
+	.string "Behind the red door.$"
 
 Magmaw_Hideout_B2F_EventScript_Boy::
 	msgbox Magmaw_Hideout_B2F_Text_Boy, MSGBOX_NPC
@@ -192,4 +196,13 @@ Magmaw_Hideout_B2F_EventScript_ItemMaxPotion::
 
 Magmaw_Hideout_B2F_EventScript_ItemFullRestore::
 	finditem ITEM_FULL_RESTORE
+	end
+
+@ ---- raid (dev_scripts/gen4/story_raid.py), keep this block at the end of the file
+SHF_Magmaw_Hideout_B2F_OnTransition:
+	call SHF_HideoutB2F_Setup
+	end
+
+SHF_Magmaw_Hideout_B2F_OnLoadMap:
+	call SHF_HideoutB2F_OnLoad
 	end

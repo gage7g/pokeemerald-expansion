@@ -42,7 +42,8 @@ The three starters are one table at the top of starters.py (change it, run it, b
 ## Rebuild order (run from the repo root)
 import_tiles, maps_tidemark, maps_gloam, maps_frisk, maps_dune, maps_lumara, maps_drake, caves_a, caves_b, ridge, rooms, lighthouse, tower, maps_gym8,
 noxlight_rooms, gyms, victory, link_victory, victory (again), walkers `--place`, hook_scenes, quests, tide_quests, player_appearance/stylists, opening_crater, opening_lab,
-battle_ground, playtest_a, play_fixes, starters, megas, (story_capture, story_raid), story_after (last: it only patches, run it again after any map merge).
+battle_ground, playtest_a, play_fixes, starters, megas, (story_capture), raid_art, core_room, story_raid, story_after (last: it only patches, run it again after any map merge).
+raid: scenes by hand in data/scripts/helix_raid.inc; story_raid only connects maps, people and gates.
 Any script that is run again needs the ones after it to run again too.
 
 ridge = Ridge Hollow (two floors), lighthouse = tower on Tidemark Point + its three floors (own tile set 97), noxlight_rooms = houses, Mart, Center of the gym 8 town.

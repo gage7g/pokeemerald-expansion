@@ -47,6 +47,7 @@ Drakeshire_Gym_EventScript_Leader::
 	goto_if_unset FLAG_GOT_TM_FROM_VENESSA, Drakeshire_Gym_EventScript_GiveTM
 	call SH_EventScript_MegaVenessa	@ megas
 	msgbox Drakeshire_Gym_Text_LeaderPost
+	goto_if_lt VAR_SH_FINALE, SHF_ST_PIKE, SHF_EventScript_VenessaSends	@ raid
 	release
 	end
 
@@ -66,11 +67,13 @@ Drakeshire_Gym_EventScript_GiveTM::
 	setflag FLAG_GOT_TM_FROM_VENESSA
 	msgbox Drakeshire_Gym_Text_ExplainTM
 	call SH_EventScript_MegaVenessa	@ megas
+	goto_if_lt VAR_SH_FINALE, SHF_ST_PIKE, SHF_EventScript_VenessaSends	@ raid
 	release
 	end
 
 Drakeshire_Gym_EventScript_NoRoom::
 	msgbox Drakeshire_Gym_Text_NoRoom
+	goto_if_lt VAR_SH_FINALE, SHF_ST_PIKE, SHF_EventScript_VenessaSends	@ raid
 	release
 	end
 

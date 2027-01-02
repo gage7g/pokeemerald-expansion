@@ -1,4 +1,5 @@
 PyroCave_B1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, SHF_PyroCave_B1F_OnTransition	@ raid
 	.byte 0
 
 PyroCave_B1F_EventScript_Heart::
@@ -56,4 +57,9 @@ PyroCave_B1F_EventScript_ItemMaxElixir::
 
 PyroCave_B1F_EventScript_ItemRareCandy::
 	finditem ITEM_RARE_CANDY
+	end
+
+@ ---- raid (dev_scripts/gen4/story_raid.py), keep this block at the end of the file
+SHF_PyroCave_B1F_OnTransition:
+	call SHF_PyroCave_Setup
 	end
